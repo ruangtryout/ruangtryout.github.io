@@ -95,14 +95,15 @@ html.in-exam .qcard{user-select:none;-webkit-user-select:none;-webkit-touch-call
 @keyframes netDotPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 color-mix(in srgb,var(--bad) 65%,transparent)}42%{transform:scale(1.38);box-shadow:0 0 0 6px transparent}70%{transform:scale(1);box-shadow:0 0 0 0 transparent}}
 @keyframes netRevivePulse{0%{transform:scale(1);box-shadow:0 0 0 0 color-mix(in srgb,var(--good) 55%,transparent)}38%{transform:scale(1.1);box-shadow:0 0 0 8px transparent,0 0 18px color-mix(in srgb,var(--good) 45%,transparent)}100%{transform:scale(1);box-shadow:0 0 0 0 transparent}}
 .qcard,.side .box{position:relative;transition:border-color .5s ease,box-shadow .5s ease}
-.qcard.net-glow-off,.side .box.net-glow-off{border-color:color-mix(in srgb,var(--bad) 72%,var(--line));animation:edgeGlowOff 1.6s ease-in-out infinite}
+.qcard.net-glow-off,.side .box.net-glow-off{border-color:color-mix(in srgb,var(--bad) 78%,var(--line));animation:edgeGlowOff 1.6s ease-in-out infinite}
 .qcard.net-glow-on,.side .box.net-glow-on{border-color:color-mix(in srgb,var(--good) 65%,#38bdf8);animation:edgeGlowOn 1.25s ease-in-out infinite}
 .qcard.net-glow-on.is-short,.side .box.net-glow-on.is-short{animation-duration:.88s}
+.qcard.net-glow-off::after,.side .box.net-glow-off::after{content:"";position:absolute;inset:-1.5px;border-radius:inherit;padding:2px;pointer-events:none;z-index:2;background:conic-gradient(from 20deg,#ef4444 0deg,#f87171 65deg,#dc2626 140deg,#fb7185 210deg,#ef4444 290deg,#f87171 360deg);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;animation:edgeMaskOn 1.6s ease-in-out infinite}
 .qcard.net-glow-on::after,.side .box.net-glow-on::after{content:"";position:absolute;inset:-1.5px;border-radius:inherit;padding:2px;pointer-events:none;z-index:2;background:conic-gradient(from 20deg,#22c55e 0deg,#38bdf8 55deg,#22c55e 120deg,#7dd3fc 175deg,#10b981 240deg,#38bdf8 300deg,#22c55e 360deg);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;animation:edgeMaskOn 1.25s ease-in-out infinite}
 .qcard.net-glow-on.is-short::after,.side .box.net-glow-on.is-short::after{animation-duration:.88s}
-@keyframes edgeGlowOff{0%,100%{box-shadow:0 0 0 1px color-mix(in srgb,var(--bad) 55%,transparent),0 0 14px color-mix(in srgb,var(--bad) 26%,transparent),inset 0 0 12px color-mix(in srgb,var(--bad) 14%,transparent)}50%{box-shadow:0 0 0 2px color-mix(in srgb,var(--bad) 85%,transparent),0 0 28px 3px color-mix(in srgb,var(--bad) 48%,transparent),inset 0 0 24px color-mix(in srgb,var(--bad) 26%,transparent)}}
-@keyframes edgeGlowOn{0%,100%{box-shadow:-6px -4px 14px color-mix(in srgb,#38bdf8 28%,transparent),6px 4px 16px color-mix(in srgb,#22c55e 34%,transparent),inset 0 0 12px color-mix(in srgb,#38bdf8 12%,transparent)}50%{box-shadow:-9px -6px 24px 2px color-mix(in srgb,#38bdf8 48%,transparent),9px 6px 26px 2px color-mix(in srgb,#22c55e 52%,transparent),8px -6px 20px color-mix(in srgb,#7dd3fc 38%,transparent),-8px 6px 20px color-mix(in srgb,#22c55e 38%,transparent),inset 0 0 22px color-mix(in srgb,#38bdf8 22%,transparent)}}
-@keyframes edgeMaskOn{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes edgeGlowOff{0%,100%{box-shadow:-6px -4px 15px color-mix(in srgb,var(--bad) 34%,transparent),6px 4px 17px color-mix(in srgb,#fb7185 32%,transparent),inset 0 0 13px color-mix(in srgb,var(--bad) 16%,transparent)}50%{box-shadow:-9px -6px 26px 2px color-mix(in srgb,var(--bad) 58%,transparent),9px 6px 28px 2px color-mix(in srgb,#ef4444 56%,transparent),8px -6px 20px color-mix(in srgb,#fb7185 40%,transparent),-8px 6px 20px color-mix(in srgb,var(--bad) 40%,transparent),inset 0 0 24px color-mix(in srgb,var(--bad) 26%,transparent)}}
+@keyframes edgeGlowOn{0%,100%{box-shadow:-6px -4px 15px color-mix(in srgb,#38bdf8 32%,transparent),6px 4px 17px color-mix(in srgb,#22c55e 36%,transparent),inset 0 0 13px color-mix(in srgb,#38bdf8 14%,transparent)}50%{box-shadow:-9px -6px 26px 2px color-mix(in srgb,#38bdf8 52%,transparent),9px 6px 28px 2px color-mix(in srgb,#22c55e 54%,transparent),8px -6px 20px color-mix(in srgb,#7dd3fc 40%,transparent),-8px 6px 20px color-mix(in srgb,#22c55e 40%,transparent),inset 0 0 24px color-mix(in srgb,#38bdf8 24%,transparent)}}
+@keyframes edgeMaskOn{0%,100%{opacity:.5}50%{opacity:1}}
 .toast.net-alert{display:flex;align-items:flex-start;gap:10px;padding:12px 16px;border-radius:14px;max-width:min(460px,92vw);line-height:1.45;box-shadow:0 14px 32px rgba(0,0,0,.35);cursor:pointer}
 .toast.net-alert.is-off{background:color-mix(in srgb,var(--bad) 18%,var(--surface));color:var(--ink);border:1.5px solid color-mix(in srgb,var(--bad) 65%,var(--line))}
 .toast.net-alert.is-on{background:color-mix(in srgb,var(--good) 16%,var(--surface));color:var(--ink);border:1.5px solid color-mix(in srgb,var(--good) 60%,#38bdf8)}
@@ -225,7 +226,12 @@ footer.note{font-size:13px;color:var(--muted);padding:30px 0 50px}
 .ngrid button{aspect-ratio:1;border:1.5px solid var(--line);background:var(--surface);border-radius:6px;font-family:var(--f-mono);font-size:12px;font-weight:700;cursor:pointer;padding:0;position:relative}
 .ngrid button.ans{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 .ngrid button.flg{background:var(--warn);color:#fff;border-color:var(--warn)}
-.ngrid button.cur{outline:2.5px solid var(--tiu);outline-offset:1px}
+.ngrid{--trc:var(--tiu);--trc2:var(--tiu)}
+.ngrid button.cur{outline:2.5px solid var(--trc);outline-offset:1px;transition:background .2s,border-color .2s,transform .15s,outline-color .45s ease,box-shadow .45s ease}
+.ngrid.net-num-off{--trc:var(--bad);--trc2:#fb7185}
+.ngrid.net-num-off button.cur{outline-color:var(--bad);box-shadow:0 0 11px 2px color-mix(in srgb,var(--bad) 58%,transparent)}
+.ngrid.net-num-on{--trc:#22c55e;--trc2:#38bdf8}
+.ngrid.net-num-on button.cur{outline-color:#22c55e;box-shadow:-3px -2px 10px color-mix(in srgb,#38bdf8 62%,transparent),3px 2px 12px color-mix(in srgb,#22c55e 65%,transparent)}
 .ngrid button.ok{background:var(--good);border-color:var(--good);color:#fff}
 .ngrid button.no{background:var(--bad);border-color:var(--bad);color:#fff}
 .lgd{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12.5px;color:var(--muted);margin-top:10px}
@@ -414,6 +420,9 @@ details.info.warn>summary.ibt .ic{animation:wpulse 2.6s ease-in-out 3}@keyframes
 .cd{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 96%,transparent);transition:opacity .35s}
 .cd.out{opacity:0}.cd b{font-size:min(28vw,200px);font-family:var(--f-mono);animation:pop .7s cubic-bezier(.22,.8,.3,1) both;color:var(--ink)}
 .qcard.qin{animation:qin .32s cubic-bezier(.22,.8,.3,1) both}
+.qcard.qin.net-glow-off{animation:qin .32s cubic-bezier(.22,.8,.3,1) both,edgeGlowOff 1.6s ease-in-out infinite}
+.qcard.qin.net-glow-on{animation:qin .32s cubic-bezier(.22,.8,.3,1) both,edgeGlowOn 1.25s ease-in-out infinite}
+.qcard.qin.net-glow-on.is-short{animation:qin .32s cubic-bezier(.22,.8,.3,1) both,edgeGlowOn .88s ease-in-out infinite}
 .opt{transition:border-color .15s,background .15s,transform .12s}
 .opt:not(:disabled):active{transform:scale(.985)}
 .opt.sel .L{animation:pop2 .28s ease both}@keyframes pop2{0%{transform:scale(.7)}60%{transform:scale(1.12)}100%{transform:none}}
@@ -1095,9 +1104,9 @@ html[data-lite] .xsl.sul .xthumb{animation:none}
 .ngrid button.trl{animation:trl .6s cubic-bezier(.3,1.4,.5,1) var(--td,0ms)}
 .ngrid button.trl.sk{animation-name:trlSk;animation-duration:.72s}
 .ngrid button.tld{animation:tld .7s cubic-bezier(.3,1.6,.5,1) var(--td,0ms)}
-@keyframes trl{25%{transform:translateY(-3px) scale(1.16);box-shadow:0 0 0 3px color-mix(in srgb,var(--tiu) 60%,transparent),0 0 16px 3px color-mix(in srgb,var(--tiu) 45%,transparent)}}
-@keyframes trlSk{18%{transform:translateY(-4px) rotate(-12deg) scale(1.18);box-shadow:0 0 0 3px color-mix(in srgb,var(--tiu) 60%,transparent),0 0 16px 3px color-mix(in srgb,var(--tiu) 40%,transparent)}42%{transform:rotate(9deg) scale(1.1)}66%{transform:rotate(-4deg)}}
-@keyframes tld{0%{transform:scale(.9)}40%{transform:scale(1.32);box-shadow:0 0 0 4px color-mix(in srgb,var(--tiu) 55%,transparent),0 0 22px 5px color-mix(in srgb,var(--tiu) 45%,transparent)}100%{transform:scale(1.08)}}
+@keyframes trl{25%{transform:translateY(-3px) scale(1.16);box-shadow:0 0 0 3px color-mix(in srgb,var(--trc) 62%,transparent),0 0 16px 3px color-mix(in srgb,var(--trc2) 48%,transparent)}}
+@keyframes trlSk{18%{transform:translateY(-4px) rotate(-12deg) scale(1.18);box-shadow:0 0 0 3px color-mix(in srgb,var(--trc) 62%,transparent),0 0 16px 3px color-mix(in srgb,var(--trc2) 45%,transparent)}42%{transform:rotate(9deg) scale(1.1)}66%{transform:rotate(-4deg)}}
+@keyframes tld{0%{transform:scale(.9)}40%{transform:scale(1.32);box-shadow:0 0 0 4px color-mix(in srgb,var(--trc) 58%,transparent),0 0 22px 5px color-mix(in srgb,var(--trc2) 50%,transparent)}100%{transform:scale(1.08)}}
 
 /* ===== Cloud & Auth ===== */
 .auth-scr{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px;overflow:hidden}
@@ -2421,8 +2430,12 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.1.73";
+const APP_VER="v1.1.74";
 const CHANGELOG=[
+  {v:"v1.1.74",d:"29 Nov 2026",items:[
+    "Penyeragaman efek edge glow merah (offline) dan hijau-biru muda (online) pada ketiga panel ujian: perbaikan bug animasi transisi soal (.qin) yang sebelumnya menimpa glow pada tab lembar soal sehingga kini tab lembar soal, progres, dan nomor soal bersinar sama terang dan seragam.",
+    "Sinkronisasi warna indikator nomor soal aktif dan animasi jejak perpindahan soal (tracing) dengan status jaringan: tetap menyala merah secara terus-menerus selama mode offline, berubah sesaat menjadi hijau-biru muda saat jaringan kembali pulih, lalu kembali ke biru normal begitu animasi glow selesai."
+  ]},
   {v:"v1.1.73",d:"29 Nov 2026",items:[
     "Animasi indikator Offline di bar ujian: muncul dengan transisi wipe kinetic smooth, titik merah berdenyut konstan selama terputus, berubah gradasi ke hijau sambil berdenyut beberapa kali saat jaringan pulih, lalu menghilang setelah 5 detik dengan animasi wipe keluar yang senada.",
     "Efek edge glow pada panel soal, progres, dan nomor soal saat koneksi mendadak putus: berdenyut merah selama 10 detik disertai notifikasi penenang yang lebih tegas (progres tersimpan di storage browser sementara, 'tetaplah fokus'), serta edge glow hijau bergradasi biru muda selama 5 detik saat pulih (atau 2 detik bila pulih sebelum 10 detik merah berakhir).",
@@ -2730,12 +2743,17 @@ function netBadgeHTML(){
 }
 function applyExamNetGlow(){
   const els=document.querySelectorAll(".exam .qcard, .exam .side .box");
-  if(!els.length)return;
   const active=NET_UI.glowMode!=="none"&&Date.now()<NET_UI.glowUntil;
+  const isOffNow=navigator.onLine===false||NET_UI.state==="off";
+  const isOnGlow=active&&NET_UI.glowMode==="on";
   els.forEach(el=>{
     el.classList.toggle("net-glow-off",active&&NET_UI.glowMode==="off");
-    el.classList.toggle("net-glow-on",active&&NET_UI.glowMode==="on");
-    el.classList.toggle("is-short",active&&NET_UI.glowMode==="on"&&NET_UI.glowShort);
+    el.classList.toggle("net-glow-on",isOnGlow);
+    el.classList.toggle("is-short",isOnGlow&&NET_UI.glowShort);
+  });
+  document.querySelectorAll(".exam .side .ngrid").forEach(ng=>{
+    ng.classList.toggle("net-num-off",isOffNow&&!isOnGlow);
+    ng.classList.toggle("net-num-on",isOnGlow);
   });
 }
 function clearExamNetGlow(){
