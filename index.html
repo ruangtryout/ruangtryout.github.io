@@ -348,6 +348,7 @@ details.info.warn>summary.ibt .ic{animation:wpulse 2.6s ease-in-out 3}@keyframes
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--bad) 45%,transparent)}50%{box-shadow:0 0 0 7px transparent}}
 .scr{animation:fadein .45s cubic-bezier(.22,.8,.3,1) both}
 .stagger>*{animation:rise .6s cubic-bezier(.22,.8,.3,1) both;animation-delay:calc(var(--d,0)*70ms)}
+.brise{animation:rise .6s cubic-bezier(.22,.8,.3,1) both;animation-delay:calc(var(--d,0)*70ms)}
 .brief{padding:34px 20px 60px;max-width:980px}
 .bhero{text-align:center;margin-bottom:22px}.bhero h1{font-size:clamp(30px,5vw,46px);margin:12px 0 10px;letter-spacing:-.02em}
 .bhero .quote{font-size:18px;color:var(--muted);max-width:60ch;margin:0 auto;font-style:italic}
@@ -824,8 +825,14 @@ html[data-calm] *,html[data-calm] *::before,html[data-calm] *::after{animation-d
 /* ===== Pagination Riwayat ===== */
 .hpag{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;padding:12px 4px 2px;margin-top:6px;border-top:1px dashed var(--line);font-size:13px;color:var(--muted)}
 .hpag-l,.hpag-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.hpag-sz{display:inline-flex;align-items:center;gap:6px;font-weight:600}
-.hpag-sz input{width:54px;padding:4px 6px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-family:var(--f-mono);font-size:13px;text-align:center}
+.hpag-opt{display:inline-flex;align-items:center;height:32px;min-width:32px;padding:0 7px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted);cursor:pointer;transition:border-color .2s,padding .3s,background .2s}
+.hpag-opt .hpag-ic{display:inline-grid;place-items:center;width:16px;height:16px;flex:none;transition:color .2s,transform .3s cubic-bezier(.3,1.6,.5,1)}
+.hpag-opt .hpag-ic svg{width:15px;height:15px}
+.hpag-sz{display:inline-flex;align-items:center;gap:6px;font-weight:600;max-width:0;opacity:0;overflow:hidden;white-space:nowrap;pointer-events:none;transition:max-width .38s cubic-bezier(.3,1.3,.4,1),opacity .22s,margin .25s}
+.hpag-opt:hover,.hpag-opt:focus-within{border-color:var(--tiu);padding:0 8px 0 9px;color:var(--ink)}
+.hpag-opt:hover .hpag-ic,.hpag-opt:focus-within .hpag-ic{color:var(--tiu);transform:rotate(-12deg) scale(1.1)}
+.hpag-opt:hover .hpag-sz,.hpag-opt:focus-within .hpag-sz{max-width:190px;opacity:1;margin-left:7px;pointer-events:auto}
+.hpag-sz input{width:48px;padding:2px 5px;border:1.5px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);font-family:var(--f-mono);font-size:12.5px;text-align:center}
 /* ===== Meter Soal Tersulit ===== */
 .hmeter{height:6px;border-radius:99px;background:var(--soft);overflow:hidden;margin:8px 0 4px;max-width:260px}
 .hmeter i{display:block;height:100%;border-radius:99px;transition:width .4s ease}
@@ -835,7 +842,8 @@ html[data-calm] *,html[data-calm] *::before,html[data-calm] *::after{animation-d
 .sacc>summary::-webkit-details-marker{display:none}
 .sacc>summary .sic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--soft);color:var(--tiu);flex:none}
 .sacc>summary .sic svg{width:16px;height:16px}
-.sacc>summary .smeta{margin-left:auto;font-size:12px;font-weight:600;color:var(--muted)}
+.sacc>summary .smeta{margin-left:auto;font-size:12px;font-weight:600;color:var(--muted);transition:opacity .22s,transform .22s}
+.sacc[open]>summary .smeta.hide-open{opacity:0;transform:translateX(6px);pointer-events:none}
 .sacc>summary .schev{width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .22s;margin-left:6px;margin-top:-2px;flex:none}
 .sacc[open]>summary .schev{transform:rotate(-135deg);margin-top:3px}
 .sacc-b{padding:2px 4px 12px}
@@ -847,9 +855,21 @@ html[data-calm] *,html[data-calm] *::before,html[data-calm] *::after{animation-d
 .asl .xfill{width:calc(var(--k) * 50%)}
 .asl .xdot{left:calc(var(--p) * 50%)}
 .asl .xthumb{left:calc(var(--k) * 50%);width:36px;height:36px}.asl .xthumb svg{width:18px;height:18px}
-.asl .xlabels{height:36px;margin:2px 22px 0}
+.asl .xlabels{height:22px;margin:2px 22px 0}
 .asl .xlabels span{left:calc(var(--p) * 50%)}
 .asl .xlabels span:first-child{transform:translateX(-12%)}.asl .xlabels span:last-child{transform:translateX(-88%)}
+.fsl{--pct:33.33%;--c:var(--tiu);user-select:none;-webkit-user-select:none;margin-top:12px}
+.fsl-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.fsl-val{font-size:15px;font-weight:800;color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);padding:2px 10px;border-radius:999px;min-width:56px;text-align:center;transition:color .2s,background .2s}
+.fsl .xrail{height:40px;margin:0 20px}
+.fsl .xfill{width:var(--pct);background:linear-gradient(90deg,var(--tkp),var(--tiu) 55%,var(--sul));transition:none}
+.fsl .xdot{left:var(--p);width:10px;height:10px;margin:-5px 0 0 -5px}
+.fsl .xthumb{left:var(--pct);width:34px;height:34px;background:linear-gradient(135deg,var(--tiu),var(--sul));box-shadow:0 6px 16px -6px var(--tiu),0 0 0 4px color-mix(in srgb,var(--tiu) 20%,transparent);transition:transform .2s cubic-bezier(.3,1.6,.5,1),box-shadow .2s}
+.fsl .xthumb svg{width:16px;height:16px}
+.fsl.drag .xthumb{transform:translate(-50%,-50%) scale(1.16);box-shadow:0 8px 20px -6px var(--sul),0 0 0 8px color-mix(in srgb,var(--tiu) 18%,transparent)}
+.fsl .xlabels{height:22px;margin:2px 20px 0}
+.fsl .xlabels span{left:var(--p)}
+.fsl .xlabels span:first-child{transform:translateX(-15%)}.fsl .xlabels span:last-child{transform:translateX(-85%)}
 /* ===== Mode Arsip Paket ===== */
 .dkarch-btn{display:inline-flex;align-items:center;justify-content:center;gap:0;height:36px;min-width:36px;padding:0 10px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted);font-size:13px;font-weight:700;cursor:pointer;user-select:none;transition:background .2s,color .2s,border-color .2s}
 .dkarch-btn svg{width:16px;height:16px;flex:none}
@@ -902,8 +922,16 @@ html[data-calm] *,html[data-calm] *::before,html[data-calm] *::after{animation-d
 .pk-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px}
 .pk-kind{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .pk-kind i{width:11px;height:11px;border-radius:50%;background:var(--g);flex:none}.pk-kind .kt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-.pk-flip{flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-weight:800;font-size:12.5px;font-family:Georgia,serif;font-style:italic;cursor:pointer;color:var(--muted);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
-.pk-flip:hover{transform:rotate(20deg) scale(1.15);color:var(--ink)}
+.pk-top-acts{display:inline-flex;align-items:center;gap:4px;flex:none}
+.pk-flip,.pk-mini{flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);background:var(--surface);cursor:pointer;color:var(--muted);display:inline-grid;place-items:center;padding:0;transition:transform .28s cubic-bezier(.3,1.6,.5,1),color .18s,border-color .18s,background .18s}
+.pk-flip{font-weight:800;font-size:12.5px;font-family:Georgia,serif;font-style:italic}
+.pk-flip:hover{transform:rotate(20deg) scale(1.15);color:var(--ink);border-color:var(--muted)}
+.pk-mini svg{width:13px;height:13px;display:block}
+.pk-mini.pk-arch:hover{transform:scale(1.15);color:var(--tiu);border-color:color-mix(in srgb,var(--tiu) 55%,var(--line));background:color-mix(in srgb,var(--tiu) 10%,var(--surface))}
+.pk-mini.pk-del:hover{transform:scale(1.15);color:#fff;border-color:var(--bad);background:var(--bad)}
+.deck:not(.v-list) .pk-list-only{display:none}
+.deck.v-list .pk-top-acts{display:none}
+.deck.v-list .pk-mini.pk-list-only{width:32px;height:32px}.deck.v-list .pk-mini.pk-list-only svg{width:15px;height:15px}
 .pk-t{font-size:18px;font-weight:800;line-height:1.25;letter-spacing:-.01em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em}
 .pkc.mid .pk-t{background:var(--gt,var(--g));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 @media (hover:hover){html:not([data-lite]) .pkc.mid:hover .pk-t{animation:tgFlow 6s linear infinite}}
@@ -2344,8 +2372,16 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.1.7";
+const APP_VER="v1.1.72";
 const CHANGELOG=[
+  {v:"v1.1.72",d:"28 Nov 2026",items:[
+    "Optimasi tata letak kartu dek paket: tombol Arsipkan dan Hapus (Admin) diperkecil senada dengan tombol info (i) dan dikelompokkan rapi di pojok kanan atas kartu sehingga bagian bawah kartu kembali lega tanpa menabrak label sumber.",
+    "Panel Mode timer di halaman persiapan ujian kini ikut dalam urutan animasi reveal bersama elemen di atasnya.",
+    "Posisi tombol centang (Pilih untuk diunduh) di bar alat Riwayat dipindahkan ke paling ujung agar tombol Unduh dan Gabungkan cadangan duduk berdampingan.",
+    "Pengaturan jumlah baris riwayat per halaman kini disembunyikan secara bawaan di balik satu ikon ringkas dan baru terbuka saat disorot (hover/fokus).",
+    "Sub-tulisan redundan di bawah label slider Kualitas Animasi dihapus agar lebih ringkas dan bersih.",
+    "Slider Ukuran tampilan dirombak bergaya estetik seperti slider Kualitas Animasi dengan perpindahan halus per 1 digit (bukan kelipatan 5), transisi ukuran mulus, serta sinkronisasi persentase otomatis di header tab."
+  ]},
   {v:"v1.1.7",d:"28 Nov 2026",items:[
     "Diagram batang \"Waktu tiap soal\" di halaman hasil & review kini interaktif: sorot batang untuk melihat pratinjau cepat (termasuk penanda titik merah pada soal terlama) dan klik batang atau daftar soal terlama untuk langsung melompat ke pembahasan nomor tersebut.",
     "Lencana pindah tab dihapus dari tampilan luar tabel Riwayat; catatan Audit Fokus kini hanya tampil di dalam halaman Review.",
@@ -2875,9 +2911,9 @@ function historyHTML(){
  <details class="info"><summary>ⓘ Aturan penyimpanan</summary><div>${Object.keys(LIMIT).map(c=>CAT_LBL[c]+": "+CAT_RANGE[c]).join(" · ")}.<br>Agar database cloud tetap ringan dan cepat, pembahasan lengkap (review) disimpan untuk <b>${RVL.full} TO Full, ${RVL.mini} Simulasi Mini, dan ${RVL.custom} Custom</b> terbaru. Riwayat yang lebih lama otomatis diringkas menjadi nilai dan statistik saja (tanpa soal) hingga <b>${LIMIT.full} TO Full, ${LIMIT.mini} Simulasi Mini, dan ${LIMIT.custom} Custom</b> per akun. Lewat batas itu riwayat tertua dihapus. Menghapus paket tidak menghapus riwayat.</div></details>${anBtn}</div></div>
  ${(()=>{const pn=RIW.filter(h=>h._pending).length; return pn?`<div class="pend-bar" role="alert"><div><b>⚠ ${pn} riwayat belum terbackup ke server.</b><br>Server tak bisa menyimpan riwayatmu sekarang, dan akan tersimpan di penyimpanan lokal perangkatmu. Hubungkan segera ke internet agar riwayatmu ditambahkan, jangan hapus cache/data browsermu sebelum terhubung ke internet.</div><button type="button" class="btn sm" data-act="syncpend">Coba sinkronkan</button></div>`:"";})()}
  <div class="panel" style="margin-top:0;overflow-x:auto">${rows.length?`<table class="hist${PICKING?" picking":""}"><thead><tr><th><input type="checkbox" class="pk" data-pickall aria-label="Pilih semua">Waktu</th><th>Paket</th><th>Jenis</th><th>TWK</th><th>TIU</th><th>TKP</th><th>Total</th><th>Durasi</th></tr></thead><tbody>${pageRows.map(h=>`<tr class="k-${catOf(h.n)}" ${h.full&&!h.slog?'data-open title="Klik baris untuk membuka review"':""}><td style="white-space:nowrap">${h.legacy==null?`<input type="checkbox" class="pk" data-pick="${h.slog||h.id}" ${PICK.has(h.slog||h.id)?"checked":""} aria-label="Pilih riwayat ini">`:""}${tgl(h.t)}</td><td>${esc(h.title)}${h.ext?" "+extTag(h.ext):""}${h._pending?` <span class="hnote warn" title="Belum terbackup ke server — tersimpan sementara di perangkat ini">⚠ Riwayat ini belum terbackup</span>`:next[h.id]?` <span class="hnote warn">review dihapus berikutnya</span>`:h.slog?` <span class="hnote" title="Review sudah tidak tersedia, nilai dan statistiknya tetap disimpan">tanpa review</span>`:h.full?"":` <span class="hnote" title="Dikerjakan sebelum fitur review ada">ringkasan saja</span>`}</td><td><span class="ktag k-${catOf(h.n)}">${CAT_LBL[catOf(h.n)]}</span></td>${["TWK","TIU","TKP"].map(s=>`<td class="n">${h.sc[s]?h.sc[s].raw+"/"+h.sc[s].max:"-"}</td>`).join("")}<td class="n tot"><b>${h.total}</b>/${h.max}<i class="bar" style="--p:${h.max?Math.round(h.total/h.max*100):0}%"></i></td><td class="n dur"><span class="dtime">${fmtT(h.used)}</span><span class="dock">${h.full&&!h.slog?`<button class="ib go" data-review="${h.id}" title="Review" aria-label="Review">${ICO.play}</button>`:""}<button class="ib del" ${h.slog?`data-sdel="${h.slog}"`:h.full?`data-hdel="${h.id}"`:`data-ldel="${h.legacy}"`} title="Hapus" aria-label="Hapus">${ICO.bin}</button></span></td></tr>`).join("")}</tbody></table>
- <div class="hpag"><div class="hpag-l"><span>Menampilkan <b class="mono">${startIdx+1}–${Math.min(rows.length,startIdx+pp)}</b> dari <b class="mono">${rows.length}</b> riwayat</span><label class="hpag-sz">Per halaman <input type="number" id="hPerPage" min="5" max="25" value="${pp}" aria-label="Jumlah riwayat per halaman (5 sampai 25)"></label></div>
+ <div class="hpag"><div class="hpag-l"><span>Menampilkan <b class="mono">${startIdx+1}–${Math.min(rows.length,startIdx+pp)}</b> dari <b class="mono">${rows.length}</b> riwayat</span><div class="hpag-opt" tabindex="0" aria-label="Atur jumlah riwayat per halaman"><span class="hpag-ic" aria-hidden="true">${XIC.slid}</span><label class="hpag-sz"><span>Per halaman</span><input type="number" id="hPerPage" min="5" max="25" value="${pp}" aria-label="Jumlah riwayat per halaman (5 sampai 25)"></label></div></div>
  ${pages>1?`<div class="hpag-r"><button type="button" class="btn ghost sm" data-hpg="${curP-1}" ${curP<=1?"disabled":""} aria-label="Halaman sebelumnya">‹</button><span class="mono">Hal ${curP} / ${pages}</span><button type="button" class="btn ghost sm" data-hpg="${curP+1}" ${curP>=pages?"disabled":""} aria-label="Halaman berikutnya">›</button></div>`:""}</div>`:`<div class="empty">Belum ada riwayat.</div>`}</div>
- <div class="toolbar" style="align-items:center"><button class="btn ghost sm" data-act="backup">Unduh cadangan</button><button class="btn ghost sm" type="button" data-pickmode>Pilih untuk diunduh</button><button class="btn sm" type="button" data-pickdl hidden disabled></button><label class="btn ghost sm">Gabungkan cadangan (tryout atau simulasi)<input type="file" id="rf" accept=".json,application/json" hidden></label></div>
+ <div class="toolbar" style="align-items:center"><button class="btn ghost sm" data-act="backup">Unduh cadangan</button><label class="btn ghost sm">Gabungkan cadangan (tryout atau simulasi)<input type="file" id="rf" accept=".json,application/json" hidden></label><button class="btn ghost sm" type="button" data-pickmode>Pilih untuk diunduh</button><button class="btn sm" type="button" data-pickdl hidden disabled></button></div>
  <h2 class="sec" id="hardsec">★ Soal tersulit</h2>
  <div class="panel" style="margin-top:0;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><div class="muted" style="font-size:14.5px;max-width:70ch"><div>${hMsg}</div><div class="hmeter" aria-hidden="true"><i style="width:${hPct}%;background:${hCol}"></i></div><details class="info"><summary>ⓘ Tentang daftar ini</summary><div>Tekan tombol ★ saat mengerjakan atau membaca pembahasan. Maksimal <b>${HARD_MAX} soal</b> per akun (pengingat muncul mulai soal ke-${HARD_WARN}). Daftar ini tidak terhapus otomatis dan tetap ada walau paket atau riwayatnya dihapus.</div></details></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost sm" data-act="hardlist" ${HARD.length?"":"disabled"}>Buka daftar</button><button class="btn sm" data-act="hardrun" ${HARD.length?"":"disabled"}>Latihan ulang</button></div></div>`;
 }
@@ -3461,7 +3497,7 @@ const BTI=(()=>{
     if(d.filter)return {all:I.grid,no:I.x,ok:I.check,blank:I.empty,flag:I.ask,hard:I.star}[d.filter]||null;
     if(b.hasAttribute("data-pickmode"))return /batal/i.test(t)?I.x:I.square; if(b.hasAttribute("data-pickdl"))return I.down; if(b.hasAttribute("data-pickall"))return I.check;
     if(b.id==="rvlGo")return I.eye; if(b.hasAttribute("data-anx"))return I.x; if(b.tagName==="LABEL"&&/gabung/i.test(t))return I.merge; return null; };
-  function one(b){ if(b.closest(".modal")||[...b.children].some(c=>c.classList.contains("ic")))return;
+  function one(b){ if(b.closest(".modal")||b.classList.contains("pk-mini")||[...b.children].some(c=>c.classList.contains("ic")))return;
     let t=b.textContent.replace(/\s+/g," ").trim().replace(/^[^A-Za-z]+|[^A-Za-z0-9)]+$/g,""); if(!t)return; const ic=pick(b,t); if(!ic)return;
     let cnt=""; if(b.dataset.filter||b.dataset.anf||b.hasAttribute("data-pickdl")){ const m=t.match(/^(.*?)\s*\(?(\d+)\)?$/); if(m){t=m[1]; cnt=m[2];} }
     b.classList.add("ibt"); if(b.dataset.anf)b.classList.add("anf-"+b.dataset.anf); b.setAttribute("aria-label",cnt?t+" "+cnt:t); b.removeAttribute("title");
@@ -3670,9 +3706,9 @@ const durSub=e=>e.ext<0?"Mode Sultan · stopwatch maju":`≈ ${Math.round(e.dur/
 function xCard(e,k){ const m=XM[k], n=e.qs.length;
   const tm=m.v<0?"∞":Math.round((e.base+n*Math.max(0,m.v))/60)+" menit", st=m.v===0?"mode ujian":m.v<0?"stopwatch maju · bukan mode ujian":"bukan mode ujian";
   return `<span class="xic">${XIC[m.ic]}</span><div class="xtx"><b>${m.n}</b><small>${m.j}</small></div><div class="xtm"><b>${tm}</b><small>${st}</small></div>`; }
-function extPanel(e){ const n=e.qs.length; if(n>=MINI_N)return `<section class="panel xpanel xlock" style="margin:14px 0 0"><h3>Mode timer <span class="chip lk">${XIC.lock}terkunci</span></h3><p class="muted" style="margin:0 0 12px;font-size:14px">Untuk sekarang, mode timer hanya bisa diubah di paket <b>Custom</b> (di bawah ${MINI_N} soal). Paket ${CAT_LBL[catOf(n)]} selalu dikerjakan dalam Mode Panitia BKN, persis CAT sungguhan, supaya nilainya bisa dibandingkan dengan ujian asli.</p><div class="xsl" style="--k:0;--c:var(--tiu)"><div class="xcard">${xCard(e,0)}</div></div></section>`;
+function extPanel(e){ const n=e.qs.length; if(n>=MINI_N)return `<section class="panel xpanel xlock brise" style="--d:10;margin:14px 0 0"><h3>Mode timer <span class="chip lk">${XIC.lock}terkunci</span></h3><p class="muted" style="margin:0 0 12px;font-size:14px">Untuk sekarang, mode timer hanya bisa diubah di paket <b>Custom</b> (di bawah ${MINI_N} soal). Paket ${CAT_LBL[catOf(n)]} selalu dikerjakan dalam Mode Panitia BKN, persis CAT sungguhan, supaya nilainya bisa dibandingkan dengan ujian asli.</p><div class="xsl" style="--k:0;--c:var(--tiu)"><div class="xcard">${xCard(e,0)}</div></div></section>`;
   const k=xIdx(e.ext), m=XM[k];
-  return `<section class="panel xpanel" style="margin:14px 0 0"><h3>Mode timer</h3><p class="muted" style="margin:0 0 12px;font-size:14px">Paket ini berisi ${n} soal, di bawah jumlah mini TO (${MINI_N} soal), jadi ${NM()} boleh memilih mode timer. Geser atau klik. Selain Mode Panitia BKN, hasilnya diberi tanda <b>bukan mode ujian</b> di hasil, pembahasan, riwayat, dan statistik.</p>
+  return `<section class="panel xpanel brise" style="--d:10;margin:14px 0 0"><h3>Mode timer</h3><p class="muted" style="margin:0 0 12px;font-size:14px">Paket ini berisi ${n} soal, di bawah jumlah mini TO (${MINI_N} soal), jadi ${NM()} boleh memilih mode timer. Geser atau klik. Selain Mode Panitia BKN, hasilnya diberi tanda <b>bukan mode ujian</b> di hasil, pembahasan, riwayat, dan statistik.</p>
    <div class="xsl${m.v<0?" sul":""}" data-xsl style="--k:${k};--c:${m.c}">
     <div class="xcard" aria-live="polite">${xCard(e,k)}</div>
     <div class="xtrack" role="slider" tabindex="0" aria-label="Mode timer" aria-valuemin="0" aria-valuemax="${XM.length-1}" aria-valuenow="${k}" aria-valuetext="${m.n}">
@@ -3829,12 +3865,18 @@ function openSettings(){
       <div class="xtrack" role="slider" tabindex="0" aria-label="Kualitas Animasi" aria-valuemin="0" aria-valuemax="2" aria-valuenow="${ak}" aria-valuetext="${am.n}">
         <div class="xrail"><i class="xfill"></i>${AQ.map((x,i)=>`<span class="xdot${i<=ak?" on":""}" style="--p:${i}"></span>`).join("")}<span class="xthumb">${am.ic}</span></div>
       </div>
-      <div class="xlabels">${AQ.map((x,i)=>`<span data-aqi="${i}" class="${i===ak?"on":""}" style="--p:${i}"><b>${x.s}</b><small>${x.n}</small></span>`).join("")}</div>
+      <div class="xlabels">${AQ.map((x,i)=>`<span data-aqi="${i}" class="${i===ak?"on":""}" style="--p:${i}"><b>${x.s}</b></span>`).join("")}</div>
     </div>
    </div>
-   <details class="sacc"><summary><span class="sic">${SIC.font}</span><span>Tampilan &amp; Huruf</span><span class="smeta">${PREF.size}%</span><i class="schev" aria-hidden="true"></i></summary>
+   <details class="sacc"><summary><span class="sic">${SIC.font}</span><span>Tampilan &amp; Huruf</span><span class="smeta hide-open" id="szMeta">${PREF.size}%</span><i class="schev" aria-hidden="true"></i></summary>
     <div class="sacc-b"><label class="field">Jenis huruf<select data-pf="font">${Object.entries(FONTS).map(([k,v])=>`<option value="${k}" ${PREF.font===k?"selected":""}>${v[0]}</option>`).join("")}</select></label>
-    <label class="field" style="margin-top:10px">Ukuran tampilan <b class="mono" id="szv">${PREF.size}%</b><input type="range" min="80" max="140" step="5" value="${PREF.size}" data-pf="size" style="width:100%"></label>
+    <div class="xsl fsl" data-fsl style="--pct:${((PREF.size-80)/60*100).toFixed(2)}%">
+      <div class="fsl-head"><span>Ukuran tampilan</span><b class="mono fsl-val" id="szv">${PREF.size}%</b></div>
+      <div class="xtrack" role="slider" tabindex="0" aria-label="Ukuran tampilan" aria-valuemin="80" aria-valuemax="140" aria-valuenow="${PREF.size}" aria-valuetext="${PREF.size}%">
+        <div class="xrail"><i class="xfill"></i>${[80,100,120,140].map(v=>`<span class="xdot${PREF.size>=v?" on":""}" data-fdot="${v}" style="--p:${((v-80)/60*100).toFixed(2)}%"></span>`).join("")}<span class="xthumb">${SIC.font}</span></div>
+      </div>
+      <div class="xlabels">${[80,100,120,140].map(v=>`<span data-fsi="${v}" class="${PREF.size===v?"on":""}" style="--p:${((v-80)/60*100).toFixed(2)}%"><b>${v}%</b></span>`).join("")}</div>
+    </div>
     <p class="sprev">Contoh: Pancasila sebagai dasar negara, 3/4 + 1/2, pilihan A sampai E.</p></div>
    </details>
    <details class="sacc"><summary><span class="sic">${SIC.read}</span><span>Kenyamanan Membaca</span><span class="smeta">${readOn.length?readOn.length+" aktif":"Bawaan"}</span><i class="schev" aria-hidden="true"></i></summary>
@@ -3887,15 +3929,86 @@ function openSettings(){
     if(ev.key==="ArrowRight"||ev.key==="ArrowUp")k++; else if(ev.key==="ArrowLeft"||ev.key==="ArrowDown")k--; else if(ev.key==="Home")k=0; else if(ev.key==="End")k=2; else return;
     ev.preventDefault(); ev.stopPropagation(); setAQ(Math.max(0,Math.min(2,k)));
   });
+  // Slider estetik Ukuran tampilan (halus per 1 digit + animasi mulus)
+  let fDrag=null, fCur=PREF.size, fTgt=PREF.size, fRaf=0, fSaveT=0;
+  function paintFontSlider(val,commit){
+    const box=m.querySelector("[data-fsl]"); if(!box)return;
+    const clamped=Math.max(80,Math.min(140,val)), rounded=Math.round(clamped);
+    const pct=((clamped-80)/60*100).toFixed(2)+"%";
+    box.style.setProperty("--pct",pct);
+    const tr=box.querySelector(".xtrack");
+    if(tr){ tr.setAttribute("aria-valuenow",rounded); tr.setAttribute("aria-valuetext",rounded+"%"); }
+    const vEl=m.querySelector("#szv"); if(vEl)vEl.textContent=rounded+"%";
+    const mEl=m.querySelector("#szMeta"); if(mEl)mEl.textContent=rounded+"%";
+    box.querySelectorAll("[data-fdot]").forEach(d=>d.classList.toggle("on",clamped>=+d.dataset.fdot-0.5));
+    box.querySelectorAll("[data-fsi]").forEach(x=>x.classList.toggle("on",Math.abs(clamped-+x.dataset.fsi)<=2));
+    PREF.size=rounded;
+    document.documentElement.style.zoom=rounded===100?"":String(rounded/100);
+    if(commit){ clearTimeout(fSaveT); fSaveT=setTimeout(()=>{ store.set("pref",PREF); syncProfile(); },180); }
+  }
+  function animFontTo(target,instant){
+    fTgt=Math.max(80,Math.min(140,Math.round(target)));
+    if(instant||RM()){ cancelAnimationFrame(fRaf); fRaf=0; fCur=fTgt; paintFontSlider(fCur,true); return; }
+    if(fRaf)return;
+    const step=()=>{
+      const diff=fTgt-fCur;
+      if(Math.abs(diff)<=0.45){ fCur=fTgt; fRaf=0; paintFontSlider(fCur,true); return; }
+      const stepAmt=Math.sign(diff)*Math.max(1,Math.abs(diff)*0.22);
+      fCur=Math.abs(stepAmt)>=Math.abs(diff)?fTgt:fCur+stepAmt;
+      paintFontSlider(fCur,false);
+      fRaf=requestAnimationFrame(step);
+    };
+    fRaf=requestAnimationFrame(step);
+  }
+  m.addEventListener("pointerdown",ev=>{
+    const box=ev.target.closest&&ev.target.closest("[data-fsl]"); if(!box||ev.button!==0)return;
+    const lab=ev.target.closest("[data-fsi]"); if(lab){ animFontTo(+lab.dataset.fsi,false); return; }
+    const tr=ev.target.closest(".xtrack"); if(!tr)return;
+    ev.preventDefault();
+    const rail=box.querySelector(".xrail"), r=rail.getBoundingClientRect();
+    const clickedVal=80+Math.max(0,Math.min(1,(ev.clientX-r.left)/r.width))*60;
+    fDrag={box,id:ev.pointerId,startX:ev.clientX,startVal:clickedVal,width:Math.max(40,r.width),moved:false};
+    box.classList.add("drag");
+    try{tr.setPointerCapture(ev.pointerId);}catch(x){} tr.focus({preventScroll:true});
+    animFontTo(clickedVal,false);
+  });
+  m.addEventListener("pointermove",ev=>{
+    if(!fDrag||ev.pointerId!==fDrag.id)return;
+    const dx=ev.clientX-fDrag.startX;
+    if(!fDrag.moved&&Math.abs(dx)<3)return;
+    fDrag.moved=true;
+    const nextVal=Math.max(80,Math.min(140,fDrag.startVal+(dx/fDrag.width)*60));
+    cancelAnimationFrame(fRaf); fRaf=0;
+    fCur=nextVal; fTgt=Math.round(nextVal);
+    paintFontSlider(fCur,true);
+  });
+  const fUp=ev=>{
+    if(!fDrag||ev.pointerId!==fDrag.id)return;
+    const b=fDrag.box, moved=fDrag.moved; fDrag=null; b.classList.remove("drag");
+    if(moved){ fCur=Math.round(fCur); fTgt=fCur; paintFontSlider(fCur,true); }
+  };
+  m.addEventListener("pointerup",fUp); m.addEventListener("pointercancel",fUp);
+  m.addEventListener("keydown",ev=>{
+    const tr=ev.target.closest&&ev.target.closest("[data-fsl] .xtrack"); if(!tr)return;
+    let v=fTgt;
+    if(ev.key==="ArrowRight"||ev.key==="ArrowUp")v+=1;
+    else if(ev.key==="ArrowLeft"||ev.key==="ArrowDown")v-=1;
+    else if(ev.key==="PageUp")v+=5;
+    else if(ev.key==="PageDown")v-=5;
+    else if(ev.key==="Home")v=80;
+    else if(ev.key==="End")v=140;
+    else return;
+    ev.preventDefault(); ev.stopPropagation(); animFontTo(v,false);
+  });
   m.addEventListener("input",ev=>{ const el=ev.target.closest("[data-pf]"); if(!el)return; const k=el.dataset.pf;
-    PREF[k]=el.type==="checkbox"?el.checked:k==="size"?+el.value:el.value; if(k==="size"){const v=m.querySelector("#szv"); if(v)v.textContent=PREF.size+"%";} save(); });
+    PREF[k]=el.type==="checkbox"?el.checked:k==="size"?+el.value:el.value; save(); });
   const close=()=>{ m.remove(); document.removeEventListener("keydown",kd,true); reRender(); };
   const kd=ev=>{ if(document.querySelector(".nmodal"))return; ev.stopPropagation(); if(ev.key==="Escape")close(); };
   document.addEventListener("keydown",kd,true);
   m.addEventListener("click",async ev=>{ const b=ev.target.closest("[data-m],[data-s]");
     if(ev.target===m||b&&b.dataset.m==="x"){ close(); return; } if(!b)return; const s=b.dataset.s;
     if(s==="nama"){ m.style.display="none"; await askName(false); syncDocTitle(); m.style.display=""; draw(); }
-    else if(s==="reset"){ const keepArch=PREF.arch||[], keepNameSet=PREF.nameSet; PREF=Object.assign({},PREF_D,{arch:keepArch,nameSet:keepNameSet}); save(); draw(); }
+    else if(s==="reset"){ const keepArch=PREF.arch||[], keepNameSet=PREF.nameSet; PREF=Object.assign({},PREF_D,{arch:keepArch,nameSet:keepNameSet}); fCur=PREF.size; fTgt=PREF.size; cancelAnimationFrame(fRaf); fRaf=0; save(); draw(); }
     else if(s==="bak")backup();
     else if(s==="wl"){ if(!isAdmin())return; m.style.display="none"; await openWhitelistModal(); m.style.display=""; }
     else if(s==="logout"){ if(await confirmBox("Keluar dari akun?","Semua progresmu sudah aman tersimpan di akun ini.","Keluar")){ clearExamDraft(); m.remove(); document.removeEventListener("keydown",kd,true); await sb.auth.signOut(); USER=null; PROF=null; PK=[]; RIW=[]; STATLOG=[]; HARD=[]; S={screen:"home",exam:null,result:null,filter:"all"}; AUTH_MSG=null; render(); } }
@@ -4225,12 +4338,12 @@ function openArchModal(){
 function deckCard(p,i){ const c=pkSec(p), n=pkCount(p), L=setLook({n,c}), ai=pkAI(p), secs=["TWK","TIU","TKP"].filter(k=>c[k]), cg=pkCustomGrp(p), ar=isArch(p.id);
   const dots=ai.slice(0,5).map(v=>`<i style="background:${aiBg(v.by.a)}" title="${esc(AIS[v.by.a].n)}${v.by.m?" "+esc(v.by.m):""} ×${v.n}"></i>`).join("")+(ai.length>5?`<em>+${ai.length-5}</em>`:"");
   return `<div class="pkc${ar?" is-arch":""}" data-pk="${p.id}" data-cat="${L.cat}" data-cgrp="${cg}" data-arch-state="${ar?1:0}" data-q="${esc(p.name.toLowerCase())}" style="--g:${L.g};--gt:${L.gt};--i:${i}"><div class="pkt"><div class="pki">
-   <div class="pkf front"><div class="pk-top"><span class="pk-kind" title="${esc(ar?"Diarsipkan · "+L.lbl:L.lbl)}"><i></i><span class="kt">${ar?"Arsip · ":""}${esc(L.lbl)}</span></span><button type="button" class="pk-flip" data-flip aria-label="Lihat sumber soal">i</button></div>
+   <div class="pkf front"><div class="pk-top"><span class="pk-kind" title="${esc(ar?"Diarsipkan · "+L.lbl:L.lbl)}"><i></i><span class="kt">${ar?"Arsip · ":""}${esc(L.lbl)}</span></span><span class="pk-top-acts"><button type="button" class="pk-mini pk-arch" data-arch="${p.id}" title="${ar?"Keluarkan dari arsip":"Arsipkan paket"}" aria-label="${ar?"Keluarkan dari arsip":"Arsipkan paket"}">${ar?XIC.unarch:XIC.arch}</button>${isAdmin()?`<button type="button" class="pk-mini pk-del" data-del="${p.id}" title="Hapus paket" aria-label="Hapus paket">${ICO.bin}</button>`:""}<button type="button" class="pk-flip" data-flip title="Lihat sumber soal" aria-label="Lihat sumber soal">i</button></span></div>
     <h3 class="pk-t" title="${esc(p.name)}">${esc(p.name)}</h3>
     <div class="pk-meta mono"><span>${n} soal</span><span class="sep">·</span><span>${p.menit} menit</span></div>
     <div class="pk-comp">${secs.map(k=>`<i style="flex:${c[k]};background:var(--${k.toLowerCase()})"></i>`).join("")}</div>
     <div class="pk-leg">${secs.map(k=>`<span style="color:var(--${k.toLowerCase()})">${k} <b>${c[k]}</b></span>`).join("")}</div>
-    <div class="pk-foot"><span class="pk-ai" data-flip role="button" tabindex="0" aria-expanded="false" title="Lihat sumber soal">${dots}<small>${ai.length} sumber</small></span><span class="pk-acts"><button class="btn sm" data-run="${p.id}">Kerjakan</button><button class="btn ghost sm" data-arch="${p.id}">${ar?"Keluarkan dari arsip":"Arsipkan"}</button>${isAdmin()?`<button class="btn ghost sm" data-del="${p.id}" style="color:var(--bad)">Hapus</button>`:""}</span></div></div>
+    <div class="pk-foot"><span class="pk-ai" data-flip role="button" tabindex="0" aria-expanded="false" title="Lihat sumber soal">${dots}<small>${ai.length} sumber</small></span><span class="pk-acts"><button class="btn sm" data-run="${p.id}">Kerjakan</button><button type="button" class="pk-mini pk-arch pk-list-only" data-arch="${p.id}" title="${ar?"Keluarkan dari arsip":"Arsipkan paket"}" aria-label="${ar?"Keluarkan dari arsip":"Arsipkan paket"}">${ar?XIC.unarch:XIC.arch}</button>${isAdmin()?`<button type="button" class="pk-mini pk-del pk-list-only" data-del="${p.id}" title="Hapus paket" aria-label="Hapus paket">${ICO.bin}</button>`:""}</span></div></div>
    <div class="pkf back"><div class="pk-top"><b>Sumber soal</b><button type="button" class="pk-flip" data-flip aria-label="Tutup">×</button></div>
     <div class="pk-chips">${ai.map(v=>aiChip(v).replace("</span>",` ×${v.n}</span>`)).join("")}</div>
     <small class="muted">Diimpor ${new Date(p.created).toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"})}</small></div>
@@ -4423,8 +4536,8 @@ function briefHTML(){
   <div class="bgrid stagger"><section class="panel" style="--d:8;margin:0"><h3>Soal yang akan ${NM()} hadapi</h3><div class="cbar">${secs.map(s=>`<i style="flex:${tot(s)};background:var(--${s.toLowerCase()})"></i>`).join("")}</div>${secs.map(s=>`<div class="csec"><span class="chip ${s}">${s} · ${tot(s)}</span> ${Object.entries(by[s]).map(([k,v])=>`<span class="chip">${esc(k)} ×${v}</span>`).join(" ")}</div>`).join("")}</section>
   <section class="panel" style="--d:9;margin:0"><h3>Sebelum mulai</h3><ul class="tips"><li>Timer berjalan setelah kamu menekan tombol mulai.</li><li>Tandai soal ragu-ragu dengan tombol R, lalu kembali di akhir.</li><li>Soal kosong bernilai 0, jadi isi semua sebelum waktu habis.</li><li>Pintasan: A sampai E memilih jawaban, panah kiri dan kanan berpindah soal, R ragu-ragu, S soal tersulit.</li><li>Tahan sebuah opsi kurang dari 1 detik untuk menyimpan jawaban dan langsung lanjut. Geser opsi ke kanan untuk menyimpannya sebagai ragu-ragu.</li><li><b>Jangan menutup atau memuat ulang halaman saat ujian.</b> Jawaban yang belum dikumpulkan akan hilang.</li></ul></section></div>
   ${extPanel(e)}
-  ${RIW.filter(h=>catOf(riwLen(h))===catOf(n)).length>=RVL[catOf(n)]?(()=>{const l=RIW.filter(h=>catOf(riwLen(h))===catOf(n)), o=l[l.length-1]; return `<div class="danger" role="alert" style="margin-top:14px"><b>Batas review ${CAT_LBL[catOf(n)]} sudah penuh (${RVL[catOf(n)]}).</b> Setelah TO ini dikumpulkan, pembahasan tertua tidak bisa dibuka lagi: ${esc(o.title)}, ${tgl(o.t)}. Nilai dan statistiknya tetap ada. Review dulu atau unduh cadangan bila masih dibutuhkan.</div>`;})():""}
-  <div class="bact stagger"><button class="btn big" data-act="begin" style="--d:10">${NM()} siap, mulai sekarang</button><button class="btn ghost" data-act="home" style="--d:11">Batal</button></div><div class="vdock">${viewBtns()}</div></main>`;
+  ${RIW.filter(h=>catOf(riwLen(h))===catOf(n)).length>=RVL[catOf(n)]?(()=>{const l=RIW.filter(h=>catOf(riwLen(h))===catOf(n)), o=l[l.length-1]; return `<div class="danger brise" role="alert" style="--d:11;margin-top:14px"><b>Batas review ${CAT_LBL[catOf(n)]} sudah penuh (${RVL[catOf(n)]}).</b> Setelah TO ini dikumpulkan, pembahasan tertua tidak bisa dibuka lagi: ${esc(o.title)}, ${tgl(o.t)}. Nilai dan statistiknya tetap ada. Review dulu atau unduh cadangan bila masih dibutuhkan.</div>`;})():""}
+  <div class="bact stagger"><button class="btn big" data-act="begin" style="--d:11">${NM()} siap, mulai sekarang</button><button class="btn ghost" data-act="home" style="--d:12">Batal</button></div><div class="vdock">${viewBtns()}</div></main>`;
 }
 function begin(){
   const e=S.exam; const go=()=>{e.startAt=Date.now(); e.awayCount=0; e.awaySec=0; armMonoClock(e,e.dur*1000); S.screen="exam"; armExamGuard(); announceExamTab(); saveExamDraft(true); render(); scrollTo(0,0);};
