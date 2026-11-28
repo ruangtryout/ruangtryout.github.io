@@ -94,16 +94,19 @@ html.in-exam .qcard{user-select:none;-webkit-user-select:none;-webkit-touch-call
 @keyframes netWipeOut{0%{opacity:1;clip-path:inset(0 0% 0 0 round 999px);transform:none}100%{opacity:0;clip-path:inset(0 100% 0 0 round 999px);transform:translateX(-12px) scaleX(.88)}}
 @keyframes netDotPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 color-mix(in srgb,var(--bad) 65%,transparent)}42%{transform:scale(1.38);box-shadow:0 0 0 6px transparent}70%{transform:scale(1);box-shadow:0 0 0 0 transparent}}
 @keyframes netRevivePulse{0%{transform:scale(1);box-shadow:0 0 0 0 color-mix(in srgb,var(--good) 55%,transparent)}38%{transform:scale(1.1);box-shadow:0 0 0 8px transparent,0 0 18px color-mix(in srgb,var(--good) 45%,transparent)}100%{transform:scale(1);box-shadow:0 0 0 0 transparent}}
-.qcard,.side .box{position:relative;transition:border-color .5s ease,box-shadow .5s ease}
-.qcard.net-glow-off,.side .box.net-glow-off{border-color:color-mix(in srgb,var(--bad) 78%,var(--line));animation:edgeGlowOff 1.6s ease-in-out infinite}
-.qcard.net-glow-on,.side .box.net-glow-on{border-color:color-mix(in srgb,var(--good) 65%,#38bdf8);animation:edgeGlowOn 1.25s ease-in-out infinite}
-.qcard.net-glow-on.is-short,.side .box.net-glow-on.is-short{animation-duration:.88s}
-.qcard.net-glow-off::after,.side .box.net-glow-off::after{content:"";position:absolute;inset:-1.5px;border-radius:inherit;padding:2px;pointer-events:none;z-index:2;background:conic-gradient(from 20deg,#ef4444 0deg,#f87171 65deg,#dc2626 140deg,#fb7185 210deg,#ef4444 290deg,#f87171 360deg);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;animation:edgeMaskOn 1.6s ease-in-out infinite}
-.qcard.net-glow-on::after,.side .box.net-glow-on::after{content:"";position:absolute;inset:-1.5px;border-radius:inherit;padding:2px;pointer-events:none;z-index:2;background:conic-gradient(from 20deg,#22c55e 0deg,#38bdf8 55deg,#22c55e 120deg,#7dd3fc 175deg,#10b981 240deg,#38bdf8 300deg,#22c55e 360deg);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;animation:edgeMaskOn 1.25s ease-in-out infinite}
-.qcard.net-glow-on.is-short::after,.side .box.net-glow-on.is-short::after{animation-duration:.88s}
-@keyframes edgeGlowOff{0%,100%{box-shadow:-6px -4px 15px color-mix(in srgb,var(--bad) 34%,transparent),6px 4px 17px color-mix(in srgb,#fb7185 32%,transparent),inset 0 0 13px color-mix(in srgb,var(--bad) 16%,transparent)}50%{box-shadow:-9px -6px 26px 2px color-mix(in srgb,var(--bad) 58%,transparent),9px 6px 28px 2px color-mix(in srgb,#ef4444 56%,transparent),8px -6px 20px color-mix(in srgb,#fb7185 40%,transparent),-8px 6px 20px color-mix(in srgb,var(--bad) 40%,transparent),inset 0 0 24px color-mix(in srgb,var(--bad) 26%,transparent)}}
-@keyframes edgeGlowOn{0%,100%{box-shadow:-6px -4px 15px color-mix(in srgb,#38bdf8 32%,transparent),6px 4px 17px color-mix(in srgb,#22c55e 36%,transparent),inset 0 0 13px color-mix(in srgb,#38bdf8 14%,transparent)}50%{box-shadow:-9px -6px 26px 2px color-mix(in srgb,#38bdf8 52%,transparent),9px 6px 28px 2px color-mix(in srgb,#22c55e 54%,transparent),8px -6px 20px color-mix(in srgb,#7dd3fc 40%,transparent),-8px 6px 20px color-mix(in srgb,#22c55e 40%,transparent),inset 0 0 24px color-mix(in srgb,#38bdf8 24%,transparent)}}
-@keyframes edgeMaskOn{0%,100%{opacity:.5}50%{opacity:1}}
+.qcard,.side .box{position:relative;transition:border-color .85s ease}
+.qcard.net-glow-off,.side .box.net-glow-off{border-color:color-mix(in srgb,var(--bad) 42%,var(--line))}
+.qcard.net-glow-on,.side .box.net-glow-on{border-color:color-mix(in srgb,var(--good) 40%,var(--line))}
+.qcard.net-glow-off::before,.side .box.net-glow-off::before,.qcard.net-glow-on::before,.side .box.net-glow-on::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;will-change:opacity}
+.qcard.net-glow-off::before,.side .box.net-glow-off::before{box-shadow:0 0 14px color-mix(in srgb,var(--bad) 28%,transparent),inset 0 0 10px color-mix(in srgb,var(--bad) 11%,transparent);animation:edgeBreath 2.5s cubic-bezier(.37,0,.63,1) infinite}
+.qcard.net-glow-on::before,.side .box.net-glow-on::before{box-shadow:-4px -3px 13px color-mix(in srgb,#38bdf8 22%,transparent),4px 3px 14px color-mix(in srgb,#22c55e 24%,transparent),inset 0 0 10px color-mix(in srgb,#38bdf8 9%,transparent);animation:edgeBreath 2.5s cubic-bezier(.37,0,.63,1) infinite}
+.qcard.net-glow-on.is-short::before,.side .box.net-glow-on.is-short::before{animation-duration:2s}
+.qcard.net-glow-off::after,.side .box.net-glow-off::after,.qcard.net-glow-on::after,.side .box.net-glow-on::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:2;will-change:opacity;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude}
+.qcard.net-glow-off::after,.side .box.net-glow-off::after{background:conic-gradient(from 20deg,color-mix(in srgb,var(--bad) 70%,transparent) 0deg,color-mix(in srgb,#fb7185 65%,transparent) 90deg,color-mix(in srgb,var(--bad) 60%,transparent) 180deg,color-mix(in srgb,#f87171 65%,transparent) 270deg,color-mix(in srgb,var(--bad) 70%,transparent) 360deg);animation:edgeBreathEdge 2.5s cubic-bezier(.37,0,.63,1) infinite}
+.qcard.net-glow-on::after,.side .box.net-glow-on::after{background:conic-gradient(from 20deg,color-mix(in srgb,#22c55e 65%,transparent) 0deg,color-mix(in srgb,#38bdf8 65%,transparent) 70deg,color-mix(in srgb,#22c55e 60%,transparent) 150deg,color-mix(in srgb,#7dd3fc 65%,transparent) 225deg,color-mix(in srgb,#10b981 65%,transparent) 300deg,color-mix(in srgb,#22c55e 65%,transparent) 360deg);animation:edgeBreathEdge 2.5s cubic-bezier(.37,0,.63,1) infinite}
+.qcard.net-glow-on.is-short::after,.side .box.net-glow-on.is-short::after{animation-duration:2s}
+@keyframes edgeBreath{0%,100%{opacity:.08}50%{opacity:.92}}
+@keyframes edgeBreathEdge{0%,100%{opacity:.1}50%{opacity:.65}}
 .toast.net-alert{display:flex;align-items:flex-start;gap:10px;padding:12px 16px;border-radius:14px;max-width:min(460px,92vw);line-height:1.45;box-shadow:0 14px 32px rgba(0,0,0,.35);cursor:pointer}
 .toast.net-alert.is-off{background:color-mix(in srgb,var(--bad) 18%,var(--surface));color:var(--ink);border:1.5px solid color-mix(in srgb,var(--bad) 65%,var(--line))}
 .toast.net-alert.is-on{background:color-mix(in srgb,var(--good) 16%,var(--surface));color:var(--ink);border:1.5px solid color-mix(in srgb,var(--good) 60%,#38bdf8)}
@@ -229,9 +232,9 @@ footer.note{font-size:13px;color:var(--muted);padding:30px 0 50px}
 .ngrid{--trc:var(--tiu);--trc2:var(--tiu)}
 .ngrid button.cur{outline:2.5px solid var(--trc);outline-offset:1px;transition:background .2s,border-color .2s,transform .15s,outline-color .45s ease,box-shadow .45s ease}
 .ngrid.net-num-off{--trc:var(--bad);--trc2:#fb7185}
-.ngrid.net-num-off button.cur{outline-color:var(--bad);box-shadow:0 0 11px 2px color-mix(in srgb,var(--bad) 58%,transparent)}
+.ngrid.net-num-off button.cur{outline-color:color-mix(in srgb,var(--bad) 85%,var(--line));box-shadow:0 0 7px color-mix(in srgb,var(--bad) 34%,transparent)}
 .ngrid.net-num-on{--trc:#22c55e;--trc2:#38bdf8}
-.ngrid.net-num-on button.cur{outline-color:#22c55e;box-shadow:-3px -2px 10px color-mix(in srgb,#38bdf8 62%,transparent),3px 2px 12px color-mix(in srgb,#22c55e 65%,transparent)}
+.ngrid.net-num-on button.cur{outline-color:color-mix(in srgb,#22c55e 80%,#38bdf8);box-shadow:-2px -1px 7px color-mix(in srgb,#38bdf8 32%,transparent),2px 1px 8px color-mix(in srgb,#22c55e 34%,transparent)}
 .ngrid button.ok{background:var(--good);border-color:var(--good);color:#fff}
 .ngrid button.no{background:var(--bad);border-color:var(--bad);color:#fff}
 .lgd{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12.5px;color:var(--muted);margin-top:10px}
@@ -420,9 +423,6 @@ details.info.warn>summary.ibt .ic{animation:wpulse 2.6s ease-in-out 3}@keyframes
 .cd{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 96%,transparent);transition:opacity .35s}
 .cd.out{opacity:0}.cd b{font-size:min(28vw,200px);font-family:var(--f-mono);animation:pop .7s cubic-bezier(.22,.8,.3,1) both;color:var(--ink)}
 .qcard.qin{animation:qin .32s cubic-bezier(.22,.8,.3,1) both}
-.qcard.qin.net-glow-off{animation:qin .32s cubic-bezier(.22,.8,.3,1) both,edgeGlowOff 1.6s ease-in-out infinite}
-.qcard.qin.net-glow-on{animation:qin .32s cubic-bezier(.22,.8,.3,1) both,edgeGlowOn 1.25s ease-in-out infinite}
-.qcard.qin.net-glow-on.is-short{animation:qin .32s cubic-bezier(.22,.8,.3,1) both,edgeGlowOn .88s ease-in-out infinite}
 .opt{transition:border-color .15s,background .15s,transform .12s}
 .opt:not(:disabled):active{transform:scale(.985)}
 .opt.sel .L{animation:pop2 .28s ease both}@keyframes pop2{0%{transform:scale(.7)}60%{transform:scale(1.12)}100%{transform:none}}
@@ -2430,8 +2430,12 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.1.74";
+const APP_VER="v1.1.75";
 const CHANGELOG=[
+  {v:"v1.1.75",d:"29 Nov 2026",items:[
+    "Penyempurnaan efek edge glow online & offline: intensitas cahaya diturunkan agar lebih lembut, wajar, dan nyaman di mata pada ketiga panel ujian maupun indikator nomor soal aktif.",
+    "Perubahan mesin animasi glow menjadi efek bernapas (breathing effect) yang halus — menyala perlahan lalu meredup perlahan menggunakan lapisan opacity berbasis GPU agar bebas patah-patah dan selaras penuh dengan durasi 10 detik, 5 detik, maupun 2 detik."
+  ]},
   {v:"v1.1.74",d:"29 Nov 2026",items:[
     "Penyeragaman efek edge glow merah (offline) dan hijau-biru muda (online) pada ketiga panel ujian: perbaikan bug animasi transisi soal (.qin) yang sebelumnya menimpa glow pada tab lembar soal sehingga kini tab lembar soal, progres, dan nomor soal bersinar sama terang dan seragam.",
     "Sinkronisasi warna indikator nomor soal aktif dan animasi jejak perpindahan soal (tracing) dengan status jaringan: tetap menyala merah secara terus-menerus selama mode offline, berubah sesaat menjadi hijau-biru muda saat jaringan kembali pulih, lalu kembali ke biru normal begitu animasi glow selesai."
