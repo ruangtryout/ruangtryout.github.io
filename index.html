@@ -2273,7 +2273,7 @@ const CHANGELOG=[
     "Optimasi hemat kuota Egress: daftar ★ Soal tersulit kini memakai lazy-loading (saat beranda dimuat hanya mengambil ID & judul ringan; isi lengkap soal baru diunduh saat daftar/latihan ulang/cadangan dibuka).",
     "Audit Fokus (Pindah Tab) pada Simulasi Mini & TO Full kini tampil langsung sebagai banner di bagian atas halaman hasil, diberi tanda di tabel Riwayat, dan tersimpan permanen di database Supabase saat Review dibuka ulang.",
     "Riwayat Pembaruan (Admin) kini bisa di-scroll rapi, tiap versi dapat dibuka/tutup (expand/collapse), dilengkapi tombol Buka/Tutup semua dan tombol Unduh (.txt).",
-    "Animasi masuk bergaya siaran resmi keluar dari status eksperimental, aktif secara bawaan, dan berganti nama menjadi "Animasi Intro" di Pengaturan.",
+    "Animasi masuk bergaya siaran resmi keluar dari status eksperimental, aktif secara bawaan, dan berganti nama menjadi \"Animasi Intro\" di Pengaturan.",
     "Peserta baru yang pertama kali masuk lewat Google kini wajib mengisi nama panggilan melalui pop-up perkenalan sebelum masuk beranda.",
     "Dek paket soal kini mendukung pengurutan (Terbaru, Abjad A–Z / Z–A, Tipe soal, Pengerjaan terakhir, Jumlah soal) dan pengelompokan khusus Custom (Full TWK, Full TIU, Full TKP, atau Campuran) dalam tampilan full-icon.",
     "Perbaikan kesejajaran kolom centang pada tabel Riwayat agar lurus sejajar dari header hingga baris terakhir.",
@@ -2318,8 +2318,7 @@ function downloadChangelog(){
     c.items.forEach(t=>lines.push(`  - ${t}`));
     lines.push("");
   });
-  const data=lines.join("
-"), filename=`riwayat-pembaruan-ruang-tryout-skd-${APP_VER}.txt`;
+  const data=lines.join("\n"), filename=`riwayat-pembaruan-ruang-tryout-skd-${APP_VER}.txt`;
   const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([data],{type:"text/plain;charset=utf-8"}));
   a.download=filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),5000);
   toast("Riwayat pembaruan berhasil diunduh (.txt).");
