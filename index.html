@@ -806,6 +806,68 @@ html[data-calm] *,html[data-calm] *::before,html[data-calm] *::after{animation-d
 .an-dleg li .dl-p{font-family:var(--f-mono);font-weight:800;min-width:40px;text-align:right}
 .an-say-list{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:14.5px;line-height:1.6}
 .an-say-list li{margin:0}
+/* ===== Bar Chart Waktu Interaktif (v1.1.7) ===== */
+.an-jbadge{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--tiu) 13%,transparent);color:var(--tiu);border:1px solid color-mix(in srgb,var(--tiu) 32%,transparent)}
+.an-jbadge i{width:7px;height:7px;border-radius:50%;background:var(--tiu);animation:anJPulse 1.8s ease-in-out infinite}
+@keyframes anJPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.45);opacity:.45}}
+.an-time-wrap{position:relative;padding-top:16px}
+.an-time.is-rv i{cursor:pointer;position:relative;transition:transform .2s cubic-bezier(.3,1.5,.5,1),filter .15s,box-shadow .15s,opacity .15s}
+.an-time.is-rv:hover i:not(:hover){opacity:.62}
+.an-time.is-rv i:hover{transform:scaleY(1.07) translateY(-2px);filter:brightness(1.18);box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--tiu);z-index:3;opacity:1}
+.an-time.is-rv i.peak::after{content:"";position:absolute;left:50%;top:-11px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--bad);box-shadow:0 0 0 3px color-mix(in srgb,var(--bad) 28%,transparent);animation:anJPulse 1.4s ease-in-out infinite}
+.an-tt{position:absolute;top:-28px;left:0;transform:translateX(-50%);pointer-events:none;background:var(--ink);color:var(--surface);font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap;opacity:0;transition:opacity .15s,transform .15s;z-index:10;box-shadow:0 6px 16px rgba(0,0,0,.22)}
+.an-tt.on{opacity:1}
+.an-q.jump{cursor:pointer;padding:4px 8px;margin:2px -8px;border-radius:8px;transition:background .15s,color .15s}
+.an-q.jump:hover{background:var(--soft);color:var(--tiu)}
+.an-q.jump::after{content:" ↗";font-size:11.5px;color:var(--tiu);opacity:.45;margin-left:auto;transition:opacity .15s,transform .15s}
+.an-q.jump:hover::after{opacity:1;transform:translate(2px,-2px)}
+/* ===== Pagination Riwayat ===== */
+.hpag{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;padding:12px 4px 2px;margin-top:6px;border-top:1px dashed var(--line);font-size:13px;color:var(--muted)}
+.hpag-l,.hpag-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hpag-sz{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.hpag-sz input{width:54px;padding:4px 6px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-family:var(--f-mono);font-size:13px;text-align:center}
+/* ===== Meter Soal Tersulit ===== */
+.hmeter{height:6px;border-radius:99px;background:var(--soft);overflow:hidden;margin:8px 0 4px;max-width:260px}
+.hmeter i{display:block;height:100%;border-radius:99px;transition:width .4s ease}
+/* ===== Pengaturan Accordion & Slider Kualitas Animasi ===== */
+.sacc{border-top:1px solid var(--line);padding:4px 0}
+.sacc>summary{display:flex;align-items:center;gap:10px;padding:10px 4px;cursor:pointer;list-style:none;user-select:none;font-weight:700;font-size:14px;color:var(--ink)}
+.sacc>summary::-webkit-details-marker{display:none}
+.sacc>summary .sic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--soft);color:var(--tiu);flex:none}
+.sacc>summary .sic svg{width:16px;height:16px}
+.sacc>summary .smeta{margin-left:auto;font-size:12px;font-weight:600;color:var(--muted)}
+.sacc>summary .schev{width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .22s;margin-left:6px;margin-top:-2px;flex:none}
+.sacc[open]>summary .schev{transform:rotate(-135deg);margin-top:3px}
+.sacc-b{padding:2px 4px 12px}
+.asl{--k:2;--c:var(--sul);user-select:none;-webkit-user-select:none;margin-top:6px}
+.asl .xcard{padding:11px 13px;gap:11px;margin-bottom:8px}
+.asl .xic{width:40px;height:40px;border-radius:11px}.asl .xic svg{width:21px;height:21px}
+.asl .xtx b{font-size:15.5px}.asl .xtx small{font-size:12.5px}
+.asl .xrail{height:40px;margin:0 22px}
+.asl .xfill{width:calc(var(--k) * 50%)}
+.asl .xdot{left:calc(var(--p) * 50%)}
+.asl .xthumb{left:calc(var(--k) * 50%);width:36px;height:36px}.asl .xthumb svg{width:18px;height:18px}
+.asl .xlabels{height:36px;margin:2px 22px 0}
+.asl .xlabels span{left:calc(var(--p) * 50%)}
+.asl .xlabels span:first-child{transform:translateX(-12%)}.asl .xlabels span:last-child{transform:translateX(-88%)}
+/* ===== Mode Arsip Paket ===== */
+.dkarch-btn{display:inline-flex;align-items:center;justify-content:center;gap:0;height:36px;min-width:36px;padding:0 10px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted);font-size:13px;font-weight:700;cursor:pointer;user-select:none;transition:background .2s,color .2s,border-color .2s}
+.dkarch-btn svg{width:16px;height:16px;flex:none}
+.dkarch-btn b{font-family:var(--f-mono);font-size:11.5px;margin-left:4px;opacity:.85}
+.dkarch-btn .dkl{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .38s cubic-bezier(.3,1.3,.4,1),opacity .2s,margin .25s}
+@media (hover:hover){.dkarch-btn:hover .dkl{max-width:140px;opacity:1;margin-left:6px}}
+.dkarch-btn:focus-visible .dkl{max-width:140px;opacity:1;margin-left:6px}
+.dkarch-btn.on{background:#64748b;border-color:#64748b;color:#fff}
+.dkarch-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:12px;border:1px dashed var(--line);background:color-mix(in srgb,#64748b 10%,var(--surface));margin-bottom:8px;font-size:13.5px}
+.dkarch-bar[hidden]{display:none!important}
+.pkc.is-arch{--g:linear-gradient(100deg,#64748b,#94a3b8 55%,#cbd5e1)!important;--gt:linear-gradient(90deg,#64748b,#94a3b8,#64748b)!important}
+.pkc.is-arch .pkf.front{background:linear-gradient(165deg,color-mix(in srgb,#94a3b8 14%,var(--surface)),var(--surface)) padding-box,linear-gradient(var(--line),var(--line)) border-box;border-style:dashed}
+.pkc.is-arch .pk-comp,.pkc.is-arch .pk-leg{filter:saturate(.25);opacity:.82}
+.pkc.is-arch .pk-t{color:var(--muted);-webkit-text-fill-color:var(--muted)}
+.arch-list{display:flex;flex-direction:column;gap:6px;max-height:52vh;overflow:auto;margin-top:10px}
+.arch-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:13.5px}
+.arch-row.on{border-color:#64748b;background:color-mix(in srgb,#64748b 10%,var(--bg))}
+.arch-row b{display:block;font-size:14px}.arch-row small{color:var(--muted);font-size:12px}
 .dkbtn{border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;cursor:pointer;background:var(--surface);user-select:none;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
 .dkbtn:hover{transform:rotate(-6deg) scale(1.06)}
 .dkbtn{display:inline-flex;align-items:center;justify-content:center;gap:0;height:36px;min-width:36px;padding:0 10px}.dkbtn svg{width:17px;height:17px;flex:none}.dkbtn:hover svg{animation:icwig .6s cubic-bezier(.3,1.6,.5,1)}
@@ -1875,7 +1937,7 @@ const AN=(()=>{
     SECS.forEach(s=>{const it=G.filter(g=>g.sec===s).map(g=>({sec:s,name:g.sub,p:pct(g.raw,g.max)})); if(it.length>=3)tabs.push({k:s,items:it});});
     const all=G.map(g=>({sec:g.sec,name:g.sub,p:pct(g.raw,g.max)})); if(all.length>=3&&(tabs.length!==1))tabs.push({k:"Semua",items:all});
     return tabs; }
-  function report(e,used){ const rs=rows(e), G=group(rs), timed=rs.some(r=>r.t!=null), id="an"+(++uid); reg.set(id,{e,tabs:radarData(G)}); if(reg.size>8)reg.delete(reg.keys().next().value);
+  function report(e,used,canJump){ const rs=rows(e), G=group(rs), timed=rs.some(r=>r.t!=null), id="an"+(++uid); reg.set(id,{e,tabs:radarData(G),canJump:!!canJump}); if(reg.size>8)reg.delete(reg.keys().next().value);
     const D=reg.get(id), cur=Math.max(0,D.tabs.findIndex(t=>t.k===(tabOf.get(e)||"TIU")));
     const rank=G.slice().sort((a,b)=>b.raw/b.max-a.raw/a.max||b.n-a.n);
     const strong=rank.filter(g=>g.raw/g.max>=.7).slice(0,3), weak=rank.slice().reverse().filter(g=>g.raw/g.max<.7).sort((a,b)=>a.raw/a.max-b.raw/b.max||(b.max-b.raw)-(a.max-a.raw)).slice(0,3);
@@ -1899,7 +1961,7 @@ const AN=(()=>{
     if(rs.length>=20&&h1-h2>=12)say.push(`Capaian turun dari ${h1}% di paruh pertama menjadi ${h2}% di paruh kedua, jaga stamina di akhir.`);
     const list=(a,empty)=>a.length?a.map(g=>`<li>${chip(g.sec)}<span>${h(g.sub)}</span><b class="mono" style="color:${tone(pct(g.raw,g.max))}">${pct(g.raw,g.max)}%</b><small>${g.sec==="TKP"?g.raw+"/"+g.max:g.ok+"/"+g.n}</small></li>`).join(""):`<li class="muted">${empty}</li>`;
     const tile=(label,val,sub)=>`<div class="an-tile"><span>${label}</span><b>${val}</b><small>${sub||""}</small></div>`;
-    const qs=a=>a.length?a.map(r=>`<span class="an-q" title="${h(r.sub)}"><b>No. ${r.no}</b> ${mmss(r.t)} <em>${h(r.sub)}</em></span>`).join(""):`<span class="muted">Tidak ada.</span>`;
+    const qs=a=>a.length?a.map(r=>`<span class="an-q${canJump?" jump":""}" ${canJump?`data-jumpq="${r.no-1}" role="button" tabindex="0"`:""} title="${h(r.sub)}${canJump?" — klik untuk meninjau soal":""}"><b>No. ${r.no}</b> ${mmss(r.t)} <em>${h(r.sub)}</em></span>`).join(""):`<span class="muted">Tidak ada.</span>`;
     const tmax=Math.max(1,...T.map(g=>g.avg)), qmax=Math.max(1,...tr.map(r=>r.t));
     return `<section class="an" data-an="${id}">
  <div class="an-card an-say"><h3>Kesimpulan</h3><p>${say.join(" ")}</p></div>
@@ -1917,9 +1979,12 @@ const AN=(()=>{
   ${flg.length?tile("Ragu-ragu",flg.length+" soal",`${flg.filter(r=>r.ok).length} ternyata tepat`):""}
   ${rs.length>=20?tile("Paruh awal vs akhir",h1+"% → "+h2+"%",h2>=h1?"stamina terjaga":"menurun di akhir"):""}
  </div>
- ${timed?`<div class="an-card"><h3>Waktu tiap soal</h3><div class="an-time">${rs.map((r,i)=>`<i class="${r.blank?"b":r.ok?"o":r.sec==="TKP"?"m":"x"}" style="--h:${Math.max(3,r.t/qmax*100)}%;--i:${i}" title="No. ${r.no} · ${h(r.sub)} · ${mmss(r.t)} · ${r.blank?"kosong":r.sec==="TKP"?"skor "+r.v:r.ok?"benar":"salah"}"></i>`).join("")}</div>
-   <div class="an-key"><span><i style="background:var(--good)"></i>Benar / skor 5</span><span><i style="background:var(--warn)"></i>TKP skor 1-4</span><span><i style="background:var(--bad)"></i>Salah</span><span><i style="background:var(--line)"></i>Kosong</span><span>Tinggi batang = lama dikerjakan</span></div>
-   <div class="an-two"><div><h4>Paling lama tapi benar</h4>${qs(slowOk)}</div><div><h4>Paling lama dan salah</h4>${qs(slowBad)}</div></div></div>`:`<div class="an-card muted">Waktu per soal belum direkam untuk pengerjaan ini. Mulai pengerjaan berikutnya, kecepatan tiap soal ikut dianalisis.</div>`}
+ ${timed?(()=>{
+   const peakR=slowBad[0]||tr.slice().sort((a,b)=>b.t-a.t)[0], peakNo=peakR?peakR.no:-1;
+   return `<div class="an-card"><div class="an-head"><h3>Waktu tiap soal</h3>${canJump?`<span class="an-jbadge"><i></i>Klik batang untuk tinjau soal</span>`:""}</div><div class="an-time-wrap">${canJump?`<div class="an-tt" aria-hidden="true"></div>`:""}<div class="an-time${canJump?" is-rv":""}">${rs.map((r,i)=>{const st=r.blank?"kosong":r.sec==="TKP"?"skor "+r.v:r.ok?"benar":"salah"; return `<i class="${r.blank?"b":r.ok?"o":r.sec==="TKP"?"m":"x"}${canJump&&r.no===peakNo?" peak":""}" ${canJump?`data-jumpq="${i}" data-jtip="No. ${r.no} · ${mmss(r.t)} · ${st} · klik tinjau ↘" role="button" tabindex="0" aria-label="Soal ${r.no}, ${mmss(r.t)}, ${st}"`:""} style="--h:${Math.max(3,r.t/qmax*100)}%;--i:${i}" title="No. ${r.no} · ${h(r.sub)} · ${mmss(r.t)} · ${st}${canJump?" (klik untuk meninjau)":""}"></i>`;}).join("")}</div></div>
+   <div class="an-key"><span><i style="background:var(--good)"></i>Benar / skor 5</span><span><i style="background:var(--warn)"></i>TKP skor 1-4</span><span><i style="background:var(--bad)"></i>Salah</span><span><i style="background:var(--line)"></i>Kosong</span><span>Tinggi batang = lama dikerjakan${canJump?" · titik merah = terlama":""}</span></div>
+   <div class="an-two"><div><h4>Paling lama tapi benar</h4>${qs(slowOk)}</div><div><h4>Paling lama dan salah</h4>${qs(slowBad)}</div></div></div>`;
+ })():`<div class="an-card muted">Waktu per soal belum direkam untuk pengerjaan ini. Mulai pengerjaan berikutnya, kecepatan tiap soal ikut dianalisis.</div>`}
  <div class="an-card"><div class="an-head"><h3>Distribusi jawaban percobaan ini</h3><span class="muted" style="font-size:12px">Sorot atau klik irisan untuk detail</span></div>${donutHTML([
    {l:"Benar / Skor 5",v:rs.filter(r=>r.ok).length,c:"var(--good)"},
    {l:"TKP Skor 1–4",v:rs.filter(r=>!r.blank&&!r.ok&&r.sec==="TKP").length,c:"var(--warn)"},
@@ -2029,6 +2094,18 @@ const AN=(()=>{
 
   // ---------- pemasangan otomatis ----------
   function mount(el){ el.dataset.on="1"; bindDonuts(el); const D=reg.get(el.dataset.an); if(!D)return; const was=seen.has(D.e);
+    if(D.canJump){
+      const tw=el.querySelector(".an-time-wrap"), tt=tw&&tw.querySelector(".an-tt");
+      if(tw&&tt){
+        tw.addEventListener("pointerover",ev=>{ const b=ev.target.closest(".an-time i[data-jumpq]"); if(!b)return;
+          const r=tw.getBoundingClientRect(), br=b.getBoundingClientRect(), cx=Math.max(70,Math.min(r.width-70,br.left-r.left+br.width/2));
+          tt.textContent=b.dataset.jtip||""; tt.style.left=cx+"px"; tt.classList.add("on"); });
+        tw.addEventListener("pointerleave",()=>tt.classList.remove("on"));
+      }
+      const goQ=b=>{ if(!b||typeof jumpToReview!=="function")return; jumpToReview(+b.dataset.jumpq); };
+      el.addEventListener("click",ev=>{ const b=ev.target.closest("[data-jumpq]"); if(b)goQ(b); });
+      el.addEventListener("keydown",ev=>{ if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches&&ev.target.matches("[data-jumpq]")){ ev.preventDefault(); goQ(ev.target); } });
+    }
     const show=()=>{ el.classList.add("on"); const svg=el.querySelector(".an-radar"); if(svg){const i=+(el.querySelector("[data-ant].on")||{dataset:{ant:0}}).dataset.ant; animateRadar(svg,D.tabs[i].items,false);} };
     el.addEventListener("click",ev=>{const b=ev.target.closest("[data-ant]"); if(!b)return; const t=D.tabs[+b.dataset.ant]; tabOf.set(D.e,t.k); el.querySelectorAll("[data-ant]").forEach(x=>x.classList.toggle("on",x===b)); const box=el.querySelector(".an-rbox"); box.innerHTML=radarSVG(t.items); animateRadar(box.firstElementChild,t.items,false);});
     const inReveal=!!el.closest(".rvl");
@@ -2267,8 +2344,18 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.1.6";
+const APP_VER="v1.1.7";
 const CHANGELOG=[
+  {v:"v1.1.7",d:"28 Nov 2026",items:[
+    "Diagram batang "Waktu tiap soal" di halaman hasil & review kini interaktif: sorot batang untuk melihat pratinjau cepat (termasuk penanda titik merah pada soal terlama) dan klik batang atau daftar soal terlama untuk langsung melompat ke pembahasan nomor tersebut.",
+    "Lencana pindah tab dihapus dari tampilan luar tabel Riwayat; catatan Audit Fokus kini hanya tampil di dalam halaman Review.",
+    "Judul tab peramban otomatis menyesuaikan nama peserta (Ruang Tryout | Nama).",
+    "Batas penyimpanan ★ Soal tersulit ditetapkan maksimal 150 soal dengan pop-up pengingat otomatis mulai soal ke-140 dan meteran pemakaian di beranda.",
+    "Opsi Jejak perpindahan soal kini dipusatkan di Pengaturan dan animasinya disederhanakan (elemen komet dihapus, menyisakan gelombang cahaya kotak menuju nomor tujuan).",
+    "Pengaturan dirombak lebih ringkas dengan grup lipat (accordion) berikon dan slider 3 tingkat "Kualitas Animasi" (Mode Kentang, Mode Ringan, Mode Estetik).",
+    "Fitur Arsipkan Paket: sembunyikan paket ke tab Arsip dengan tampilan abu-abu pucat, tombol ikon arsip di kartu, dan panel Kelola Arsip untuk keluar-masuk paket secara bebas.",
+    "Tabel Riwayat kini mendukung paginasi (bawaan 10 baris per halaman, bebas diatur 5–25 baris per halaman)."
+  ]},
   {v:"v1.1.6",d:"28 Nov 2026",items:[
     "Optimasi hemat kuota Egress: daftar ★ Soal tersulit kini memakai lazy-loading (saat beranda dimuat hanya mengambil ID & judul ringan; isi lengkap soal baru diunduh saat daftar/latihan ulang/cadangan dibuka).",
     "Audit Fokus (Pindah Tab) pada Simulasi Mini & TO Full kini tampil langsung sebagai banner di bagian atas halaman hasil, diberi tanda di tabel Riwayat, dan tersimpan permanen di database Supabase saat Review dibuka ulang.",
@@ -2685,7 +2772,26 @@ async function addHistory(rec){
 }
 const tgl=t=>new Date(t).toLocaleString("id-ID",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
 function hardKey(q){ const s=JSON.stringify([q.sec,String(q.q).trim(),q.tb||0,q.qf||0,(q.of?q.of.map(f=>JSON.stringify(f)):q.o.slice()).sort()]); let a=2166136261,b=5381; for(let i=0;i<s.length;i++){const c=s.charCodeAt(i); a=Math.imul(a^c,16777619); b=Math.imul(b,33)^c;} return "h"+(a>>>0).toString(36)+(b>>>0).toString(36)+s.length.toString(36); }
+const HARD_MAX=150, HARD_WARN=140;
 const isHard=q=>{const k=hardKey(q); return HARD.some(h=>h.k===k);};
+function hardLimitModal(full){
+  if(document.querySelector(".hlmodal"))return;
+  const m=document.createElement("div"); m.className="modal hlmodal";
+  const canOpen=S.screen!=="exam";
+  m.innerHTML=`<div class="card" role="alertdialog" aria-modal="true" style="text-align:left">
+    <span class="wl-badge" style="margin-bottom:8px">${full?"Batas penuh (150/150)":"Pengingat kapasitas ("+HARD.length+"/"+HARD_MAX+")"}</span>
+    <h3>${full?"Daftar ★ Soal tersulit sudah penuh!":"Slot ★ Soal tersulit hampir penuh"}</h3>
+    <p class="muted" style="margin:0 0 12px;font-size:14.5px">${full?`Batas maksimal penyimpanan soal tersulit adalah <b>${HARD_MAX} soal</b>. Hapus dulu beberapa soal yang kini sudah terasa mudah agar kamu bisa menandai soal baru.`:`Kamu sudah menyimpan <b>${HARD.length} dari ${HARD_MAX} soal</b>. Sisa slot tinggal <b>${Math.max(0,HARD_MAX-HARD.length)} soal</b> — segera tinjau dan hapus soal yang sudah mulai kamu kuasai supaya daftar tetap fokus.`}</p>
+    <div class="hmeter" style="max-width:none"><i style="width:${Math.min(100,Math.round(HARD.length/HARD_MAX*100))}%;background:${full?"var(--bad)":"var(--warn)"}"></i></div>
+    <div class="acts">${canOpen?`<button type="button" class="btn ghost" data-hl="open">Buka daftar soal tersulit</button>`:""}<button type="button" class="btn" data-hl="ok">Mengerti</button></div>
+  </div>`;
+  document.body.appendChild(m);
+  m.onclick=async ev=>{
+    const b=ev.target.closest("[data-hl]");
+    if(ev.target===m||(b&&b.dataset.hl==="ok")){ m.remove(); return; }
+    if(b&&b.dataset.hl==="open"){ m.remove(); await hydrateHard(); S.screen="hard"; render(); scrollTo(0,0); }
+  };
+}
 async function toggleHard(q,title,ans){
   await dbReady; const k=hardKey(q), old=HARD.find(h=>h.k===k);
   if(old){
@@ -2694,11 +2800,13 @@ async function toggleHard(q,title,ans){
     if(!ok){ queuePendHard({act:"del",k}); toast("Dihapus sementara (offline) — akan disinkronkan saat internet kembali."); return; }
     toast("Dihapus dari soal tersulit.");
   } else {
+    if(HARD.length>=HARD_MAX){ hardLimitModal(true); return; }
     const h={k,t:Date.now(),title,ans:ans==null?null:ans,q:packQ(q)};
     HARD.unshift(h);
     const ok=navigator.onLine!==false && await dbSave("hard",[h],[]);
-    if(!ok){ queuePendHard({act:"put",k,item:h}); toast("Ditandai tersulit (offline) — akan disinkronkan saat internet kembali."); return; }
-    toast("Disimpan ke soal tersulit akun Anda.");
+    if(!ok){ queuePendHard({act:"put",k,item:h}); toast(`Ditandai tersulit (${HARD.length}/${HARD_MAX}, offline) — akan disinkronkan saat internet kembali.`); }
+    else toast(`Disimpan ke soal tersulit (${HARD.length}/${HARD_MAX}).`);
+    if(HARD.length>=HARD_WARN)hardLimitModal(false);
   }
 }
 const reRender=()=>{const y=scrollY; render(); scrollTo(0,y);};
@@ -2750,19 +2858,33 @@ function historyHTML(){
   const rows=RIW.map(h=>({...h,n:riwLen(h),full:true})).concat(HI.map((h,i)=>({...h,n:h.max/5,legacy:i})),STATLOG.filter(x=>!RIW.some(r=>r.id===x.id)).map(x=>({...x,slog:x.id}))).sort((a,b)=>b.t-a.t);
   const all={full:0,mini:0,custom:0}; rows.forEach(h=>{ if(h.legacy==null)all[catOf(h.n)]++; });
   const quota=Object.keys(LIMIT).map(c=>`<span class="chip qk k-${c}${n[c]>=RVL[c]?" new":""}" title="${CAT_RANGE[c]}"><i></i>${CAT_LBL[c]}: riwayat ${all[c]}/${LIMIT[c]} · review ${n[c]}/${RVL[c]}</span>`).join("");
+  const pp=Math.max(5,Math.min(25,Math.round(Number(PREF.hPage)||10)));
+  const pages=Math.max(1,Math.ceil(rows.length/pp));
+  const curP=Math.max(1,Math.min(pages,S.hPage||1)); S.hPage=curP;
+  const startIdx=(curP-1)*pp, pageRows=rows.slice(startIdx,startIdx+pp);
+  const hn=HARD.length, hPct=Math.min(100,Math.round(hn/HARD_MAX*100));
+  const hCol=hn>=HARD_MAX?"var(--bad)":hn>=HARD_WARN?"var(--warn)":"var(--tiu)";
+  const hMsg=hn===0?`Masih <b>0/${HARD_MAX}</b> — belum ada soal tersulit, kamu butuh tantangan lagi!`
+    :hn<30?`Masih <b>${hn}/${HARD_MAX}</b> — kamu butuh tantangan lagi!`
+    :hn<100?`<b>${hn}/${HARD_MAX}</b> soal tersimpan — koleksi latihan yang mantap.`
+    :hn<HARD_WARN?`<b>${hn}/${HARD_MAX}</b> soal tersimpan — sisihkan waktu untuk menghapus yang sudah dikuasai.`
+    :hn<HARD_MAX?`<b style="color:var(--warn)">⚠ ${hn}/${HARD_MAX} (hampir penuh!)</b> — segera hapus soal yang sudah terasa gampang.`
+    :`<b style="color:var(--bad)">⚠ ${HARD_MAX}/${HARD_MAX} (penuh!)</b> — hapus soal yang sudah dikuasai agar bisa menambah yang baru.`;
   return `<div class="an-histhead"><h2 class="sec" id="riw">Riwayat pengerjaan ${NM()}</h2></div>
  <div class="hbar"><div class="hq">${quota}</div><div class="hi">${warnBox()}
  <details class="info"><summary>ⓘ Aturan penyimpanan</summary><div>${Object.keys(LIMIT).map(c=>CAT_LBL[c]+": "+CAT_RANGE[c]).join(" · ")}.<br>Agar database cloud tetap ringan dan cepat, pembahasan lengkap (review) disimpan untuk <b>${RVL.full} TO Full, ${RVL.mini} Simulasi Mini, dan ${RVL.custom} Custom</b> terbaru. Riwayat yang lebih lama otomatis diringkas menjadi nilai dan statistik saja (tanpa soal) hingga <b>${LIMIT.full} TO Full, ${LIMIT.mini} Simulasi Mini, dan ${LIMIT.custom} Custom</b> per akun. Lewat batas itu riwayat tertua dihapus. Menghapus paket tidak menghapus riwayat.</div></details>${anBtn}</div></div>
  ${(()=>{const pn=RIW.filter(h=>h._pending).length; return pn?`<div class="pend-bar" role="alert"><div><b>⚠ ${pn} riwayat belum terbackup ke server.</b><br>Server tak bisa menyimpan riwayatmu sekarang, dan akan tersimpan di penyimpanan lokal perangkatmu. Hubungkan segera ke internet agar riwayatmu ditambahkan, jangan hapus cache/data browsermu sebelum terhubung ke internet.</div><button type="button" class="btn sm" data-act="syncpend">Coba sinkronkan</button></div>`:"";})()}
- <div class="panel" style="margin-top:0;overflow-x:auto">${rows.length?`<table class="hist${PICKING?" picking":""}"><thead><tr><th><input type="checkbox" class="pk" data-pickall aria-label="Pilih semua">Waktu</th><th>Paket</th><th>Jenis</th><th>TWK</th><th>TIU</th><th>TKP</th><th>Total</th><th>Durasi</th></tr></thead><tbody>${rows.map(h=>`<tr class="k-${catOf(h.n)}" ${h.full&&!h.slog?'data-open title="Klik baris untuk membuka review"':""}><td style="white-space:nowrap">${h.legacy==null?`<input type="checkbox" class="pk" data-pick="${h.slog||h.id}" ${PICK.has(h.slog||h.id)?"checked":""} aria-label="Pilih riwayat ini">`:""}${tgl(h.t)}</td><td>${esc(h.title)}${h.ext?" "+extTag(h.ext):""}${h.sc&&h.sc._away&&h.sc._away.c?` <span class="hnote warn" title="Audit fokus: meninggalkan layar ujian ${h.sc._away.c}× (total ${fmtT(h.sc._away.s||0)})">⚠ ${h.sc._away.c}× pindah tab</span>`:""}${h._pending?` <span class="hnote warn" title="Belum terbackup ke server — tersimpan sementara di perangkat ini">⚠ Riwayat ini belum terbackup</span>`:next[h.id]?` <span class="hnote warn">review dihapus berikutnya</span>`:h.slog?` <span class="hnote" title="Review sudah tidak tersedia, nilai dan statistiknya tetap disimpan">tanpa review</span>`:h.full?"":` <span class="hnote" title="Dikerjakan sebelum fitur review ada">ringkasan saja</span>`}</td><td><span class="ktag k-${catOf(h.n)}">${CAT_LBL[catOf(h.n)]}</span></td>${["TWK","TIU","TKP"].map(s=>`<td class="n">${h.sc[s]?h.sc[s].raw+"/"+h.sc[s].max:"-"}</td>`).join("")}<td class="n tot"><b>${h.total}</b>/${h.max}<i class="bar" style="--p:${h.max?Math.round(h.total/h.max*100):0}%"></i></td><td class="n dur"><span class="dtime">${fmtT(h.used)}</span><span class="dock">${h.full&&!h.slog?`<button class="ib go" data-review="${h.id}" title="Review" aria-label="Review">${ICO.play}</button>`:""}<button class="ib del" ${h.slog?`data-sdel="${h.slog}"`:h.full?`data-hdel="${h.id}"`:`data-ldel="${h.legacy}"`} title="Hapus" aria-label="Hapus">${ICO.bin}</button></span></td></tr>`).join("")}</tbody></table>`:`<div class="empty">Belum ada riwayat.</div>`}</div>
+ <div class="panel" style="margin-top:0;overflow-x:auto">${rows.length?`<table class="hist${PICKING?" picking":""}"><thead><tr><th><input type="checkbox" class="pk" data-pickall aria-label="Pilih semua">Waktu</th><th>Paket</th><th>Jenis</th><th>TWK</th><th>TIU</th><th>TKP</th><th>Total</th><th>Durasi</th></tr></thead><tbody>${pageRows.map(h=>`<tr class="k-${catOf(h.n)}" ${h.full&&!h.slog?'data-open title="Klik baris untuk membuka review"':""}><td style="white-space:nowrap">${h.legacy==null?`<input type="checkbox" class="pk" data-pick="${h.slog||h.id}" ${PICK.has(h.slog||h.id)?"checked":""} aria-label="Pilih riwayat ini">`:""}${tgl(h.t)}</td><td>${esc(h.title)}${h.ext?" "+extTag(h.ext):""}${h._pending?` <span class="hnote warn" title="Belum terbackup ke server — tersimpan sementara di perangkat ini">⚠ Riwayat ini belum terbackup</span>`:next[h.id]?` <span class="hnote warn">review dihapus berikutnya</span>`:h.slog?` <span class="hnote" title="Review sudah tidak tersedia, nilai dan statistiknya tetap disimpan">tanpa review</span>`:h.full?"":` <span class="hnote" title="Dikerjakan sebelum fitur review ada">ringkasan saja</span>`}</td><td><span class="ktag k-${catOf(h.n)}">${CAT_LBL[catOf(h.n)]}</span></td>${["TWK","TIU","TKP"].map(s=>`<td class="n">${h.sc[s]?h.sc[s].raw+"/"+h.sc[s].max:"-"}</td>`).join("")}<td class="n tot"><b>${h.total}</b>/${h.max}<i class="bar" style="--p:${h.max?Math.round(h.total/h.max*100):0}%"></i></td><td class="n dur"><span class="dtime">${fmtT(h.used)}</span><span class="dock">${h.full&&!h.slog?`<button class="ib go" data-review="${h.id}" title="Review" aria-label="Review">${ICO.play}</button>`:""}<button class="ib del" ${h.slog?`data-sdel="${h.slog}"`:h.full?`data-hdel="${h.id}"`:`data-ldel="${h.legacy}"`} title="Hapus" aria-label="Hapus">${ICO.bin}</button></span></td></tr>`).join("")}</tbody></table>
+ <div class="hpag"><div class="hpag-l"><span>Menampilkan <b class="mono">${startIdx+1}–${Math.min(rows.length,startIdx+pp)}</b> dari <b class="mono">${rows.length}</b> riwayat</span><label class="hpag-sz">Per halaman <input type="number" id="hPerPage" min="5" max="25" value="${pp}" aria-label="Jumlah riwayat per halaman (5 sampai 25)"></label></div>
+ ${pages>1?`<div class="hpag-r"><button type="button" class="btn ghost sm" data-hpg="${curP-1}" ${curP<=1?"disabled":""} aria-label="Halaman sebelumnya">‹</button><span class="mono">Hal ${curP} / ${pages}</span><button type="button" class="btn ghost sm" data-hpg="${curP+1}" ${curP>=pages?"disabled":""} aria-label="Halaman berikutnya">›</button></div>`:""}</div>`:`<div class="empty">Belum ada riwayat.</div>`}</div>
  <div class="toolbar" style="align-items:center"><button class="btn ghost sm" data-act="backup">Unduh cadangan</button><button class="btn ghost sm" type="button" data-pickmode>Pilih untuk diunduh</button><button class="btn sm" type="button" data-pickdl hidden disabled></button><label class="btn ghost sm">Gabungkan cadangan (tryout atau simulasi)<input type="file" id="rf" accept=".json,application/json" hidden></label></div>
  <h2 class="sec" id="hardsec">★ Soal tersulit</h2>
- <div class="panel" style="margin-top:0;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><div class="muted" style="font-size:14.5px;max-width:70ch">${HARD.length?`${HARD.length} soal tersimpan.`:"Belum ada soal."}<details class="info"><summary>ⓘ Tentang daftar ini</summary><div>Tekan tombol ★ saat mengerjakan atau membaca pembahasan. Daftar ini tidak terhapus otomatis dan tetap ada walau paket atau riwayatnya dihapus.</div></details></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost sm" data-act="hardlist" ${HARD.length?"":"disabled"}>Buka daftar</button><button class="btn sm" data-act="hardrun" ${HARD.length?"":"disabled"}>Latihan ulang</button></div></div>`;
+ <div class="panel" style="margin-top:0;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><div class="muted" style="font-size:14.5px;max-width:70ch"><div>${hMsg}</div><div class="hmeter" aria-hidden="true"><i style="width:${hPct}%;background:${hCol}"></i></div><details class="info"><summary>ⓘ Tentang daftar ini</summary><div>Tekan tombol ★ saat mengerjakan atau membaca pembahasan. Maksimal <b>${HARD_MAX} soal</b> per akun (pengingat muncul mulai soal ke-${HARD_WARN}). Daftar ini tidak terhapus otomatis dan tetap ada walau paket atau riwayatnya dihapus.</div></details></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost sm" data-act="hardlist" ${HARD.length?"":"disabled"}>Buka daftar</button><button class="btn sm" data-act="hardrun" ${HARD.length?"":"disabled"}>Latihan ulang</button></div></div>`;
 }
 function hardHTML(){
   const items=HARD.map(h=>({h,q:unpackQ(h.q)})).filter(x=>x.q);
   return `<header class="top"><div class="wrap">${brand()}<div style="display:flex;gap:8px;flex-wrap:wrap">${viewBtns()}<button class="btn ghost sm" data-act="home">Kembali ke beranda</button></div></div></header>
-<main class="wrap scr"><h2 class="sec">★ Soal tersulit (${items.length})</h2><p class="muted" style="font-size:14.5px">Klik soal untuk membuka kunci dan pembahasannya.</p>
+<main class="wrap scr"><h2 class="sec">★ Soal tersulit (${items.length}/${HARD_MAX})</h2><p class="muted" style="font-size:14.5px">Klik soal untuk membuka kunci dan pembahasannya.</p>
  ${items.length?items.map(({h,q})=>`<details class="rv hd"><summary><span class="chip ${q.sec}">${q.sec}</span> <span class="chip">${esc(q.sub)}</span> ${p26chip(q)} ${rsChip(q)} ${esc(q.q.replace(/\s+/g," ").slice(0,120))}${q.q.length>120?"...":""}<small class="muted" style="display:block">${esc(h.title)} · ditandai ${tgl(h.t)}</small></summary>
   <div class="qtext" style="margin-top:12px">${txt(q.q)}</div>${q.qh||""}${tblHTML(q.tb)}<div class="opts">${q.o.map((o,j)=>{const key=q.sec==="TKP"?q.s[j]===5:j===q.a; return `<div class="opt ${key?"right":h.ans===j?"wrong":""}"><span class="L">${LET[j]}</span><span style="flex:1">${q.oh?o:escM(o)}</span>${h.ans===j?`<span class="tag you">Jawaban ${NM()}</span>`:""}${q.sec==="TKP"?`<span class="tag sc">skor ${q.s[j]}</span>`:key?`<span class="tag key">Kunci</span>`:""}<div class="why">${escM(q.oe[j])}</div></div>`;}).join("")}</div>${q.ex?`<div class="concept"><b>Konsep kunci</b>${txt(q.ex)}</div>`:""}
   <div style="margin-top:12px"><button class="btn ghost sm" data-hrem="${h.k}" style="color:var(--bad)">Hapus dari soal tersulit</button></div></details>`).join(""):`<div class="empty panel">Belum ada soal tersulit.</div>`}<div style="height:40px"></div></main>`;
@@ -3046,6 +3168,24 @@ function rvClick(ev){
 }
 function rvStep(dir){ const ids=[...document.querySelectorAll(".rvside [data-rv]:not(.dim)")].map(x=>+x.dataset.rv); const p=ids.indexOf(S.rvCur); const n=ids[p+dir]; if(n==null)return; S.rvCur=n; S.rvJump=true; render(); }
 function rvAfter(){ if(S.rvJump){ S.rvJump=false; const b=document.getElementById("rvbox"); if(b&&b.getBoundingClientRect().top<0)b.scrollIntoView({block:"start"}); } }
+function jumpToReview(idx){
+  if(S.screen!=="result"||!S.result||!S.result.exam||!S.result.exam.qs[idx])return;
+  const e=S.result.exam, t=Array.isArray(e.tm)?e.tm[idx]:0;
+  S.rvCur=idx;
+  const mode=S.rvMode||"one";
+  if(mode==="list"){
+    let el=document.getElementById("rv"+idx);
+    if(!el){ S.filter="all"; render(); el=document.getElementById("rv"+idx); }
+    if(el){ el.scrollIntoView({behavior:RM()?"auto":"smooth",block:"start"}); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
+  } else {
+    S.filter="all"; S.rvJump=true; render();
+    const box=document.getElementById("rvbox");
+    if(box)box.scrollIntoView({behavior:RM()?"auto":"smooth",block:"start"});
+    const card=document.getElementById("rv"+idx);
+    if(card){ card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash"); }
+  }
+  toast(`Meninjau Soal No. ${idx+1}${t>0?" (waktu "+fmtT(t)+")":""}`);
+}
 
 // ---------- tampilan layar OLED: hitam pekat, teks redup, pergeseran piksel, redup saat diam, layar penuh ----------
 const VIEW={oled:!!store.get("oled",false), theme:store.get("theme",null)}; // theme null = ikut pengaturan perangkat
@@ -3265,7 +3405,8 @@ function initDenied(){
     AUTH_MSG=null; render();
   };
 }
-function render(){ const app=$("#app"); clearInterval(timerH); document.documentElement.classList.toggle("in-exam",S.screen==="exam"); setWakeLock(S.screen==="exam");
+function syncDocTitle(){ const nm=getName(); document.title=USER&&nm?"Ruang Tryout | "+nm:"Ruang Tryout"; }
+function render(){ syncDocTitle(); const app=$("#app"); clearInterval(timerH); document.documentElement.classList.toggle("in-exam",S.screen==="exam"); setWakeLock(S.screen==="exam");
   if(CLOUD_BUSY){ app.innerHTML=`<main class="auth-scr"><div class="auth-card" style="text-align:center"><div style="display:flex;justify-content:center;margin-bottom:12px">${brand()}</div><p class="muted" style="margin:0">Menghubungkan ke akun &amp; memuat data...</p></div></main>`; return; }
   if(!USER){ app.innerHTML=authHTML(); initAuth(); return; }
   if(ACCESS_DENIED){ app.innerHTML=deniedHTML(); initDenied(); return; }
@@ -3286,18 +3427,9 @@ function trace(grid,attr,from,to,skipped){
   if(!PREF.trace||!grid||from==null||to==null||from===to||RM())return;
   const dir=to>from?1:-1, path=[]; for(let k=from;;k+=dir){ path.push(k); if(k===to)break; }
   const els=path.map(k=>grid.querySelector(`[${attr}="${k}"]`)); if(els.some(x=>!x))return;
-  // posisi layar dibagi faktor zoom (Pengaturan > Ukuran tampilan), karena translate di dalam halaman ter-zoom ikut dikali zoom
-  const pr=document.createElement("i"); pr.style.cssText="position:absolute;left:0;top:0;width:100px;height:1px;visibility:hidden"; grid.appendChild(pr); const Z=pr.getBoundingClientRect().width/100||1; pr.remove();
-  const g=grid.getBoundingClientRect(), pts=els.map(b=>{const r=b.getBoundingClientRect(); return [(r.left-g.left+r.width/2)/Z,(r.top-g.top+r.height/2)/Z];});
-  const n=path.length-1, step=n===1?240:Math.max(24,Math.min(80,680/n)), total=step*n, at=p=>`translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px)`;
-  const kf=pts.map((p,i)=>({transform:at(p),offset:i/n}));
-  [0,1,2].forEach(j=>{ const d=document.createElement("i"); d.className="tracer t"+j; d.setAttribute("aria-hidden","true"); grid.appendChild(d);
-    const a=d.animate(kf,{duration:total,delay:j*50,easing:n===1?"cubic-bezier(.5,0,.25,1)":"linear",fill:"both"});
-    a.onfinish=()=>{ const f=d.animate([{opacity:j?.4:1},{opacity:0}],{duration:280,fill:"forwards"}); f.onfinish=()=>d.remove(); }; });
+  const n=path.length-1, step=n===1?200:Math.max(24,Math.min(80,640/n));
   els.forEach((b,i)=>{ if(!i)return; b.style.setProperty("--td",Math.round(i*step)+"ms"); b.classList.add(i===n?"tld":"trl"); if(i<n&&skipped&&skipped(b))b.classList.add("sk");
     b.addEventListener("animationend",function done(ev){ if(ev.target!==b||!/^(trl|trlSk|tld)$/.test(ev.animationName))return; b.classList.remove("trl","tld","sk"); b.removeEventListener("animationend",done); }); });
-  const ring=document.createElement("i"); ring.className="tring"; ring.setAttribute("aria-hidden","true"); grid.appendChild(ring);
-  ring.animate([{transform:at(pts[n])+" scale(.5)",opacity:.95},{transform:at(pts[n])+" scale(2)",opacity:0}],{duration:640,delay:total,easing:"cubic-bezier(.2,.8,.3,1)",fill:"both"}).onfinish=()=>ring.remove();
 }
 // ---------- tombol ikon: tulisannya muncul saat disorot ----------
 const BTI=(()=>{
@@ -3316,14 +3448,14 @@ const BTI=(()=>{
     target:S('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>'),trend:S('<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>')});
   Object.assign(I,{warn:S('<path d="M12 3L2 20h20zM12 10v4M12 17h.01"/>'),info:S('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>'),filei:S('<path d="M6 3h8l5 5v13H6zM14 3v5h5M12.5 12v5M12.5 9.5h.01"/>'),
     stack:S('<path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/>'),bolt:S('<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'),slid:S('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'),
-    plus:S('<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>'),gear:S('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'),shield:S('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5"/>')});
+    plus:S('<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>'),gear:S('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'),shield:S('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5"/>'),arch:S('<path d="M3 6h18v4H3zM5 10v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9M10 14h4"/>'),unarch:S('<path d="M3 6h18v4H3zM5 10v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9M12 17v-5M9.5 14.5L12 12l2.5 2.5"/>')});
   const BOX='button,label.btn,details.info>summary';
   const pick=(b,t)=>{ const d=b.dataset, a=d.act;
     if(b.tagName==="SUMMARY")return b.parentNode.classList.contains("warn")?I.warn:/impor/i.test(t)?I.filei:I.info;
     if(d.anf)return {all:I.grid,full:I.stack,mini:I.bolt,custom:I.slid}[d.anf]||null; if(d.anfr!=null)return d.anfr==="0"?I.plus:I.shield; if(d.ant==="3")return I.grid;
     if(d.view==="set")return I.gear; if(d.view)return d.view==="theme"?(/cerah|terang/i.test(t)?I.sun:I.moon):d.view==="oled"?I.oled:/keluar/i.test(t)?I.exit:I.full;
     if(b.hasAttribute("data-anstats"))return I.stat; if(a==="hardlist")return I.list; if(a==="hardrun")return I.redo;
-    if(a==="begin"||d.run!=null)return I.play; if(a==="home")return /^batal/i.test(t)?I.x:I.home; if(d.del!=null)return I.trash;
+    if(a==="begin"||d.run!=null)return I.play; if(a==="home")return /^batal/i.test(t)?I.x:I.home; if(d.del!=null)return I.trash; if(d.arch!=null)return /keluar/i.test(t)?I.unarch:I.arch; if(b.hasAttribute("data-archmgr"))return I.slid;
     if(a==="prev")return I.left; if(a==="next")return I.right; if(a==="flag")return I.flag; if(a==="hard"||d.hard!=null)return I.star; if(a==="ask")return I.done;
     if(a==="backup")return I.down; if(a==="imp")return I.save; if(d.rvnav!=null)return +d.rvnav<0?I.left:I.right; if(d.rvmode)return d.rvmode==="one"?I.one:I.list;
     if(d.filter)return {all:I.grid,no:I.x,ok:I.check,blank:I.empty,flag:I.ask,hard:I.star}[d.filter]||null;
@@ -3508,7 +3640,9 @@ const XIC=(()=>{ const S=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="curren
     sortZA:S('<path d="M4 6h3M4 12h5M4 18h7M15 19V5M12 8l3-3 3 3"/>'),
     hist:S('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/>'),
     bars:S('<path d="M4 18V8M10 18V4M16 18v-6M22 18H2"/>'),
-    spark:S('<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>')}; })();
+    spark:S('<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>'),
+    arch:S('<path d="M3 6h18v4H3zM5 10v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9M10 14h4"/>'),
+    unarch:S('<path d="M3 6h18v4H3zM5 10v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9M12 17v-5M9.5 14.5L12 12l2.5 2.5"/>')}; })();
 // warna judul dan label jenis paket: Full, Mini, atau Custom (Custom dibedakan lagi menurut komposisi bagian)
 const loopG=cs=>{ const a=cs.concat([cs[0]]), k=a.length-1; return `linear-gradient(90deg,${a.map((c,i)=>`${c} ${(i/k*50).toFixed(1)}%`).concat(a.slice(1).map((c,i)=>`${c} ${(50+(i+1)/k*50).toFixed(1)}%`)).join(",")})`; };
 function setLook(qs){ const L=setLook0(qs); L.gt=loopG(L.cs); return L; }
@@ -3658,8 +3792,15 @@ document.addEventListener("click",ev=>{ const b=ev.target.closest&&ev.target.clo
   if(S.result._insN>=L.length)b.remove(); else { const i=b.querySelector(".lbl i"); if(i)i.textContent=`Lanjutkan catatan (${L.length-S.result._insN} lagi)`; else b.textContent=`Lanjutkan catatan (${L.length-S.result._insN} lagi)`; } });
 
 // ---------- pengaturan tampilan ----------
-const PREF_D={font:"bawaan",size:100,dys:false,cb:"",hc:false,calm:false,lh:false,nocd:false,lite:false,trace:true,ifx:true,ifxV2:true};
+const PREF_D={font:"bawaan",size:100,dys:false,cb:"",hc:false,calm:false,lh:false,nocd:false,lite:false,trace:true,ifx:true,ifxV2:true,hPage:10,arch:[]};
 let PREF=Object.assign({},PREF_D,store.get("pref",{}));
+const animLevel=()=>PREF.calm?0:PREF.lite?1:2;
+function setAnimLevel(k){ PREF.calm=(k===0); PREF.lite=(k<=1); }
+const AQ=[
+  {k:0,s:"Kentang",n:"Mode Kentang",j:"Semua animasi dimatikan (tanpa intro, hitung mundur, dan efek transisi). Paling ringan untuk perangkat lama atau hemat baterai.",c:"var(--warn)",ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="10" rx="2"/><path d="M22 11v2M8 11v2M12 11v2"/></svg>'},
+  {k:1,s:"Ringan",n:"Mode Ringan",j:"Animasi tetap mulus tanpa efek 3D dek kartu, bayangan tebal, dan gradien bergerak. Seimbang antara cepat dan nyaman.",c:"var(--tkp)",ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>'},
+  {k:2,s:"Estetik",n:"Mode Estetik",j:"Full animasi! Dek kartu 3D, gradien judul mengalir, intro sinematik, dan transisi lengkap.",c:"var(--sul)",ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 3l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg>'}
+];
 const FONTS={bawaan:["Bawaan (Plus Jakarta Sans)",'"Plus Jakarta Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif'],sistem:["Huruf sistem",'system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif'],lebar:["Verdana (lebar, jelas)",'Verdana,Tahoma,"DejaVu Sans",sans-serif'],serif:["Serif (seperti buku)",'Georgia,Cambria,"Times New Roman",serif'],bulat:["Trebuchet (bulat)",'"Trebuchet MS","Segoe UI",sans-serif'],santai:["Comic (ramah disleksia)",'"Comic Sans MS","Comic Neue","Chalkboard SE",sans-serif']};
 function applyPrefs(){ const h=document.documentElement;
   h.style.setProperty("--f-ui",(PREF.dys?'OpenDyslexic,"Comic Sans MS",Verdana,':"")+(FONTS[PREF.font]||FONTS.bawaan)[1]);
@@ -3669,20 +3810,83 @@ function applyPrefs(){ const h=document.documentElement;
 function openSettings(){
   if(document.querySelector(".smodal"))return; const m=document.createElement("div"); m.className="modal smodal";
   const tg=(k,l,d)=>`<label class="sw"><input type="checkbox" data-pf="${k}" ${PREF[k]?"checked":""}><span class="sw-t"><b>${l}</b><small>${d}</small></span><i aria-hidden="true"></i></label>`;
-  const draw=()=>{ m.innerHTML=`<div class="card sset" role="dialog" aria-modal="true" aria-labelledby="sT"><div class="sset-h"><h3 id="sT">Pengaturan</h3><button class="hdel" data-m="x" aria-label="Tutup">×</button></div>
-   <div class="sgrp"><h4>Akun</h4><div class="srow"><span><b>${NM()}</b> ${isAdmin()?`<span class="role-adm">Admin</span>`:""}<br><small class="muted">${esc(USER?USER.email:"")}</small></span><div style="display:flex;gap:6px"><button class="btn ghost sm" data-s="nama">Ganti nama</button><button class="btn ghost sm" data-s="logout" style="color:var(--bad)">Keluar</button></div></div></div>
-   <div class="sgrp"><h4>Huruf</h4><label class="field">Jenis huruf<select data-pf="font">${Object.entries(FONTS).map(([k,v])=>`<option value="${k}" ${PREF.font===k?"selected":""}>${v[0]}</option>`).join("")}</select></label>
+  const SIC={
+    font:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L10 4l6 16M6.5 14h7M18 11v9M15.5 14.5h5"/></svg>',
+    read:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+    fx:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>',
+    data:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg>'
+  };
+  const aqCard=k=>{ const a=AQ[k]; return `<span class="xic">${a.ic}</span><div class="xtx"><b>${a.n}</b><small>${a.j}</small></div>`; };
+  const draw=()=>{
+    const ak=animLevel(), am=AQ[ak];
+    const readOn=[PREF.dys&&"Disleksia",PREF.lh&&"Lega",PREF.hc&&"Kontras",PREF.cb&&"Buta warna"].filter(Boolean);
+    const fxOn=[PREF.trace&&"Jejak",PREF.ifx&&"Intro",PREF.nocd&&"Tanpa 3-2-1"].filter(Boolean);
+    m.innerHTML=`<div class="card sset" role="dialog" aria-modal="true" aria-labelledby="sT"><div class="sset-h"><h3 id="sT">Pengaturan</h3><button class="hdel" data-m="x" aria-label="Tutup">×</button></div>
+   <div class="sgrp" style="border-top:0;padding-top:6px"><h4>Akun</h4><div class="srow"><span style="display:flex;align-items:center;gap:10px"><span class="ins-av" style="width:36px;height:36px;font-size:15px" aria-hidden="true">${esc((getName()||"K")[0].toUpperCase())}</span><span><b>${NM()}</b> ${isAdmin()?`<span class="role-adm">Admin</span>`:""}<br><small class="muted">${esc(USER?USER.email:"")}</small></span></span><div style="display:flex;gap:6px"><button class="btn ghost sm" data-s="nama">Ganti nama</button><button class="btn ghost sm" data-s="logout" style="color:var(--bad)">Keluar</button></div></div></div>
+   <div class="sgrp"><h4>Kualitas Animasi</h4>
+    <div class="xsl asl${ak===2?" sul":""}" data-asl style="--k:${ak};--c:${am.c}">
+      <div class="xcard" style="grid-template-columns:auto 1fr" aria-live="polite">${aqCard(ak)}</div>
+      <div class="xtrack" role="slider" tabindex="0" aria-label="Kualitas Animasi" aria-valuemin="0" aria-valuemax="2" aria-valuenow="${ak}" aria-valuetext="${am.n}">
+        <div class="xrail"><i class="xfill"></i>${AQ.map((x,i)=>`<span class="xdot${i<=ak?" on":""}" style="--p:${i}"></span>`).join("")}<span class="xthumb">${am.ic}</span></div>
+      </div>
+      <div class="xlabels">${AQ.map((x,i)=>`<span data-aqi="${i}" class="${i===ak?"on":""}" style="--p:${i}"><b>${x.s}</b><small>${x.n}</small></span>`).join("")}</div>
+    </div>
+   </div>
+   <details class="sacc"><summary><span class="sic">${SIC.font}</span><span>Tampilan &amp; Huruf</span><span class="smeta">${PREF.size}%</span><i class="schev" aria-hidden="true"></i></summary>
+    <div class="sacc-b"><label class="field">Jenis huruf<select data-pf="font">${Object.entries(FONTS).map(([k,v])=>`<option value="${k}" ${PREF.font===k?"selected":""}>${v[0]}</option>`).join("")}</select></label>
     <label class="field" style="margin-top:10px">Ukuran tampilan <b class="mono" id="szv">${PREF.size}%</b><input type="range" min="80" max="140" step="5" value="${PREF.size}" data-pf="size" style="width:100%"></label>
     <p class="sprev">Contoh: Pancasila sebagai dasar negara, 3/4 + 1/2, pilihan A sampai E.</p></div>
-   <div class="sgrp"><h4>Kenyamanan membaca</h4>${tg("dys","Mode disleksia","Huruf ramah disleksia, jarak huruf dan kata lebih lebar, tanpa huruf miring, latar kartu soal krem lembut.")}${tg("lh","Jarak baris lega","Baris teks soal dan pembahasan lebih renggang.")}${tg("hc","Kontras tinggi","Garis dan teks abu-abu dibuat lebih tegas.")}
+   </details>
+   <details class="sacc"><summary><span class="sic">${SIC.read}</span><span>Kenyamanan Membaca</span><span class="smeta">${readOn.length?readOn.length+" aktif":"Bawaan"}</span><i class="schev" aria-hidden="true"></i></summary>
+    <div class="sacc-b">${tg("dys","Mode disleksia","Huruf ramah disleksia, jarak huruf dan kata lebih lebar, tanpa huruf miring, latar kartu soal krem lembut.")}${tg("lh","Jarak baris lega","Baris teks soal dan pembahasan lebih renggang.")}${tg("hc","Kontras tinggi","Garis dan teks abu-abu dibuat lebih tegas.")}
     <label class="field" style="margin-top:6px">Mode buta warna<select data-pf="cb"><option value="">Mati</option><option value="rg" ${PREF.cb==="rg"?"selected":""}>Merah-hijau (protanopia, deuteranopia)</option><option value="by" ${PREF.cb==="by"?"selected":""}>Biru-kuning (tritanopia)</option><option value="mono" ${PREF.cb==="mono"?"selected":""}>Tanpa warna (monokrom)</option></select></label>
     <small class="muted">Dalam mode buta warna, jawaban benar dan salah juga diberi tanda ✓ dan ✗, tidak hanya warna.</small></div>
-   <div class="sgrp"><h4>Gerak dan waktu</h4>${tg("calm","Kurangi animasi","Tanpa intro, hitung mundur, dan animasi nilai. Cocok untuk perangkat lambat.")}${tg("trace","Jejak perpindahan soal","Saat pindah soal, komet kecil menyusuri peta soal dari nomor asal ke nomor tujuan. Bisa juga diatur langsung saat mengerjakan, di kotak Nomor soal atau dengan tombol J.")}${tg("ifx","Animasi Intro","Tampilkan animasi masuk bergaya siaran dengan bilah warna dan bentuk figural saat membuka beranda. Aktif secara bawaan.")}${tg("lite","Mode ringan","Dek kartu tanpa efek 3D, bayangan, dan gradien bergerak. Untuk laptop atau HP yang mulai ngos-ngosan.")}${tg("nocd","Lewati hitung mundur","Tes langsung dimulai tanpa 3, 2, 1.")}</div>
-   <div class="sgrp"><h4>Data</h4><div class="srow"><span>Riwayat, statistik, dan soal tersulit bisa digabungkan ke artefak Simulasi SKD CPNS 2027.</span><button class="btn ghost sm" data-s="bak">Unduh cadangan</button></div></div>
-   ${isAdmin()?`<div class="sgrp"><h4>Akses peserta <span class="role-adm">Admin</span></h4><div class="srow"><span>Atur daftar email (whitelist) yang boleh masuk, atau buka/tutup akses secara instan.</span><button class="btn ghost sm" data-s="wl">Kelola whitelist</button></div></div>`:`<div class="sgrp"><h4 style="color:var(--bad)">Zona bahaya</h4><div class="srow"><span>Hapus akun beserta seluruh riwayat, statistik, dan soal tersulit secara permanen.</span><button class="btn ghost sm" data-s="delacc" style="color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,var(--line))">Hapus akun</button></div></div>`}
+   </details>
+   <details class="sacc"><summary><span class="sic">${SIC.fx}</span><span>Efek &amp; Alur Ujian</span><span class="smeta">${fxOn.length?fxOn.join(", "):"Mati"}</span><i class="schev" aria-hidden="true"></i></summary>
+    <div class="sacc-b">${tg("trace","Jejak perpindahan soal","Saat pindah soal, kotak nomor pada peta soal berpendar berurutan mengikuti arah nomor tujuan.")}${tg("ifx","Animasi Intro","Tampilkan animasi masuk bergaya siaran dengan bilah warna dan bentuk figural saat membuka beranda. Aktif secara bawaan.")}${tg("nocd","Lewati hitung mundur","Tes langsung dimulai tanpa 3, 2, 1.")}</div>
+   </details>
+   <details class="sacc"><summary><span class="sic">${SIC.data}</span><span>Data &amp; ${isAdmin()?"Akses Admin":"Keamanan Akun"}</span><span class="smeta">${isAdmin()?"Admin":"Cadangan"}</span><i class="schev" aria-hidden="true"></i></summary>
+    <div class="sacc-b">
+      <div class="srow"><span>Unduh file cadangan riwayat, statistik, dan soal tersulit (.json).</span><button class="btn ghost sm" data-s="bak">Unduh</button></div>
+      ${isAdmin()?`<div class="srow" style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)"><span>Kelola daftar email (whitelist) peserta &amp; saklar akses.</span><button class="btn ghost sm" data-s="wl">Whitelist</button></div>`:`<div class="srow" style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)"><span style="color:var(--bad)">Hapus akun beserta seluruh riwayat dan statistik secara permanen.</span><button class="btn ghost sm" data-s="delacc" style="color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,var(--line))">Hapus akun</button></div>`}
+    </div>
+   </details>
    <div class="acts"><button class="btn ghost" data-s="reset">Kembalikan bawaan</button><button class="btn" data-m="x">Selesai</button></div></div>`; };
   draw(); document.body.appendChild(m);
   const save=()=>{ store.set("pref",PREF); applyPrefs(); syncProfile(); };
+  // Slider 3 tingkat Kualitas Animasi
+  let aDrag=null;
+  function setAQ(k,live){
+    const box=m.querySelector("[data-asl]"); if(!box)return;
+    const a=AQ[k], prev=animLevel();
+    if(!live)box.style.setProperty("--k",k);
+    box.style.setProperty("--c",a.c); box.classList.toggle("sul",k===2);
+    const tr=box.querySelector(".xtrack"); tr.setAttribute("aria-valuenow",k); tr.setAttribute("aria-valuetext",a.n);
+    box.querySelectorAll("[data-aqi]").forEach(x=>x.classList.toggle("on",+x.dataset.aqi===k));
+    box.querySelectorAll(".xdot").forEach((d,i)=>d.classList.toggle("on",i<=k));
+    if(prev===k)return;
+    setAnimLevel(k); save();
+    const c=box.querySelector(".xcard"); c.innerHTML=aqCard(k); c.classList.remove("swap"); void c.offsetWidth; c.classList.add("swap");
+    const th=box.querySelector(".xthumb"); th.innerHTML=a.ic;
+  }
+  const aqAt=(box,x)=>{ const r=box.querySelector(".xrail").getBoundingClientRect(); return Math.max(0,Math.min(2,(x-r.left)/r.width*2)); };
+  m.addEventListener("pointerdown",ev=>{
+    const box=ev.target.closest&&ev.target.closest("[data-asl]"); if(!box||ev.button!==0)return;
+    const lab=ev.target.closest("[data-aqi]"); if(lab){ setAQ(+lab.dataset.aqi); return; }
+    const tr=ev.target.closest(".xtrack"); if(!tr)return;
+    ev.preventDefault(); aDrag={box,id:ev.pointerId}; box.classList.add("drag");
+    try{tr.setPointerCapture(ev.pointerId);}catch(x){} tr.focus({preventScroll:true});
+    const f=aqAt(box,ev.clientX); box.style.setProperty("--k",f.toFixed(3)); setAQ(Math.round(f),true);
+  });
+  m.addEventListener("pointermove",ev=>{ if(!aDrag||ev.pointerId!==aDrag.id)return; const f=aqAt(aDrag.box,ev.clientX); aDrag.box.style.setProperty("--k",f.toFixed(3)); setAQ(Math.round(f),true); });
+  const aUp=ev=>{ if(!aDrag||ev.pointerId!==aDrag.id)return; const b=aDrag.box; aDrag=null; b.classList.remove("drag"); b.style.setProperty("--k",animLevel()); };
+  m.addEventListener("pointerup",aUp); m.addEventListener("pointercancel",aUp);
+  m.addEventListener("keydown",ev=>{
+    const tr=ev.target.closest&&ev.target.closest("[data-asl] .xtrack"); if(!tr)return;
+    let k=animLevel();
+    if(ev.key==="ArrowRight"||ev.key==="ArrowUp")k++; else if(ev.key==="ArrowLeft"||ev.key==="ArrowDown")k--; else if(ev.key==="Home")k=0; else if(ev.key==="End")k=2; else return;
+    ev.preventDefault(); ev.stopPropagation(); setAQ(Math.max(0,Math.min(2,k)));
+  });
   m.addEventListener("input",ev=>{ const el=ev.target.closest("[data-pf]"); if(!el)return; const k=el.dataset.pf;
     PREF[k]=el.type==="checkbox"?el.checked:k==="size"?+el.value:el.value; if(k==="size"){const v=m.querySelector("#szv"); if(v)v.textContent=PREF.size+"%";} save(); });
   const close=()=>{ m.remove(); document.removeEventListener("keydown",kd,true); reRender(); };
@@ -3690,8 +3894,8 @@ function openSettings(){
   document.addEventListener("keydown",kd,true);
   m.addEventListener("click",async ev=>{ const b=ev.target.closest("[data-m],[data-s]");
     if(ev.target===m||b&&b.dataset.m==="x"){ close(); return; } if(!b)return; const s=b.dataset.s;
-    if(s==="nama"){ m.style.display="none"; await askName(false); m.style.display=""; draw(); }
-    else if(s==="reset"){ PREF=Object.assign({},PREF_D); save(); draw(); }
+    if(s==="nama"){ m.style.display="none"; await askName(false); syncDocTitle(); m.style.display=""; draw(); }
+    else if(s==="reset"){ const keepArch=PREF.arch||[], keepNameSet=PREF.nameSet; PREF=Object.assign({},PREF_D,{arch:keepArch,nameSet:keepNameSet}); save(); draw(); }
     else if(s==="bak")backup();
     else if(s==="wl"){ if(!isAdmin())return; m.style.display="none"; await openWhitelistModal(); m.style.display=""; }
     else if(s==="logout"){ if(await confirmBox("Keluar dari akun?","Semua progresmu sudah aman tersimpan di akun ini.","Keluar")){ clearExamDraft(); m.remove(); document.removeEventListener("keydown",kd,true); await sb.auth.signOut(); USER=null; PROF=null; PK=[]; RIW=[]; STATLOG=[]; HARD=[]; S={screen:"home",exam:null,result:null,filter:"all"}; AUTH_MSG=null; render(); } }
@@ -3980,42 +4184,84 @@ function sortPKList(list,key){
   if(key==="count")return a.sort((x,y)=>pkCount(y)-pkCount(x)||y.created-x.created);
   return a.sort((x,y)=>y.created-x.created);
 }
-function deckCard(p,i){ const c=pkSec(p), n=pkCount(p), L=setLook({n,c}), ai=pkAI(p), secs=["TWK","TIU","TKP"].filter(k=>c[k]), cg=pkCustomGrp(p);
+const isArch=id=>Array.isArray(PREF.arch)&&PREF.arch.includes(id);
+function toggleArch(id,silent){
+  const list=Array.isArray(PREF.arch)?PREF.arch.slice():[];
+  const idx=list.indexOf(id);
+  const p=PK.find(x=>x.id===id);
+  if(idx>=0)list.splice(idx,1); else list.push(id);
+  PREF.arch=list; store.set("pref",PREF); syncProfile();
+  if(!silent&&p)toast(idx>=0?`"${p.name}" dikeluarkan dari arsip.`:`"${p.name}" dipindahkan ke arsip.`);
+  return idx<0;
+}
+function openArchModal(){
+  if(document.querySelector(".archmodal"))return;
+  const m=document.createElement("div"); m.className="modal archmodal";
+  let q="";
+  const close=()=>{ document.removeEventListener("keydown",kd,true); m.remove(); reRender(); };
+  const kd=ev=>{ ev.stopPropagation(); if(ev.key==="Escape")close(); };
+  document.addEventListener("keydown",kd,true);
+  function paint(){
+    const list=sortPKList(PK,"az").filter(p=>!q||p.name.toLowerCase().includes(q));
+    const archN=PK.filter(p=>isArch(p.id)).length;
+    m.innerHTML=`<div class="card sset" role="dialog" aria-modal="true" style="text-align:left">
+      <div class="sset-h"><h3>Kelola Arsip Paket</h3><button class="hdel" data-am="x" aria-label="Tutup">×</button></div>
+      <p class="muted" style="margin:0 0 10px;font-size:13.5px">Masukkan atau keluarkan paket secara bebas. Paket yang diarsipkan disembunyikan dari beranda utama agar dek tetap rapi (${archN} diarsipkan).</p>
+      <input type="search" id="amQ" value="${esc(q)}" placeholder="Cari nama paket..." autocomplete="off" style="width:100%;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)">
+      <div class="arch-list">${list.length?list.map(p=>{const a=isArch(p.id), n=pkCount(p); return `<div class="arch-row${a?" on":""}"><div><b>${esc(p.name)}</b><small>${CAT_LBL[catOf(n)]} · ${n} soal · ${p.menit} menit${a?" · Diarsipkan":""}</small></div><button type="button" class="btn ${a?"":"ghost"} sm" data-am-t="${p.id}">${a?"Keluarkan":"Arsipkan"}</button></div>`;}).join(""):`<div class="muted" style="padding:16px 0;text-align:center">Tidak ada paket yang cocok.</div>`}</div>
+      <div class="acts"><button type="button" class="btn" data-am="x">Selesai</button></div>
+    </div>`;
+    const inp=m.querySelector("#amQ");
+    if(inp){ inp.oninput=()=>{ q=inp.value.trim().toLowerCase(); paint(); const i2=m.querySelector("#amQ"); if(i2){ i2.focus(); i2.setSelectionRange(i2.value.length,i2.value.length); } }; }
+  }
+  paint(); document.body.appendChild(m);
+  m.onclick=ev=>{
+    const t=ev.target.closest("[data-am-t]");
+    if(t){ toggleArch(t.dataset.amT,true); paint(); return; }
+    const b=ev.target.closest("[data-am]");
+    if(ev.target===m||(b&&b.dataset.am==="x"))close();
+  };
+}
+function deckCard(p,i){ const c=pkSec(p), n=pkCount(p), L=setLook({n,c}), ai=pkAI(p), secs=["TWK","TIU","TKP"].filter(k=>c[k]), cg=pkCustomGrp(p), ar=isArch(p.id);
   const dots=ai.slice(0,5).map(v=>`<i style="background:${aiBg(v.by.a)}" title="${esc(AIS[v.by.a].n)}${v.by.m?" "+esc(v.by.m):""} ×${v.n}"></i>`).join("")+(ai.length>5?`<em>+${ai.length-5}</em>`:"");
-  return `<div class="pkc" data-pk="${p.id}" data-cat="${L.cat}" data-cgrp="${cg}" data-q="${esc(p.name.toLowerCase())}" style="--g:${L.g};--gt:${L.gt};--i:${i}"><div class="pkt"><div class="pki">
-   <div class="pkf front"><div class="pk-top"><span class="pk-kind" title="${esc(L.lbl)}"><i></i><span class="kt">${esc(L.lbl)}</span></span><button type="button" class="pk-flip" data-flip aria-label="Lihat sumber soal">i</button></div>
+  return `<div class="pkc${ar?" is-arch":""}" data-pk="${p.id}" data-cat="${L.cat}" data-cgrp="${cg}" data-arch-state="${ar?1:0}" data-q="${esc(p.name.toLowerCase())}" style="--g:${L.g};--gt:${L.gt};--i:${i}"><div class="pkt"><div class="pki">
+   <div class="pkf front"><div class="pk-top"><span class="pk-kind" title="${esc(ar?"Diarsipkan · "+L.lbl:L.lbl)}"><i></i><span class="kt">${ar?"Arsip · ":""}${esc(L.lbl)}</span></span><button type="button" class="pk-flip" data-flip aria-label="Lihat sumber soal">i</button></div>
     <h3 class="pk-t" title="${esc(p.name)}">${esc(p.name)}</h3>
     <div class="pk-meta mono"><span>${n} soal</span><span class="sep">·</span><span>${p.menit} menit</span></div>
     <div class="pk-comp">${secs.map(k=>`<i style="flex:${c[k]};background:var(--${k.toLowerCase()})"></i>`).join("")}</div>
     <div class="pk-leg">${secs.map(k=>`<span style="color:var(--${k.toLowerCase()})">${k} <b>${c[k]}</b></span>`).join("")}</div>
-    <div class="pk-foot"><span class="pk-ai" data-flip role="button" tabindex="0" aria-expanded="false" title="Lihat sumber soal">${dots}<small>${ai.length} sumber</small></span><span class="pk-acts"><button class="btn sm" data-run="${p.id}">Kerjakan</button>${isAdmin()?`<button class="btn ghost sm" data-del="${p.id}" style="color:var(--bad)">Hapus</button>`:""}</span></div></div>
+    <div class="pk-foot"><span class="pk-ai" data-flip role="button" tabindex="0" aria-expanded="false" title="Lihat sumber soal">${dots}<small>${ai.length} sumber</small></span><span class="pk-acts"><button class="btn sm" data-run="${p.id}">Kerjakan</button><button class="btn ghost sm" data-arch="${p.id}">${ar?"Keluarkan dari arsip":"Arsipkan"}</button>${isAdmin()?`<button class="btn ghost sm" data-del="${p.id}" style="color:var(--bad)">Hapus</button>`:""}</span></div></div>
    <div class="pkf back"><div class="pk-top"><b>Sumber soal</b><button type="button" class="pk-flip" data-flip aria-label="Tutup">×</button></div>
     <div class="pk-chips">${ai.map(v=>aiChip(v).replace("</span>",` ×${v.n}</span>`)).join("")}</div>
     <small class="muted">Diimpor ${new Date(p.created).toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"})}</small></div>
   </div><i class="pkd" aria-hidden="true"></i></div></div>`; }
 function deckHTML(){
   if(!PK.length)return `<h2 class="sec pkh">Paket tryout</h2><div class="empty panel">${isAdmin()?"Belum ada paket di database. Unggah paket soal JSON pertama di kotak Impor di bawah.":"Belum ada paket soal yang tersedia. Tunggu Admin menambahkan paket soal."}</div>`;
-  const st=DECK.st(), n={all:PK.length,full:0,mini:0,custom:0}, cn={all:0,TWK:0,TIU:0,TKP:0,mix:0};
-  PK.forEach(p=>{ const ct=catOf(pkCount(p)); n[ct]++; if(ct==="custom"){ cn.all++; cn[pkCustomGrp(p)]++; } });
+  const st=DECK.st(), archMode=!!st.arch;
+  const activePK=PK.filter(p=>!isArch(p.id)), archPK=PK.filter(p=>isArch(p.id));
+  const n={all:activePK.length,full:0,mini:0,custom:0}, cn={all:0,TWK:0,TIU:0,TKP:0,mix:0};
+  activePK.forEach(p=>{ const ct=catOf(pkCount(p)); n[ct]++; if(ct==="custom"){ cn.all++; cn[pkCustomGrp(p)]++; } });
   const f=n[st.f]?st.f:"all", cf=cn[st.cf]?st.cf:"all", curS=DKSORTS.find(x=>x.k===st.sort)||DKSORTS[0];
   const ordered=sortPKList(PK,curS.k);
-  const fItems=[["all","Semua","grid"],["full","TO Full","stack"],["mini","Simulasi Mini","bolt"],["custom","Custom","slid"]].filter(([k])=>n[k]);
+  const fItems=[["all","Semua","grid"],["full","TO Full","stack"],["mini","Simulasi Mini","bolt"],["custom","Custom","slid"]].filter(([k])=>k==="all"||n[k]);
   const cfItems=[["all","Semua Custom","grid"],["TWK","Full TWK","TWK"],["TIU","Full TIU","TIU"],["TKP","Full TKP","TKP"],["mix","Campuran","mix"]].filter(([k])=>cn[k]);
-  return `<div class="dkhead"><h2 class="sec pkh">Paket saya <span class="dkcount mono" id="dkc"></span></h2>
+  return `<div class="dkhead"><h2 class="sec pkh">${archMode?"Arsip paket":"Paket saya"} <span class="dkcount mono" id="dkc"></span></h2>
    <div class="dkbar">${PK.length>=6?`<label class="dksearch">${XIC.doc}<input type="search" id="dkq" placeholder="Cari paket" autocomplete="off"></label>`:""}
-    <div class="dkf" role="group" aria-label="Saring paket">${fItems.map(([k,l,ic])=>`<span role="button" tabindex="0" data-dkf="${k}" class="${f===k?"on":""} k-${k}" aria-label="${l} (${n[k]})">${XIC[ic]}<b>${n[k]}</b><span class="dkl">${l}</span></span>`).join("")}</div>
-    <div class="dkcf" id="dkcf" role="group" aria-label="Kelompok Custom"${f==="custom"&&cfItems.length>1?"":" hidden"}>${cfItems.map(([k,l,ic])=>`<span role="button" tabindex="0" data-dkcf="${k}" class="${cf===k?"on":""} cf-${k}" aria-label="${l} (${cn[k]})">${XIC[ic]}<b>${cn[k]}</b><span class="dkl">${l}</span></span>`).join("")}</div>
+    <div class="dkf" id="dkf" role="group" aria-label="Saring paket"${archMode?" hidden":""}>${fItems.map(([k,l,ic])=>`<span role="button" tabindex="0" data-dkf="${k}" class="${f===k?"on":""} k-${k}" aria-label="${l} (${n[k]})">${XIC[ic]}<b>${n[k]}</b><span class="dkl">${l}</span></span>`).join("")}</div>
+    <div class="dkcf" id="dkcf" role="group" aria-label="Kelompok Custom"${!archMode&&f==="custom"&&cfItems.length>1?"":" hidden"}>${cfItems.map(([k,l,ic])=>`<span role="button" tabindex="0" data-dkcf="${k}" class="${cf===k?"on":""} cf-${k}" aria-label="${l} (${cn[k]})">${XIC[ic]}<b>${cn[k]}</b><span class="dkl">${l}</span></span>`).join("")}</div>
     <div class="dksort" id="dksort">
       <span role="button" tabindex="0" class="dksort-btn" data-dksort-toggle aria-haspopup="menu" aria-expanded="false" aria-label="Urutkan: ${curS.l}">${XIC[curS.ic]}<span class="dkl">${curS.l}</span></span>
       <div class="dksort-pop" role="menu" hidden>${DKSORTS.map(o=>`<span role="menuitemradio" tabindex="0" aria-checked="${o.k===curS.k}" data-dksort="${o.k}" class="${o.k===curS.k?"on":""}">${XIC[o.ic]}<span>${o.l}</span></span>`).join("")}</div>
     </div>
+    <span role="button" tabindex="0" class="dkarch-btn${archMode?" on":""}" data-dkarch aria-pressed="${archMode}" aria-label="Arsip paket (${archPK.length})">${XIC.arch}<b>${archPK.length}</b><span class="dkl">${archMode?"Tutup arsip":"Arsip"}</span></span>
     <span role="button" tabindex="0" class="dkbtn" data-dkshuffle aria-label="Kocok dek">${XIC.dice}<span class="dkl">Kocok</span></span>
     <div class="dkview" role="group" aria-label="Tampilan"><span role="button" tabindex="0" data-dkv="deck" class="${st.v==="deck"?"on":""}" title="Dek kartu" aria-label="Dek kartu">${XIC.deck}</span><span role="button" tabindex="0" data-dkv="list" class="${st.v==="list"?"on":""}" title="Daftar ringkas" aria-label="Daftar ringkas">${XIC.rows}</span></div></div></div>
+  <div class="dkarch-bar" id="dkarchBar"${archMode?"":" hidden"}><span><b>Mode Arsip</b> — paket di sini disembunyikan dari beranda utama agar dek tetap rapi.</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn ghost sm" data-archmgr>Kelola arsip</button><button type="button" class="btn sm" data-dkarch>Kembali ke paket aktif</button></span></div>
   <div class="dkwrap"><span role="button" tabindex="0" class="dkarr l" data-dkstep="-1" aria-label="Paket sebelumnya">${XIC.chevL}</span>
-   <div class="deck v-${st.v}" id="deck" tabindex="0" aria-label="Daftar paket soal">${ordered.map(deckCard).join("")}<div class="dkempty" hidden>Tidak ada paket yang cocok.</div></div>
+   <div class="deck v-${st.v}" id="deck" tabindex="0" aria-label="Daftar paket soal">${ordered.map(deckCard).join("")}<div class="dkempty" hidden>${archMode?"Belum ada paket yang diarsipkan. Tekan Kelola arsip untuk memindahkan paket ke sini.":"Tidak ada paket yang cocok."}</div></div>
    <span role="button" tabindex="0" class="dkarr r" data-dkstep="1" aria-label="Paket berikutnya">${XIC.chevR}</span></div>`; }
 const DECK=(()=>{
-  const st=()=>Object.assign({v:"deck",f:"all",cf:"all",sort:"new"},store.get("deck",{}));
+  const st=()=>Object.assign({v:"deck",f:"all",cf:"all",sort:"new",arch:false},store.get("deck",{}));
   const save=o=>store.set("deck",Object.assign(st(),o));
   const el=()=>document.getElementById("deck");
   const vis=d=>[...d.querySelectorAll(".pkc:not([hidden])")];
@@ -4045,11 +4291,16 @@ const DECK=(()=>{
     ordered.forEach((p,i)=>{ const c=byId.get(p.id); if(c){ c.style.setProperty("--i",i); d.insertBefore(c,em); } }); }
   function closeSort(){ const w=document.getElementById("dksort"); if(!w)return; w.classList.remove("open"); const pop=w.querySelector(".dksort-pop"), btn=w.querySelector("[data-dksort-toggle]"); if(pop)pop.hidden=true; if(btn)btn.setAttribute("aria-expanded","false"); }
   function filter(user){ const d=el(); if(!d)return; const s=st(), q=(document.getElementById("dkq")||{}).value||""; const qq=q.trim().toLowerCase();
-    const cfBox=document.getElementById("dkcf"); if(cfBox)cfBox.hidden=!(s.f==="custom"&&cfBox.children.length>1);
+    const archMode=!!s.arch;
+    const fBox=document.getElementById("dkf"); if(fBox)fBox.hidden=archMode;
+    const cfBox=document.getElementById("dkcf"); if(cfBox)cfBox.hidden=!(!archMode&&s.f==="custom"&&cfBox.children.length>1);
+    const ab=document.getElementById("dkarchBar"); if(ab)ab.hidden=!archMode;
     d.querySelectorAll(".pkc").forEach(c=>{
-      const okCat=s.f==="all"||c.dataset.cat===s.f;
-      const okSub=s.f!=="custom"||s.cf==="all"||c.dataset.cgrp===s.cf;
-      c.hidden=!(okCat&&okSub&&(!qq||c.dataset.q.includes(qq))); c.classList.remove("flip");
+      const isA=c.dataset.archState==="1";
+      const okArch=archMode?isA:!isA;
+      const okCat=archMode||s.f==="all"||c.dataset.cat===s.f;
+      const okSub=archMode||s.f!=="custom"||s.cf==="all"||c.dataset.cgrp===s.cf;
+      c.hidden=!(okArch&&okCat&&okSub&&(!qq||c.dataset.q.includes(qq))); c.classList.remove("flip");
     });
     d.scrollLeft=0; d.scrollTop=0; opening(d); replay(d,user); kick(); }
   const opening=d=>{ fx(); if(!d.classList.contains("flow"))return; const cs=vis(d); center(cs[Math.min(2,cs.length-1)],false); };
@@ -4083,10 +4334,12 @@ const DECK=(()=>{
   function setView(v){ save({v}); document.querySelectorAll("[data-dkv]").forEach(b=>b.classList.toggle("on",b.dataset.dkv===v)); const d=el(); if(!d||d.classList.contains("v-"+v))return;
     const go=()=>{ d.classList.remove("v-deck","v-list"); d.classList.add("v-"+v); d.querySelectorAll(".pkc.flip,.pkc.open").forEach(c=>c.classList.remove("flip","open")); d.scrollLeft=0; d.scrollTop=0; if(v==="deck")opening(d); else fx(); if(RM())replay(d,true); };
     if(RM()){ go(); return; } const a=d.animate([{opacity:1},{opacity:0}],{duration:110,easing:"ease-in",fill:"forwards"}); a.onfinish=()=>{ go(); requestAnimationFrame(()=>requestAnimationFrame(()=>{ a.cancel(); replay(d,true); })); }; }
-  function init(){ const d=el(); if(!d)return; d.addEventListener("scroll",kick,{passive:true}); if(boot){ boot=false; d.scrollLeft=0; opening(d); kick(); } else filter(); const q=document.getElementById("dkq"); if(q)q.addEventListener("input",filter); }
+  function init(){ const d=el(); if(!d)return; d.addEventListener("scroll",kick,{passive:true}); if(boot){ boot=false; filter(false); } else filter(); const q=document.getElementById("dkq"); if(q)q.addEventListener("input",filter); }
   addEventListener("resize",kick);
-  const act=t=>{ const b=t.closest("[data-dkf],[data-dkcf],[data-dksort-toggle],[data-dksort],[data-dkv],[data-dkstep],[data-dkshuffle],[data-flip],[data-jump],[data-jumpstat]"); if(!b){ closeSort(); return false; } const x=b.dataset;
-    if(x.dkf){ save({f:x.dkf}); document.querySelectorAll("[data-dkf]").forEach(e=>e.classList.toggle("on",e===b)); closeSort(); filter(true); }
+  const act=t=>{ const b=t.closest("[data-dkf],[data-dkcf],[data-dkarch],[data-archmgr],[data-dksort-toggle],[data-dksort],[data-dkv],[data-dkstep],[data-dkshuffle],[data-flip],[data-jump],[data-jumpstat]"); if(!b){ closeSort(); return false; } const x=b.dataset;
+    if(b.hasAttribute("data-dkarch")){ save({arch:!st().arch}); closeSort(); reRender(); }
+    else if(b.hasAttribute("data-archmgr")){ closeSort(); openArchModal(); }
+    else if(x.dkf){ save({f:x.dkf}); document.querySelectorAll("[data-dkf]").forEach(e=>e.classList.toggle("on",e===b)); closeSort(); filter(true); }
     else if(x.dkcf){ save({cf:x.dkcf}); document.querySelectorAll("[data-dkcf]").forEach(e=>e.classList.toggle("on",e===b)); closeSort(); filter(true); }
     else if(b.hasAttribute("data-dksort-toggle")){ const w=document.getElementById("dksort"), pop=w&&w.querySelector(".dksort-pop"); if(pop){ const op=pop.hidden; pop.hidden=!op; w.classList.toggle("open",op); b.setAttribute("aria-expanded",String(op)); } }
     else if(x.dksort){ save({sort:x.dksort}); const o=DKSORTS.find(v=>v.k===x.dksort)||DKSORTS[0];
@@ -4150,6 +4403,7 @@ function initHome(){
   if(f)f.onchange=()=>{ takeDrop({files:f.files},load); f.value=""; };
   if(d){ d.ondragover=e=>{e.preventDefault(); if(!d.classList.contains("on"))d.classList.add("on"); if(!d.open)d.open=true;}; d.ondragleave=()=>d.classList.remove("on"); d.ondrop=e=>{e.preventDefault(); e.stopPropagation(); d.classList.remove("on"); takeDrop(e.dataTransfer,load);}; }
   const rf=$("#rf"); if(rf)rf.onchange=()=>restore(rf.files&&rf.files[0]);
+  const hp=$("#hPerPage"); if(hp)hp.onchange=()=>{ const v=Math.max(5,Math.min(25,Math.round(Number(hp.value)||10))); hp.value=v; PREF.hPage=v; S.hPage=1; store.set("pref",PREF); syncProfile(); reRender(); };
   DECK.init();
 }
 function prep(p){
@@ -4167,7 +4421,7 @@ function briefHTML(){
   return `<main class="wrap brief scr" style="--g:${L.g};--gt:${L.gt}"><div class="bhero stagger"><span class="chip" style="--d:0">Semangat, ${NM()}!</span> <span class="kind" style="--d:0"><i></i>${esc(L.lbl)}</span><h1 class="tg" style="--d:1">${esc(e.title)}</h1><p class="quote" style="--d:2">“${esc(e.quote)}”</p></div>
   <div class="tiles stagger">${TL.map(tile).join("")}</div>
   <div class="bgrid stagger"><section class="panel" style="--d:8;margin:0"><h3>Soal yang akan ${NM()} hadapi</h3><div class="cbar">${secs.map(s=>`<i style="flex:${tot(s)};background:var(--${s.toLowerCase()})"></i>`).join("")}</div>${secs.map(s=>`<div class="csec"><span class="chip ${s}">${s} · ${tot(s)}</span> ${Object.entries(by[s]).map(([k,v])=>`<span class="chip">${esc(k)} ×${v}</span>`).join(" ")}</div>`).join("")}</section>
-  <section class="panel" style="--d:9;margin:0"><h3>Sebelum mulai</h3><ul class="tips"><li>Timer berjalan setelah kamu menekan tombol mulai.</li><li>Tandai soal ragu-ragu dengan tombol R, lalu kembali di akhir.</li><li>Soal kosong bernilai 0, jadi isi semua sebelum waktu habis.</li><li>Pintasan: A sampai E memilih jawaban, panah kiri dan kanan berpindah soal, R ragu-ragu, S soal tersulit, J menyalakan atau mematikan jejak di peta soal.</li><li>Tahan sebuah opsi kurang dari 1 detik untuk menyimpan jawaban dan langsung lanjut. Geser opsi ke kanan untuk menyimpannya sebagai ragu-ragu.</li><li><b>Jangan menutup atau memuat ulang halaman saat ujian.</b> Jawaban yang belum dikumpulkan akan hilang.</li></ul></section></div>
+  <section class="panel" style="--d:9;margin:0"><h3>Sebelum mulai</h3><ul class="tips"><li>Timer berjalan setelah kamu menekan tombol mulai.</li><li>Tandai soal ragu-ragu dengan tombol R, lalu kembali di akhir.</li><li>Soal kosong bernilai 0, jadi isi semua sebelum waktu habis.</li><li>Pintasan: A sampai E memilih jawaban, panah kiri dan kanan berpindah soal, R ragu-ragu, S soal tersulit.</li><li>Tahan sebuah opsi kurang dari 1 detik untuk menyimpan jawaban dan langsung lanjut. Geser opsi ke kanan untuk menyimpannya sebagai ragu-ragu.</li><li><b>Jangan menutup atau memuat ulang halaman saat ujian.</b> Jawaban yang belum dikumpulkan akan hilang.</li></ul></section></div>
   ${extPanel(e)}
   ${RIW.filter(h=>catOf(riwLen(h))===catOf(n)).length>=RVL[catOf(n)]?(()=>{const l=RIW.filter(h=>catOf(riwLen(h))===catOf(n)), o=l[l.length-1]; return `<div class="danger" role="alert" style="margin-top:14px"><b>Batas review ${CAT_LBL[catOf(n)]} sudah penuh (${RVL[catOf(n)]}).</b> Setelah TO ini dikumpulkan, pembahasan tertua tidak bisa dibuka lagi: ${esc(o.title)}, ${tgl(o.t)}. Nilai dan statistiknya tetap ada. Review dulu atau unduh cadangan bila masih dibutuhkan.</div>`;})():""}
   <div class="bact stagger"><button class="btn big" data-act="begin" style="--d:10">${NM()} siap, mulai sekarang</button><button class="btn ghost" data-act="home" style="--d:11">Batal</button></div><div class="vdock">${viewBtns()}</div></main>`;
@@ -4194,7 +4448,7 @@ function examHTML(){
  <div class="gest"><span><b>● Tahan</b> simpan &amp; lanjut</span><span><b>➜ Geser kanan</b> ragu-ragu &amp; lanjut</span></div>
  <div class="qnav"><button class="btn ghost" data-act="prev" ${i===0?"disabled":""}>Sebelumnya</button><button class="btn ghost flag ${e.flag[i]?"on":""}" data-act="flag">${e.flag[i]?"Ragu-ragu ✓":"Tandai ragu-ragu"}</button><button class="btn ghost hard ${isHard(q)?"on":""}" data-act="hard" aria-pressed="${isHard(q)}">${isHard(q)?"★ Soal tersulit ✓":"☆ Tandai tersulit"}</button><span class="sp"></span>${(()=>{const t=nextTarget(e); return i<n-1||t!=null?`<button class="btn" data-act="next">${t!=null&&t!==i+1?`Berikutnya: no. ${t+1}`:"Berikutnya"}</button>`:`<button class="btn" data-act="ask">Selesai dan lihat hasil</button>`;})()}</div></div></div>
  <aside class="side"><div class="box"><h4>Progres</h4><div style="display:flex;justify-content:space-between;font-size:14px"><span>${ans} dari ${n} terjawab</span><span class="mono">${Math.round(ans/n*100)}%</span></div><div class="prog"><i style="width:${ans/n*100}%"></i></div></div>
- <div class="box"><h4 class="ngh">Nomor soal <button type="button" class="trsw${PREF.trace?" on":""}" data-trsw aria-pressed="${PREF.trace}" title="Jejak perpindahan di peta soal (tombol J)"><i></i>Jejak</button></h4><div class="ngrid">${grid}</div><div class="lgd"><span><i style="background:var(--ink);border-color:var(--ink)"></i>Terjawab</span><span><i style="background:var(--warn);border-color:var(--warn)"></i>Ragu-ragu</span><span><i></i>Kosong</span><span>★ Tersulit</span></div></div></aside></div></main>`;
+ <div class="box"><h4>Nomor soal</h4><div class="ngrid">${grid}</div><div class="lgd"><span><i style="background:var(--ink);border-color:var(--ink)"></i>Terjawab</span><span><i style="background:var(--warn);border-color:var(--warn)"></i>Ragu-ragu</span><span><i></i>Kosong</span><span>★ Tersulit</span></div></div></aside></div></main>`;
 }
 function tick(){
   const e=S.exam, el=$("#timer"); if(!e||!el)return;
@@ -4308,14 +4562,16 @@ function resultHTML(){
  ${e.ext?`<div class="panel xbanner"><b>Tes ini tidak dikerjakan dalam mode ujian.</b> <span class="muted">${NM()} memakai ${e.ext<0?`Mode Sultan, tanpa batas waktu (jam hanya mencatat lama pengerjaan${e.base?`, standarnya ${Math.round(e.base/60)} menit`:""})`:`tambahan waktu ${e.ext} detik per soal${e.dur&&e.base?` (total ${Math.round(e.dur/60)} menit, standarnya ${Math.round(e.base/60)} menit)`:""}`}. Nilai, statistik, dan riwayat ini ditandai supaya tidak dibandingkan langsung dengan hasil mode ujian.</span></div>`:""}
  ${e.awayCount&&catOf(e.qs.length)!=="custom"?`<div class="panel away-bar" role="status"><b>⚠ Audit Fokus: tercatat ${e.awayCount}× meninggalkan layar ujian (total ${fmtT(e.awaySec||0)}).</b> <span class="muted">Pada Simulasi Mini dan TO Full, berpindah tab/jendela ≥ 3 detik dicatat permanen pada riwayat ini. Biasakan tetap di layar ujian agar ritme CAT sungguhan terjaga.</span></div>`:""}
  ${insightHTML(e,r)}
- ${AN.report(e,used)}
+ ${AN.report(e,used,true)}
  ${rvSection(e,idxs,art,[["all","Semua"],["no","Salah"],["ok","Benar / skor 5"],["blank","Kosong"],["flag","Ragu-ragu"],["hard","★ Tersulit"]].concat(secs.map(s=>[s,s])).map(([k,l])=>`<button class="${F===k?"on":""}" data-filter="${k}">${l} <span class="mono">${cntF(k)}</span></button>`).join(""))}
  <div style="display:flex;justify-content:center;margin:30px 0 50px"><button class="btn" data-act="home">Kembali ke beranda</button></div></main>`;
 }
 
 document.addEventListener("click",async ev=>{
   if(rvClick(ev))return;
-  const t=ev.target.closest("[data-act],[data-opt],[data-go],[data-filter],[data-run],[data-del],[data-review],[data-hdel],[data-ldel],[data-hard],[data-hrem]"); if(!t)return; const d=t.dataset;
+  const t=ev.target.closest("[data-act],[data-opt],[data-go],[data-filter],[data-run],[data-del],[data-arch],[data-hpg],[data-review],[data-hdel],[data-ldel],[data-hard],[data-hrem]"); if(!t)return; const d=t.dataset;
+  if(d.arch){ toggleArch(d.arch); reRender(); return; }
+  if(d.hpg){ S.hPage=Math.max(1,+d.hpg||1); reRender(); return; }
   if(d.opt!=null&&S.screen==="exam"){const e=S.exam,j=+d.opt; e.ans[e.cur]=e.ans[e.cur]===j?null:j; saveExamDraft(true); render(); return;}
   if(d.go!=null){S.exam.cur=+d.go; saveExamDraft(true); render();return;}
   if(d.filter){S.filter=d.filter;render();return;}
@@ -4361,7 +4617,6 @@ document.addEventListener("keydown",ev=>{
   else if(ev.key==="ArrowRight"){ if(!goNext(e))toast("Semua soal sudah terjawab. Tekan Selesai bila sudah yakin."); else saveExamDraft(true); }
   else if(ev.key==="ArrowLeft"&&e.cur>0){e.cur--;saveExamDraft(true);render();}
   else if(k==="R"){e.flag[e.cur]=!e.flag[e.cur];saveExamDraft(true);render();}
-  else if(k==="J")toggleTrace();
   else if(k==="S"){toggleHard(e.qs[e.cur],e.title,e.ans[e.cur]).then(()=>{if(S.screen==="exam")render();});}
 });
 async function dbSaveAfter(name,id){
