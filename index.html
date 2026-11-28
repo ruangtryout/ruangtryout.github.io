@@ -890,8 +890,27 @@ html[data-lite] .xsl.sul .xthumb{animation:none}
 @keyframes tld{0%{transform:scale(.9)}40%{transform:scale(1.32);box-shadow:0 0 0 4px color-mix(in srgb,var(--tiu) 55%,transparent),0 0 22px 5px color-mix(in srgb,var(--tiu) 45%,transparent)}100%{transform:scale(1.08)}}
 
 /* ===== Cloud & Auth ===== */
-.auth-scr{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px}
-.auth-card{width:100%;max-width:420px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px 24px;box-shadow:0 18px 40px -28px var(--ink)}
+.auth-scr{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px;overflow:hidden}
+.auth-card{position:relative;z-index:1;width:100%;max-width:420px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px 24px;box-shadow:0 18px 40px -28px var(--ink)}
+.auth-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.auth-bg .ab-it{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);color:var(--c);opacity:var(--op,.18);will-change:transform,opacity}
+.auth-bg .ab-it svg{display:block;width:100%;height:100%}
+.auth-bg .ab-it.m-spincw{animation:abSpinCW var(--d) linear var(--dl) infinite}
+.auth-bg .ab-it.m-spinccw{animation:abSpinCCW var(--d) linear var(--dl) infinite}
+.auth-bg .ab-it.m-pulse{animation:abPulse var(--d) ease-in-out var(--dl) infinite}
+.auth-bg .ab-it.m-breathe{animation:abBreathe var(--d) ease-in-out var(--dl) infinite}
+.auth-bg .ab-it.m-rock{animation:abRock var(--d) ease-in-out var(--dl) infinite}
+.auth-bg .ab-it.m-float{animation:abFloat var(--d) ease-in-out var(--dl) infinite}
+.auth-bg .ab-it.m-spinpulse{animation:abSpinPulse var(--d) ease-in-out var(--dl) infinite}
+@keyframes abSpinCW{from{transform:rotate(var(--r0,0deg))}to{transform:rotate(calc(var(--r0,0deg) + 360deg))}}
+@keyframes abSpinCCW{from{transform:rotate(var(--r0,0deg))}to{transform:rotate(calc(var(--r0,0deg) - 360deg))}}
+@keyframes abPulse{0%,100%{transform:rotate(var(--r0,0deg)) scale(.86);opacity:calc(var(--op,.18) * .72)}50%{transform:rotate(var(--r0,0deg)) scale(1.12);opacity:calc(var(--op,.18) * 1.25)}}
+@keyframes abBreathe{0%,100%{transform:rotate(var(--r0,0deg)) scale(.76)}50%{transform:rotate(var(--r0,0deg)) scale(1.18)}}
+@keyframes abRock{0%,100%{transform:rotate(calc(var(--r0,0deg) - 22deg))}50%{transform:rotate(calc(var(--r0,0deg) + 22deg))}}
+@keyframes abFloat{0%,100%{transform:translateY(-11px) rotate(calc(var(--r0,0deg) - 8deg))}50%{transform:translateY(11px) rotate(calc(var(--r0,0deg) + 8deg))}}
+@keyframes abSpinPulse{0%{transform:rotate(var(--r0,0deg)) scale(.85)}50%{transform:rotate(calc(var(--r0,0deg) + 180deg)) scale(1.12)}100%{transform:rotate(calc(var(--r0,0deg) + 360deg)) scale(.85)}}
+html[data-oled] .auth-bg .ab-it{opacity:calc(var(--op,.18) * .65)}
+html[data-calm] .auth-bg .ab-it,html[data-lite] .auth-bg .ab-it{animation:none!important}
 .auth-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
 .auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--soft);padding:4px;border-radius:10px;margin-bottom:16px}
 .auth-tabs button{border:0;background:transparent;padding:8px 10px;border-radius:8px;font-weight:700;font-size:14px;color:var(--muted);cursor:pointer;transition:background .18s,color .18s}
@@ -2071,7 +2090,7 @@ function extract(text){
 const SB_URL="https://ktaxrnizpszrcokmlgjx.supabase.co";
 const SB_KEY="sb_publishable_SRhZ0WfvWdQ5ucbKJ3Ebgg_vS_k0bRB";
 const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY):null;
-let USER=null, PROF=null, AUTH_TAB="login", AUTH_MSG=null, CLOUD_BUSY=true, ACCESS_DENIED=false;
+let USER=null, PROF=null, AUTH_TAB="login", AUTH_MSG=null, CLOUD_BUSY=true, ACCESS_DENIED=false, DENIED_INFO=null;
 const isAdmin=()=>!!(PROF&&PROF.role==="admin");
 
 // ---------- state ----------
@@ -2086,7 +2105,7 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.1.2";
+const APP_VER="v1.1.3";
 const brand=(mini)=>`<div class="brand"><span class="mk"><i style="background:var(--twk)"></i><i style="background:var(--tiu)"></i><i style="background:var(--tkp)"></i></span>${mini?"":`Ruang Tryout SKD <span class="ver">${APP_VER}</span>`}</div>`;
 
 async function importPkg(text,nameIn){
@@ -2443,10 +2462,52 @@ function showReveal(r,title,usedSec,exam){
 }
 
 // ---------- tampilan ----------
+let _authBgCache=null;
+function authBgHTML(){
+  if(typeof FIGS==="undefined"||!FIGS.length)return "";
+  const TTL=15*60e3, now=Date.now();
+  let st=store.get("authbg",null);
+  if(!st||!Number.isFinite(st.seed)||!Number.isFinite(st.t)||now-st.t>=TTL){
+    st={seed:(Math.floor(Math.random()*0x7fffffff)^now)>>>0,t:now};
+    store.set("authbg",st);
+    _authBgCache=null;
+  }
+  if(_authBgCache&&_authBgCache.seed===st.seed)return _authBgCache.html;
+  let a=st.seed||123456789;
+  const rnd=()=>{ a=(a+0x6D2B79F5)>>>0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; };
+  const slots=[
+    [7,12],[22,8],[39,7],[61,7],[79,9],[93,14],
+    [6,36],[17,30],[84,31],[94,42],
+    [8,64],[19,70],[82,67],[93,65],
+    [9,89],[27,92],[49,93],[72,91],[91,88]
+  ];
+  const shuf=arr=>{ const o=arr.slice(); for(let i=o.length-1;i>0;i--){ const j=Math.floor(rnd()*(i+1)); [o[i],o[j]]=[o[j],o[i]]; } return o; };
+  const pickedSlots=shuf(slots).slice(0,14);
+  const figPool=shuf([...Array(FIGS.length).keys()]);
+  const motions=["m-spincw","m-spinccw","m-pulse","m-breathe","m-rock","m-float","m-spinpulse"];
+  const colors=["var(--twk)","var(--tiu)","var(--tkp)","var(--warn)","var(--sul)"];
+  const items=pickedSlots.map(([bx,by],i)=>{
+    const x=Math.max(3,Math.min(97,bx+(rnd()*8-4))).toFixed(1);
+    const y=Math.max(4,Math.min(96,by+(rnd()*8-4))).toFixed(1);
+    const size=Math.round(54+rnd()*52);
+    const col=colors[Math.floor(rnd()*colors.length)];
+    const mot=motions[Math.floor(rnd()*motions.length)];
+    const dur=(mot==="m-spincw"||mot==="m-spinccw"?14+rnd()*14:mot==="m-spinpulse"?12+rnd()*10:5.5+rnd()*7.5).toFixed(2);
+    const del=(-rnd()*12).toFixed(2);
+    const r0=Math.round(rnd()*360);
+    const op=(0.13+rnd()*0.13).toFixed(2);
+    let svg="";
+    try{ svg=window.LOGIC.svg({v:3,b:FIGS[figPool[i%figPool.length]]}); }catch(e){}
+    return `<span class="ab-it ${mot}" style="--x:${x}%;--y:${y}%;--s:${size}px;--c:${col};--d:${dur}s;--dl:${del}s;--r0:${r0}deg;--op:${op}">${svg}</span>`;
+  }).join("");
+  const out=`<div class="auth-bg" aria-hidden="true">${items}</div>`;
+  _authBgCache={seed:st.seed,html:out};
+  return out;
+}
 function authHTML(){
   const isFile=window.location.protocol==="file:";
   const gIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47a5.53 5.53 0 0 1-2.4 3.63v3h3.88c2.27-2.09 3.54-5.17 3.54-8.87z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.09A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.28 14.29a7.2 7.2 0 0 1 0-4.58V6.62H1.29a12 12 0 0 0 0 10.76l3.99-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.62l3.99 3.09c.95-2.85 3.6-4.96 6.72-4.96z"/></svg>';
-  return `<main class="auth-scr scr"><div class="auth-card">
+  return `<main class="auth-scr scr">${authBgHTML()}<div class="auth-card">
     <div class="auth-head">${brand()}${themeBtn()}</div>
     <p class="muted" style="margin:0 0 18px;font-size:14.5px">Masuk menggunakan akun <b>Google (Gmail)</b> terverifikasi untuk mengakses bank paket soal dan menyimpan progres tryout, pembahasan, serta statistikmu secara permanen.</p>
     ${isFile?`<div class="auth-msg err" role="alert" style="margin-bottom:14px"><b>Perhatian:</b> Halaman ini sedang dibuka dari file lokal (<code>file://</code>). Otorisasi Google (Gmail) hanya dapat berjalan jika aplikasi dibuka melalui alamat web (misalnya <b>GitHub Pages</b> atau <code>http://localhost</code>).</div>`:""}
@@ -2475,31 +2536,75 @@ function initAuth(){
   };
 }
 function deniedHTML(){
-  return `<main class="auth-scr scr"><div class="auth-card">
+  const hasData=!!(DENIED_INFO&&DENIED_INFO.has_data);
+  const hc=DENIED_INFO&&DENIED_INFO.hist_count||0, sc=DENIED_INFO&&DENIED_INFO.hard_count||0;
+  const sumParts=[]; if(hc)sumParts.push(`${hc} riwayat tryout`); if(sc)sumParts.push(`${sc} soal tersulit`);
+  return `<main class="auth-scr scr">${authBgHTML()}<div class="auth-card">
     <div class="auth-head">${brand()}${themeBtn()}</div>
-    <span class="wl-badge" style="margin-bottom:10px">Akses terbatas (Whitelist)</span>
-    <h3 style="font-size:20px;margin:0 0 8px">Akun belum terdaftar di daftar izin</h3>
-    <p class="muted" style="margin:0 0 14px;font-size:14.5px">Email <b style="color:var(--ink)">${esc(USER?USER.email:"")}</b> berhasil masuk lewat Google, namun saat ini akses Ruang Tryout SKD hanya dibuka untuk email yang telah didaftarkan oleh Admin.</p>
+    <span class="wl-badge" style="margin-bottom:10px">${hasData?"Akses dicabut (Whitelist)":"Akses terbatas (Whitelist)"}</span>
+    <h3 style="font-size:20px;margin:0 0 8px">${hasData?"Akses akunmu sedang dinonaktifkan":"Akun belum terdaftar di daftar izin"}</h3>
+    <p class="muted" style="margin:0 0 14px;font-size:14.5px">${hasData?`Email <b style="color:var(--ink)">${esc(USER?USER.email:"")}</b> saat ini tidak lagi berada di daftar izin Admin. Namun datamu (${esc(sumParts.join(" dan "))}) masih tersimpan aman dan tetap bisa kamu unduh sebagai file cadangan.`:`Email <b style="color:var(--ink)">${esc(USER?USER.email:"")}</b> berhasil masuk lewat Google, namun saat ini akses Ruang Tryout SKD hanya dibuka untuk email yang telah didaftarkan oleh Admin.`}</p>
     <div style="display:flex;flex-direction:column;gap:8px">
-      <button type="button" class="btn" id="btnRetryAccess" style="justify-content:center">Coba periksa akses lagi</button>
+      ${hasData?`<button type="button" class="btn" id="btnDeniedBackup" style="justify-content:center">Unduh cadangan riwayat (.json)</button>`:""}
+      <button type="button" class="btn ${hasData?"ghost":""}" id="btnRetryAccess" style="justify-content:center">Coba periksa akses lagi</button>
       <button type="button" class="btn ghost" id="btnDeniedOut" style="justify-content:center;color:var(--bad)">Keluar / Ganti akun Google</button>
     </div>
-    <p class="auth-note">Hubungi Admin untuk mendaftarkan email Gmail kamu ke daftar izin, lalu tekan tombol <b>Coba periksa akses lagi</b>.</p>
+    <p class="auth-note">${hasData?"File cadangan (.json) berisi seluruh riwayat, pembahasan, statistik, dan soal tersulit milikmu. Hubungi Admin bila akses perlu diaktifkan kembali.":"Hubungi Admin untuk mendaftarkan email Gmail kamu ke daftar izin, lalu tekan tombol <b>Coba periksa akses lagi</b>."}</p>
   </div></main>`;
 }
+async function downloadDeniedBackup(){
+  if(!sb||!USER)return;
+  const [hRes,hdRes]=await Promise.all([
+    sb.from("histories").select("*").eq("user_id",USER.id).order("t",{ascending:false}),
+    sb.from("hard_questions").select("*").eq("user_id",USER.id).order("t",{ascending:false})
+  ]);
+  if(hRes.error||hdRes.error){ toast("Gagal mengambil data cadangan: "+(hRes.error?.message||hdRes.error?.message)); return; }
+  const riw=[], statlog=[];
+  (hRes.data||[]).forEach(r=>{
+    const n=Math.round((r.max||0)/5);
+    const base={id:r.id,t:Number(r.t),title:r.title,ext:r.ext||0,dur:r.dur||0,base:r.base||0,sc:r.sc||{},total:r.total,max:r.max,used:r.used,n,an:r.an||null};
+    if(r.has_review!==false&&Array.isArray(r.qs)&&r.qs.length)riw.push({...base,qs:r.qs,ans:r.ans||[],flag:r.flag||[],tm:r.tm||null});
+    else statlog.push(base);
+  });
+  const hard=(hdRes.data||[]).map(r=>({k:r.k,t:Number(r.t),title:r.title||"",ans:r.ans,q:r.q}));
+  const data=JSON.stringify({format:"rtskd-cadangan",versi:2,riw,hard,ringkas:[],statlog});
+  const filename=`cadangan-ruang-tryout-${new Date().toLocaleDateString("sv-SE")}.json`;
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([data],{type:"application/json"}));
+  a.download=filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  toast(`Cadangan berhasil diunduh (${riw.length+statlog.length} riwayat, ${hard.length} soal tersulit).`);
+}
+async function verifyAccess(){
+  const res=await sb.rpc("check_and_cleanup_access");
+  if(!res.error&&res.data&&typeof res.data==="object")return res.data;
+  const fb=await sb.rpc("check_my_access");
+  if(!fb.error&&fb.data===false)return {allowed:false,has_data:false,purged:false};
+  return {allowed:true,has_data:false,purged:false};
+}
 function initDenied(){
-  const r=$("#btnRetryAccess"), o=$("#btnDeniedOut");
+  const b=$("#btnDeniedBackup"), r=$("#btnRetryAccess"), o=$("#btnDeniedOut");
+  if(b)b.onclick=async()=>{
+    b.disabled=true; b.textContent="Menyiapkan file cadangan...";
+    await downloadDeniedBackup();
+    b.disabled=false; b.textContent="Unduh cadangan riwayat (.json)";
+  };
   if(r)r.onclick=async()=>{
     r.disabled=true; r.textContent="Memeriksa akses...";
     try{
-      const {data:ok,error}=await sb.rpc("check_my_access");
-      if(error||ok!==false){
-        ACCESS_DENIED=false; CLOUD_BUSY=true; render();
+      const acc=await verifyAccess();
+      if(acc.allowed){
+        ACCESS_DENIED=false; DENIED_INFO=null; CLOUD_BUSY=true; render();
         dbReady=loadCloudData(); await dbReady;
         CLOUD_BUSY=false; render();
         if(isAdmin())backfillPkgMeta();
         if(getName())playIntro(); else askName(true).then(()=>{ reRender(); playIntro(); });
+      } else if(acc.purged){
+        const em=USER?USER.email:"";
+        try{ await sb.auth.signOut(); }catch(e){}
+        USER=null; PROF=null; ACCESS_DENIED=false; DENIED_INFO=null;
+        AUTH_MSG={ok:false,text:`Akses ditolak: email ${em} belum terdaftar di daftar izin Admin. Akun sementara otomatis dibersihkan.`};
+        render();
       } else {
+        DENIED_INFO=acc;
         r.disabled=false; r.textContent="Coba periksa akses lagi";
         toast("Email ini masih belum ada di daftar izin Admin.");
       }
@@ -2508,7 +2613,7 @@ function initDenied(){
   if(o)o.onclick=async()=>{
     o.disabled=true;
     try{ await sb.auth.signOut(); }catch(e){}
-    USER=null; PROF=null; ACCESS_DENIED=false; PK=[]; RIW=[]; STATLOG=[]; HARD=[];
+    USER=null; PROF=null; ACCESS_DENIED=false; DENIED_INFO=null; PK=[]; RIW=[]; STATLOG=[]; HARD=[];
     AUTH_MSG=null; render();
   };
 }
@@ -3463,14 +3568,25 @@ async function backfillPkgMeta(){
         window.history.replaceState(null,"",window.location.pathname);
       }
       USER=data.session.user;
-      const {data:allowed,error:accErr}=await sb.rpc("check_my_access");
-      if(!accErr&&allowed===false){
+      const acc=await verifyAccess();
+      if(!acc.allowed){
+        if(acc.purged){
+          const em=USER.email||"";
+          try{ await sb.auth.signOut(); }catch(e){}
+          USER=null; PROF=null; ACCESS_DENIED=false; DENIED_INFO=null;
+          AUTH_MSG={ok:false,text:`Akses ditolak: email ${em} belum terdaftar di daftar izin Admin. Akun sementara otomatis dibersihkan — hubungi Admin untuk mendaftarkan emailmu.`};
+          CLOUD_BUSY=false;
+          render();
+          return;
+        }
         ACCESS_DENIED=true;
+        DENIED_INFO=acc;
         CLOUD_BUSY=false;
         render();
         return;
       }
       ACCESS_DENIED=false;
+      DENIED_INFO=null;
       dbReady=loadCloudData();
       await dbReady;
       CLOUD_BUSY=false;
