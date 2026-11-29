@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ruang Tryout SKD</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%3E%3Crect%20x=%222%22%20y=%224%22%20width=%228%22%20height=%2224%22%20rx=%222.5%22%20fill=%22%23ee5d63%22/%3E%3Crect%20x=%2212%22%20y=%224%22%20width=%228%22%20height=%2224%22%20rx=%222.5%22%20fill=%22%237392f2%22/%3E%3Crect%20x=%2222%22%20y=%224%22%20width=%228%22%20height=%2224%22%20rx=%222.5%22%20fill=%22%2336c197%22/%3E%3C/svg%3E">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2435,8 +2436,11 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.1.8";
+const APP_VER="v1.1.81";
 const CHANGELOG=[
+  {v:"v1.1.81",d:"29 Nov 2026",items:[
+    "Penambahan ikon logo resmi Ruang Tryout SKD (tiga bilah vertikal TWK merah, TIU biru, TKP hijau) sebagai favicon bawaan di tab peramban berbasis vektor SVG tanpa berkas gambar terpisah."
+  ]},
   {v:"v1.1.8",d:"29 Nov 2026",items:[
     "Penguatan keamanan menyeluruh (7 celah ditutup): kolom role profil dikunci di server agar tidak bisa diubah manual menjadi Admin, serta seluruh aturan akses database (RLS) diperketat.",
     "Kunci jawaban dan pembahasan tidak lagi dikirim ke peramban saat ujian berlangsung: pengacakan soal, opsi A-E, validasi mode timer, perhitungan nilai, durasi nyata, dan pemangkasan kuota riwayat kini diproses penuh di server Supabase melalui RPC aman.",
