@@ -1298,6 +1298,22 @@ html[data-calm] .deck.v-list .pk-t.is-mq .pk-t-in{animation:none!important}
 .bpre-list li.is-alert{border-color:color-mix(in srgb,var(--bad) 42%,var(--line));background:color-mix(in srgb,var(--bad) 6%,var(--bg))}
 .bpre-list li.is-alert .bpi{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
 .bpre-list li.is-good .bpi{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}
+.bready{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin-top:14px}
+.bchk-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.bchk-badge{font-family:var(--f-mono);font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:999px;background:var(--soft);color:var(--muted);transition:background .25s,color .25s}
+.bchk-badge.done{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}
+.bchk-list{display:flex;flex-direction:column;gap:7px}
+.bchk{display:flex;align-items:center;gap:10px;padding:8px 11px;border-radius:10px;background:var(--bg);border:1px solid color-mix(in srgb,var(--line) 82%,transparent);font-size:13.8px;cursor:pointer;user-select:none;transition:border-color .18s,background .18s,transform .15s}
+.bchk:hover{border-color:color-mix(in srgb,var(--tiu) 45%,var(--line));transform:translateX(2px)}
+.bchk input{width:16px;height:16px;accent-color:var(--good);flex:none;cursor:pointer}
+.bchk .bci{font-size:15px;line-height:1;flex:none}
+.bchk span:last-child{transition:color .18s,opacity .18s}
+.bchk:has(input:checked){border-color:color-mix(in srgb,var(--good) 45%,var(--line));background:color-mix(in srgb,var(--good) 7%,var(--bg))}
+.bchk:has(input:checked) span:last-child{color:var(--muted);text-decoration:line-through;opacity:.82}
+.bdoa-box{display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.bdoa-q{margin:0;padding:12px 14px;border-radius:11px;border-left:3.5px solid var(--tiu);background:color-mix(in srgb,var(--tiu) 7%,var(--bg));font-size:14.2px;line-height:1.6;color:var(--ink)}
+.bdoa-foot{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
+@media (max-width:820px){.bready{grid-template-columns:1fr}}
 
 /* 7) Statistik: Kartu Evaluasi & Rekomendasi Interaktif */
 .an-eval-card{position:relative;border:1px solid color-mix(in srgb,var(--tiu) 32%,var(--line));background:linear-gradient(160deg,color-mix(in srgb,var(--tiu) 7%,var(--surface)),var(--surface) 48%)}
@@ -2585,8 +2601,11 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.1.85";
+const APP_VER="v1.1.86";
 const CHANGELOG=[
+  {v:"v1.1.86",d:"29 Nov 2026",items:[
+    "Penambahan panel interaktif 'Persiapan Diri & Doa' di halaman Preview/Persiapan ujian: daftar periksa cepat (daya perangkat & koneksi, notifikasi ditutup, ruangan tenang/alat tulis/air minum, dan sudah ke kamar kecil/WC) beserta kotak doa singkat penenang sebelum mulai."
+  ]},
   {v:"v1.1.85",d:"29 Nov 2026",items:[
     "Perbaikan bug Watermark identitas peserta pada kartu soal ujian (tanda kutip ganda di dalam atribut style sebelumnya memotong gambar SVG sehingga watermark tidak tampil; kini tampil diagonal halus dan jelas di mode terang, gelap, maupun OLED).",
     "Perbaikan tooltip info (i) pada Countdown to SKD agar selalu membuka ke bawah sehingga tidak lagi terpotong tepi atas peramban saat countdown mengecil.",
@@ -5356,6 +5375,13 @@ function briefRulesHTML(e,n,secs){
     ${strip}${tabAturan}${tabAman}${tabKontrol}
   </section>`;
 }
+document.addEventListener("change",ev=>{
+  const c=ev.target; if(!c||!c.matches||!c.matches("[data-bchk]"))return;
+  const box=c.closest("[data-bchkbox]"); if(!box)return;
+  const all=[...box.querySelectorAll("[data-bchk]")], done=all.filter(x=>x.checked).length;
+  const bd=box.querySelector("[data-bchkcnt]");
+  if(bd){ bd.textContent=done===all.length?`${done}/${all.length} Siap!` : `${done}/${all.length} siap`; bd.classList.toggle("done",done===all.length); }
+});
 document.addEventListener("click",ev=>{
   const bt=ev.target.closest&&ev.target.closest("[data-bpre-t]"); if(!bt)return;
   const box=bt.closest("[data-bpre]"); if(!box)return;
@@ -5375,6 +5401,22 @@ function briefHTML(){
   <div class="tiles stagger">${TL.map(tile).join("")}</div>
   <div class="bgrid stagger"><section class="panel" style="--d:8;margin:0"><h3>Soal yang akan ${NM()} hadapi</h3><div class="cbar">${secs.map(s=>`<i style="flex:${tot(s)};background:var(--${s.toLowerCase()})"></i>`).join("")}</div>${secs.map(s=>`<div class="csec"><span class="chip ${s}">${s} · ${tot(s)}</span> ${Object.entries(by[s]).map(([k,v])=>`<span class="chip">${esc(k)} ×${v}</span>`).join(" ")}</div>`).join("")}</section>
   ${briefRulesHTML(e,n,secs)}</div>
+  <div class="bready brise" style="--d:10">
+    <section class="panel" style="margin:0" data-bchkbox>
+      <div class="bchk-h"><h3 style="margin:0">Persiapan diri</h3><span class="bchk-badge" data-bchkcnt>0/4 siap</span></div>
+      <div class="bchk-list">
+        <label class="bchk"><input type="checkbox" data-bchk><span class="bci" aria-hidden="true">🔋</span><span>Perangkat terisi daya cukup &amp; koneksi internet stabil</span></label>
+        <label class="bchk"><input type="checkbox" data-bchk><span class="bci" aria-hidden="true">🔕</span><span>Notifikasi &amp; aplikasi lain sudah ditutup/senyap</span></label>
+        <label class="bchk"><input type="checkbox" data-bchk><span class="bci" aria-hidden="true">💧</span><span>Ruangan tenang, kertas buram/alat tulis, dan air minum siap</span></label>
+        <label class="bchk"><input type="checkbox" data-bchk><span class="bci" aria-hidden="true">🚻</span><span>Sudah dari kamar kecil (WC) sebelum timer berjalan</span></label>
+      </div>
+    </section>
+    <section class="panel bdoa-box" style="margin:0">
+      <div><h3 style="margin:0 0 10px">Berdoa &amp; tenangkan diri</h3>
+      <blockquote class="bdoa-q">“Ya Tuhan, tenangkanlah hatiku, terangkanlah pikiranku, dan mudahkanlah aku mengerjakan soal-soal ini dengan jujur dan teliti. Aamiin.”</blockquote></div>
+      <div class="bdoa-foot"><span>🌿</span><span>Tarik napas dalam, atur posisi duduk yang nyaman, lalu mulai dengan tenang.</span></div>
+    </section>
+  </div>
   ${extPanel(e)}
   ${e.pkgId&&RIW.filter(h=>catOf(riwLen(h))===catOf(n)).length>=RVL[catOf(n)]?(()=>{const l=RIW.filter(h=>catOf(riwLen(h))===catOf(n)), o=l[l.length-1]; return `<div class="danger brise" role="alert" style="--d:11;margin-top:14px"><b>Batas review ${CAT_LBL[catOf(n)]} sudah penuh (${RVL[catOf(n)]}).</b> Setelah TO ini dikumpulkan, pembahasan tertua tidak bisa dibuka lagi: ${esc(o.title)}, ${tgl(o.t)}. Nilai dan statistiknya tetap ada. Review dulu atau unduh cadangan bila masih dibutuhkan.</div>`;})():""}
   <div class="bact stagger"><button class="btn big" data-act="begin" style="--d:11">${NM()} siap, mulai sekarang</button><button class="btn ghost" data-act="home" style="--d:12">Batal</button></div><div class="vdock">${viewBtns()}</div></main>`;
