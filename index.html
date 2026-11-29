@@ -1170,9 +1170,10 @@ html[data-calm] .auth-bg .ab-it,html[data-lite] .auth-bg .ab-it{animation:none!i
 
 /* ===== v1.1.82: Anti-Screenshot 3 Lapis, Net Bar Pop-up, Countdown SKD, Deck Fix & Hold, Marquee, Preview & Statistik Interaktif ===== */
 /* 1) Anti-Screenshot 3 Lapis */
-.sec-wm-layer{position:absolute;inset:0;pointer-events:none;z-index:1;border-radius:inherit;opacity:.085;background-repeat:repeat;background-size:260px 140px;mix-blend-mode:multiply}
-:root[data-theme="dark"] .sec-wm-layer,html[data-oled] .sec-wm-layer{mix-blend-mode:screen;opacity:.075}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sec-wm-layer{mix-blend-mode:screen;opacity:.075}}
+.sec-wm-layer{position:absolute;inset:0;pointer-events:none;z-index:4;border-radius:inherit;overflow:hidden;opacity:.16;background-repeat:repeat;background-size:240px 130px}
+:root[data-theme="dark"] .sec-wm-layer{opacity:.17}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sec-wm-layer{opacity:.17}}
+html[data-oled] .sec-wm-layer{opacity:.14}
 .qcard>*:not(.sec-wm-layer):not(.sec-blur-veil){position:relative;z-index:2}
 html.exam-blur .exam .qcard>*:not(.sec-blur-veil),html.exam-blur .exam .side{filter:blur(15px)!important;opacity:.24!important;transition:filter .14s ease,opacity .14s ease;pointer-events:none!important;user-select:none!important}
 .sec-blur-veil{display:none;position:absolute;inset:0;z-index:20;border-radius:inherit;background:color-mix(in srgb,var(--surface) 74%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);align-items:center;justify-content:center;text-align:center;padding:24px;cursor:pointer}
@@ -1185,12 +1186,13 @@ html.exam-blur .sec-blur-veil{display:flex;animation:fadein .16s ease both}
   html.in-exam:not(.adm-sec-off) body::before{content:"Pencetakan & simpan PDF dinonaktifkan selama ujian berlangsung (Ruang Tryout SKD).";visibility:visible!important;position:fixed;inset:0;display:grid;place-items:center;font-size:20px;font-weight:800;color:#111;background:#fff;text-align:center;padding:32px;z-index:99999}
 }
 
-/* 2) Pop-up Peringatan Internet di Tengah Top Bar Ujian */
-.ebar .wrap{position:relative}
-.net-bar-pop{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:30;display:inline-flex;align-items:center;gap:8px;max-width:min(450px,calc(100% - 20px));max-height:calc(100% - 8px);padding:6px 14px;border-radius:999px;font-size:12.5px;line-height:1.25;box-shadow:0 10px 26px rgba(0,0,0,.32);cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);will-change:transform,opacity;animation:netBarZoomIn .38s cubic-bezier(.22,1.28,.36,1) both}
-.net-bar-pop.is-off{background:color-mix(in srgb,var(--bad) 22%,var(--surface));color:var(--ink);border:1.5px solid color-mix(in srgb,var(--bad) 70%,var(--line))}
-.net-bar-pop.is-on{background:color-mix(in srgb,var(--good) 20%,var(--surface));color:var(--ink);border:1.5px solid color-mix(in srgb,var(--good) 65%,#38bdf8)}
-.net-bar-pop .nbp-dot{width:8px;height:8px;border-radius:50%;flex:none}
+/* 2) Pop-up Peringatan Internet Proporsional di Antara Judul & Sign Online/Offline */
+.ebar .ttl{flex:0 1 auto;max-width:38%}
+.net-bar-slot{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.net-bar-pop{position:relative;z-index:10;display:inline-flex;align-items:center;gap:7px;max-width:100%;max-height:42px;padding:5px 12px;border-radius:999px;font-size:12px;line-height:1.2;box-shadow:0 8px 20px rgba(0,0,0,.24);cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);will-change:transform,opacity;animation:netBarZoomIn .38s cubic-bezier(.22,1.28,.36,1) both}
+.net-bar-pop.is-off{background:color-mix(in srgb,var(--bad) 20%,var(--surface));color:var(--ink);border:1.5px solid color-mix(in srgb,var(--bad) 68%,var(--line))}
+.net-bar-pop.is-on{background:color-mix(in srgb,var(--good) 18%,var(--surface));color:var(--ink);border:1.5px solid color-mix(in srgb,var(--good) 64%,#38bdf8)}
+.net-bar-pop .nbp-dot{width:7px;height:7px;border-radius:50%;flex:none}
 .net-bar-pop.is-off .nbp-dot{background:var(--bad);box-shadow:0 0 8px var(--bad);animation:netDotPulse 1.8s ease-in-out infinite}
 .net-bar-pop.is-on .nbp-dot{background:var(--good);box-shadow:0 0 8px var(--good)}
 .net-bar-pop .nbp-tx{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1199,21 +1201,25 @@ html.exam-blur .sec-blur-veil{display:flex;animation:fadein .16s ease both}
 .net-bar-pop.is-on .nbp-tx b{color:var(--good)}
 .net-bar-pop .nbp-tx span{color:var(--muted);font-weight:600}
 .net-bar-pop.is-out{animation:netBarZoomOut .28s cubic-bezier(.55,0,.35,1) forwards}
-@keyframes netBarZoomIn{0%{opacity:0;transform:translate(-50%,-50%) scale(.64)}68%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
-@keyframes netBarZoomOut{0%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(.7)}}
+@keyframes netBarZoomIn{0%{opacity:0;transform:scale(.68)}68%{opacity:1;transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+@keyframes netBarZoomOut{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.72)}}
 @media (max-width:720px){
-  .net-bar-pop{max-width:calc(100% - 14px);padding:5px 11px;font-size:11.5px;border-radius:12px}
+  .ebar .ttl{max-width:none;flex:1 1 40%}
+  .net-bar-slot{display:none}
+  .net-bar-slot:has(.net-bar-pop){display:flex;flex:1 0 100%;order:9;padding:2px 0 4px}
+  .net-bar-pop{max-width:100%;max-height:none;padding:5px 11px;font-size:11.5px;border-radius:12px}
   .net-bar-pop .nbp-tx{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 }
 
 /* 3) Countdown to SKD ala Doomsday / Avengers */
 .hero2-row{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:14px 24px}
 .hero2-l{flex:1 1 360px;min-width:0}
-.skd-cd{position:relative;flex:0 1 390px;min-width:300px;max-width:100%;border-radius:16px;padding:13px 16px 12px;background:radial-gradient(ellipse 90% 80% at 15% 0%,color-mix(in srgb,var(--twk) 18%,transparent),transparent 58%),radial-gradient(ellipse 80% 70% at 92% 100%,color-mix(in srgb,var(--tiu) 20%,transparent),transparent 62%),linear-gradient(155deg,color-mix(in srgb,var(--surface) 92%,#050910),var(--surface));border:1.5px solid color-mix(in srgb,var(--tiu) 36%,var(--line));box-shadow:0 14px 32px -20px rgba(0,0,0,.55),inset 0 1px 0 color-mix(in srgb,#fff 12%,transparent);overflow:visible;isolation:isolate}
-.skd-cd::before,.skd-cd::after{content:"";position:absolute;width:14px;height:14px;pointer-events:none;border-color:color-mix(in srgb,var(--twk) 75%,var(--tiu));border-style:solid;z-index:2}
+.skd-cd{position:relative;flex:0 1 390px;min-width:300px;max-width:100%;border-radius:16px;padding:13px 16px 12px;border:1.5px solid color-mix(in srgb,var(--tiu) 36%,var(--line));box-shadow:0 14px 32px -20px rgba(0,0,0,.55),inset 0 1px 0 color-mix(in srgb,#fff 12%,transparent);overflow:visible;isolation:isolate;transition:border-color .9s ease,box-shadow .9s ease,padding .85s cubic-bezier(.22,1,.36,1),flex-basis .85s cubic-bezier(.22,1,.36,1),min-width .85s cubic-bezier(.22,1,.36,1)}
+.skd-bg{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;background:radial-gradient(ellipse 90% 80% at 15% 0%,color-mix(in srgb,var(--twk) 18%,transparent),transparent 58%),radial-gradient(ellipse 80% 70% at 92% 100%,color-mix(in srgb,var(--tiu) 20%,transparent),transparent 62%),linear-gradient(155deg,color-mix(in srgb,var(--surface) 92%,#050910),var(--surface));transition:opacity .95s ease}
+.skd-cd::before,.skd-cd::after{content:"";position:absolute;width:14px;height:14px;pointer-events:none;border-color:color-mix(in srgb,var(--twk) 75%,var(--tiu));border-style:solid;z-index:2;transition:opacity .85s ease}
 .skd-cd::before{top:-1px;left:-1px;border-width:2.5px 0 0 2.5px;border-radius:15px 0 0 0}
 .skd-cd::after{bottom:-1px;right:-1px;border-width:0 2.5px 2.5px 0;border-radius:0 0 15px 0}
-.skd-scan{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:0}
+.skd-scan{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:0;transition:opacity .85s ease}
 .skd-scan::after{content:"";position:absolute;left:-40%;right:-40%;top:0;height:2px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--tiu) 75%,transparent),color-mix(in srgb,var(--tkp) 75%,transparent),transparent);opacity:.55;animation:skdScan 4.8s cubic-bezier(.4,0,.2,1) infinite}
 @keyframes skdScan{0%{transform:translateY(-2px);opacity:0}12%{opacity:.6}88%{opacity:.55}100%{transform:translateY(112px);opacity:0}}
 .skd-cd-top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
@@ -1239,6 +1245,27 @@ html.exam-blur .sec-blur-veil{display:flex;animation:fadein .16s ease both}
 .skd-cap{position:relative;z-index:1;margin:8px 0 0;padding-top:7px;border-top:1px dashed color-mix(in srgb,var(--line) 85%,transparent);font-size:12px;color:var(--muted);line-height:1.4;font-style:italic;min-height:1.4em}
 .skd-cd.is-due .skd-cd-lbl i{background:var(--good);box-shadow:0 0 10px var(--good)}
 html[data-lite] .skd-scan,html[data-calm] .skd-scan{display:none}
+.skd-u{transition:background .85s ease,border-color .85s ease,padding .8s cubic-bezier(.22,1,.36,1)}
+.skd-u::after{transition:opacity .8s ease}
+.skd-u b{transition:font-size .8s cubic-bezier(.22,1,.36,1)}
+.skd-u small{transition:font-size .8s ease,opacity .8s ease}
+.skd-sep{transition:font-size .8s ease}
+.skd-cd-top{transition:margin .8s ease}
+.skd-cap{transition:border-color .85s ease,padding .8s ease,margin .8s ease,font-size .8s ease,opacity .85s ease}
+@media (min-width:861px){
+  .skd-cd.is-compact{flex:0 1 264px;min-width:236px;padding:4px 2px 2px;border-color:transparent;box-shadow:none}
+  .skd-cd.is-compact .skd-bg,.skd-cd.is-compact .skd-scan,.skd-cd.is-compact::before,.skd-cd.is-compact::after{opacity:0}
+  .skd-cd.is-compact .skd-cd-top{margin-bottom:3px;justify-content:flex-end;gap:6px}
+  .skd-cd.is-compact .skd-cd-lbl{font-size:9.5px;letter-spacing:.09em;opacity:.76}
+  .skd-cd.is-compact .skd-cd-date{font-size:10px;padding:1px 7px;background:transparent;border-color:color-mix(in srgb,var(--line) 80%,transparent)}
+  .skd-cd.is-compact .skd-digits{gap:2px}
+  .skd-cd.is-compact .skd-u{background:transparent;border-color:transparent;padding:2px 2px 1px}
+  .skd-cd.is-compact .skd-u::after{opacity:0}
+  .skd-cd.is-compact .skd-u b{font-size:18px}
+  .skd-cd.is-compact .skd-u small{font-size:8.5px;opacity:.78;margin-top:1px}
+  .skd-cd.is-compact .skd-sep{font-size:14px}
+  .skd-cd.is-compact .skd-cap{border-top-color:transparent;padding-top:3px;margin-top:3px;font-size:11px;text-align:right;opacity:.74}
+}
 @media (max-width:860px){
   .skd-cd{flex:1 1 100%;min-width:0}
   .skd-u b{font-size:22px}
@@ -1278,6 +1305,7 @@ html[data-calm] .deck.v-list .pk-t.is-mq .pk-t-in{animation:none!important}
 .bpre-strip{display:flex;align-items:center;gap:8px;padding:7px 11px;border-radius:10px;background:color-mix(in srgb,var(--tiu) 10%,var(--bg));border:1px solid color-mix(in srgb,var(--tiu) 28%,var(--line));font-size:12.5px;font-weight:600;margin-bottom:10px;line-height:1.4}
 .bpre-strip.is-warn{background:color-mix(in srgb,var(--warn) 11%,var(--bg));border-color:color-mix(in srgb,var(--warn) 38%,var(--line))}
 .bpre-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;animation:fadein .24s ease both}
+.bpre-list[hidden]{display:none!important}
 .bpre-list li{display:flex;align-items:flex-start;gap:9px;font-size:13.8px;line-height:1.5;padding:7px 10px;border-radius:10px;background:var(--bg);border:1px solid color-mix(in srgb,var(--line) 80%,transparent);transition:border-color .18s,transform .18s}
 .bpre-list li:hover{border-color:color-mix(in srgb,var(--tiu) 45%,var(--line));transform:translateX(2px)}
 .bpre-list li .bpi{flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:12.5px;background:var(--soft);margin-top:1px}
@@ -2571,8 +2599,14 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.1.82";
+const APP_VER="v1.1.83";
 const CHANGELOG=[
+  {v:"v1.1.83",d:"29 Nov 2026",items:[
+    "Optimasi Countdown to SKD di layar desktop: tampil besar selama 5 detik pertama setelah refresh, lalu mengecil mulus ke pojok kanan sambil melarutkan kotak latar, garis pemisah, dan bingkai hingga menyatu dengan latar belakang web (di layar Android tetap proporsional penuh).",
+    "Perbaikan bug kotak 'Sebelum mulai' di menu Preview: menyembunyikan tab yang tidak aktif secara penuh agar hanya isi tab terpilih yang tampil.",
+    "Perbaikan posisi pop-up peringatan Internet terputus & tersambung di bar atas ujian agar duduk proporsional di antara judul paket dan lencana Online/Offline tanpa saling menutupi.",
+    "Penyempurnaan visibilitas Watermark identitas peserta di kartu soal ujian: lapisan tanda air dinaikkan di atas kotak opsi dengan kontras halus yang terbaca jelas pada mode gelap, terang, maupun OLED tanpa mengganggu bacaan."
+  ]},
   {v:"v1.1.82",d:"29 Nov 2026",items:[
     "Fitur Anti-Screenshot 3 Lapis saat ujian: watermark identitas peserta diagonal halus pada kartu soal, auto-blur seketika saat jendela kehilangan fokus / Snipping Tool / bar notifikasi HP, serta blokir Print-to-PDF & deteksi PrintScreen.",
     "Saklar khusus Admin di Pengaturan untuk mematikan sementara proteksi anti-screenshot & anti-salin (agar Admin mudah mengambil tangkapan layar soal saat perlu revisi) serta opsi menyembunyikan bagan impor paket di beranda.",
@@ -2958,8 +2992,8 @@ let _netBarPopT=null;
 function netToast(isOff){
   clearTimeout(_netBarPopT);
   document.querySelectorAll(".toast.net-alert,.net-bar-pop").forEach(x=>x.remove());
-  const bar=document.querySelector(".ebar .wrap");
-  if(bar&&S.screen==="exam"){
+  const slot=document.getElementById("netBarSlot");
+  if(slot&&S.screen==="exam"){
     const p=document.createElement("div");
     p.className=`net-bar-pop ${isOff?"is-off":"is-on"}`;
     p.setAttribute("role","alert");
@@ -2968,7 +3002,7 @@ function netToast(isOff){
       :`<i class="nbp-dot" aria-hidden="true"></i><div class="nbp-tx"><b>Internet tersambung</b><span>Koneksi pulih, lanjutkan ujian!</span></div>`;
     const dismiss=()=>{ if(!p.isConnected||p.classList.contains("is-out"))return; if(RM()){p.remove();return;} p.classList.add("is-out"); setTimeout(()=>p.remove(),290); };
     p.onclick=dismiss;
-    bar.appendChild(p);
+    slot.appendChild(p);
     _netBarPopT=setTimeout(dismiss,isOff?7500:4200);
     return;
   }
@@ -3503,7 +3537,7 @@ function examWmStyle(){
   const k=nm+"|"+em+"|"+dt;
   if(_wmCache.key!==k){
     const s1=esc(nm+" · "+em), s2=esc("Ruang Tryout SKD · "+dt);
-    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="260" height="140"><g transform="rotate(-24 130 70)" fill="#64748b" font-family="sans-serif" font-weight="700" text-anchor="middle"><text x="130" y="62" font-size="11">${s1}</text><text x="130" y="79" font-size="10">${s2}</text></g></svg>`;
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="240" height="130"><g transform="rotate(-24 120 65)" fill="#8b9bb0" font-family="sans-serif" font-weight="700" text-anchor="middle"><text x="120" y="58" font-size="12">${s1}</text><text x="120" y="76" font-size="10.5">${s2}</text></g></svg>`;
     _wmCache={key:k,url:`url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}")`};
   }
   return `background-image:${_wmCache.url}`;
@@ -5127,7 +5161,7 @@ const SKD_CAPS=[
   "Semua calon ASN hebat juga memulai dari satu klik 'Kerjakan' yang sederhana.",
   "Hitungan mundur aktif. Pastikan versi terbaikmu yang hadir di hari tes."
 ];
-let _skdIv=null, _skdPrev={d:"",h:"",m:"",s:""};
+let _skdIv=null, _skdCompactT=null, _skdIntroDone=false, _skdPrev={d:"",h:"",m:"",s:""};
 function skdDefaultDateStr(){
   const now=new Date(), y=now.getFullYear();
   const cand=new Date(y,1,2,8,0,0);
@@ -5151,7 +5185,8 @@ function skdCaption(){
 function skdCountdownHTML(){
   const tgt=skdTargetDate();
   const lblDate=tgt.date.toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"});
-  return `<aside class="skd-cd" id="skdCd" aria-label="Hitung mundur menuju SKD">
+  return `<aside class="skd-cd${_skdIntroDone?" is-compact":""}" id="skdCd" aria-label="Hitung mundur menuju SKD">
+    <div class="skd-bg" aria-hidden="true"></div>
     <div class="skd-scan" aria-hidden="true"></div>
     <div class="skd-cd-top">
       <span class="skd-cd-lbl"><i></i><span>Countdown to SKD</span></span>
@@ -5171,8 +5206,16 @@ function skdCountdownHTML(){
 }
 function startSkdCountdown(){
   clearInterval(_skdIv); _skdIv=null;
+  clearTimeout(_skdCompactT); _skdCompactT=null;
   const box=document.getElementById("skdCd"); if(!box)return;
   _skdPrev={d:"",h:"",m:"",s:""};
+  if(!_skdIntroDone){
+    _skdCompactT=setTimeout(()=>{
+      _skdIntroDone=true;
+      const b=document.getElementById("skdCd");
+      if(b&&S.screen==="home")b.classList.add("is-compact");
+    },5000);
+  }
   const pad=n=>String(Math.max(0,n)).padStart(2,"0");
   const paint=()=>{
     const b=document.getElementById("skdCd"); if(!b||S.screen!=="home"){ clearInterval(_skdIv); _skdIv=null; return; }
@@ -5380,7 +5423,7 @@ function examHTML(){
   const opts=q.o.map((o,j)=>`<button class="opt ${a===j?"sel":""}" data-opt="${j}" aria-pressed="${a===j}"><span class="L">${LET[j]}</span><span>${isFig?o:escM(o)}</span></button>`).join("");
   const isMk=(qq,k)=>e.sessionId?!!(e.hardMark&&e.hardMark[k]):isHard(qq); let grid="",last=null; e.qs.forEach((qq,k)=>{ if(qq.sec!==last){grid+=`<div class="gl" style="color:var(--${qq.sec.toLowerCase()})">${qq.sec}</div>`;last=qq.sec;} let c=e.flag[k]?"flg":e.ans[k]!=null?"ans":""; if(k===i)c+=" cur"; if(isMk(qq,k))c+=" bk"; grid+=`<button class="${c}" data-go="${k}" aria-label="Soal ${k+1}">${k+1}</button>`;});
   const ans=e.ans.filter(x=>x!=null).length;
-  return `<div class="ebar"><div class="wrap">${brand(true)}<div class="ttl">${esc(e.title)} ${extTag(e.ext)}</div>${netBadgeHTML()}<div class="timer${e.ext<0?" free":""}" id="timer" role="timer"${e.ext<0?' title="Mode Sultan: tanpa batas waktu. Jam ini hanya mencatat lama pengerjaan."':""}>--:--</div>${viewBtns()}<button class="btn sm" data-act="ask">Selesai</button></div></div>
+  return `<div class="ebar"><div class="wrap">${brand(true)}<div class="ttl">${esc(e.title)} ${extTag(e.ext)}</div><div class="net-bar-slot" id="netBarSlot"></div>${netBadgeHTML()}<div class="timer${e.ext<0?" free":""}" id="timer" role="timer"${e.ext<0?' title="Mode Sultan: tanpa batas waktu. Jam ini hanya mencatat lama pengerjaan."':""}>--:--</div>${viewBtns()}<button class="btn sm" data-act="ask">Selesai</button></div></div>
 <main class="wrap"><div class="exam"><div><div class="qcard">${isSecActive()?`<div class="sec-wm-layer" style="${examWmStyle()}" aria-hidden="true"></div><div class="sec-blur-veil" role="alert"><div class="sec-blur-card"><b>🔒 Layar Soal Dikaburkan</b><small>Keamanan aktif saat layar kehilangan fokus atau terdeteksi tangkapan layar. Klik di sini untuk kembali mengerjakan.</small></div></div>`:""}<div class="qmeta"><span class="num">Soal ${i+1} dari ${n}</span><span class="chip ${q.sec}">${q.sec}</span><span class="chip">${esc(q.sub)}</span>${aiChip(q)}${p26chip(q)}</div>
  <div class="qtext">${txt(q.q)}</div>${q.qh||""}${tblHTML(q.tb)}<div class="opts ${isFig?"figs":""}">${opts}</div>
  <div class="gest"><span><b>● Tahan</b> simpan &amp; lanjut</span><span><b>➜ Geser kanan</b> ragu-ragu &amp; lanjut</span></div>
