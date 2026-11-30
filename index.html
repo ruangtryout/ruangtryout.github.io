@@ -2919,8 +2919,12 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.1.10(3)";
+const APP_VER="v1.1.10(4)";
 const CHANGELOG=[
+  {v:"v1.1.10(4)",d:"1 Des 2026",items:[
+    "Mode Arsip (pribadi maupun peserta) kini terhubung dengan hitungan di atas dek: angka pada chip Semua / TO Full / Simulasi Mini / Custom mengikuti isi arsip yang sedang dibuka, bukan paket aktif.",
+    "Paket di arsip kini bisa disaring dan dicari seperti paket aktif: chip jenis, kelompok Custom, dan Filter lanjutan (status, durasi, baru diimpor, sumber soal)."
+  ]},
   {v:"v1.1.10(3)",d:"30 Nov 2026",items:[
     "Pantau: Ringkasan aktivitas web (khusus Admin) merangkum apa yang terjadi selagi kamu offline atau tidak membuka Pantau, termasuk saat kamu sedang ujian: jumlah kunjungan, peserta aktif, ujian selesai dan yang tidak diselesaikan, rata-rata nilai, jam paling ramai, akun baru, serta email yang ditolak. Rentang bisa Sejak terakhir dibuka, 24 jam, 7 hari, atau 30 hari, dan aktivitas Admin sendiri tidak dihitung.",
     "Pantau: bagian baru Hasil dan insight peserta (dimuat hanya saat dibuka) menampilkan nilai akhir tiap peserta beserta riwayat pengerjaannya, soal yang paling mengecoh lengkap dengan opsi pengecoh terbanyak, soal paling mudah, dan materi paling lemah. Bentuknya ringkasan insight, bukan rincian jawaban per peserta, dan uji coba Admin tidak ikut dihitung. Data soal mulai terkumpul sejak versi ini.",
@@ -5516,18 +5520,19 @@ function deckHTML(){
   const st=DECK.st(), mode=DECK.mode(), archMode=!!mode;
   const inAdm=p=>adm&&isAdmArch(p);
   const activePK=visPK.filter(p=>!isArch(p.id)&&!inAdm(p)), archPK=visPK.filter(p=>isArch(p.id)&&!inAdm(p)), admPK=visPK.filter(inAdm);
-  const n={all:activePK.length,full:0,mini:0,custom:0}, cn={all:0,TWK:0,TIU:0,TKP:0,mix:0};
-  activePK.forEach(p=>{ const ct=catOf(pkCount(p)); n[ct]++; if(ct==="custom"){ cn.all++; cn[pkCustomGrp(p)]++; } });
+  const basePK=mode==="adm"?admPK:mode==="me"?archPK:activePK;
+  const n={all:basePK.length,full:0,mini:0,custom:0}, cn={all:0,TWK:0,TIU:0,TKP:0,mix:0};
+  basePK.forEach(p=>{ const ct=catOf(pkCount(p)); n[ct]++; if(ct==="custom"){ cn.all++; cn[pkCustomGrp(p)]++; } });
   const f=n[st.f]?st.f:"all", cf=cn[st.cf]?st.cf:"all", curS=DKSORTS.find(x=>x.k===st.sort)||DKSORTS[0];
   const ordered=sortPKList(visPK,curS.k);
   const fItems=[["all","Semua","grid"],["full","TO Full","stack"],["mini","Simulasi Mini","bolt"],["custom","Custom","slid"]].filter(([k])=>k==="all"||n[k]);
   const cfItems=[["all","Semua Custom","grid"],["TWK","Full TWK","TWK"],["TIU","Full TIU","TIU"],["TKP","Full TKP","TKP"],["mix","Campuran","mix"]].filter(([k])=>cn[k]);
   const stX=Object.assign({ds:"all",du:"all",nw:false,src:"all"},st), srcMap=new Map();
-  activePK.forEach(p=>pkAI(p).forEach(v=>{ if(v.by&&v.by.a&&AIS[v.by.a])srcMap.set(v.by.a,AIS[v.by.a].n); }));
+  basePK.forEach(p=>pkAI(p).forEach(v=>{ if(v.by&&v.by.a&&AIS[v.by.a])srcMap.set(v.by.a,AIS[v.by.a].n); }));
   const srcOn=srcMap.size>1, srcV=srcMap.has(stX.src)?stX.src:"all";
   const advN=(stX.ds!=="all"?1:0)+(stX.du!=="all"?1:0)+(stX.nw?1:0)+(srcOn&&srcV!=="all"?1:0);
   const xc=(k,v,l,on)=>`<span role="button" tabindex="0" class="dkx${on?" on":""}" data-dkx="${k}:${v}" aria-pressed="${on}">${l}</span>`;
-  const filt=`<div class="dkfilt" id="dkfilt"${archMode?" hidden":""}><span role="button" tabindex="0" class="dkfilt-btn${advN?" on":""}" data-dkfilt-toggle aria-haspopup="dialog" aria-expanded="false" aria-label="Saring lanjutan">${XIC.filt}<b class="n"${advN?"":" hidden"}>${advN}</b><span class="dkl">Filter</span></span>
+  const filt=`<div class="dkfilt" id="dkfilt"><span role="button" tabindex="0" class="dkfilt-btn${advN?" on":""}" data-dkfilt-toggle aria-haspopup="dialog" aria-expanded="false" aria-label="Saring lanjutan">${XIC.filt}<b class="n"${advN?"":" hidden"}>${advN}</b><span class="dkl">Filter</span></span>
      <div class="dkfilt-pop" role="dialog" aria-label="Saring lanjutan" hidden>
       <div class="dkfp-sec"><h4>Status pengerjaan</h4><div class="dkfp-opts">${DKSTAT.map(([v,l])=>xc("ds",v,l,stX.ds===v)).join("")}</div></div>
       <div class="dkfp-sec"><h4>Durasi</h4><div class="dkfp-opts">${DKDUR.map(([v,l])=>xc("du",v,l,stX.du===v)).join("")}</div></div>
@@ -5538,8 +5543,8 @@ function deckHTML(){
   return `${STK_DEFS}<div class="dkhead"><div class="dkhl"><h2 class="sec pkh">${mode==="adm"?"Arsip peserta":archMode?"Arsip paket":"Paket saya"} <span class="dkcount mono" id="dkc"></span></h2>
     <span role="button" tabindex="0" class="dkarch-btn${mode==="me"?" on":""}" data-dkarch="me" aria-pressed="${mode==="me"}" title="Arsip pribadi" aria-label="Arsip pribadi (${archPK.length})">${XIC.arch}<b>${archPK.length}</b><span class="dkl">${mode==="me"?"Tutup arsip":"Arsip"}</span></span>${adm?`<span role="button" tabindex="0" class="dkarch-btn adm${mode==="adm"?" on":""}" data-dkarch="adm" aria-pressed="${mode==="adm"}" title="Arsip peserta: paket yang disembunyikan dari seluruh peserta" aria-label="Arsip peserta (${admPK.length})">${XIC.admarch}<b>${admPK.length}</b><span class="dkl">${mode==="adm"?"Tutup arsip peserta":"Arsip peserta"}</span></span>`:""}</div>
    <div class="dkbar">${visPK.length>=6?`<label class="dksearch">${XIC.doc}<input type="search" id="dkq" placeholder="Cari paket" autocomplete="off"></label>`:""}
-    <div class="dkf" id="dkf" role="group" aria-label="Saring paket"${archMode?" hidden":""}>${fItems.map(([k,l,ic])=>`<span role="button" tabindex="0" data-dkf="${k}" class="${f===k?"on":""} k-${k}" aria-label="${l} (${n[k]})">${XIC[ic]}<b>${n[k]}</b><span class="dkl">${l}</span></span>`).join("")}</div>
-    <div class="dkcf" id="dkcf" role="group" aria-label="Kelompok Custom"${!archMode&&f==="custom"&&cfItems.length>1?"":" hidden"}>${cfItems.map(([k,l,ic])=>`<span role="button" tabindex="0" data-dkcf="${k}" class="${cf===k?"on":""} cf-${k}" aria-label="${l} (${cn[k]})">${XIC[ic]}<b>${cn[k]}</b><span class="dkl">${l}</span></span>`).join("")}</div>
+    <div class="dkf" id="dkf" role="group" aria-label="Saring paket">${fItems.map(([k,l,ic])=>`<span role="button" tabindex="0" data-dkf="${k}" class="${f===k?"on":""} k-${k}" aria-label="${l} (${n[k]})">${XIC[ic]}<b>${n[k]}</b><span class="dkl">${l}</span></span>`).join("")}</div>
+    <div class="dkcf" id="dkcf" role="group" aria-label="Kelompok Custom"${f==="custom"&&cfItems.length>1?"":" hidden"}>${cfItems.map(([k,l,ic])=>`<span role="button" tabindex="0" data-dkcf="${k}" class="${cf===k?"on":""} cf-${k}" aria-label="${l} (${cn[k]})">${XIC[ic]}<b>${cn[k]}</b><span class="dkl">${l}</span></span>`).join("")}</div>
     ${filt}
     <div class="dksort" id="dksort">
       <span role="button" tabindex="0" class="dksort-btn" data-dksort-toggle aria-haspopup="menu" aria-expanded="false" aria-label="Urutkan: ${curS.l}">${XIC[curS.ic]}<span class="dkl">${curS.l}</span></span>
@@ -5593,18 +5598,18 @@ const DECK=(()=>{
     if(btn)btn.classList.toggle("on",n>0); if(b){ b.hidden=!n; b.textContent=n; } if(rs)rs.disabled=!n; }
   function filter(user){ const d=el(); if(!d)return; const s=st(), q=(document.getElementById("dkq")||{}).value||""; const qq=q.trim().toLowerCase();
     const md=mode(), archMode=!!md, adm=isAdmin();
-    const fBox=document.getElementById("dkf"); if(fBox)fBox.hidden=archMode;
-    const xBox=document.getElementById("dkfilt"); if(xBox){ xBox.hidden=archMode; if(archMode)closeFilt(); }
+    const fl=[...document.querySelectorAll("#dkf [data-dkf]")].map(e=>e.dataset.dkf), cfl=[...document.querySelectorAll("#dkcf [data-dkcf]")].map(e=>e.dataset.dkcf);
+    const fe=fl.includes(s.f)?s.f:"all", cfe=cfl.includes(s.cf)?s.cf:"all"; // kategori yang tidak ada di mode ini dianggap "Semua"
     const ds=s.ds||"all", du=s.du||"all", nw=!!s.nw, srcList=[...document.querySelectorAll('#dkfilt [data-dkx^="src:"]')].map(e=>e.dataset.dkx.slice(4)), src=srcList.includes(s.src)&&srcList.length>2?s.src:"all", t0=Date.now();
-    const cfBox=document.getElementById("dkcf"); if(cfBox)cfBox.hidden=!(!archMode&&s.f==="custom"&&cfBox.children.length>1);
+    const cfBox=document.getElementById("dkcf"); if(cfBox)cfBox.hidden=!(fe==="custom"&&cfBox.children.length>1);
     const ab=document.getElementById("dkarchBar"); if(ab)ab.hidden=!archMode;
     d.querySelectorAll(".pkc").forEach(c=>{
       const isA=c.dataset.archState==="1", isU=adm&&c.dataset.adm==="1";
       const okArch=md==="adm"?isU:md==="me"?(isA&&!isU):(!isA&&!isU);
-      const okCat=archMode||s.f==="all"||c.dataset.cat===s.f;
-      const okSub=archMode||s.f!=="custom"||s.cf==="all"||c.dataset.cgrp===s.cf;
+      const okCat=fe==="all"||c.dataset.cat===fe;
+      const okSub=fe!=="custom"||cfe==="all"||c.dataset.cgrp===cfe;
       const dn=+c.dataset.done||0, mn=+c.dataset.menit||0;
-      const okAdv=archMode||((ds==="all"||(ds==="todo"?dn===0:ds==="done"?dn>0:dn>1))&&(du==="all"||(du==="s"?mn<=30:du==="m"?(mn>30&&mn<=90):mn>90))&&(!nw||t0-(+c.dataset.created||0)<=6048e5)&&(src==="all"||(" "+(c.dataset.ai||"")+" ").includes(" "+src+" ")));
+      const okAdv=((ds==="all"||(ds==="todo"?dn===0:ds==="done"?dn>0:dn>1))&&(du==="all"||(du==="s"?mn<=30:du==="m"?(mn>30&&mn<=90):mn>90))&&(!nw||t0-(+c.dataset.created||0)<=6048e5)&&(src==="all"||(" "+(c.dataset.ai||"")+" ").includes(" "+src+" ")));
       c.hidden=!(okArch&&okCat&&okSub&&okAdv&&(!qq||c.dataset.q.includes(qq))); c.classList.remove("flip");
     });
     syncFilt(); const fc=document.getElementById("dkfpc"); if(fc){ const k=vis(d).length; fc.textContent=k?`${k} paket cocok`:"Tidak ada paket yang cocok"; }
