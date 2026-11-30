@@ -704,8 +704,8 @@ html.nmglare .hero2 h1 .greet .nm::after{content:attr(data-t);position:absolute;
 @keyframes nmglare{from{background-position:100% 0}to{background-position:0% 0}}
 html[data-calm] .hero2 h1 .greet .nm,html[data-lite] .hero2 h1 .greet .nm{animation:none!important}
 /* tombol Kerjakan (dek) dan "mulai sekarang" (pratinjau): saat disorot warnanya ikut kode warna paket (--gt), bergradasi dan mengalir halus */
-.pkc .btn[data-run]:is(:hover,:focus-visible),.brief .bact .btn.big[data-act="begin"]:is(:hover,:focus-visible){background:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.2)),var(--gt,var(--g));background-size:200% 100%;background-position:100% 50%;border-color:transparent;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4);filter:none}
-@media (hover:hover){html:not([data-lite]):not([data-calm]) .pkc .btn[data-run]:hover,html:not([data-lite]):not([data-calm]) .brief .bact .btn.big[data-act="begin"]:hover{animation:tgFlow 3.6s linear infinite}}
+.pkc .btn[data-run]:is(:hover,:focus-visible),.brief .bact .btn.big[data-act="begin"]:is(:hover,:focus-visible){background:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.2)),var(--gw,var(--gt,var(--g)));background-size:100% 100%,calc(var(--gk,2) * 100%) 100%;background-repeat:no-repeat,repeat-x;background-position:0 50%;border-color:transparent;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4);filter:none}
+@media (hover:hover){html:not([data-lite]):not([data-calm]) .pkc .btn[data-run]:hover,html:not([data-lite]):not([data-calm]) .brief .bact .btn.big[data-act="begin"]:hover{animation:tgFlow2 calc(var(--gk,2) * 1.5s) linear infinite}}
 @media (prefers-reduced-motion:reduce){.pkc .btn[data-run]:hover,.brief .bact .btn.big[data-act="begin"]:hover{animation:none!important}}
 @media (prefers-reduced-motion:reduce){html.nmgrad .hero2 h1 .greet .nm{animation:none}}
 .ibt.vset .ic{transition:transform .5s cubic-bezier(.3,1.6,.5,1)}.ibt.vset:hover .ic{transform:rotate(90deg)}
@@ -808,7 +808,8 @@ html[data-calm] *,html[data-calm] *::before,html[data-calm] *::after{animation-d
 @media (prefers-reduced-motion:no-preference){.timer .inf{animation:infRock 3.2s ease-in-out infinite}}
 @keyframes infRock{0%,100%{transform:none}50%{transform:scaleX(-1)}}
 /* ===== halaman pembuka: judul bergradien dan kartu ringkasan ===== */
-.bhero h1.tg{display:table;margin-left:auto;margin-right:auto;max-width:100%;padding-bottom:.1em;background:var(--gt,var(--g));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:rise .6s cubic-bezier(.22,.8,.3,1) both,tgFlow 9s linear infinite;animation-delay:calc(var(--d,0)*70ms),.9s}
+.bhero h1.tg{display:table;margin-left:auto;margin-right:auto;max-width:100%;padding-bottom:.1em;background:var(--gw,var(--gt,var(--g)));background-size:calc(var(--gk,2) * 100%) 100%;background-repeat:repeat-x;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:rise .6s cubic-bezier(.22,.8,.3,1) both,tgFlow2 calc(var(--gk,2) * 2.6s) linear infinite;animation-delay:calc(var(--d,0)*70ms),.9s}
+@keyframes tgFlow2{from{background-position:0 50%}to{background-position:var(--gkp,200%) 50%}}
 @keyframes tgFlow{from{background-position:100% 50%}to{background-position:0% 50%}}
 .kind{display:inline-flex;align-items:center;gap:8px;padding:3px 12px 3px 4px;border-radius:999px;font-size:12.5px;font-weight:800;border:1.5px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,var(--g) border-box;vertical-align:middle}
 .kind i{width:16px;height:16px;border-radius:50%;background:var(--g);flex:none}
@@ -957,7 +958,7 @@ html[data-calm] *,html[data-calm] *::before,html[data-calm] *::after{animation-d
 .dkarch-btn.on{background:#64748b;border-color:#64748b;color:#fff}
 .dkarch-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:12px;border:1px dashed var(--line);background:color-mix(in srgb,#64748b 10%,var(--surface));margin-bottom:8px;font-size:13.5px}
 .dkarch-bar[hidden]{display:none!important}
-.pkc.is-arch{--g:linear-gradient(100deg,#64748b,#94a3b8 55%,#cbd5e1)!important;--gt:linear-gradient(90deg,#64748b,#94a3b8,#64748b)!important}
+.pkc.is-arch{--g:linear-gradient(100deg,#64748b,#94a3b8 55%,#cbd5e1)!important;--gt:linear-gradient(90deg,#64748b,#94a3b8,#64748b)!important;--gw:linear-gradient(90deg,#64748b 0%,#94a3b8 50%,#64748b 100%)!important;--gk:2!important;--gkp:200%!important}
 .pkc.is-arch .pkf.front{background:linear-gradient(165deg,color-mix(in srgb,#94a3b8 14%,var(--surface)),var(--surface)) padding-box,linear-gradient(var(--line),var(--line)) border-box;border-style:dashed}
 .pkc.is-arch .pk-comp,.pkc.is-arch .pk-leg{filter:saturate(.25);opacity:.82}
 .pkc.is-arch .pk-t{color:var(--muted);-webkit-text-fill-color:var(--muted)}
@@ -971,7 +972,7 @@ html[data-calm] *,html[data-calm] *::before,html[data-calm] *::after{animation-d
 .dkarch-bar.adm{border-color:#d97706;background:color-mix(in srgb,#d97706 11%,var(--surface))}
 .pkc.is-adm .pkf.front{background:repeating-linear-gradient(135deg,color-mix(in srgb,#d97706 7%,var(--surface)) 0 10px,var(--surface) 10px 20px) padding-box,linear-gradient(#d97706,#d97706) border-box;border-style:dashed}
 .pkc.is-adm .pk-kind{color:#b45309}
-.pkc.is-lock{--g:linear-gradient(100deg,#78716c,#a8a29e 55%,#d6d3d1)!important;--gt:linear-gradient(90deg,#78716c,#a8a29e,#78716c)!important}
+.pkc.is-lock{--g:linear-gradient(100deg,#78716c,#a8a29e 55%,#d6d3d1)!important;--gt:linear-gradient(90deg,#78716c,#a8a29e,#78716c)!important;--gw:linear-gradient(90deg,#78716c 0%,#a8a29e 50%,#78716c 100%)!important;--gk:2!important;--gkp:200%!important}
 .pkc.is-lock .pkf.front{background:repeating-linear-gradient(-45deg,color-mix(in srgb,#78716c 13%,var(--surface)) 0 7px,color-mix(in srgb,#78716c 4%,var(--surface)) 7px 14px) padding-box,linear-gradient(#a8a29e,#a8a29e) border-box;border-style:dotted;border-width:2px}
 .pkc.is-lock .pk-t,.pkc.is-lock .pk-meta{color:var(--muted);-webkit-text-fill-color:var(--muted)!important;background:none!important}
 .pkc.is-lock .pk-comp,.pkc.is-lock .pk-leg{filter:grayscale(1);opacity:.55}
@@ -1123,9 +1124,8 @@ table.hist tbody tr.gone td:not(:first-child){opacity:.78}
 .deck.v-list .pk-top-acts{display:none}
 .deck.v-list .pk-mini.pk-list-only{width:32px;height:32px}.deck.v-list .pk-mini.pk-list-only svg{width:15px;height:15px}
 .pk-t{font-size:18px;font-weight:800;line-height:1.25;letter-spacing:-.01em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em}
-.pkc.mid .pk-t{background:var(--gt,var(--g));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-@media (hover:hover){html:not([data-lite]) .pkc.mid:hover .pk-t{animation:tgFlow 6s linear infinite}}
-.pkc.mid .pk-t{background-size:200% 100%}
+.pkc.mid .pk-t{background:var(--gw,var(--gt,var(--g)));background-size:calc(var(--gk,2) * 100%) 100%;background-repeat:repeat-x;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+@media (hover:hover){html:not([data-lite]) .pkc.mid:hover .pk-t{animation:tgFlow2 calc(var(--gk,2) * 2.4s) linear infinite}}
 .pk-meta{font-size:13px;color:var(--muted)}.pk-meta .sep{margin:0 .5em}
 .pk-comp{display:flex;gap:3px;height:7px;border-radius:99px;overflow:hidden;margin-top:2px}
 .pk-comp i{display:block;border-radius:99px}
@@ -2971,8 +2971,11 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.1.10(15)";
+const APP_VER="v1.1.10(16)";
 const CHANGELOG=[
+  {v:"v1.1.10(16)",d:"1 Des 2026",items:[
+    "Animasi gradasi pada judul paket di dek, judul di pratinjau, dan tombol Kerjakan/mulai sekarang dihaluskan: kini hanya 2 warna bersebelahan yang tampak sekaligus. Warna ketiga atau keempat menunggu di luar lalu masuk bergantian saat gradasi mengalir, sehingga tidak lagi terlihat kasar atau ramai."
+  ]},
   {v:"v1.1.10(15)",d:"1 Des 2026",items:[
     "Perbaikan serah-terima intro ke judul beranda: teks tidak lagi berkedip hilang lalu muncul. Judul asli kini ditampilkan tepat saat teks intro tiba, lalu teks intro memudar halus di atasnya.",
     "Kilau kaca pada nama panggilan kini muncul lagi sewaktu-waktu secara acak (sekitar tiap 6 sampai 15 detik) saat beranda terlihat. Tidak muncul di mode tenang, kurangi gerakan, dan Mode Kentang."
@@ -4690,7 +4693,10 @@ const XIC=(()=>{ const S=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="curren
     gone:S('<path d="M3 6h18v4H3zM5 10v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9M9.5 13.5l5 5M14.5 13.5l-5 5"/>')}; })();
 // warna judul dan label jenis paket: Full, Mini, atau Custom (Custom dibedakan lagi menurut komposisi bagian)
 const loopG=cs=>{ const a=cs.concat([cs[0]]), k=a.length-1; return `linear-gradient(90deg,${a.map((c,i)=>`${c} ${(i/k*50).toFixed(1)}%`).concat(a.slice(1).map((c,i)=>`${c} ${(50+(i+1)/k*50).toFixed(1)}%`)).join(",")})`; };
-function setLook(qs){ const L=setLook0(qs); L.gt=loopG(L.cs); return L; }
+// gradasi jendela-2-warna: satu siklus warna dibentangkan selebar k elemen, sehingga yang tampak hanya 2 warna bersebelahan sekaligus
+// (warna ketiga/keempat menunggu di luar lalu masuk bergantian saat gradasi mengalir)
+const cycW=cs=>{ const a=cs.concat([cs[0]]), k=cs.length; return `linear-gradient(90deg,${a.map((c,i)=>`${c} ${(i/k*100).toFixed(2)}%`).join(",")})`; };
+function setLook(qs){ const L=setLook0(qs); L.gt=loopG(L.cs); const k=Math.max(2,L.cs.length); L.gw=cycW(L.cs); L.gwv=`--gw:${L.gw};--gk:${k};--gkp:${(k/(k-1)*100).toFixed(2)}%`; return L; }
 function setLook0(qs){ const isArr=Array.isArray(qs); const n=isArr?qs.length:(qs&&qs.n||0), c=isArr?cnt(qs):(qs&&qs.c||{TWK:0,TIU:0,TKP:0}), cat=catOf(n);
   if(cat==="full")return {g:"linear-gradient(100deg,#6366f1,#a855f7 35%,#ec4899 65%,#f59e0b)",c:"#8b5cf6",lbl:"TO Full",cat,cs:["#6366f1","#a855f7","#ec4899","#f59e0b"]};
   if(cat==="mini")return {g:"linear-gradient(100deg,#0d9488,#0ea5e9 40%,#14b8a6 70%,#65a30d)",c:"#0d9488",lbl:"Simulasi Mini",cat,cs:["#0d9488","#0ea5e9","#65a30d"]};
@@ -5658,7 +5664,7 @@ function deckCard(p,i){ const c=pkSec(p), n=pkCount(p), L=setLook({n,c}), ai=pkA
   const left=lock&&!ar?`<button type="button" class="pk-sug" data-arch="${p.id}" title="Saran: pindahkan dek ini ke arsip pribadimu agar dek utama tetap rapi">💡 Simpan ke arsipku</button>`
     :`<span class="pk-ai" data-flip role="button" tabindex="0" aria-expanded="false" title="Lihat sumber soal">${dots}<small>${ai.length} sumber</small></span>`;
   const stamp=done?`<span class="pk-stamp" role="img" tabindex="0" data-tip="Sudah dikerjakan${hs.length>1?` · ${hs.length}×`:""}" aria-label="Sudah dikerjakan ${hs.length} kali"><svg class="stk" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" stroke-width="4"/><circle cx="50" cy="50" r="39.5" stroke-width="1.6"/><path class="ck" d="M36 37l8 8 18-18" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path class="bd" d="M12 50h76M17 71h66" stroke-width="2"/><text class="tx bd" x="50" y="65" text-anchor="middle" textLength="70" lengthAdjust="spacingAndGlyphs">DIKERJAKAN</text><path class="bd" d="M39 82h.01M50 82h.01M61 82h.01" stroke-width="4" stroke-linecap="round"/></svg>${hs.length>1?`<b>${hs.length}×</b>`:""}</span>`:"";
-  return `<div class="pkc${ar?" is-arch":""}${adm?(lock?" is-lock":" is-adm"):""}${done?" is-done":""}" data-pk="${p.id}" data-cat="${L.cat}" data-cgrp="${cg}" data-arch-state="${ar?1:0}" data-adm="${adm?1:0}" data-q="${esc(p.name.toLowerCase())}" data-done="${hs.length}" data-menit="${+p.menit||0}" data-created="${+p.created||0}" data-ai="${esc([...new Set(ai.map(v=>v.by.a))].join(" "))}" style="--g:${L.g};--gt:${L.gt};--i:${i}"><div class="pkt"><div class="pki">
+  return `<div class="pkc${ar?" is-arch":""}${adm?(lock?" is-lock":" is-adm"):""}${done?" is-done":""}" data-pk="${p.id}" data-cat="${L.cat}" data-cgrp="${cg}" data-arch-state="${ar?1:0}" data-adm="${adm?1:0}" data-q="${esc(p.name.toLowerCase())}" data-done="${hs.length}" data-menit="${+p.menit||0}" data-created="${+p.created||0}" data-ai="${esc([...new Set(ai.map(v=>v.by.a))].join(" "))}" style="--g:${L.g};--gt:${L.gt};${L.gwv};--i:${i}"><div class="pkt"><div class="pki">
    <div class="pkf front"><div class="pk-top"><span class="pk-kind" title="${esc(kindPre+L.lbl)}"><i></i><span class="kt">${esc(kindPre)}${esc(L.lbl)}</span></span><span class="pk-top-acts">${menuBtn("")}<button type="button" class="pk-flip-h" data-flip hidden tabindex="-1" aria-hidden="true"></button></span></div>
     <div class="pk-trow"><h3 class="pk-t" title="${esc(p.name)}"><span class="pk-t-in">${esc(p.name)}</span></h3>${stamp}</div>
     <div class="pk-meta mono"><span>${n} soal</span><span class="sep">·</span><span>${p.menit} menit</span></div>
@@ -6196,7 +6202,7 @@ function briefHTML(){
   const tile=(o,i)=>`<div class="tile bt${o.z?" zero":""}${o.lead?" lead":""}"${o.id?` id="${o.id}"`:""} style="--d:${i+3};--tc:${o.c}${o.sh!=null?`;--sh:${o.sh}%`:""}"><span class="tic">${XIC[o.ic]}</span><small>${o.l}</small><b${o.vid?` id="${o.vid}"`:""}>${o.v}</b><em${o.sid?` id="${o.sid}"`:""}>${o.s}</em>${o.sh!=null&&!o.z?`<i class="tbar"></i>`:""}</div>`;
   const TL=[{l:"Butir soal",v:n,s:L.lbl,ic:"doc",c:L.c,lead:1},{l:"Waktu",v:durHTML(e),vid:"durT",s:durSub(e),sid:"durS",ic:e.ext?mk.ic:"clock",c:e.ext?mk.c:"var(--tiu)",id:"durTile"}]
     .concat(["TWK","TIU","TKP"].map(s=>({l:s,v:tot(s),s:tot(s)?`${pc(s)}% paket · ${Object.keys(by[s]).length} sub-materi`:"tidak ada di paket ini",ic:s,c:`var(--${s.toLowerCase()})`,sh:pc(s),z:!tot(s)})));
-  return `<main class="wrap brief scr" style="--g:${L.g};--gt:${L.gt}"><div class="bhero stagger"><span class="chip" style="--d:0">Semangat, ${NM()}!</span> <span class="kind" style="--d:0"><i></i>${esc(L.lbl)}</span><h1 class="tg" style="--d:1">${esc(e.title)}</h1><p class="quote" style="--d:2">“${esc(e.quote)}”</p></div>
+  return `<main class="wrap brief scr" style="--g:${L.g};--gt:${L.gt};${L.gwv}"><div class="bhero stagger"><span class="chip" style="--d:0">Semangat, ${NM()}!</span> <span class="kind" style="--d:0"><i></i>${esc(L.lbl)}</span><h1 class="tg" style="--d:1">${esc(e.title)}</h1><p class="quote" style="--d:2">“${esc(e.quote)}”</p></div>
   <div class="tiles stagger">${TL.map(tile).join("")}</div>
   <div class="bgrid stagger"><section class="panel" style="--d:8;margin:0"><h3>Soal yang akan ${NM()} hadapi</h3><div class="cbar">${secs.map(s=>`<i style="flex:${tot(s)};background:var(--${s.toLowerCase()})"></i>`).join("")}</div>${secs.map(s=>`<div class="csec"><span class="chip ${s}">${s} · ${tot(s)}</span> ${Object.entries(by[s]).map(([k,v])=>`<span class="chip">${esc(k)} ×${v}</span>`).join(" ")}</div>`).join("")}</section>
   ${briefRulesHTML(e,n,secs)}</div>
