@@ -1623,7 +1623,16 @@ html[data-lite] .upd-bar,html[data-lite] .upd-dot{animation:none}
 .mon-act .act,.mon-act .mu{overflow-wrap:anywhere}
 .mon-act .act{white-space:normal}
 .mon-st small{line-height:1.25}
-.mon-dig,.mon-ins{margin-top:14px}
+.mon-dig,.mon-ins,.mon-flg{margin-top:14px}
+.mon-fok{margin:6px 0 2px;font-size:14px;color:var(--good)}
+.flg-l{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.flg{padding:10px 12px;border-radius:12px;border:1px solid var(--line);border-left:4px solid var(--warn);background:var(--surface)}
+.flg.tinggi{border-left-color:var(--bad)}
+.flg-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.flg-b{font-size:11.5px;font-weight:800;padding:1px 9px;border-radius:999px;border:1px solid currentColor;color:var(--warn)}.flg.tinggi .flg-b{color:var(--bad)}
+.flg-r{margin:6px 0 0;padding-left:18px;font-size:13px}
+.flg-rec{display:flex;flex-direction:column;gap:2px;margin-top:6px;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.flg-note{margin:10px 0 0;font-size:12px;color:var(--muted)}
 .mon-dsince{margin:0 0 10px;font-size:12.5px;color:var(--muted)}
 .mon-dempty{margin:6px 0 2px;color:var(--muted);font-size:14px}
 .mon-dtiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
@@ -2940,8 +2949,13 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.1.10(8)";
+const APP_VER="v1.1.10(9)";
 const CHANGELOG=[
+  {v:"v1.1.10(9)",d:"1 Des 2026",items:[
+    "Keamanan soal: server kini menahan kunci jawaban dan pembahasan bila pengerjaan terlalu singkat (kurang dari 3 detik per soal) atau terlalu sedikit soal terjawab (kurang dari 20%). Nilai tetap dihitung dan ditampilkan, riwayat nilai tetap tersimpan bila dipilih, hanya isi review yang tidak diberikan.",
+    "Batas mulai ujian lebih ketat untuk peserta: maksimal 8 sesi dan 250 soal per jam, serta 20 sesi dan 600 soal per 24 jam (pengerjaan wajar tidak terpengaruh). Admin tidak dibatasi.",
+    "Admin: halaman Pantau punya panel Sinyal aktivitas tidak wajar yang menandai peserta dengan banyak pengerjaan kilat atau banyak sesi dalam waktu singkat, lengkap dengan lima pengerjaan terakhir (jumlah terjawab, lama, dan apakah kunci dikeluarkan). Catatan disimpan di tabel baru exam_audit (khusus Admin, otomatis dibersihkan setelah 90 hari)."
+  ]},
   {v:"v1.1.10(8)",d:"1 Des 2026",items:[
     "Admin: menu titik tiga di kartu paket kini punya Ekspor paket (.json). Untuk paket yang diimpor mulai versi ini, hasil ekspor adalah salinan persis berkas JSON asli saat impor (disimpan khusus Admin di tabel package_sources). Untuk paket lama (berkas asli tidak tersimpan), yang diekspor adalah isi paket persis seperti di database, lengkap dengan pemeriksaan bahwa impor ulang menghasilkan soal yang sama persis.",
     "Peserta: bila ada versi baru di server, muncul pemberitahuan kecil di bagian bawah layar (Update versi baru terdeteksi, mohon refresh layar secepatnya). Tidak pernah tampil saat peserta sedang mengerjakan soal; muncul setelah ujian selesai."
@@ -3343,7 +3357,8 @@ async function syncPending(quiet){
         sSynced++;
         if(data&&data.saved){
           const rec={id:data.id,t:Number(data.t),title:data.title,ext:data.ext||0,dur:data.dur||0,base:data.base||0,sc:data.sc||{},total:data.total,max:data.max,used:data.used,n:Math.round((data.max||0)/5),an:data.an||null,qs:data.qs||null,ans:data.ans||null,flag:data.flag||null,tm:data.tm||null,pkg_id:data.pkg_id||null,attempt:Number(data.attempt)||1,pkg_gone:false};
-          if(!RIW.some(x=>x.id===rec.id))RIW.unshift(rec);
+          if(data.gated||!Array.isArray(data.qs)){ delete rec.qs; delete rec.ans; delete rec.flag; delete rec.tm; if(!STATLOG.some(x=>x.id===rec.id))STATLOG.push(rec); }
+          else if(!RIW.some(x=>x.id===rec.id))RIW.unshift(rec);
           RIW.sort((a,b)=>b.t-a.t); trimLocalHistory();
           if(Array.isArray(item.hardMark)&&Array.isArray(data.qs)){
             for(let i=0;i<item.hardMark.length;i++){
@@ -6234,19 +6249,23 @@ function confirmAnomalyModal(title,reasons,answered,n){
     };
   });
 }
-function showFinalScoreOnly(e,r,used){
+function showFinalScoreOnly(e,r,used,opt){
+  opt=opt||{};
   const secs=["TWK","TIU","TKP"].filter(s=>r.sec[s]);
   const pct=r.max?Math.round(r.total/r.max*100):0;
   const answered=e.ans.filter(x=>x!=null).length;
   const m=document.createElement("div"); m.className="modal";
+  const note=opt.gatedSaved?"Pengerjaan ini terlalu singkat atau terlalu sedikit soal terjawab, jadi kunci jawaban &amp; pembahasan tidak ditampilkan. Nilainya tetap tersimpan di riwayat."
+    :opt.gated?"Riwayat tidak disimpan agar statistik &amp; grafik belajarmu tetap bersih. Kunci jawaban &amp; pembahasan tidak ditampilkan untuk pengerjaan yang terlalu singkat atau terlalu sedikit terjawab."
+    :"Riwayat tidak disimpan agar statistik &amp; grafik belajarmu tetap bersih.";
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true" style="text-align:center">
-    <span class="chip" style="margin-bottom:6px">Nilai Akhir · Tidak Disimpan</span>
+    <span class="chip" style="margin-bottom:6px">${opt.gatedSaved?"Nilai Akhir · Tanpa Pembahasan":"Nilai Akhir · Tidak Disimpan"}</span>
     <h3 style="margin-bottom:4px">${esc(e.title)}</h3>
     <p class="muted" style="margin:0;font-size:13.5px">${answered}/${e.qs.length} terjawab · ${fmtT(used)} terpakai</p>
     <div class="fscore-big">${r.total}<small> / ${r.max}</small></div>
     <div class="muted" style="font-size:13.5px;font-weight:700">${pct}% capaian</div>
     ${secs.length?`<div class="fscore-secs">${secs.map(s=>`<span class="fscore-sec"><span class="chip ${s}" style="padding:1px 7px;font-size:11.5px">${s}</span><span class="mono">${r.sec[s].raw}/${r.sec[s].max}</span></span>`).join("")}</div>`:""}
-    <p class="muted" style="margin:4px 0 0;font-size:13px">Riwayat tidak disimpan agar statistik &amp; grafik belajarmu tetap bersih.</p>
+    <p class="muted" style="margin:4px 0 0;font-size:13px">${note}</p>
     <div class="acts" style="justify-content:center;margin-top:16px"><button type="button" class="btn" data-fok>Kembali ke beranda</button></div>
   </div>`;
   document.body.appendChild(m);
@@ -6280,7 +6299,16 @@ async function submit(){
       if(!data.saved){
         S.exam=null; S.result=null; S.screen="home"; S.filter="all"; S.rvCur=null; S._rvPrev=null;
         render(); scrollTo(0,0);
-        showFinalScoreOnly(e,{total:data.total,max:data.max,sec:data.sc||{}},data.used);
+        showFinalScoreOnly(e,{total:data.total,max:data.max,sec:data.sc||{}},data.used,{gated:!!data.gated});
+        return;
+      }
+      if(data.gated||!Array.isArray(data.qs)){
+        // Server menahan kunci & pembahasan (pengerjaan terlalu singkat/terlalu sedikit terjawab): riwayat nilai tetap tersimpan tanpa isi soal
+        const rec={id:data.id,t:Number(data.t),title:data.title,ext:data.ext||0,dur:data.dur||0,base:data.base||0,sc:data.sc||{},total:data.total,max:data.max,used:data.used,n:e.qs.length,an:data.an||null,pkg_id:data.pkg_id||e.pkgId||null,attempt:Number(data.attempt)||1,pkg_gone:false};
+        if(!STATLOG.some(x=>x.id===rec.id))STATLOG.push(rec); trimLocalHistory();
+        S.exam=null; S.result=null; S.screen="home"; S.filter="all"; S.rvCur=null; S._rvPrev=null;
+        render(); scrollTo(0,0);
+        showFinalScoreOnly(e,{total:data.total,max:data.max,sec:data.sc||{}},data.used,{gatedSaved:true});
         return;
       }
       const fullQs=(data.qs||[]).map(unpackQ).filter(Boolean);
@@ -6537,6 +6565,7 @@ var MON=(()=>{
   // ringkasan aktivitas & insight (lazy)
   let dig=null, digR="7", digPrev=0, digTok=0, digErr="", digT=0, seenMarked=false;
   let ins=null, insPkg="", insOpen=false, insTok=0, insErr="", openU=null, attMap={};
+  let flg=null, flgErr="", flgH="24", flgTok=0; // sinyal aktivitas tidak wajar (v1.1.10(9))
   const LTR=["A","B","C","D","E"], SECC={TWK:"var(--twk)",TIU:"var(--tiu)",TKP:"var(--tkp)"};
   const pc=(a,b)=>b?Math.round(a/b*100):0;
   const nmOf=u=>u.nama||String(u.email||"").split("@")[0]||"(tanpa nama)";
@@ -6644,6 +6673,26 @@ var MON=(()=>{
       <div class="mon-igrid"><div><h4>🎯 Soal paling mengecoh</h4>${hardL}${easyL?`<h4 style="margin-top:14px">✅ Soal paling mudah</h4>${easyL}`:""}</div>
       <div><h4>📉 Materi paling lemah</h4>${subs}<h4 style="margin-top:14px">👥 Nilai akhir peserta</h4>${us}</div></div>`;
   }
+  function flgHTML(){
+    const R=[["24","24 jam"],["72","3 hari"],["168","7 hari"]], lb=(R.find(x=>x[0]===flgH)||R[0])[1];
+    const head=`<div class="mon-ph"><h3>Sinyal aktivitas tidak wajar</h3><div class="mon-flt" role="group" aria-label="Rentang sinyal">${R.map(([k,l])=>`<button type="button" data-monfh="${k}" class="${flgH===k?"on":""}">${l}</button>`).join("")}</div></div>`;
+    if(flgErr)return head+`<p class="muted" style="margin:0">Sinyal belum bisa dimuat: ${esc(flgErr)}</p>`;
+    if(!flg)return head+`<p class="muted" style="margin:0">Memuat sinyal...</p>`;
+    const it=flg.items||[];
+    if(!it.length)return head+`<p class="mon-fok">✅ Tidak ada pola janggal dalam ${lb} terakhir (${flg.checked||0} peserta aktif diperiksa).</p>`;
+    const ago=at=>relT((nowS()-new Date(at).getTime())/1000);
+    const keyL=r=>r.key===true?"kunci keluar":r.key===false?(r.reason==="dibuang"?"dibuang peserta":"kunci ditahan"):"data lama";
+    return head+`<ul class="flg-l">${it.map(x=>`<li class="flg ${x.level==="tinggi"?"tinggi":"waspada"}"><div class="flg-h"><b>${esc(x.nama)}</b><span class="flg-b">${x.level==="tinggi"?"Tinggi":"Waspada"}</span><small class="mu">terakhir ${x.last_at?ago(x.last_at):"-"}</small></div>
+      <ul class="flg-r">${(x.reasons||[]).map(r=>`<li>${esc(r)}</li>`).join("")}</ul>
+      <div class="flg-rec">${(x.recent||[]).map(r=>`<span>${esc(r.title||"-")} · ${r.n_ans==null?"?":r.n_ans}/${r.n} terjawab · ${durT(r.secs)} · ${keyL(r)}</span>`).join("")}</div></li>`).join("")}</ul>
+      <p class="flg-note">Ini hanya petunjuk, bukan tuduhan: peserta yang sekadar mencoba-coba juga bisa muncul. Server sudah menahan kunci jawaban pada pengerjaan kilat atau hampir kosong, dan membatasi jumlah sesi per jam dan per hari.</p>`;
+  }
+  async function fetchFlags(){
+    if(!mounted||!sb)return; const tok=++flgTok;
+    try{ const {data,error}=await sb.rpc("admin_flags",{p_hours:+flgH}); if(tok!==flgTok||!mounted)return;
+      if(!error&&data){ flg=data; flgErr=""; } else if(error)flgErr=error.message; }catch(err){ if(tok!==flgTok)return; flgErr="koneksi bermasalah"; }
+    const F=$("#monFlg"); if(F)F.innerHTML=flgHTML();
+  }
   async function fetchDig(){
     if(!mounted||!sb)return; const tok=++digTok;
     try{ const args=digR==="last"&&digPrev?{p_since:new Date(digPrev).toISOString(),p_days:7}:{p_since:null,p_days:digR==="last"?7:+digR};
@@ -6667,6 +6716,7 @@ var MON=(()=>{
  <section class="mon-head"><div><h1>Pantau Aktivitas <em>Peserta</em> <span class="role-adm">Admin</span></h1><p class="muted">Status login, fokus, dan aktivitas peserta. Data hanya diambil selama halaman ini terbuka.</p></div>
   <div class="mon-rf"><label for="monRf"><span class="mon-live" id="monLive"><i></i><span id="monLiveT">${v==="rt"?"Menyambung...":"Polling"}</span></span><b id="monRfL">${rfLbl(v)}</b></label><input type="range" id="monRf" min="0" max="${RF.length-1}" step="1" value="${idx<0?5:idx}" aria-label="Interval penyegaran"><small class="mu" id="monAt">Belum diperbarui</small></div></section>
  <div id="monSum"></div>
+ <section class="panel mon-flg" id="monFlg">${flgHTML()}</section>
  <section class="panel mon-dig" id="monDig">${digHTML()}</section>
  <section class="panel mon-ins" id="monInsBox">${insBoxHTML()}</section>
  <div class="mon-grid">
@@ -6708,8 +6758,8 @@ var MON=(()=>{
     } else { live(`Polling ${v} dtk`,true); rT=setInterval(()=>{ if(document.visibilityState==="visible")fetchSnap(); },v*1000); }
   }
   function mount(){
-    mounted=true; seenMarked=false; digPrev=Number(PREF.monSeen)||0; digR=digPrev?"last":"7"; dig=null; digErr=""; ins=null; insErr=""; insOpen=false; openU=null; attMap={};
-    fetchSnap(); fetchNotes(); fetchDig(); clearInterval(digT); digT=setInterval(()=>{ if(document.visibilityState==="visible")fetchDig(); },60000); arm(); clearInterval(tT); tT=setInterval(()=>{ if(snap&&document.visibilityState==="visible"){ const L=$("#monList"), Su=$("#monSum"); if(L&&!L.matches(":hover"))L.innerHTML=rows(); if(Su&&!Su.matches(":hover"))Su.innerHTML=sumHTML(); } },1000);
+    mounted=true; seenMarked=false; digPrev=Number(PREF.monSeen)||0; digR=digPrev?"last":"7"; dig=null; digErr=""; ins=null; insErr=""; insOpen=false; openU=null; attMap={}; flg=null; flgErr="";
+    fetchSnap(); fetchNotes(); fetchDig(); fetchFlags(); clearInterval(digT); digT=setInterval(()=>{ if(document.visibilityState==="visible"){ fetchDig(); fetchFlags(); } },60000); arm(); clearInterval(tT); tT=setInterval(()=>{ if(snap&&document.visibilityState==="visible"){ const L=$("#monList"), Su=$("#monSum"); if(L&&!L.matches(":hover"))L.innerHTML=rows(); if(Su&&!Su.matches(":hover"))Su.innerHTML=sumHTML(); } },1000);
     const r=$("#monRf"); if(r){ r.oninput=()=>{ const v=RF[+r.value]; const l=$("#monRfL"); if(l)l.textContent=rfLbl(v); }; r.onchange=()=>{ PREF.monRf=RF[+r.value]; store.set("pref",PREF); syncProfile(); arm(); fetchSnap(); }; }
   }
   function unmount(){ if(!mounted)return; mounted=false; clearInterval(rT); clearInterval(tT); clearInterval(digT); clearTimeout(MON._rtT); if(ch){ try{ sb.removeChannel(ch); }catch(err){} ch=null; } }
@@ -6725,6 +6775,7 @@ var MON=(()=>{
       await sb.from("access_denied_log").delete().eq("email",em); toast(`${em} sudah masuk whitelist.`); fetchSnap(); return; }
     const dl=t.closest("[data-mondel]"); if(dl){ const {error}=await sb.from("access_denied_log").delete().eq("email",dl.dataset.mondel); if(error)toast("Gagal menghapus log: "+error.message); else fetchSnap(); return; }
     const nd=t.closest("[data-monnd]"); if(nd){ if(!await confirmBox("Hapus notifikasi ini?","Notifikasi akan hilang dari bel notifikasi seluruh peserta.","Hapus"))return; const {error}=await sb.from("admin_notices").delete().eq("id",+nd.dataset.monnd); if(error)toast("Gagal menghapus: "+error.message); else { fetchNotes(); NTF.load(true); } return; }
+    const fh=t.closest("[data-monfh]"); if(fh){ flgH=fh.dataset.monfh; flg=null; const F=$("#monFlg"); if(F)F.innerHTML=flgHTML(); fetchFlags(); return; }
     const dr=t.closest("[data-mondr]"); if(dr){ digR=dr.dataset.mondr; dig=null; const D=$("#monDig"); if(D)D.innerHTML=digHTML(); fetchDig(); return; }
     if(t.closest("[data-moninsT]")){ insOpen=!insOpen; const B=$("#monInsBox"); if(B)B.innerHTML=insBoxHTML(); if(insOpen&&!ins)fetchIns(); return; }
     if(t.closest("[data-moninsr]")){ ins=null; const B=$("#monInsBox"); if(B)B.innerHTML=insBoxHTML(); fetchIns(); return; }
