@@ -703,6 +703,10 @@ html.nmgrad .hero2 h1 .greet .nm{color:transparent;background:linear-gradient(90
 html.nmglare .hero2 h1 .greet .nm::after{content:attr(data-t);position:absolute;left:0;top:0;white-space:nowrap;color:transparent;background:linear-gradient(105deg,transparent 34%,rgba(255,255,255,.95) 50%,transparent 66%) 100% 0/250% 100% no-repeat;-webkit-background-clip:text;background-clip:text;animation:nmglare 1.1s ease-in-out forwards;pointer-events:none}
 @keyframes nmglare{from{background-position:100% 0}to{background-position:0% 0}}
 html[data-calm] .hero2 h1 .greet .nm,html[data-lite] .hero2 h1 .greet .nm{animation:none!important}
+/* tombol Kerjakan (dek) dan "mulai sekarang" (pratinjau): saat disorot warnanya ikut kode warna paket (--gt), bergradasi dan mengalir halus */
+.pkc .btn[data-run]:is(:hover,:focus-visible),.brief .bact .btn.big[data-act="begin"]:is(:hover,:focus-visible){background:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.2)),var(--gt,var(--g));background-size:200% 100%;background-position:100% 50%;border-color:transparent;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4);filter:none}
+@media (hover:hover){html:not([data-lite]):not([data-calm]) .pkc .btn[data-run]:hover,html:not([data-lite]):not([data-calm]) .brief .bact .btn.big[data-act="begin"]:hover{animation:tgFlow 3.6s linear infinite}}
+@media (prefers-reduced-motion:reduce){.pkc .btn[data-run]:hover,.brief .bact .btn.big[data-act="begin"]:hover{animation:none!important}}
 @media (prefers-reduced-motion:reduce){html.nmgrad .hero2 h1 .greet .nm{animation:none}}
 .ibt.vset .ic{transition:transform .5s cubic-bezier(.3,1.6,.5,1)}.ibt.vset:hover .ic{transform:rotate(90deg)}
 /* popup nama */
@@ -2967,8 +2971,11 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.1.10(13)";
+const APP_VER="v1.1.10(14)";
 const CHANGELOG=[
+  {v:"v1.1.10(14)",d:"1 Des 2026",items:[
+    "Tombol Kerjakan di dek dan tombol mulai sekarang di pratinjau kini berubah mengikuti kode warna paket saat disorot (Full TO ungu-pink-oranye, Mini TO tosca-biru-hijau, Full TWK/TIU/TKP, dan campuran Custom), berupa gradasi halus yang terus mengalir seperti nama panggilan. Mode tenang, kurangi gerakan, dan Mode Kentang: warna gradasi tanpa gerakan."
+  ]},
   {v:"v1.1.10(13)",d:"1 Des 2026",items:[
     "Perbaikan visual: saat teks intro zoom out ke judul beranda, gerakan aneh dan patah-patah sudah hilang. Teks kini hanya mengecil dan meluncur mulus. Penyebabnya, goyangan huruf dilepas mendadak sehingga animasi muncul huruf terputar ulang di tengah zoom out; sekarang goyangan dihentikan halus dulu sebelum zoom out."
   ]},
