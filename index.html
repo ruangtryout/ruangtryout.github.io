@@ -704,9 +704,11 @@ html.nmglare .hero2 h1 .greet .nm::after{content:attr(data-t);position:absolute;
 @keyframes nmglare{from{background-position:100% 0}to{background-position:0% 0}}
 html[data-calm] .hero2 h1 .greet .nm,html[data-lite] .hero2 h1 .greet .nm{animation:none!important}
 /* tombol Kerjakan (dek) dan "mulai sekarang" (pratinjau): saat disorot warnanya ikut kode warna paket (--gt), bergradasi dan mengalir halus */
-.pkc .btn[data-run]:is(:hover,:focus-visible),.brief .bact .btn.big[data-act="begin"]:is(:hover,:focus-visible){background:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.2)),var(--gw,var(--gt,var(--g)));background-size:100% 100%,calc(var(--gk,2) * 100%) 100%;background-repeat:no-repeat,repeat-x;background-position:0 50%;border-color:transparent;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4);filter:none}
-@media (hover:hover){html:not([data-lite]):not([data-calm]) .pkc .btn[data-run]:hover,html:not([data-lite]):not([data-calm]) .brief .bact .btn.big[data-act="begin"]:hover{animation:tgFlow2 calc(var(--gk,2) * 1.5s) linear infinite}}
-@media (prefers-reduced-motion:reduce){.pkc .btn[data-run]:hover,.brief .bact .btn.big[data-act="begin"]:hover{animation:none!important}}
+.pkc .btn[data-run]:is(:hover,:focus-visible),.brief .bact .btn.big[data-act="begin"]:is(:hover,:focus-visible){background:var(--gw,var(--gt,var(--g)));background-size:calc(var(--gk,2) * 100%) 100%;background-repeat:repeat-x;background-position:0 50%;background-origin:border-box;background-clip:border-box;border-color:transparent;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45);filter:none;box-shadow:inset 0 0 0 99px rgba(0,0,0,.16)}
+.brief .bact .btn.big[data-act="begin"]:is(:hover,:focus-visible){box-shadow:inset 0 0 0 99px rgba(0,0,0,.16),0 10px 24px -12px rgba(0,0,0,.6)}
+@media (hover:hover){html:not([data-lite]):not([data-calm]) .pkc .btn[data-run]:hover,html:not([data-lite]):not([data-calm]) .brief .bact .btn.big[data-act="begin"]:hover{animation:tgFlow2 calc(var(--gk,2) * 1.5s) linear infinite}
+ html:not([data-lite]):not([data-calm]) .brief .bact.stagger>.btn.big[data-act="begin"]:hover{animation:rise .6s cubic-bezier(.22,.8,.3,1) both,tgFlow2 calc(var(--gk,2) * 1.5s) linear infinite;animation-delay:calc(var(--d,0)*70ms),0s}}
+@media (prefers-reduced-motion:reduce){.pkc .btn[data-run]:hover{animation:none!important}}
 @media (prefers-reduced-motion:reduce){html.nmgrad .hero2 h1 .greet .nm{animation:none}}
 .ibt.vset .ic{transition:transform .5s cubic-bezier(.3,1.6,.5,1)}.ibt.vset:hover .ic{transform:rotate(90deg)}
 /* popup nama */
@@ -2971,8 +2973,15 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.1.10(16)";
+const APP_VER="v1.1.10(17)";
 const CHANGELOG=[
+  {v:"v1.1.10(17)",d:"1 Des 2026",items:[
+    "Perbaikan tombol Kerjakan dan mulai sekarang saat disorot: lapisan gelap penutup gradasi tidak lagi ikut bergeser (dulu meninggalkan tepi bersudut yang tidak cocok dengan bentuk tombol). Kini lapisannya mengikuti lengkung tombol dengan rapi.",
+    "Perbaikan tombol mulai sekarang di pratinjau yang sempat hilang sesaat setelah kursor menjauh: animasi munculnya tidak lagi terputar ulang."
+  ]},
+  {v:"v1.1.10(17)",d:"1 Des 2026",items:[
+    "Perbaikan bentuk tombol Kerjakan dan mulai sekarang saat disorot: gradasi kini menutup penuh sampai ke tepi bulat tombol, tidak ada lagi bingkai tipis dan sudut runcing yang tampak seperti lapisan tidak cocok."
+  ]},
   {v:"v1.1.10(16)",d:"1 Des 2026",items:[
     "Animasi gradasi pada judul paket di dek, judul di pratinjau, dan tombol Kerjakan/mulai sekarang dihaluskan: kini hanya 2 warna bersebelahan yang tampak sekaligus. Warna ketiga atau keempat menunggu di luar lalu masuk bergantian saat gradasi mengalir, sehingga tidak lagi terlihat kasar atau ramai."
   ]},
