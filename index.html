@@ -1593,6 +1593,7 @@ details.info>summary.ibt .lbl{max-width:none!important;opacity:1!important;trans
 .dkhead.dkbarlock .dkbar>*{flex-shrink:0}
 .dkhead.dkbarlock .dkbar>.dksearch{flex:0 1 auto;min-width:0}
 .dkhead.dkbarlock .dksearch input{min-width:0;width:100%}
+.hbar .hi{flex-wrap:wrap;max-width:100%;min-width:0}
 /* bilah dek di HP: Jenis/Filter/Urutkan/Kocok/Tampilan rapat dalam satu baris */
 @media (max-width:560px){
   .dkbar{gap:6px;width:100%}
@@ -2927,8 +2928,12 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.1.10(6)";
+const APP_VER="v1.1.10(7)";
 const CHANGELOG=[
+  {v:"v1.1.10(7)",d:"1 Des 2026",items:[
+    "Diuji ulang dengan kelompok Custom lengkap (Semua, Full TWK, Full TIU, Full TKP, Campuran): hover semua tombol bilah dek tidak menggeser tata letak, di Admin maupun peserta.",
+    "Perbaikan HP kecil (320-360 px): deretan label di bagian Riwayat (Tersimpan di akun cloud, Aturan penyimpanan, Statistik) kini turun baris dan tidak lagi membuat halaman bisa digeser ke samping."
+  ]},
   {v:"v1.1.10(6)",d:"1 Des 2026",items:[
     "Animasi hover label tombol di bilah atas dek dikembalikan seperti semula (label melebar di dalam tombol). Bug berkedip tetap teratasi dengan cara lain: saat hover, lebar bilah dikunci dan kotak Cari yang menyusut mengimbangi pelebaran label, sehingga bilah tidak pindah baris."
   ]},
