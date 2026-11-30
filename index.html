@@ -1567,8 +1567,83 @@ header.top .tbar .ibt:focus-visible::after,header.top .tbar .hico-btn:focus-visi
 .mon-post{display:flex;flex-direction:column;gap:6px}
 .mon-post input,.mon-post textarea{width:100%;box-sizing:border-box;font:inherit;font-size:13.5px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);resize:vertical}
 .mon-post .btn{align-self:flex-end}
-@media (max-width:1000px){.mon-grid{grid-template-columns:1fr}.mon-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1000px){.mon-grid{grid-template-columns:minmax(0,1fr)}.mon-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:720px){.mon-u{grid-template-columns:40px minmax(0,1fr) auto}.mon-st{grid-column:2/4}.mon-act{grid-column:2/4}.mon-meta{grid-column:3;grid-row:1;flex-direction:row;flex-wrap:wrap}.mon-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.mon-rf{min-width:0;width:100%}}
+
+/* ===== v1.1.10(3) ===== */
+.auth-card{max-width:440px}
+.auth-h{margin:2px 0 8px;font-size:clamp(21px,5.6vw,26px);line-height:1.2;letter-spacing:-.01em}.auth-h em{font-style:normal;background:linear-gradient(90deg,var(--twk),var(--tiu),var(--tkp));-webkit-background-clip:text;background-clip:text;color:transparent}
+.auth-sub{margin:0 0 14px;font-size:14.5px;line-height:1.5;color:var(--muted)}
+.auth-feat{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-direction:column;gap:9px}
+.auth-feat li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center}
+.auth-feat .af-i{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;font-size:16px;line-height:1;color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--surface));border:1px solid color-mix(in srgb,var(--c) 30%,var(--line))}
+.auth-feat b{display:block;font-size:13.5px;line-height:1.25}.auth-feat small{display:block;margin-top:1px;font-size:12.5px;line-height:1.3;color:var(--muted)}
+.qj.on{border-color:var(--tiu);color:var(--tiu);background:color-mix(in srgb,var(--tiu) 10%,var(--surface))}
+.imp.chipmode:not([open]){display:none}
+.imp.chipmode[open]{border-style:solid}
+/* label ⓘ selalu terlihat (tidak lagi hanya muncul saat disorot) */
+details.info>summary.ibt .lbl{max-width:none!important;opacity:1!important;transform:none!important;margin-left:7px!important;overflow:visible}
+.hbar .hi details.info>summary.ibt .lbl{position:static!important;visibility:visible!important;background:none!important;color:inherit!important;padding:0!important;border-radius:0!important;font-size:13px!important;pointer-events:auto!important;bottom:auto!important;right:auto!important}
+.dkcount{white-space:nowrap}
+/* bilah dek di HP: Jenis/Filter/Urutkan/Kocok/Tampilan rapat dalam satu baris */
+@media (max-width:560px){
+  .dkbar{gap:6px;width:100%}
+  .dkbar .dkview{margin-left:auto}
+  .dkbar .dksearch{order:-2;flex:1 1 0;min-width:190px;width:auto}
+  .dkbar .dksearch input{width:100%;min-width:0}
+  .dkbar .dksearch ~ .dkview{order:-1;margin-left:0}
+  .dkbar .dkf [role=button]{padding:0 7px}
+  .dkbar .dkf [role=button]{padding:0 8px}
+  .dkbar .dkbtn,.dkbar .dksort-btn,.dkbar .dkfilt-btn{min-width:34px;height:34px;padding:0 8px}
+}
+/* Pantau: baris peserta tidak lagi bertabrakan */
+.mon-u{grid-template-columns:40px minmax(0,1.1fr) minmax(130px,.8fr) minmax(0,1.4fr) auto}
+.mon-pill{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.mon-act .act,.mon-act .mu{overflow-wrap:anywhere}
+.mon-act .act{white-space:normal}
+.mon-st small{line-height:1.25}
+.mon-dig,.mon-ins{margin-top:14px}
+.mon-dsince{margin:0 0 10px;font-size:12.5px;color:var(--muted)}
+.mon-dempty{margin:6px 0 2px;color:var(--muted);font-size:14px}
+.mon-dtiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mon-dt{display:flex;flex-direction:column;gap:1px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);border-left:4px solid var(--c);background:var(--surface)}
+.mon-dt b{font:800 22px/1.1 var(--f-mono);color:var(--c)}.mon-dt small{font-size:12px;font-weight:700;color:var(--muted)}.mon-dt em{font-style:normal;font-size:11.5px;color:var(--muted)}
+.mon-dpeak{margin:10px 0 0;font-size:13px}
+.mon-dgrid,.mon-igrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 22px;margin-top:12px}
+.mon-dgrid h4,.mon-igrid h4{margin:0 0 6px;font-size:13px}
+.mon-dl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;max-height:230px;overflow:auto}
+.mon-dl li{display:flex;flex-direction:column;padding:6px 2px;border-top:1px solid var(--line);font-size:13px}.mon-dl li:first-child{border-top:0}
+.mon-dl small{font-size:12px;color:var(--muted)}.mon-sc{color:var(--ink)}
+.mon-dnote{margin:10px 0 0;font-size:13px;color:var(--muted)}.mon-dnote b{color:var(--ink)}
+.mon-ia{display:inline-flex;gap:6px}
+.mon-ibar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}.mon-ibar small{font-size:12px}
+.mon-isel{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
+.mon-isel select{font:inherit;font-size:13px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);max-width:260px}
+.insec{display:inline-block;font:800 10.5px/1 var(--f-mono);padding:3px 6px;border-radius:6px;color:#fff;background:var(--c);letter-spacing:.03em}
+.ins-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ins-q{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.ins-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:13px}.ins-h small{color:var(--muted);font-size:12px}
+.ins-q p{margin:6px 0 8px;font-size:13px;line-height:1.4;color:var(--ink);overflow-wrap:anywhere}
+.ins-bar{height:6px;border-radius:6px;background:var(--soft);overflow:hidden}.ins-bar i{display:block;height:100%;border-radius:6px}
+.ins-bar.mini{width:90px;flex:none}
+.ins-m{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:7px;font-size:12px;color:var(--muted)}.ins-m b{color:var(--ink)}.ins-m .trap{color:var(--bad);font-weight:700}.ins-m .trap b{color:var(--bad)}
+.ins-list.sm .ins-q p{display:none}
+.ins-subs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ins-subs li{display:flex;align-items:center;gap:8px;font-size:13px}.ins-sn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ins-subs small{color:var(--muted);font-size:11.5px;width:30px;text-align:right}.ins-subs b{width:38px;text-align:right;font-family:var(--f-mono)}
+.ins-ut{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ins-uh,.ins-urb{display:grid;grid-template-columns:minmax(0,1.6fr) 38px 64px 64px 78px;gap:6px;align-items:center;padding:8px 10px;font-size:12.5px;text-align:right}
+.ins-uh{background:var(--soft);font-weight:800;color:var(--muted);font-size:11.5px}.ins-uh span:first-child,.ins-urb span:first-child{text-align:left}
+.ins-urb{width:100%;border:0;background:none;color:var(--ink);cursor:pointer;font:inherit;font-size:12.5px;border-top:1px solid var(--line)}
+.ins-urb:hover{background:var(--soft)}.ins-urb span:first-child{display:flex;flex-direction:column;min-width:0}.ins-urb b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ins-urb small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px}
+.ins-ur.open>.ins-urb{background:var(--soft)}
+.ins-att{padding:6px 10px 10px;background:color-mix(in srgb,var(--soft) 50%,transparent);border-top:1px solid var(--line)}
+.ins-att ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.ins-att li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;padding:7px 0;border-top:1px solid var(--line);font-size:12.5px}.ins-att li:first-child{border-top:0}
+.ins-att li>div:first-child{display:flex;flex-direction:column;min-width:0}
+.ins-secs{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:12px}.ins-secs span{color:var(--muted)}.ins-secs span b{color:var(--c,var(--ink))}.ins-secs .tot b{color:var(--ink)}
+@media (max-width:1000px){.mon-dtiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.mon-dgrid,.mon-igrid{grid-template-columns:1fr}}
+@media (max-width:720px){.ins-uh,.ins-urb{grid-template-columns:minmax(0,1.5fr) 30px 54px 54px 66px;padding:8px}.ins-bar.mini{width:60px}}
 </style>
 </head>
 <body>
@@ -2844,8 +2919,17 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.1.10(2)";
+const APP_VER="v1.1.10(3)";
 const CHANGELOG=[
+  {v:"v1.1.10(3)",d:"30 Nov 2026",items:[
+    "Pantau: Ringkasan aktivitas web (khusus Admin) merangkum apa yang terjadi selagi kamu offline atau tidak membuka Pantau, termasuk saat kamu sedang ujian: jumlah kunjungan, peserta aktif, ujian selesai dan yang tidak diselesaikan, rata-rata nilai, jam paling ramai, akun baru, serta email yang ditolak. Rentang bisa Sejak terakhir dibuka, 24 jam, 7 hari, atau 30 hari, dan aktivitas Admin sendiri tidak dihitung.",
+    "Pantau: bagian baru Hasil dan insight peserta (dimuat hanya saat dibuka) menampilkan nilai akhir tiap peserta beserta riwayat pengerjaannya, soal yang paling mengecoh lengkap dengan opsi pengecoh terbanyak, soal paling mudah, dan materi paling lemah. Bentuknya ringkasan insight, bukan rincian jawaban per peserta, dan uji coba Admin tidak ikut dihitung. Data soal mulai terkumpul sejak versi ini.",
+    "Pantau: kolom status peserta tidak lagi bertabrakan dengan Aktivitas terakhir. Label status dipersingkat (misalnya Offline) dan keterangan waktunya dipindah ke baris di bawahnya.",
+    "Notifikasi: paket yang diimpor langsung ke Arsip peserta tidak pernah memunculkan notifikasi. Paket arsip yang diganti nama atau dihapus hanya memberi tahu peserta yang pernah mengerjakannya (bukan Admin), dan tidak membuat catatan kosong bila tidak ada peserta terkait. Notifikasi paket baru baru muncul saat paket dipublikasikan.",
+    "Keterangan di bel notifikasi diganti menjadi Info dan pengumuman dari Admin karena isinya tidak hanya soal paket.",
+    "Halaman login ditulis ulang dengan bahasa yang lebih hangat: apa yang didapat peserta (paket TO, pembahasan dan statistik, soal tersulit, progres tersimpan di akun) dan catatan bahwa akses dibuka untuk email yang didaftarkan Admin.",
+    "Rapi-rapi beranda: pintasan Impor paket (Admin) dan kotak impor di bawah dek kini satu pintu (tombol membuka dan menutup kotak impor), label di dua ikon info Riwayat selalu terlihat, penghitung dek kini terbaca 3 dari 7 atau 7 paket, penanda versi di samping nama web hanya tampil untuk Admin, dan tombol Tampilan di HP tidak lagi turun ke baris sendiri."
+  ]},
   {v:"v1.1.10(2)",d:"30 Nov 2026",items:[
     "Perbaikan tampilan dek paket yang sudah dikerjakan: tombol riwayat kini berukuran sama dengan tombol Kerjakan ulang sehingga sejajar dan seimbang, dan kolom tombol di mode daftar dibuat tetap agar baris tidak bergeser.",
     "Stempel Sudah dikerjakan dirombak menjadi cap tinta bulat yang lebih besar dengan tulisan DIKERJAKAN di dalam lingkarannya, sedikit miring dan menimpa ujung judul paket seperti bekas stempel sungguhan. Efek tinta otomatis dimatikan di Mode ringan; di mode daftar stempel tampil ringkas (centang saja).",
@@ -2985,7 +3069,7 @@ const CHANGELOG=[
     "Sistem lazy-loading hemat kuota egress dan fitur Hapus Akun 3 lapis verifikasi."
   ]}
 ];
-const brand=(mini)=>`<div class="brand"><span class="mk"><i style="background:var(--twk)"></i><i style="background:var(--tiu)"></i><i style="background:var(--tkp)"></i></span>${mini?"":`Ruang Tryout SKD ${isAdmin()?`<span class="ver adm" data-verlog role="button" tabindex="0" title="Lihat riwayat pembaruan (Admin)">${APP_VER}</span>`:`<span class="ver">${APP_VER}</span>`}`}</div>`;
+const brand=(mini)=>`<div class="brand"><span class="mk"><i style="background:var(--twk)"></i><i style="background:var(--tiu)"></i><i style="background:var(--tkp)"></i></span>${mini?"":`Ruang Tryout SKD ${isAdmin()?`<span class="ver adm" data-verlog role="button" tabindex="0" title="Lihat riwayat pembaruan (Admin)">${APP_VER}</span>`:""}`}</div>`;
 // format sub-versi v1.1.10(1): angka dalam kurung = sub-versi dari induk v1.1.10 (tidak ambigu, bisa sampai v1.1.99(99))
 function parentVerOf(v){
   const m=String(v||"").match(/^(v\d+\.\d+\.\d+)\((\d+)\)$/);
@@ -4142,11 +4226,18 @@ function authHTML(){
   const gIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47a5.53 5.53 0 0 1-2.4 3.63v3h3.88c2.27-2.09 3.54-5.17 3.54-8.87z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.09A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.28 14.29a7.2 7.2 0 0 1 0-4.58V6.62H1.29a12 12 0 0 0 0 10.76l3.99-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.62l3.99 3.09c.95-2.85 3.6-4.96 6.72-4.96z"/></svg>';
   return `<main class="auth-scr scr">${authBgHTML()}<div class="auth-card">
     <div class="auth-head">${brand()}${themeBtn()}</div>
-    <p class="muted" style="margin:0 0 18px;font-size:14.5px">Masuk menggunakan akun <b>Google (Gmail)</b> terverifikasi untuk mengakses bank paket soal dan menyimpan progres tryout, pembahasan, serta statistikmu secara permanen.</p>
+    <h1 class="auth-h">Latihan SKD yang rasanya seperti <em>ujian sungguhan</em></h1>
+    <p class="auth-sub">Kerjakan paket TWK, TIU, dan TKP dengan timer dan penilaian ala CAT, lalu bedah hasilnya sampai tahu persis bagian mana yang perlu diasah.</p>
+    <ul class="auth-feat" aria-label="Yang kamu dapat">
+      <li><span class="af-i" style="--c:var(--twk)">📦</span><div><b>Paket TO Full, Mini, dan Custom</b><small>Soal diacak tiap pengerjaan, nilai dihitung server.</small></div></li>
+      <li><span class="af-i" style="--c:var(--tiu)">📊</span><div><b>Pembahasan dan statistik per materi</b><small>Lihat materi yang kuat dan yang masih bolong.</small></div></li>
+      <li><span class="af-i" style="--c:var(--tkp)">★</span><div><b>Soal tersulit dan latihan ulang</b><small>Simpan soal yang bikin salah, ulangi kapan saja.</small></div></li>
+      <li><span class="af-i" style="--c:var(--muted)">☁️</span><div><b>Progres tersimpan di akunmu</b><small>Lanjut dari HP atau laptop tanpa mulai dari nol.</small></div></li>
+    </ul>
     ${isFile?`<div class="auth-msg err" role="alert" style="margin-bottom:14px"><b>Perhatian:</b> Halaman ini sedang dibuka dari file lokal (<code>file://</code>). Otorisasi Google (Gmail) hanya dapat berjalan jika aplikasi dibuka melalui alamat web (misalnya <b>GitHub Pages</b> atau <code>http://localhost</code>).</div>`:""}
     ${AUTH_MSG?`<div class="auth-msg ${AUTH_MSG.ok?"ok":"err"}" role="alert" style="margin-bottom:14px">${esc(AUTH_MSG.text)}</div>`:""}
     <button type="button" class="btn-google" id="btnGoogle" ${isFile?"disabled":""}>${gIcon}<span>Masuk dengan Google (Gmail)</span></button>
-    <p class="auth-note">Akun baru akan dibuat otomatis saat pertama kali masuk dengan Gmail. Tidak perlu mengingat kata sandi tambahan.</p>
+    <p class="auth-note">Tidak perlu daftar atau mengingat kata sandi: akunmu dibuat otomatis saat pertama kali masuk. Akses dibuka untuk email yang sudah didaftarkan Admin, jadi kalau belum bisa masuk, kabari Admin ya.</p>
   </div></main>`;
 }
 function initAuth(){
@@ -4647,7 +4738,7 @@ document.addEventListener("click",ev=>{ const b=ev.target.closest&&ev.target.clo
   if(S.result._insN>=L.length)b.remove(); else { const i=b.querySelector(".lbl i"); if(i)i.textContent=`Lanjutkan catatan (${L.length-S.result._insN} lagi)`; else b.textContent=`Lanjutkan catatan (${L.length-S.result._insN} lagi)`; } });
 
 // ---------- pengaturan tampilan ----------
-const PREF_D={font:"bawaan",size:100,dys:false,cb:"",hc:false,calm:false,lh:false,nocd:false,lite:false,trace:true,ifx:true,ifxV2:true,hPage:10,arch:[],admNoSec:false,admHideImp:false,skdDate:"",skdCd:true,ntSeen:0,monRf:5};
+const PREF_D={font:"bawaan",size:100,dys:false,cb:"",hc:false,calm:false,lh:false,nocd:false,lite:false,trace:true,ifx:true,ifxV2:true,hPage:10,arch:[],admNoSec:false,admHideImp:false,skdDate:"",skdCd:true,ntSeen:0,monRf:5,monSeen:0};
 let PREF=Object.assign({},PREF_D,store.get("pref",{}));
 const animLevel=()=>PREF.calm?0:PREF.lite?1:2;
 function setAnimLevel(k){ PREF.calm=(k===0); PREF.lite=(k<=1); }
@@ -5485,7 +5576,7 @@ const DECK=(()=>{
       t.style.opacity=a>2?Math.max(0,1-(a-2)*4).toFixed(2):"1"; dim.style.opacity=(e*.32+far*.12).toFixed(2);
       const z=String(100-Math.round(a*10)); if(c.style.zIndex!==z)c.style.zIndex=z;
       const m=a<.5; if(m!==c.classList.contains("mid"))c.classList.toggle("mid",m); });
-    const k=document.getElementById("dkc"), kt=cs.length?(need?`${best+1} / ${cs.length}`:`${cs.length}`):"0"; if(k&&k.textContent!==kt)k.textContent=kt;
+    const k=document.getElementById("dkc"), kt=cs.length?(need?`${best+1} dari ${cs.length}`:`${cs.length} paket`):"0 paket"; if(k){ if(k.textContent!==kt)k.textContent=kt; const tt=cs.length?(need?`Kartu ke-${best+1} dari ${cs.length} paket yang tampil`:`${cs.length} paket tampil`):"Tidak ada paket yang cocok"; if(k.title!==tt)k.title=tt; }
     const em=d.querySelector(".dkempty"); if(em.hidden!==!!cs.length)em.hidden=!!cs.length; }
   const kick=()=>{ if(!raf)raf=requestAnimationFrame(fx); };
   function applyOrder(){ const d=el(); if(!d)return; const s=st(), em=d.querySelector(".dkempty");
@@ -5604,7 +5695,7 @@ const DECK=(()=>{
       closeSort(); applyOrder(); filter(true); toast("Paket diurutkan: "+o.l); }
     else if(x.dkv){ closeSort(); setView(x.dkv); } else if(x.dkstep){ if(Date.now()<holdMute)return true; step(+x.dkstep,b); } else if(b.hasAttribute("data-dkshuffle")){ closeSort(); shuffle(); }
     else if(b.hasAttribute("data-flip")){ const c=b.closest(".pkc"); if(!c)return true; if(el().classList.contains("v-list"))listToggle(c); else { c.classList.toggle("flip"); if(c.classList.contains("flip"))center(c,true); } }
-    else if(x.jump){ const g=document.getElementById(x.jump); if(g){ if(g.tagName==="DETAILS")g.open=true; g.scrollIntoView({behavior:RM()?"auto":"smooth",block:"start"}); } }
+    else if(x.jump){ const g=document.getElementById(x.jump); if(g){ if(g.tagName==="DETAILS"){ if(g.classList.contains("chipmode")&&g.open&&b.dataset.jump==="drop"){ g.open=false; b.classList.remove("on"); return true; } g.open=true; if(b.dataset.jump==="drop")b.classList.add("on"); } g.scrollIntoView({behavior:RM()?"auto":"smooth",block:"start"}); } }
     else if(b.hasAttribute("data-jumpstat"))AN.openStats();
     return true; };
   // Tahan tombol panah kiri/kanan pada mode deck -> gulir terus-menerus smooth kinetic + pantulan tipis saat mentok
@@ -5831,7 +5922,7 @@ function homeHTML(){
 <main class="wrap scr">
  <section class="hero2"><div class="hero2-row"><div class="hero2-l"><h1>${greetHTML()}Tryout <em>SKD CPNS</em> <small class="byline">by_Syahr0el</small></h1>${quickNav()}</div>${skdCountdownHTML()}</div></section>
  ${deckHTML()}
- ${showImp?`<details class="imp" id="drop"${PK.length&&!$("#pt")?.value?"":" open"}><summary><span class="plus">+</span> Impor paket soal ke database <span class="role-adm">Admin</span> <small>file .json atau tempel teks</small></summary>
+ ${showImp?`<details class="imp${PK.length?" chipmode":""}" id="drop"${PK.length&&!$("#pt")?.value?"":" open"}><summary><span class="plus">+</span> Impor paket soal ke database <span class="role-adm">Admin</span> <small>file .json atau tempel teks</small></summary>
   <div class="impin"><p class="muted">Tarik file <b>.json</b> ke kotak ini, pilih file, atau tempel isinya. Paket yang disimpan langsung muncul di akun semua peserta.</p><details class="info"><summary>ⓘ Ketentuan impor</summary><div>Paket dari Simulasi SKD CPNS 2027 mengikuti Kepmenpan RB 674/2026; analogi verbal dan ketidaksamaan gambar tidak ikut diimpor. Soal perbandingan, skala, laju kerja, dan umur dikelompokkan ke Perbandingan Kuantitatif; geometri, statistika, dan peluang ke kelompok Geometri, Statistika &amp; Peluang.</div></details>
   <input type="file" id="pf" accept=".json,.txt,application/json,text/plain" title="Satu file per impor">
   <textarea class="ta" id="pt" placeholder="Tempel JSON paket soal di sini"></textarea>
@@ -5860,6 +5951,7 @@ document.addEventListener("dragover",e=>{ if(e.dataTransfer&&[...e.dataTransfer.
 document.addEventListener("drop",e=>{ if(!e.dataTransfer||![...e.dataTransfer.types].includes("Files"))return; e.preventDefault();
   if(S.screen!=="home"){ toast("Impor paket hanya bisa di beranda."); return; } const d=$("#drop"); if(!d)return; d.open=true; d.scrollIntoView({behavior:"smooth",block:"center"});
   takeDrop(e.dataTransfer,async file=>{ $("#pt").value=await file.text(); if(!$("#pn").value)$("#pn").value=file.name.replace(/\.(skd27\.)?(json|txt)$/i,""); toast(`"${file.name}" siap diimpor. Tekan Simpan paket.`); }); });
+document.addEventListener("toggle",e=>{ const d=e.target; if(d&&d.id==="drop"){ const c=document.querySelector('.qj[data-jump="drop"]'); if(c)c.classList.toggle("on",d.open); } },true);
 function initHome(){
   const f=$("#pf"), d=$("#drop");
   const load=async file=>{ if(!file)return; $("#pt").value=await file.text(); if(!$("#pn").value)$("#pn").value=file.name.replace(/\.(skd27\.)?(json|txt)$/i,""); };
@@ -6335,12 +6427,12 @@ var NTF=(()=>{
     return `<li class="ntf-it k-${esc(n.kind)}${isNew?" new":""}"><span class="ntf-ic" aria-hidden="true">${k[0]}</span><div><small>${k[1]} · ${relT((Date.now()-atMs(n))/1000)}</small><p>${body}</p>${act}</div></li>`;
   }
   function fill(){ if(!pop)return; const box=pop.querySelector(".ntf-list"); if(!box)return;
-    box.innerHTML=list.length?list.map(itemHTML).join(""):`<li class="ntf-empty">Belum ada aktivitas Admin dalam 60 hari terakhir.</li>`; }
+    box.innerHTML=list.length?list.map(itemHTML).join(""):`<li class="ntf-empty">Belum ada info atau pengumuman dalam 60 hari terakhir.</li>`; }
   function close(){ if(pop){ pop.remove(); pop=null; document.querySelectorAll("[data-ntf]").forEach(b=>b.classList.remove("on")); PRES.poke(); } }
   function open(b){
     if(pop){ close(); return; }
-    pop=document.createElement("div"); pop.className="ntf-pop"; pop.setAttribute("role","dialog"); pop.setAttribute("aria-label","Notifikasi aktivitas Admin");
-    pop.innerHTML=`<div class="ntf-h"><b>Notifikasi</b><small>Aktivitas Admin terkait paket soal</small><button type="button" class="ntf-x" data-ntfx aria-label="Tutup">×</button></div><ul class="ntf-list"><li class="ntf-empty">Memuat...</li></ul>`;
+    pop=document.createElement("div"); pop.className="ntf-pop"; pop.setAttribute("role","dialog"); pop.setAttribute("aria-label","Notifikasi dari Admin");
+    pop.innerHTML=`<div class="ntf-h"><b>Notifikasi</b><small>Info &amp; pengumuman dari Admin</small><button type="button" class="ntf-x" data-ntfx aria-label="Tutup">×</button></div><ul class="ntf-list"><li class="ntf-empty">Memuat...</li></ul>`;
     document.body.appendChild(pop); b.classList.add("on");
     const r=b.getBoundingClientRect(), w=pop.offsetWidth; pop.style.left=Math.min(innerWidth-w-8,Math.max(8,r.right-w))+"px"; pop.style.top=(r.bottom+8)+"px";
     if(!RM())pop.animate([{opacity:0,transform:"translateY(-6px) scale(.98)"},{opacity:1,transform:"none"}],{duration:160,easing:"cubic-bezier(.2,.8,.3,1)"});
@@ -6368,6 +6460,12 @@ var NTF=(()=>{
 var MON=(()=>{
   const RF=["rt"].concat(Array.from({length:20},(_,i)=>i+1),[30,40,50,60]);
   let cnt={online:0,den:0}, civ=0, snap=null, off=0, rT=0, tT=0, ch=null, busy=false, queued=false, flt="all", mounted=false, notes=null, lastAt=0;
+  // ringkasan aktivitas & insight (lazy)
+  let dig=null, digR="7", digPrev=0, digTok=0, digErr="", digT=0, seenMarked=false;
+  let ins=null, insPkg="", insOpen=false, insTok=0, insErr="", openU=null, attMap={};
+  const LTR=["A","B","C","D","E"], SECC={TWK:"var(--twk)",TIU:"var(--tiu)",TKP:"var(--tkp)"};
+  const pc=(a,b)=>b?Math.round(a/b*100):0;
+  const nmOf=u=>u.nama||String(u.email||"").split("@")[0]||"(tanpa nama)";
   const seenKey=()=>"monDenSeen:"+(USER?USER.id:"");
   const rfVal=()=>{ const v=PREF.monRf; return RF.includes(v)?v:5; };
   const rfLbl=v=>v==="rt"?"Real-time":`Tiap ${v<60?v+" detik":"1 menit"}`;
@@ -6384,7 +6482,7 @@ var MON=(()=>{
   function st(u){
     if(!u.updated_at)return {k:"never",l:"Belum pernah terpantau",on:false};
     const age=(nowS()-new Date(u.updated_at).getTime())/1000;
-    if(!u.signed_in||age>180)return {k:"off",l:u.page==="logout"?`Keluar akun · ${relT(age)}`:`Offline · terakhir ${relT(age)}`,on:false,age};
+    if(!u.signed_in||age>180)return {k:"off",l:u.page==="logout"?"Keluar akun":"Offline",sub:`terakhir ${relT(age)}`,on:false,age};
     if(u.focus==="f")return {k:"focus",l:"Fokus di web",on:true,age};
     if(u.focus==="b")return {k:"blur",l:"Jendela tidak aktif",on:true,age};
     return {k:"hidden",l:"Tidak fokus · tab lain",on:true,age};
@@ -6409,7 +6507,7 @@ var MON=(()=>{
     return us.map(({u,s})=>{ const nm=u.nama||String(u.email||"").split("@")[0]||"(tanpa nama)", old=u.ver&&u.ver!==APP_VER;
       return `<div class="mon-u s-${s.k}"><span class="mon-av" aria-hidden="true">${esc(nm.slice(0,1).toUpperCase())}<i></i></span>
         <div class="mon-who"><b>${esc(nm)}${u.role==="admin"?` <span class="role-adm">Admin</span>`:""}${u.id===me?` <small class="mu">(kamu)</small>`:""}</b><small class="mu">${esc(u.email||"")}</small></div>
-        <div class="mon-st"><span class="mon-pill">${esc(s.l)}</span>${s.on&&u.started_at?`<small class="mu">online ${durT((nowS()-new Date(u.started_at).getTime())/1000)}</small>`:""}</div>
+        <div class="mon-st"><span class="mon-pill">${esc(s.l)}</span>${s.on&&u.started_at?`<small class="mu">online ${durT((nowS()-new Date(u.started_at).getTime())/1000)}</small>`:s.sub?`<small class="mu">${esc(s.sub)}</small>`:""}</div>
         <div class="mon-act">${act(u,s)}</div>
         <div class="mon-meta">${u.dev?`<span>${esc(u.dev)}</span>`:""}${u.ver?`<span class="${old?"old":""}" title="${old?"Masih memakai versi lama — muat ulang halaman untuk memperbarui":"Versi terbaru"}">${esc(u.ver)}${old?" · lama":""}</span>`:""}</div></div>`; }).join("");
   }
@@ -6432,6 +6530,62 @@ var MON=(()=>{
     const K={new:"📦 Paket baru",reopen:"📦 Dibuka kembali",arch:"🗄️ Diarsipkan",ren:"✏️ Ganti nama",del:"🗑️ Dihapus",info:"📢 Pengumuman"};
     return `<ul class="mon-notes">${notes.map(n=>`<li><div><small class="mu">${K[n.kind]||n.kind} · ${tgl(n.created_at)}${n.aud?` · hanya ${n.aud.length} peserta terkait`:""}</small><b>${esc(n.title)}</b>${n.body?`<small>${esc(n.body)}</small>`:""}</div><button type="button" class="mon-x" data-monnd="${n.id}" aria-label="Hapus notifikasi" title="Hapus notifikasi">×</button></li>`).join("")}</ul>`;
   }
+
+  // ----- ringkasan: apa yang terjadi selagi Admin tidak membuka Pantau -----
+  function digHTML(){
+    const R=(digPrev?[["last","Sejak terakhir dibuka"]]:[]).concat([["1","24 jam"],["7","7 hari"],["30","30 hari"]]);
+    const head=`<div class="mon-ph"><h3>Ringkasan aktivitas web</h3><div class="mon-flt" role="group" aria-label="Rentang ringkasan">${R.map(([k,l])=>`<button type="button" data-mondr="${k}" class="${digR===k?"on":""}">${l}</button>`).join("")}</div></div>`;
+    if(digErr)return head+`<p class="muted" style="margin:0">Ringkasan belum bisa dimuat: ${esc(digErr)}</p>`;
+    if(!dig)return head+`<p class="muted" style="margin:0">Memuat ringkasan...</p>`;
+    const d=dig, since=`<p class="mon-dsince">Sejak ${esc(tgl(d.since))} · mencakup aktivitas saat kamu offline maupun saat Pantau tidak dibuka. Aktivitasmu sendiri tidak dihitung.</p>`;
+    if(!d.visits&&!d.starts&&!d.done&&!(d.joins||[]).length&&!(d.denied||[]).length)return head+since+`<p class="mon-dempty">Tidak ada aktivitas peserta pada rentang ini. 🌙</p>`;
+    const t=(v,l,sub,c)=>`<div class="mon-dt" style="--c:${c}"><b>${v}</b><small>${l}</small>${sub?`<em>${sub}</em>`:""}</div>`;
+    const tiles=`<div class="mon-dtiles">${t(d.visits,"Kunjungan",`${d.visitors} peserta berbeda`,"var(--tiu)")}${t(d.done,"Ujian selesai",d.starts?`dari ${d.starts} yang dimulai`:"","var(--good)")}${t(d.abandoned,"Tidak diselesaikan","mulai tapi tak sampai kumpul","var(--warn)")}${t(d.avg_pct==null?"–":d.avg_pct+"%","Rata-rata nilai","dari skor maksimal","var(--tkp)")}</div>`;
+    const peak=d.peak_hour==null?"":`<p class="mon-dpeak">⏰ Jam paling ramai: sekitar <b>${String(d.peak_hour).padStart(2,"0")}.00 WIB</b></p>`;
+    const ago=at=>relT((nowS()-new Date(at).getTime())/1000);
+    const ppl=(d.people||[]).length?`<ul class="mon-dl">${d.people.map(p=>`<li><b>${esc(p.nama)}</b><small>${p.visits} kunjungan${p.done?` · ${p.done} ujian selesai`:""}${p.starts>p.done?` · ${p.starts-p.done} tak selesai`:""} · ${ago(p.last_at)}</small></li>`).join("")}</ul>`:`<p class="muted" style="margin:0;font-size:13px">Belum ada.</p>`;
+    const res=(d.results||[]).length?`<ul class="mon-dl">${d.results.map(r=>`<li><b>${esc(r.nama)}</b><small>${esc(r.title||"-")}${r.attempt>1?` (ke-${r.attempt})`:""} · <b class="mon-sc">${r.total}/${r.max}</b> (${pc(r.total,r.max)}%) · ${ago(r.at)}</small></li>`).join("")}</ul>`:`<p class="muted" style="margin:0;font-size:13px">Belum ada ujian selesai.</p>`;
+    const jn=(d.joins||[]).length?`<p class="mon-dnote">🙋 Akun baru: ${d.joins.map(j=>`<b>${esc(j.nama||j.email||"-")}</b>`).join(", ")}</p>`:"";
+    const dn=(d.denied||[]).length?`<p class="mon-dnote">⛔ ${d.denied.length} email ditolak whitelist: ${d.denied.map(x=>`<b>${esc(x.email)}</b>${x.n>1?` (${x.n}×)`:""}`).join(", ")}</p>`:"";
+    return head+since+tiles+peak+`<div class="mon-dgrid"><div><h4>Siapa yang aktif</h4>${ppl}</div><div><h4>Hasil ujian terbaru</h4>${res}</div></div>${jn}${dn}`;
+  }
+  function insBoxHTML(){
+    const head=`<div class="mon-ph"><h3>Hasil &amp; insight peserta</h3><span class="mon-ia">${insOpen?`<button type="button" class="btn ghost sm" data-moninsr>Muat ulang</button>`:""}<button type="button" class="btn ${insOpen?"ghost ":""}sm" data-moninsT aria-expanded="${insOpen}">${insOpen?"Sembunyikan":"Tampilkan"}</button></span></div>`;
+    if(!insOpen)return head+`<p class="muted" style="margin:0;font-size:13.5px">Nilai akhir tiap peserta serta soal yang paling mengecoh dan paling mudah. Data baru diambil saat bagian ini dibuka.</p>`;
+    if(insErr)return head+`<p class="muted" style="margin:0">Belum bisa dimuat: ${esc(insErr)}</p>`;
+    if(!ins)return head+`<p class="muted" style="margin:0">Memuat insight...</p>`;
+    const i=ins, sel=`<label class="mon-isel">Paket <select id="monInsPkg"><option value="">Semua paket</option>${(i.pkgs||[]).map(x=>`<option value="${esc(x.id)}"${x.id===insPkg?" selected":""}>${esc(x.name)}</option>`).join("")}</select></label>`;
+    const q=x=>{ const tkp=x.sec==="TKP", r=Math.round((x.rate||0)*100);
+      return `<li class="ins-q"><div class="ins-h"><span class="insec" style="--c:${SECC[x.sec]||"var(--muted)"}">${esc(x.sec||"")}</span><b>${esc(x.pkg)} · No. ${x.no}</b><small>${esc(x.sub||"")}</small></div>
+        <p>${x.fig?"🖼️ (soal gambar) ":""}${esc(x.q||"")}${(x.q||"").length>=140?"…":""}</p>
+        <div class="ins-bar" title="${tkp?"Rata-rata skor":"Dijawab benar"} ${r}%"><i style="width:${r}%;background:${r<40?"var(--bad)":r<70?"var(--warn)":"var(--good)"}"></i></div>
+        <div class="ins-m"><span><b>${r}%</b> ${tkp?"skor rata-rata":"benar"}</span><span>${x.n}× muncul</span>${x.blank?`<span>${x.blank} kosong</span>`:""}${x.top!=null&&x.wrong_n>=1&&!tkp?`<span class="trap">Pengecoh: opsi <b>${LTR[x.top]}</b> (${Math.round((x.top_share||0)*100)}% dari yang salah)</span>`:""}${x.corr!=null?`<span>Kunci: <b>${LTR[x.corr]}</b></span>`:""}${x.avg_t?`<span>±${x.avg_t} dtk</span>`:""}</div></li>`; };
+    const hardL=(i.hard||[]).length?`<ul class="ins-list">${i.hard.map(q).join("")}</ul>`:`<p class="mon-dempty">Belum cukup data. Insight soal muncul setelah satu soal dikerjakan minimal ${i.min}× (oleh pengerjaan berbeda); data mulai terkumpul sejak v1.1.10(3).</p>`;
+    const easyL=(i.easy||[]).length?`<ul class="ins-list sm">${i.easy.map(q).join("")}</ul>`:"";
+    const subs=(i.subs||[]).length?`<ul class="ins-subs">${i.subs.map(x=>{ const r=Math.round((x.rate||0)*100); return `<li><span class="insec" style="--c:${SECC[x.sec]||"var(--muted)"}">${esc(x.sec||"")}</span><span class="ins-sn">${esc(x.sub||"")}</span><span class="ins-bar mini"><i style="width:${r}%;background:${r<40?"var(--bad)":r<70?"var(--warn)":"var(--good)"}"></i></span><b>${r}%</b><small>${x.n}×</small></li>`; }).join("")}</ul>`:`<p class="muted" style="margin:0;font-size:13px">Belum ada data.</p>`;
+    const us=(i.users||[]).length?`<div class="ins-ut"><div class="ins-uh"><span>Peserta</span><span>Kali</span><span>Rata-rata</span><span>Terbaik</span><span>Terakhir</span></div>${i.users.map(u=>{ const op=openU===u.id, a=attMap[u.id];
+      return `<div class="ins-ur${op?" open":""}"><button type="button" class="ins-urb" data-monu="${esc(u.id)}" aria-expanded="${op}"><span><b>${esc(u.nama)}</b><small class="mu">${esc(u.last_title||"")}</small></span><span class="mono">${u.n}</span><span class="mono">${u.avg==null?"–":u.avg+"%"}</span><span class="mono">${u.best==null?"–":u.best+"%"}</span><span class="mono">${u.last_total}/${u.last_max}</span></button>
+        ${op?`<div class="ins-att">${a==null?`<p class="muted" style="margin:0">Memuat...</p>`:a.error?`<p class="muted" style="margin:0">Gagal: ${esc(a.error)}</p>`:!a.length?`<p class="muted" style="margin:0">Tidak ada riwayat.</p>`:`<ul>${a.map(h=>{ const sc=h.sc||{}; return `<li><div><b>${esc(h.title)}</b>${h.attempt>1?` <small class="mu">(ke-${h.attempt})</small>`:""}<small class="mu">${esc(tgl(h.t))}${h.used?` · ${durT(h.used)}`:""}</small></div><div class="ins-secs">${["TWK","TIU","TKP"].filter(k=>sc[k]).map(k=>`<span style="--c:${SECC[k]}">${k} <b>${sc[k].raw}/${sc[k].max}</b></span>`).join("")}<span class="tot">Total <b>${h.total}/${h.max}</b></span></div></li>`; }).join("")}</ul>`}</div>`:""}</div>`; }).join("")}</div>`:`<p class="muted" style="margin:0;font-size:13px">Belum ada peserta yang menyelesaikan paket.</p>`;
+    return head+`<div class="mon-ibar">${sel}<small class="mu">Huruf opsi mengikuti urutan asli di paket (peserta melihat opsi yang diacak). Tes uji coba Admin tidak dihitung.</small></div>
+      <div class="mon-igrid"><div><h4>🎯 Soal paling mengecoh</h4>${hardL}${easyL?`<h4 style="margin-top:14px">✅ Soal paling mudah</h4>${easyL}`:""}</div>
+      <div><h4>📉 Materi paling lemah</h4>${subs}<h4 style="margin-top:14px">👥 Nilai akhir peserta</h4>${us}</div></div>`;
+  }
+  async function fetchDig(){
+    if(!mounted||!sb)return; const tok=++digTok;
+    try{ const args=digR==="last"&&digPrev?{p_since:new Date(digPrev).toISOString(),p_days:7}:{p_since:null,p_days:digR==="last"?7:+digR};
+      const {data,error}=await sb.rpc("admin_digest",args); if(tok!==digTok||!mounted)return;
+      if(!error&&data){ dig=data; digErr=""; if(!seenMarked){ seenMarked=true; PREF.monSeen=Date.now(); store.set("pref",PREF); syncProfile(); } } else if(error)digErr=error.message; }catch(err){ if(tok!==digTok)return; digErr="koneksi bermasalah"; }
+    const D=$("#monDig"); if(D)D.innerHTML=digHTML();
+  }
+  async function fetchIns(){
+    if(!mounted||!sb||!insOpen)return; const tok=++insTok;
+    try{ const {data,error}=await sb.rpc("admin_insights",{p_pkg:insPkg||null,p_min:2}); if(tok!==insTok||!mounted)return; if(!error&&data){ ins=data; insErr=""; } else if(error)insErr=error.message; }catch(err){ if(tok!==insTok)return; insErr="koneksi bermasalah"; }
+    const B=$("#monInsBox"); if(B)B.innerHTML=insBoxHTML();
+  }
+  async function fetchAtt(id){
+    try{ const {data,error}=await sb.rpc("admin_user_attempts",{p_user:id}); attMap[id]=error?{error:error.message}:(Array.isArray(data)?data:[]); }catch(err){ attMap[id]={error:"koneksi bermasalah"}; }
+    const B=$("#monInsBox"); if(B&&openU===id)B.innerHTML=insBoxHTML();
+  }
   function html(){
     const v=rfVal(), idx=RF.indexOf(v);
     return `<header class="top"><div class="wrap">${brand()}<div class="tbar">${hdrIcons()}<button type="button" class="btn ghost sm" data-monhome>Beranda</button><i class="tbsep" aria-hidden="true"></i>${viewBtns()}</div></div></header>
@@ -6439,6 +6593,8 @@ var MON=(()=>{
  <section class="mon-head"><div><h1>Pantau Aktivitas <em>Peserta</em> <span class="role-adm">Admin</span></h1><p class="muted">Status login, fokus, dan aktivitas peserta. Data hanya diambil selama halaman ini terbuka.</p></div>
   <div class="mon-rf"><label for="monRf"><span class="mon-live" id="monLive"><i></i><span id="monLiveT">${v==="rt"?"Menyambung...":"Polling"}</span></span><b id="monRfL">${rfLbl(v)}</b></label><input type="range" id="monRf" min="0" max="${RF.length-1}" step="1" value="${idx<0?5:idx}" aria-label="Interval penyegaran"><small class="mu" id="monAt">Belum diperbarui</small></div></section>
  <div id="monSum"></div>
+ <section class="panel mon-dig" id="monDig">${digHTML()}</section>
+ <section class="panel mon-ins" id="monInsBox">${insBoxHTML()}</section>
  <div class="mon-grid">
   <section class="panel mon-users"><div class="mon-ph"><h3>Peserta</h3><div class="mon-flt">${[["all","Semua"],["on","Online"],["exam","Ujian"],["off","Offline"]].map(([k,l])=>`<button type="button" data-monf="${k}" class="${flt===k?"on":""}">${l}</button>`).join("")}</div></div><div id="monList">${rows()}</div></section>
   <div class="mon-side">
@@ -6478,10 +6634,11 @@ var MON=(()=>{
     } else { live(`Polling ${v} dtk`,true); rT=setInterval(()=>{ if(document.visibilityState==="visible")fetchSnap(); },v*1000); }
   }
   function mount(){
-    mounted=true; fetchSnap(); fetchNotes(); arm(); clearInterval(tT); tT=setInterval(()=>{ if(snap&&document.visibilityState==="visible"){ const L=$("#monList"), Su=$("#monSum"); if(L&&!L.matches(":hover"))L.innerHTML=rows(); if(Su&&!Su.matches(":hover"))Su.innerHTML=sumHTML(); } },1000);
+    mounted=true; seenMarked=false; digPrev=Number(PREF.monSeen)||0; digR=digPrev?"last":"7"; dig=null; digErr=""; ins=null; insErr=""; insOpen=false; openU=null; attMap={};
+    fetchSnap(); fetchNotes(); fetchDig(); clearInterval(digT); digT=setInterval(()=>{ if(document.visibilityState==="visible")fetchDig(); },60000); arm(); clearInterval(tT); tT=setInterval(()=>{ if(snap&&document.visibilityState==="visible"){ const L=$("#monList"), Su=$("#monSum"); if(L&&!L.matches(":hover"))L.innerHTML=rows(); if(Su&&!Su.matches(":hover"))Su.innerHTML=sumHTML(); } },1000);
     const r=$("#monRf"); if(r){ r.oninput=()=>{ const v=RF[+r.value]; const l=$("#monRfL"); if(l)l.textContent=rfLbl(v); }; r.onchange=()=>{ PREF.monRf=RF[+r.value]; store.set("pref",PREF); syncProfile(); arm(); fetchSnap(); }; }
   }
-  function unmount(){ if(!mounted)return; mounted=false; clearInterval(rT); clearInterval(tT); clearTimeout(MON._rtT); if(ch){ try{ sb.removeChannel(ch); }catch(err){} ch=null; } }
+  function unmount(){ if(!mounted)return; mounted=false; clearInterval(rT); clearInterval(tT); clearInterval(digT); clearTimeout(MON._rtT); if(ch){ try{ sb.removeChannel(ch); }catch(err){} ch=null; } }
   function openPage(){ if(!isAdmin())return; NTF.close(); S.screen="mon"; render(); scrollTo(0,0); }
   document.addEventListener("click",async ev=>{
     const t=ev.target; if(!t.closest)return;
@@ -6494,11 +6651,16 @@ var MON=(()=>{
       await sb.from("access_denied_log").delete().eq("email",em); toast(`${em} sudah masuk whitelist.`); fetchSnap(); return; }
     const dl=t.closest("[data-mondel]"); if(dl){ const {error}=await sb.from("access_denied_log").delete().eq("email",dl.dataset.mondel); if(error)toast("Gagal menghapus log: "+error.message); else fetchSnap(); return; }
     const nd=t.closest("[data-monnd]"); if(nd){ if(!await confirmBox("Hapus notifikasi ini?","Notifikasi akan hilang dari bel notifikasi seluruh peserta.","Hapus"))return; const {error}=await sb.from("admin_notices").delete().eq("id",+nd.dataset.monnd); if(error)toast("Gagal menghapus: "+error.message); else { fetchNotes(); NTF.load(true); } return; }
+    const dr=t.closest("[data-mondr]"); if(dr){ digR=dr.dataset.mondr; dig=null; const D=$("#monDig"); if(D)D.innerHTML=digHTML(); fetchDig(); return; }
+    if(t.closest("[data-moninsT]")){ insOpen=!insOpen; const B=$("#monInsBox"); if(B)B.innerHTML=insBoxHTML(); if(insOpen&&!ins)fetchIns(); return; }
+    if(t.closest("[data-moninsr]")){ ins=null; const B=$("#monInsBox"); if(B)B.innerHTML=insBoxHTML(); fetchIns(); return; }
+    const mu=t.closest("[data-monu]"); if(mu){ const id=mu.dataset.monu; openU=openU===id?null:id; const B=$("#monInsBox"); if(B)B.innerHTML=insBoxHTML(); if(openU&&attMap[id]==null)fetchAtt(id); return; }
     if(t.closest("[data-monpost]")){ const T=$("#monNT"), B=$("#monNB"), ti=(T&&T.value||"").trim(), bo=(B&&B.value||"").trim();
       if(!ti){ toast("Isi judul pengumuman dulu."); if(T)T.focus(); return; }
       const b=t.closest("[data-monpost]"); b.disabled=true; const {error}=await sb.rpc("post_notice",{p_title:ti,p_body:bo}); b.disabled=false;
       if(error){ toast("Gagal mengirim: "+error.message); return; } T.value=""; if(B)B.value=""; toast("Pengumuman terkirim ke bel notifikasi peserta."); fetchNotes(); NTF.load(true); return; }
   });
+  document.addEventListener("change",ev=>{ const t=ev.target; if(S.screen==="mon"&&t&&t.id==="monInsPkg"){ insPkg=t.value; ins=null; openU=null; const B=$("#monInsBox"); if(B)B.innerHTML=insBoxHTML(); fetchIns(); } });
   return {btn,paint,counts,start,stop,html,mount,unmount,openPage};
 })();
 function hdrIcons(){ return USER?`<span class="tbg" role="group" aria-label="Notifikasi dan pantauan">${NTF.btn()+MON.btn()}</span><i class="tbsep" aria-hidden="true"></i>`:""; }
