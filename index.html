@@ -355,17 +355,16 @@ table.hist.picking tbody tr{cursor:pointer}table.hist tbody tr:has([data-pick]:c
 .gest{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:12px;color:var(--muted);margin-top:8px}.gest b{color:var(--good)}.gest b+b,.gest span+span b{color:var(--warn)}
 html.intro .hero2 h1{visibility:hidden}.introbox{position:fixed;inset:0;z-index:9999;overflow:hidden;cursor:pointer}.introbox .ibg{position:absolute;inset:0;background:var(--bg,#0f131a);transition:opacity .75s ease .1s}
 .introbox.out .ibg{opacity:0}.itx{position:absolute;white-space:pre;transform-origin:0 0;color:var(--ink)}.itx.fly{transition:transform .9s cubic-bezier(.7,0,.2,1)}
-.introbox .il,.introbox .by{will-change:transform,opacity;backface-visibility:hidden}.introbox .itx{will-change:transform}.introbox{contain:strict}
+.introbox .il{will-change:transform,opacity;backface-visibility:hidden}.introbox .itx{will-change:transform}.introbox{contain:strict}
 .il{display:inline-block;opacity:0;animation:ilin .75s cubic-bezier(.2,1.7,.4,1) forwards;animation-delay:calc(var(--i) * 55ms)}.il.em{color:var(--tiu)}
 @keyframes ilin{0%{opacity:0;transform:translateY(.9em) rotate(14deg) scale(.4)}100%{opacity:1;transform:none}}
-.iline{position:absolute;left:0;right:0;bottom:-.08em;height:.09em;border-radius:9px;background:linear-gradient(90deg,var(--twk),var(--tiu),var(--tkp));transform-origin:0 50%;transform:scaleX(0);animation:ilw .6s cubic-bezier(.6,0,.2,1) .8s forwards}
-@keyframes ilw{to{transform:scaleX(1)}}.itx.fly .iline{opacity:0;transition:opacity .5s}
+.iline{position:absolute;left:0;right:0;bottom:-.08em;height:.09em;border-radius:9px;background:linear-gradient(90deg,var(--twk),var(--tiu),var(--tkp));transform-origin:0 50%;transform:scaleX(0)}
+.itx.fly .iline{opacity:0;transition:opacity .5s}
 .ibt .cnt{margin-left:6px;font-size:13px;font-variant-numeric:tabular-nums}.ibt.big{height:60px;min-width:60px}.ibt.big .ic{width:24px;height:24px}.btn.ibt:not(.big){height:42px;min-width:42px}
 .ibt input[type=file]{position:absolute;width:1px;height:1px;opacity:0}.seg .ibt{border-radius:0}
 .brief{position:relative}.vdock{position:absolute;top:14px;right:16px;display:flex;gap:8px;z-index:3}
 .mi{height:28px!important;min-width:0!important;padding:0 8px!important;background:color-mix(in srgb,var(--muted) 12%,transparent);cursor:help}.mi .ic{width:14px;height:14px}.mi:focus .lbl{max-width:230px;opacity:1;transform:none;margin-left:6px}
 .sb .meta .mis{display:inline-flex;gap:6px}.sname{display:inline-block;max-width:0;opacity:0;overflow:hidden;white-space:nowrap;vertical-align:bottom;transform:translateY(8px);transition:max-width .55s cubic-bezier(.3,1.3,.4,1),opacity .25s,transform .45s cubic-bezier(.3,1.8,.4,1)}.sb:hover .sname{max-width:320px;opacity:1;transform:none;margin-left:6px}
-.il~.byline .by,.itx .by{display:inline-block;opacity:0;animation:byin .55s cubic-bezier(.2,1.9,.4,1) forwards;animation-delay:calc(1s + var(--i) * 55ms)}@keyframes byin{0%{opacity:0;transform:translateX(1.4em) skewX(-30deg)}100%{opacity:1;transform:none}}
 details.info>summary.ibt{display:inline-flex!important;height:38px;min-width:38px!important;padding:0 10px!important;font-size:13px!important;margin:0!important}details.info>summary.ibt::after{content:none!important}
 details.info>summary.ibt:hover .lbl,details.info>summary.ibt:focus-visible .lbl{max-width:440px}
 details.info.warn>summary.ibt .ic{animation:wpulse 2.6s ease-in-out 3}@keyframes wpulse{0%,70%,100%{transform:none}78%{transform:scale(1.28) rotate(-8deg)}88%{transform:rotate(7deg)}}
@@ -603,7 +602,6 @@ details.hd>summary{cursor:pointer;line-height:1.7}
 .vbtn[hidden]{display:none}
 header.top .wrap{flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
 @media (max-width:720px){.ebar .wrap{flex-wrap:wrap;gap:8px;padding-top:8px;padding-bottom:8px}.ebar .ttl{flex-basis:50%}}
-.byline{font-size:14px;font-weight:600;letter-spacing:.02em;color:var(--muted);font-family:var(--f-mono);white-space:nowrap}
 footer.copy{border-top:1px solid var(--line);margin-top:10px;padding:20px 0 34px;text-align:center;font-size:12.5px;color:var(--muted)}
 .hero2{padding:22px 0 0}.hero2 h1{font-size:clamp(24px,3vw,32px)}
 .pkh{margin-top:18px;font-size:28px}
@@ -671,7 +669,7 @@ html[data-oled] .an-radar text{fill:var(--ink)}html[data-oled] .an-seg button.on
 /* sapaan di judul dan intro */
 .hero2 h1 .greet,.itx .greet{display:block;font-size:.56em;font-weight:600;letter-spacing:0;color:var(--muted);margin-bottom:.18em;line-height:1.3}
 .hero2 h1{display:inline-block;max-width:100%}
-.itx.v2{white-space:normal}.itx .tl{white-space:nowrap;position:relative}
+.itx.v2{white-space:normal}.itx .tl{position:relative;display:inline-block}.itx .greet,.itx .tl{white-space:nowrap}
 .itx .il.g{animation-delay:calc(var(--i) * 18ms)}.itx .tl .il{animation-delay:calc(var(--i) * 55ms + .2s)}
 .iv1 .il{animation:ivJelly .95s cubic-bezier(.3,1.2,.4,1) forwards}
 .iv2 .il{animation:ivSwipe .7s cubic-bezier(.2,1.5,.35,1) forwards}
@@ -690,6 +688,14 @@ html[data-oled] .an-radar text{fill:var(--ink)}html[data-oled] .an-seg button.on
 @keyframes ivZoom{0%{opacity:0;transform:scale(3.2)}25%{opacity:.18}60%{opacity:.85}100%{opacity:1;transform:none}}
 @keyframes ivFlip{0%{opacity:0;transform:perspective(300px) rotateX(-100deg)}60%{opacity:1;transform:perspective(300px) rotateX(18deg)}100%{opacity:1;transform:none}}
 .greet .nm,.itx .il.nm{color:var(--tiu);font-weight:800}
+/* intro = layar loading: tak bisa dilewati, teks bergoyang selama menunggu, garis memanjang mengikuti proses */
+.introbox{cursor:progress}
+.introbox .itx.wave .il{animation:iwv 1.6s ease-in-out infinite!important;animation-delay:calc(var(--w,0) * 90ms)!important;opacity:1}
+@keyframes iwv{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-.11em) rotate(-3deg) scale(1.05)}75%{transform:translateY(.09em) rotate(3deg)}}
+.idlg{position:absolute;left:0;right:0;text-align:center;font-weight:700;font-size:15px;letter-spacing:.01em;color:var(--muted);pointer-events:none;transition:opacity .3s}
+.idlg .dd{display:inline-block;width:1.3em;text-align:left}
+.introbox.out .idlg{opacity:0}.introbox.fade .itx{opacity:0;transition:opacity .5s .1s}
+.introbox.calm .il{animation:none!important;opacity:1!important}
 .ibt.vset .ic{transition:transform .5s cubic-bezier(.3,1.6,.5,1)}.ibt.vset:hover .ic{transform:rotate(90deg)}
 /* popup nama */
 .nmodal .card{max-width:430px;text-align:left}
@@ -2938,7 +2944,7 @@ function extract(text){
 const SB_URL="https://ktaxrnizpszrcokmlgjx.supabase.co";
 const SB_KEY="sb_publishable_SRhZ0WfvWdQ5ucbKJ3Ebgg_vS_k0bRB";
 const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY):null;
-let USER=null, PROF=null, AUTH_TAB="login", AUTH_MSG=null, CLOUD_BUSY=true, ACCESS_DENIED=false, DENIED_INFO=null;
+let INTRO_ON=false, USER=null, PROF=null, AUTH_TAB="login", AUTH_MSG=null, CLOUD_BUSY=true, ACCESS_DENIED=false, DENIED_INFO=null;
 const isAdmin=()=>!!(PROF&&PROF.role==="admin");
 
 // ---------- state ----------
@@ -2953,8 +2959,13 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.1.10(10)";
+const APP_VER="v1.1.10(11)";
 const CHANGELOG=[
+  {v:"v1.1.10(11)",d:"1 Des 2026",items:[
+    "Nama tampilan menjadi Ruang Tryout SKD CPNS. Teks by_Syahr0el dihapus dari judul awal; hak cipta di bagian paling bawah tetap ada.",
+    "Layar Menghubungkan ke akun di awal diganti: aplikasi langsung membuka intro. Saat teks sampai di zoom penuh, intro ditahan beberapa detik sambil menampilkan keterangan proses dan sapaan, dengan garis di bawah teks yang memanjang pelan sesuai proses loading, lalu teks zoom keluar ke judul beranda.",
+    "Intro tidak bisa lagi dilewati dengan klik atau tombol keyboard karena kini menjadi bagian dari sistem loading. Waktu tahan minimal sekitar 5 detik; jika server lebih lambat, intro menunggu sampai data siap. Teks yang di-zoom kini bergoyang bergelombang, bukan diam. Pengguna dengan pengaturan kurangi gerakan mendapat versi tenang tanpa goyangan dan zoom."
+  ]},
   {v:"v1.1.10(10)",d:"1 Des 2026",items:[
     "Admin: di panel Sinyal aktivitas tidak wajar (Pantau) tiap peserta punya dua opsi: Bersihkan sinyal (dihitung ulang mulai sekarang, catatan audit tetap tersimpan) dan Ini akun uji, abaikan (tidak muncul lagi; bisa dibatalkan lewat Tampilkan lagi). Untuk akun uji, kunci jawaban tetap ditahan server pada pengerjaan kilat dan batas sesi tetap berlaku."
   ]},
@@ -4378,11 +4389,12 @@ function initDenied(){
     try{
       const acc=await verifyAccess();
       if(acc.allowed){
+        const ic=bootIntro(); ic.say("Memuat paket & riwayat");
         ACCESS_DENIED=false; DENIED_INFO=null; CLOUD_BUSY=true; render();
         dbReady=loadCloudData(); await dbReady;
         CLOUD_BUSY=false; render(); afterLogin();
         if(isAdmin())backfillPkgMeta();
-        if(!needsName())playIntro(); else askName(true).then(()=>{ reRender(); playIntro(); });
+        ic.finish().then(()=>{ if(needsName())askName(true).then(()=>reRender()); });
       } else if(acc.purged){
         const em=USER?USER.email:"";
         try{ await sb.auth.signOut(); }catch(e){}
@@ -4405,7 +4417,7 @@ function initDenied(){
 }
 function syncDocTitle(){ const nm=getName(); document.title=USER&&nm?"Ruang Tryout | "+nm:"Ruang Tryout"; }
 function render(){ syncDocTitle(); const app=$("#app"); clearInterval(timerH); const inEx=S.screen==="exam"; document.documentElement.classList.toggle("in-exam",inEx); document.documentElement.classList.toggle("adm-sec-off",isAdmin()&&!!PREF.admNoSec); if(!inEx)setExamBlur(false); setWakeLock(inEx); document.querySelectorAll(".pkhist-pop").forEach(x=>x.remove()); if(S.screen!=="mon"&&typeof MON!=="undefined"&&MON)MON.unmount(); if(typeof PRES!=="undefined"&&PRES)PRES.poke();
-  if(CLOUD_BUSY){ app.innerHTML=`<main class="auth-scr"><div class="auth-card" style="text-align:center"><div style="display:flex;justify-content:center;margin-bottom:12px">${brand()}</div><p class="muted" style="margin:0">Menghubungkan ke akun &amp; memuat data...</p></div></main>`; return; }
+  if(CLOUD_BUSY){ if(INTRO_ON){ app.innerHTML=""; return; } app.innerHTML=`<main class="auth-scr"><div class="auth-card" style="text-align:center"><div style="display:flex;justify-content:center;margin-bottom:12px">${brand()}</div><p class="muted" style="margin:0">Menghubungkan ke akun &amp; memuat data...</p></div></main>`; return; }
   if(!USER){ app.innerHTML=authHTML(); initAuth(); return; }
   if(ACCESS_DENIED){ app.innerHTML=deniedHTML(); initDenied(); return; }
   if(S.screen==="brief"&&S.exam)app.innerHTML=briefHTML();
@@ -5220,34 +5232,62 @@ function introFX(){ greetIdx(); if(!PREF.ifx)return ""; const rev=Math.random()<
    ${SL.map(([c,w,d],i)=>`<i class="sl${i>2?" xtra":""}" style="--c:${c};--w:${w}vw;--d:${d}ms"></i>`).join("")}
    ${SH.map(([c,x,y,z,i])=>`<i class="sh fg${i>2?" xtra":""}" style="--c:${c};color:${c};left:${x};top:${y};--z:${Math.round(z*1.4)}px;--d:${450+i*70}ms;--r:${i%2?1:-1}">${figOf(i)}</i>`).join("")}
    <i class="sw w1"></i><i class="sw w2"></i></div>`; }
-function playIntro(){
-  if(RM())return;
-  const root=document.documentElement; root.classList.add("intro"); let tries=0, box=null, timers=[];
-  // tirai polos langsung menutup halaman; animasi baru dimulai setelah beranda selesai disusun, agar tidak berebut frame
-  let cover=document.createElement("div"); cover.className="introbox"+(PREF.ifx?" fx":""); cover.setAttribute("aria-hidden","true"); cover.innerHTML='<div class="ibg"></div>'+introFX().replace('class="ifx','class="ifx hold'); document.body.appendChild(cover);
-  const end=()=>{ timers.forEach(clearTimeout); root.classList.remove("intro"); if(box){box.remove(); box=null;} if(cover){cover.remove(); cover=null;} };
-  const start=()=>{ const h1=document.querySelector(".hero2 h1"); if(!h1){ if(++tries<120)return requestAnimationFrame(start); return end(); }
-    scrollTo(0,0); const cs=getComputedStyle(h1), r=h1.getBoundingClientRect(); let n=0;
-    const letters=(s,cls)=>[...s].map(c=>c===" "?" ":`<span class="il ${cls}" style="--i:${n++}">${esc(c)}</span>`).join("");
-    box=cover||document.createElement("div"); cover=null; greetIdx(); const V=GREET_V||0; box.className="introbox iv"+(V%8)+(PREF.ifx?" fx":""); box.setAttribute("aria-hidden","true");
-    const [ga,gn,gb]=greetParts(); let gi=0; const gl=(s,cls)=>s.split(" ").map(w=>w?`<span style="white-space:nowrap">${[...w].map(c=>`<span class="il g ${cls}" style="--i:${gi++}">${esc(c)}</span>`).join("")}</span>`:"").join(" ");
-    if(!box.querySelector(".ibg"))box.insertAdjacentHTML("beforeend",'<div class="ibg"></div>'); box.insertAdjacentHTML("beforeend",`<div class="itx"><span class="greet">${gl(ga,"")}${gl(gn,"nm")}${gl(gb,"")}</span><span class="tl">${letters("Tryout ","")}${letters("SKD CPNS","em")}<i class="iline"></i> <small class="byline">${[..."by_Syahr0el"].map((c,i)=>`<span class="by" style="--i:${i}">${c}</span>`).join("")}</small></span></div>`); if(!box.isConnected)document.body.appendChild(box);
-    // urutan munculnya huruf: kiri ke kanan, kanan ke kiri, dari tengah, atau acak
-    const ord=Math.floor(V/8)%4; [box.querySelectorAll(".greet .il"),box.querySelectorAll(".tl .il")].forEach(L=>{ const m=L.length, rnd=[...Array(m).keys()].sort(()=>Math.random()-.5);
-      L.forEach((el,k)=>el.style.setProperty("--i",ord===1?m-1-k:ord===2?Math.round(Math.abs(k-(m-1)/2)*1.4):ord===3?rnd[k]:k)); });
-    // faktor zoom nyata (Pengaturan > Ukuran tampilan memakai CSS zoom): posisi dari getBoundingClientRect berupa piksel layar,
-    // sedangkan left, top, lebar, dan translate di dalam halaman ter-zoom ikut dikali zoom, jadi semuanya dibagi Z dulu
-    const pr=document.createElement("div"); pr.style.cssText="position:fixed;left:0;top:0;width:100px;height:1px;visibility:hidden"; box.appendChild(pr); const Z=pr.getBoundingClientRect().width/100||1; pr.remove();
-    const tx=box.querySelector(".itx"); tx.classList.add("v2"); Object.assign(tx.style,{width:Math.ceil(r.width/Z*1.08)+"px",left:r.left/Z+"px",top:r.top/Z+"px",fontSize:cs.fontSize,fontFamily:cs.fontFamily,fontWeight:cs.fontWeight,letterSpacing:cs.letterSpacing,lineHeight:cs.lineHeight});
-    const src=h1.querySelector(".byline"), dst=tx.querySelector(".byline"); if(src){ const c=getComputedStyle(src); ["fontSize","fontFamily","fontWeight","letterSpacing","color","marginLeft","verticalAlign"].forEach(k=>dst.style[k]=c[k]); }
-    const VW=innerWidth/Z, VH=innerHeight/Z, w=tx.offsetWidth, hh=tx.offsetHeight, k=Math.min(2.4,VW*.9/w), dx=(VW-w*k)/2-r.left/Z, dy=(VH-hh*k)/2-r.top/Z;
-    tx.style.transform=`translate(${dx}px,${dy}px) scale(${k})`;
-    timers.push(setTimeout(()=>{ const now=document.querySelector(".hero2 h1"); const q=now?now.getBoundingClientRect():r; tx.classList.add("fly"); tx.style.transform=`translate(${(q.left-r.left)/Z}px,${(q.top-r.top)/Z}px) scale(1)`; box.classList.add("out"); },2000));
-    timers.push(setTimeout(end,2950));
-    box.addEventListener("pointerdown",end); addEventListener("keydown",end,{once:true}); };
-  const go=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{ start(); if(box){ const fx=box.querySelector(".ifx.hold"); if(fx)fx.classList.remove("hold"); } }));
-  if(window.requestIdleCallback)requestIdleCallback(go,{timeout:450}); else setTimeout(go,120);
-  setTimeout(end,6000); cover.addEventListener("pointerdown",end);
+// Intro = layar loading. Langsung tampil saat aplikasi dibuka, tidak bisa dilewati. Teks di-zoom penuh dan ditahan sampai
+// loading nyata selesai DAN waktu tahan minimum lewat; garis di bawah teks memanjang pelan, lalu teks terbang ke judul beranda.
+function bootIntro(){
+  const root=document.documentElement, app=$("#app"), calm=RM(), MIN=4600; greetIdx(); const V=GREET_V||0;
+  const box=document.createElement("div"); box.className="introbox iv"+(V%8)+(PREF.ifx?" fx":"")+(calm?" calm":""); box.setAttribute("aria-hidden","true");
+  box.innerHTML='<div class="ibg"></div>'+(calm?"":introFX().replace('class="ifx','class="ifx hold'));
+  INTRO_ON=true; root.classList.add("intro"); if(app)app.inert=true; document.body.appendChild(box);
+  let tx=null, bar=null, dlg=null, T0=0, ready=false, stage=0, t1=0, p0=0, raf=0, Z=1, gone=false, msg="Menghubungkan ke akun", shown="", usedName=getName(), dots=0, timers=[];
+  let resolve; const P=new Promise(r=>{resolve=r;}); const later=(f,ms)=>{ const t=setTimeout(f,ms); timers.push(t); return t; };
+  const clean=()=>{ if(gone)return; gone=true; cancelAnimationFrame(raf); timers.forEach(clearTimeout); root.classList.remove("intro"); if(app)app.inert=false; box.remove(); INTRO_ON=false; if(CLOUD_BUSY)render(); resolve(); };
+  // huruf dibungkus per kata (tak terpotong di tengah kata); posisi ganti baris meniru judul beranda asli lewat <br> dari hasil ukur
+  let brG=new Set(), brT=new Set();
+  const letterize=(parts,brk,st)=>{ let h="", open=false, wi=0; const close=()=>{ if(open){ h+="</span>"; open=false; } };
+    parts.forEach(([txt,cls])=>{ for(const c of txt){ if(c===" "){ close(); h+=" "; continue; } if(!open){ if(brk.has(wi))h+="<br>"; h+='<span style="white-space:nowrap">'; open=true; wi++; } h+=`<span class="il ${cls}" style="--i:${st.n++}">${esc(c)}</span>`; } }); close(); return h; };
+  const lineStarts=el=>{ const tn=[], w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT); let n; while((n=w.nextNode()))tn.push(n);
+    let wi=-1, inw=false, lastTop=null; const out=new Set();
+    tn.forEach(t=>{ const v=t.nodeValue; for(let i=0;i<v.length;i++){ if(v[i]===" "||v[i]==="\n"){ inw=false; continue; } if(!inw){ inw=true; wi++; const r=document.createRange(); r.setStart(t,i); r.setEnd(t,i+1); const top=Math.round(r.getBoundingClientRect().top); if(lastTop!==null&&top>lastTop+2)out.add(wi); lastTop=top; } } }); return out; };
+  const ordLetters=L=>{ const V8=Math.floor(V/8)%4, m=L.length, rnd=[...Array(m).keys()].sort(()=>Math.random()-.5);
+    L.forEach((el,k)=>{ el.style.setProperty("--i",V8===1?m-1-k:V8===2?Math.round(Math.abs(k-(m-1)/2)*1.4):V8===3?rnd[k]:k); el.style.setProperty("--w",(m>1?k/(m-1)*8:0).toFixed(2)); }); };
+  const greetHTML2=()=>{ const [ga,gn,gb]=greetParts(); usedName=getName(); return letterize([[ga,"g"],[gn,"g nm"],[gb,"g"]],brG,{n:0}); };
+  const lay=()=>{ const VW=innerWidth/Z, VH=innerHeight/Z; tx.style.transform="none"; const o=tx.getBoundingClientRect();
+    // lebar isi sebenarnya (kata terlebar), supaya teks terpusat walau kotaknya lebih lebar
+    let w=0; tx.querySelectorAll(".greet>span,.tl>span").forEach(e=>{ w=Math.max(w,(e.getBoundingClientRect().right-o.left)/Z); }); w=Math.max(w,1);
+    const hh=tx.offsetHeight, k=Math.min(2.4,VW*.9/w), dx=(VW-w*k)/2, dy=(VH-hh*k)/2-16;
+    tx.style.transform=`translate(${dx}px,${dy}px) scale(${k})`; dlg.style.top=(dy+hh*k+22)+"px"; dlg.style.fontSize=Math.round(15*Math.min(1.5,Math.max(1,k)))+"px"; };
+  const build=()=>{
+    // ukur gaya dan posisi ganti baris judul beranda lewat salinan tersembunyi (beranda sendiri belum ada saat loading)
+    const pb=document.createElement("main"); pb.className="wrap scr"; pb.style.cssText="position:fixed;left:-9999px;top:0;width:100%;visibility:hidden;pointer-events:none";
+    let extra=""; try{ extra=quickNav()+"</div>"+skdCountdownHTML(); }catch(e){ extra="</div>"; }
+    pb.innerHTML=`<section class="hero2"><div class="hero2-row"><div class="hero2-l"><h1>${greetHTML()}<span class="ttl">Ruang Tryout <em>SKD CPNS</em></span></h1>${extra}</div></section>`; document.body.appendChild(pb);
+    const h1=pb.querySelector("h1"), cs=getComputedStyle(h1), fs={fontSize:cs.fontSize,fontFamily:cs.fontFamily,fontWeight:cs.fontWeight,letterSpacing:cs.letterSpacing,lineHeight:cs.lineHeight};
+    brG=lineStarts(h1.querySelector(".greet")); brT=lineStarts(h1.querySelector(".ttl")); pb.remove();
+    const st={n:0};
+    box.insertAdjacentHTML("beforeend",`<div class="itx v2"><span class="greet">${greetHTML2()}</span><span class="tl">${letterize([["Ruang Tryout ",""],["SKD CPNS","em"]],brT,st)}<i class="iline"></i></span></div><div class="idlg" role="status"><span class="dm"></span><span class="dd"></span></div>`);
+    const pr=document.createElement("div"); pr.style.cssText="position:fixed;left:0;top:0;width:100px;height:1px;visibility:hidden"; box.appendChild(pr); Z=pr.getBoundingClientRect().width/100||1; pr.remove();
+    tx=box.querySelector(".itx"); bar=tx.querySelector(".iline"); dlg=box.querySelector(".idlg"); ordLetters(tx.querySelectorAll(".tl .il")); ordLetters(tx.querySelectorAll(".greet .il"));
+    Object.assign(tx.style,{width:"max-content",left:"0px",top:"0px",...fs}); lay();
+  };
+  const rebuildGreet=()=>{ if(!tx||gone||stage)return; const g=tx.querySelector(".greet"); g.innerHTML=greetHTML2(); ordLetters(g.querySelectorAll(".il")); lay(); };
+  const fly=()=>{ stage=2; cancelAnimationFrame(raf); tx.classList.remove("wave"); scrollTo(0,0);
+    const h1=document.querySelector(".hero2 h1"), q=h1?h1.getBoundingClientRect():null;
+    if(q&&q.width&&!calm){ tx.classList.add("fly"); tx.style.transform=`translate(${q.left/Z}px,${q.top/Z}px) scale(1)`; box.classList.add("out"); later(()=>{ tx.style.transition="opacity .18s"; tx.style.opacity="0"; },860); later(clean,1040); }
+    else { box.classList.add("out","fade"); later(clean,calm?500:950); } };
+  const tick=()=>{ if(gone||stage>1)return; const now=performance.now(), e=now-T0; let p;
+    if(stage===0){ p=e<MIN?.88*(1-Math.pow(1-e/MIN,2)):.88+.08*(1-Math.exp(-(e-MIN)/5000)); p0=p;
+      if(ready&&e>=MIN){ stage=1; t1=now; msg="Siap"; } }
+    if(stage===1){ const u=Math.min(1,(now-t1)/320); p=p0+(1-p0)*u; if(now-t1>=720)return fly(); }
+    bar.style.transform=`scaleX(${p.toFixed(4)})`;
+    if(msg!==shown){ shown=msg; dlg.querySelector(".dm").textContent=msg; }
+    dlg.querySelector(".dd").textContent=stage===1?"":".".repeat(1+Math.floor(e/380)%3);
+    raf=requestAnimationFrame(tick); };
+  const go=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{ if(gone)return; build(); T0=performance.now(); const fx=box.querySelector(".ifx.hold"); if(fx)fx.classList.remove("hold");
+    if(!calm)later(()=>{ if(tx&&stage===0)tx.classList.add("wave"); },2300); raf=requestAnimationFrame(tick); }));
+  if(window.requestIdleCallback)requestIdleCallback(go,{timeout:300}); else setTimeout(go,60);
+  later(()=>{ ready=true; },30000); // jaring pengaman jika server tak menjawab: tetap tidak macet selamanya
+  return { say(t){ msg=t; }, finish(){ ready=true; if(tx&&getName()!==usedName)rebuildGreet(); return P; } };
 }
 // ---------- paket saya: dek kartu (coverflow) atau daftar ringkas, tinggi tetap agar riwayat tidak tenggelam ----------
 function quickNav(){ const nR=RIW.length+STATLOG.filter(x=>!RIW.some(h=>h.id===x.id)).length+HI.length;
@@ -6001,7 +6041,7 @@ function homeHTML(){
   const showImp=isAdmin()&&!PREF.admHideImp;
   return `<header class="top"><div class="wrap">${brand()}<div class="tbar">${hdrIcons()}${viewBtns()}</div></div></header>
 <main class="wrap scr">
- <section class="hero2"><div class="hero2-row"><div class="hero2-l"><h1>${greetHTML()}Tryout <em>SKD CPNS</em> <small class="byline">by_Syahr0el</small></h1>${quickNav()}</div>${skdCountdownHTML()}</div></section>
+ <section class="hero2"><div class="hero2-row"><div class="hero2-l"><h1>${greetHTML()}Ruang Tryout <em>SKD CPNS</em></h1>${quickNav()}</div>${skdCountdownHTML()}</div></section>
  ${deckHTML()}
  ${showImp?`<details class="imp${PK.length?" chipmode":""}" id="drop"${PK.length&&!$("#pt")?.value?"":" open"}><summary><span class="plus">+</span> Impor paket soal ke database <span class="role-adm">Admin</span> <small>file .json atau tempel teks</small></summary>
   <div class="impin"><p class="muted">Tarik file <b>.json</b> ke kotak ini, pilih file, atau tempel isinya. Paket yang disimpan langsung muncul di akun semua peserta.</p><details class="info"><summary>ⓘ Ketentuan impor</summary><div>Paket dari Simulasi SKD CPNS 2027 mengikuti Kepmenpan RB 674/2026; analogi verbal dan ketidaksamaan gambar tidak ikut diimpor. Soal perbandingan, skala, laju kerja, dan umur dikelompokkan ke Perbandingan Kuantitatif; geometri, statistika, dan peluang ke kelompok Geometri, Statistika &amp; Peluang.</div></details>
@@ -6855,9 +6895,10 @@ async function backfillPkgMeta(){
   if(updated&&S.screen==="home")reRender();
 }
 (async function bootApp(){
+  const ic=bootIntro(); let after=null;
   render();
-  if(!sb){ CLOUD_BUSY=false; AUTH_MSG={ok:false,text:"Library Supabase gagal dimuat. Pastikan koneksi internet aktif."}; render(); return; }
   try{
+    if(!sb){ CLOUD_BUSY=false; AUTH_MSG={ok:false,text:"Library Supabase gagal dimuat. Pastikan koneksi internet aktif."}; render(); return; }
     const usp=new URLSearchParams(window.location.search);
     const hsp=new URLSearchParams((window.location.hash||"").replace(/^#/,""));
     const oauthErr=usp.get("error_description")||hsp.get("error_description")||usp.get("error")||hsp.get("error");
@@ -6870,7 +6911,7 @@ async function backfillPkgMeta(){
       if(window.history&&window.history.replaceState&&(window.location.hash.includes("access_token")||window.location.search.includes("code="))){
         window.history.replaceState(null,"",window.location.pathname);
       }
-      USER=data.session.user;
+      USER=data.session.user; ic.say("Memeriksa akses akun");
       const acc=await verifyAccess();
       if(!acc.allowed){
         if(acc.purged){
@@ -6889,7 +6930,7 @@ async function backfillPkgMeta(){
         return;
       }
       ACCESS_DENIED=false;
-      DENIED_INFO=null;
+      DENIED_INFO=null; ic.say("Memuat paket & riwayat");
       dbReady=loadCloudData();
       await dbReady;
       CLOUD_BUSY=false;
@@ -6898,10 +6939,9 @@ async function backfillPkgMeta(){
       syncPending(true);
       if(isAdmin())backfillPkgMeta();
       const restored=await checkExamDraft();
-      if(!restored){
-        if(!needsName())playIntro(); else askName(true).then(()=>{ reRender(); playIntro(); });
-      }
+      if(!restored&&needsName())after=()=>askName(true).then(()=>reRender());
     } else {
+      ic.say("Menyiapkan halaman masuk");
       CLOUD_BUSY=false;
       render();
     }
@@ -6909,6 +6949,8 @@ async function backfillPkgMeta(){
     CLOUD_BUSY=false;
     AUTH_MSG={ok:false,text:"Gagal memeriksa sesi: "+(e.message||e)};
     render();
+  }finally{
+    await ic.finish(); if(after)after();
   }
 })();
 })();
