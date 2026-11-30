@@ -2971,8 +2971,12 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.1.10(14)";
+const APP_VER="v1.1.10(15)";
 const CHANGELOG=[
+  {v:"v1.1.10(15)",d:"1 Des 2026",items:[
+    "Perbaikan serah-terima intro ke judul beranda: teks tidak lagi berkedip hilang lalu muncul. Judul asli kini ditampilkan tepat saat teks intro tiba, lalu teks intro memudar halus di atasnya.",
+    "Kilau kaca pada nama panggilan kini muncul lagi sewaktu-waktu secara acak (sekitar tiap 6 sampai 15 detik) saat beranda terlihat. Tidak muncul di mode tenang, kurangi gerakan, dan Mode Kentang."
+  ]},
   {v:"v1.1.10(14)",d:"1 Des 2026",items:[
     "Tombol Kerjakan di dek dan tombol mulai sekarang di pratinjau kini berubah mengikuti kode warna paket saat disorot (Full TO ungu-pink-oranye, Mini TO tosca-biru-hijau, Full TWK/TIU/TKP, dan campuran Custom), berupa gradasi halus yang terus mengalir seperti nama panggilan. Mode tenang, kurangi gerakan, dan Mode Kentang: warna gradasi tanpa gerakan."
   ]},
@@ -5253,6 +5257,9 @@ function introFX(){ greetIdx(); if(!PREF.ifx)return ""; const rev=Math.random()<
    ${SL.map(([c,w,d],i)=>`<i class="sl${i>2?" xtra":""}" style="--c:${c};--w:${w}vw;--d:${d}ms"></i>`).join("")}
    ${SH.map(([c,x,y,z,i])=>`<i class="sh fg${i>2?" xtra":""}" style="--c:${c};color:${c};left:${x};top:${y};--z:${Math.round(z*1.4)}px;--d:${450+i*70}ms;--r:${i%2?1:-1}">${figOf(i)}</i>`).join("")}
    <i class="sw w1"></i><i class="sw w2"></i></div>`; }
+// kilau kaca pada nama di judul beranda muncul lagi sewaktu-waktu (acak 6 sampai 15 detik), hanya bila beranda tampak dan gerak diizinkan
+let NMG_T=0;
+function nameGlareLoop(){ if(NMG_T)return; const h=document.documentElement; const nxt=()=>{ NMG_T=setTimeout(()=>{ if(!RM()&&!h.hasAttribute("data-lite")&&!document.hidden&&!h.classList.contains("intro")&&document.querySelector(".hero2 h1 .nm")){ h.classList.add("nmglare"); setTimeout(()=>h.classList.remove("nmglare"),1400); } nxt(); },6000+Math.random()*9000); }; nxt(); }
 // Intro = layar loading. Langsung tampil saat aplikasi dibuka, tidak bisa dilewati. Teks di-zoom penuh dan ditahan sampai
 // loading nyata selesai DAN waktu tahan minimum lewat; garis di bawah teks memanjang pelan, lalu teks terbang ke judul beranda.
 function bootIntro(){
@@ -5262,8 +5269,13 @@ function bootIntro(){
   INTRO_ON=true; root.classList.add("intro"); if(app)app.inert=true; document.body.appendChild(box);
   let flew=false, tx=null, bar=null, dlg=null, T0=0, ready=false, stage=0, t1=0, p0=0, raf=0, Z=1, gone=false, msg="Menghubungkan ke akun", shown="", usedName=getName(), dots=0, timers=[];
   let resolve; const P=new Promise(r=>{resolve=r;}); const later=(f,ms)=>{ const t=setTimeout(f,ms); timers.push(t); return t; };
-  const clean=()=>{ if(gone)return; gone=true; cancelAnimationFrame(raf); timers.forEach(clearTimeout); root.classList.remove("intro");
-    if(flew&&!calm){ root.classList.add("nmglare"); setTimeout(()=>root.classList.add("nmgrad"),520); setTimeout(()=>root.classList.remove("nmglare"),1400); } else root.classList.add("nmgrad"); if(app)app.inert=false; box.remove(); INTRO_ON=false; if(CLOUD_BUSY)render(); resolve(); };
+  // serah-terima mulus: judul asli ditampilkan SAAT teks intro tiba (bukan setelah teks intro hilang), lalu teks intro memudar di atasnya,
+  // jadi tidak ada jeda kosong yang terlihat seperti teks berkedip. Kilau nama dan gradasi palet dimulai dari sini.
+  let revealed=false;
+  const reveal=()=>{ if(revealed)return; revealed=true; root.classList.remove("intro");
+    if(flew&&!calm){ root.classList.add("nmglare"); setTimeout(()=>root.classList.add("nmgrad"),520); setTimeout(()=>root.classList.remove("nmglare"),1400); } else root.classList.add("nmgrad");
+    nameGlareLoop(); };
+  const clean=()=>{ if(gone)return; gone=true; cancelAnimationFrame(raf); timers.forEach(clearTimeout); reveal(); if(app)app.inert=false; box.remove(); INTRO_ON=false; if(CLOUD_BUSY)render(); resolve(); };
   // huruf dibungkus per kata (tak terpotong di tengah kata); posisi ganti baris meniru judul beranda asli lewat <br> dari hasil ukur
   let brG=new Set(), brT=new Set();
   const letterize=(parts,brk,st)=>{ let h="", open=false, wi=0; const close=()=>{ if(open){ h+="</span>"; open=false; } };
@@ -5295,7 +5307,7 @@ function bootIntro(){
   const rebuildGreet=()=>{ if(!tx||gone||stage)return; const g=tx.querySelector(".greet"); g.innerHTML=greetHTML2(); ordLetters(g.querySelectorAll(".il")); lay(); };
   const fly=()=>{ stage=2; cancelAnimationFrame(raf); scrollTo(0,0);
     const h1=document.querySelector(".hero2 h1"), q=h1?h1.getBoundingClientRect():null;
-    if(q&&q.width&&!calm){ flew=true; tx.classList.add("fly"); tx.style.transform=`translate(${q.left/Z}px,${q.top/Z}px) scale(1)`; box.classList.add("out"); later(()=>{ tx.style.transition="opacity .18s"; tx.style.opacity="0"; },860); later(clean,1040); }
+    if(q&&q.width&&!calm){ flew=true; tx.classList.add("fly"); tx.style.transform=`translate(${q.left/Z}px,${q.top/Z}px) scale(1)`; box.classList.add("out"); later(()=>{ reveal(); tx.style.transition="opacity .26s ease-out"; tx.style.opacity="0"; },900); later(clean,1240); }
     else { box.classList.add("out","fade"); later(clean,calm?500:950); } };
   // goyangan dihentikan halus: tiap huruf menuntaskan siklus yang sedang berjalan (berakhir tepat di posisi diam). Kelas .wave TIDAK dilepas,
   // karena melepasnya membuat animasi muncul huruf berputar ulang di tengah zoom out.
