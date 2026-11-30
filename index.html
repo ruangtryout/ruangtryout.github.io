@@ -1633,6 +1633,10 @@ html[data-lite] .upd-bar,html[data-lite] .upd-dot{animation:none}
 .flg-r{margin:6px 0 0;padding-left:18px;font-size:13px}
 .flg-rec{display:flex;flex-direction:column;gap:2px;margin-top:6px;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
 .flg-note{margin:10px 0 0;font-size:12px;color:var(--muted)}
+.flg-act{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.flg-ign{margin:10px 0 0;font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.flg-igc{display:inline-flex;align-items:center;gap:6px;padding:2px 4px 2px 10px;border:1px solid var(--line);border-radius:999px}.flg-igc b{color:var(--ink)}
+.flg-igx{border:0;background:transparent;color:var(--tiu);font:inherit;font-size:12px;font-weight:700;cursor:pointer;padding:2px 6px;border-radius:999px}.flg-igx:hover{text-decoration:underline}
 .mon-dsince{margin:0 0 10px;font-size:12.5px;color:var(--muted)}
 .mon-dempty{margin:6px 0 2px;color:var(--muted);font-size:14px}
 .mon-dtiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
@@ -2949,8 +2953,11 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.1.10(9)";
+const APP_VER="v1.1.10(10)";
 const CHANGELOG=[
+  {v:"v1.1.10(10)",d:"1 Des 2026",items:[
+    "Admin: di panel Sinyal aktivitas tidak wajar (Pantau) tiap peserta punya dua opsi: Bersihkan sinyal (dihitung ulang mulai sekarang, catatan audit tetap tersimpan) dan Ini akun uji, abaikan (tidak muncul lagi; bisa dibatalkan lewat Tampilkan lagi). Untuk akun uji, kunci jawaban tetap ditahan server pada pengerjaan kilat dan batas sesi tetap berlaku."
+  ]},
   {v:"v1.1.10(9)",d:"1 Des 2026",items:[
     "Keamanan soal: server kini menahan kunci jawaban dan pembahasan bila pengerjaan terlalu singkat (kurang dari 3 detik per soal) atau terlalu sedikit soal terjawab (kurang dari 20%). Nilai tetap dihitung dan ditampilkan, riwayat nilai tetap tersimpan bila dipilih, hanya isi review yang tidak diberikan.",
     "Batas mulai ujian lebih ketat untuk peserta: maksimal 8 sesi dan 250 soal per jam, serta 20 sesi dan 600 soal per 24 jam (pengerjaan wajar tidak terpengaruh). Admin tidak dibatasi.",
@@ -6678,13 +6685,15 @@ var MON=(()=>{
     const head=`<div class="mon-ph"><h3>Sinyal aktivitas tidak wajar</h3><div class="mon-flt" role="group" aria-label="Rentang sinyal">${R.map(([k,l])=>`<button type="button" data-monfh="${k}" class="${flgH===k?"on":""}">${l}</button>`).join("")}</div></div>`;
     if(flgErr)return head+`<p class="muted" style="margin:0">Sinyal belum bisa dimuat: ${esc(flgErr)}</p>`;
     if(!flg)return head+`<p class="muted" style="margin:0">Memuat sinyal...</p>`;
-    const it=flg.items||[];
-    if(!it.length)return head+`<p class="mon-fok">✅ Tidak ada pola janggal dalam ${lb} terakhir (${flg.checked||0} peserta aktif diperiksa).</p>`;
+    const it=flg.items||[], ig=flg.ignored||[];
+    const igH=ig.length?`<p class="flg-ign">Akun uji yang diabaikan: ${ig.map(x=>`<span class="flg-igc"><b>${esc(x.nama)}</b><button type="button" class="flg-igx" data-monfc="reset" data-monfu="${esc(x.id)}" data-monfn="${esc(x.nama)}" title="Tampilkan sinyalnya lagi" aria-label="Tampilkan lagi sinyal ${esc(x.nama)}">Tampilkan lagi</button></span>`).join(" ")}</p>`:"";
+    if(!it.length)return head+`<p class="mon-fok">✅ Tidak ada pola janggal dalam ${lb} terakhir (${flg.checked||0} peserta aktif diperiksa).</p>`+igH;
     const ago=at=>relT((nowS()-new Date(at).getTime())/1000);
     const keyL=r=>r.key===true?"kunci keluar":r.key===false?(r.reason==="dibuang"?"dibuang peserta":"kunci ditahan"):"data lama";
     return head+`<ul class="flg-l">${it.map(x=>`<li class="flg ${x.level==="tinggi"?"tinggi":"waspada"}"><div class="flg-h"><b>${esc(x.nama)}</b><span class="flg-b">${x.level==="tinggi"?"Tinggi":"Waspada"}</span><small class="mu">terakhir ${x.last_at?ago(x.last_at):"-"}</small></div>
       <ul class="flg-r">${(x.reasons||[]).map(r=>`<li>${esc(r)}</li>`).join("")}</ul>
-      <div class="flg-rec">${(x.recent||[]).map(r=>`<span>${esc(r.title||"-")} · ${r.n_ans==null?"?":r.n_ans}/${r.n} terjawab · ${durT(r.secs)} · ${keyL(r)}</span>`).join("")}</div></li>`).join("")}</ul>
+      <div class="flg-rec">${(x.recent||[]).map(r=>`<span>${esc(r.title||"-")} · ${r.n_ans==null?"?":r.n_ans}/${r.n} terjawab · ${durT(r.secs)} · ${keyL(r)}</span>`).join("")}</div>
+      <div class="flg-act"><button type="button" class="btn ghost sm" data-monfc="clear" data-monfu="${esc(x.id)}" data-monfn="${esc(x.nama)}">Bersihkan sinyal</button><button type="button" class="btn ghost sm" data-monfc="ignore" data-monfu="${esc(x.id)}" data-monfn="${esc(x.nama)}">Ini akun uji, abaikan</button></div></li>`).join("")}</ul>${igH}
       <p class="flg-note">Ini hanya petunjuk, bukan tuduhan: peserta yang sekadar mencoba-coba juga bisa muncul. Server sudah menahan kunci jawaban pada pengerjaan kilat atau hampir kosong, dan membatasi jumlah sesi per jam dan per hari.</p>`;
   }
   async function fetchFlags(){
@@ -6775,6 +6784,13 @@ var MON=(()=>{
       await sb.from("access_denied_log").delete().eq("email",em); toast(`${em} sudah masuk whitelist.`); fetchSnap(); return; }
     const dl=t.closest("[data-mondel]"); if(dl){ const {error}=await sb.from("access_denied_log").delete().eq("email",dl.dataset.mondel); if(error)toast("Gagal menghapus log: "+error.message); else fetchSnap(); return; }
     const nd=t.closest("[data-monnd]"); if(nd){ if(!await confirmBox("Hapus notifikasi ini?","Notifikasi akan hilang dari bel notifikasi seluruh peserta.","Hapus"))return; const {error}=await sb.from("admin_notices").delete().eq("id",+nd.dataset.monnd); if(error)toast("Gagal menghapus: "+error.message); else { fetchNotes(); NTF.load(true); } return; }
+    const fc=t.closest("[data-monfc]"); if(fc){ const m=fc.dataset.monfc, id=fc.dataset.monfu, nm=fc.dataset.monfn||"peserta";
+      const T={clear:["Bersihkan sinyal "+nm+"?","Sinyal dihitung ulang mulai sekarang. Catatan audit tetap tersimpan, dan bila ada pengerjaan janggal baru, sinyal muncul lagi.","Bersihkan"],
+               ignore:["Tandai "+nm+" sebagai akun uji?","Akun ini tidak akan muncul lagi di panel sinyal. Kunci jawaban tetap ditahan server untuk pengerjaan kilat, dan batas sesi tetap berlaku. Bisa dibatalkan lewat Tampilkan lagi.","Abaikan"],
+               reset:["Tampilkan lagi sinyal "+nm+"?","Akun ini dipantau kembali dan riwayat sinyalnya dihitung ulang dari catatan audit.","Tampilkan"]}[m];
+      if(!T||!await confirmBox(T[0],T[1],T[2]))return;
+      const {error}=await sb.rpc("admin_flag_set",{p_user:id,p_mode:m}); if(error){ toast("Gagal: "+error.message); return; }
+      toast(m==="clear"?"Sinyal "+nm+" dibersihkan.":m==="ignore"?nm+" ditandai akun uji.":"Sinyal "+nm+" dipantau lagi."); fetchFlags(); return; }
     const fh=t.closest("[data-monfh]"); if(fh){ flgH=fh.dataset.monfh; flg=null; const F=$("#monFlg"); if(F)F.innerHTML=flgHTML(); fetchFlags(); return; }
     const dr=t.closest("[data-mondr]"); if(dr){ digR=dr.dataset.mondr; dig=null; const D=$("#monDig"); if(D)D.innerHTML=digHTML(); fetchDig(); return; }
     if(t.closest("[data-moninsT]")){ insOpen=!insOpen; const B=$("#monInsBox"); if(B)B.innerHTML=insBoxHTML(); if(insOpen&&!ins)fetchIns(); return; }
