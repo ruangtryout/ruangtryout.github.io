@@ -1594,6 +1594,18 @@ details.info>summary.ibt .lbl{max-width:none!important;opacity:1!important;trans
 .dkhead.dkbarlock .dkbar>.dksearch{flex:0 1 auto;min-width:0}
 .dkhead.dkbarlock .dksearch input{min-width:0;width:100%}
 .hbar .hi{flex-wrap:wrap;max-width:100%;min-width:0}
+/* pemberitahuan versi baru (peserta) */
+.upd-bar{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:10px;max-width:min(560px,calc(100vw - 24px));padding:9px 10px 9px 14px;border-radius:14px;background:var(--surface);color:var(--ink);border:1.5px solid var(--warn);box-shadow:0 14px 34px -14px rgba(0,0,0,.45);font-size:13.5px;line-height:1.35;animation:updIn .3s cubic-bezier(.2,.9,.3,1.2)}
+.upd-dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--warn);box-shadow:0 0 0 0 color-mix(in srgb,var(--warn) 60%,transparent);animation:updPulse 1.8s infinite}
+.upd-tx{min-width:0}
+.upd-bar button{flex:none;border:0;cursor:pointer;font:inherit;font-weight:700}
+.upd-go{background:var(--ink);color:var(--surface);border-radius:999px;padding:6px 12px}
+.upd-x{background:none;color:var(--muted);font-size:20px;line-height:1;padding:2px 6px}
+@keyframes updIn{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes updPulse{70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+html[data-lite] .upd-bar,html[data-lite] .upd-dot{animation:none}
+@media (prefers-reduced-motion:reduce){.upd-bar,.upd-dot{animation:none}}
+@media (max-width:420px){.upd-bar{flex-wrap:wrap;gap:6px 10px}.upd-tx{flex:1 1 100%}.upd-go{margin-left:auto}}
 /* bilah dek di HP: Jenis/Filter/Urutkan/Kocok/Tampilan rapat dalam satu baris */
 @media (max-width:560px){
   .dkbar{gap:6px;width:100%}
@@ -2928,8 +2940,12 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.1.10(7)";
+const APP_VER="v1.1.10(8)";
 const CHANGELOG=[
+  {v:"v1.1.10(8)",d:"1 Des 2026",items:[
+    "Admin: menu titik tiga di kartu paket kini punya Ekspor paket (.json). Untuk paket yang diimpor mulai versi ini, hasil ekspor adalah salinan persis berkas JSON asli saat impor (disimpan khusus Admin di tabel package_sources). Untuk paket lama (berkas asli tidak tersimpan), yang diekspor adalah isi paket persis seperti di database, lengkap dengan pemeriksaan bahwa impor ulang menghasilkan soal yang sama persis.",
+    "Peserta: bila ada versi baru di server, muncul pemberitahuan kecil di bagian bawah layar (Update versi baru terdeteksi, mohon refresh layar secepatnya). Tidak pernah tampil saat peserta sedang mengerjakan soal; muncul setelah ujian selesai."
+  ]},
   {v:"v1.1.10(7)",d:"1 Des 2026",items:[
     "Diuji ulang dengan kelompok Custom lengkap (Semua, Full TWK, Full TIU, Full TKP, Campuran): hover semua tombol bilah dek tidak menggeser tata letak, di Admin maupun peserta.",
     "Perbaikan HP kecil (320-360 px): deretan label di bagian Riwayat (Tersimpan di akun cloud, Aturan penyimpanan, Statistik) kini turun baris dan tidak lagi membuat halaman bisa digeser ke samping."
@@ -3172,7 +3188,7 @@ function openChangelogModal(){
 document.addEventListener("click",ev=>{ const b=ev.target.closest&&ev.target.closest("[data-verlog]"); if(b&&isAdmin())openChangelogModal(); });
 document.addEventListener("keydown",ev=>{ if((ev.key==="Enter"||ev.key===" ")&&ev.target&&ev.target.matches&&ev.target.matches("[data-verlog]")&&isAdmin()){ ev.preventDefault(); openChangelogModal(); } });
 
-async function importPkg(text,nameIn,archFirst){
+async function importPkg(text,nameIn,archFirst,rawSrc){
   if(!isAdmin())return {ok:false,msg:"Hanya akun Admin yang bisa mengunggah paket soal ke database."};
   const {items,meta}=extract(text); if(!items.length)return {ok:false,msg:"Tidak ditemukan soal. Tempelkan isi file paket (.skd27.json) atau JSON soal."};
   const skip=[]; let old=0; const qs=items.map((x,i)=>{ if(isOld(x)){old++; skip.push(`Butir ke-${i+1}: jenis yang sudah dihapus dari SKD (analogi verbal atau ketidaksamaan gambar)`); return null;} const q=unpackQ(x); if(!q)skip.push(`Butir ke-${i+1}: ${whyBad(x)}`); return q;}).filter(Boolean); if(!qs.length)return {ok:false,msg:`${items.length} butir ditemukan, tetapi tidak ada yang bisa dipakai. ${skip.slice(0,5).join(" | ")}`};
@@ -3183,6 +3199,7 @@ async function importPkg(text,nameIn,archFirst){
   const {error}=await sb.from("packages").insert({id:p.id,name:p.name,menit:p.menit,kisi:p.kisi||null,meta:pkMeta,qs:p.qs,archived_for_users:!!archFirst,archived_at:archFirst?new Date().toISOString():null});
   if(error)return {ok:false,msg:"Gagal menyimpan paket ke database: "+error.message};
   PK.unshift(p);
+  try{ const {error:e2}=await sb.from("package_sources").insert({pkg_id:p.id,src:String(rawSrc!=null?rawSrc:text),bytes:String(rawSrc!=null?rawSrc:text).length}); if(e2)console.warn("berkas asli tidak tersimpan:",e2.message); }catch(e){ console.warn(e); }
   return {ok:true,skip,msg:`Paket "${p.name}" berisi ${qs.length} soal tersimpan di database cloud ${archFirst?"dalam status Arsip peserta (hanya Admin yang bisa melihat & menguji). Publikasikan lewat menu titik tiga di kartu bila sudah siap.":"dan langsung tampil untuk semua peserta."}${old?` ${old} butir analogi verbal atau ketidaksamaan gambar tidak dimasukkan karena sudah dihapus dari SKD.`:""}${items.length-qs.length>old?` ${items.length-qs.length-old} butir dilewati karena formatnya rusak.`:""}`};
 }
 
@@ -4421,7 +4438,7 @@ const BTI=(()=>{
     if(d.filter)return {all:I.grid,no:I.x,ok:I.check,blank:I.empty,flag:I.ask,hard:I.star}[d.filter]||null;
     if(b.hasAttribute("data-pickmode"))return /batal/i.test(t)?I.x:I.square; if(b.hasAttribute("data-pickdl"))return I.down; if(b.hasAttribute("data-pickall"))return I.check;
     if(b.id==="rvlGo")return I.eye; if(b.hasAttribute("data-anx"))return I.x; if(b.tagName==="LABEL"&&/gabung|impor/i.test(t))return I.merge; return null; };
-  function one(b){ if(b.closest(".modal,.pkmenu-pop,.pkhist-pop,.ntf-pop,.mon")||b.classList.contains("pk-mini")||b.classList.contains("pk-sug")||[...b.children].some(c=>c.classList.contains("ic")))return;
+  function one(b){ if(b.closest(".modal,.pkmenu-pop,.pkhist-pop,.ntf-pop,.mon,.upd-bar")||b.classList.contains("pk-mini")||b.classList.contains("pk-sug")||[...b.children].some(c=>c.classList.contains("ic")))return;
     let t=b.textContent.replace(/\s+/g," ").trim().replace(/^[^A-Za-z]+|[^A-Za-z0-9)?]+$/g,""); if(!t)return; const ic=pick(b,t); if(!ic)return;
     let cnt=""; if(b.dataset.filter||b.dataset.anf||b.hasAttribute("data-pickdl")){ const m=t.match(/^(.*?)\s*\(?(\d+)\)?$/); if(m){t=m[1]; cnt=m[2];} }
     b.classList.add("ibt"); if(b.dataset.anf)b.classList.add("anf-"+b.dataset.anf); b.setAttribute("aria-label",cnt?t+" "+cnt:t); b.removeAttribute("title");
@@ -4585,6 +4602,7 @@ const XIC=(()=>{ const S=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="curren
     chevL:S('<path d="M14.5 5.5L8 12l6.5 6.5"/>'),
     chevR:S('<path d="M9.5 5.5L16 12l-6.5 6.5"/>'),
     lock:S('<rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
+    dl:S('<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/>'),
     doc:S('<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>'),
     clock:S('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>'),
     TWK:S('<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'),
@@ -5367,6 +5385,22 @@ const PKX=(()=>{
     reRender(); toast(`Nama paket diganti menjadi "${name}". Judul riwayat semua peserta ikut diperbarui.`);
   }
   // ---- hapus paket (Admin) ----
+  // ---- ekspor paket (Admin): berkas JSON asli saat impor bila tersimpan; bila tidak, isi paket persis seperti di database ----
+  const stable=v=>Array.isArray(v)?"["+v.map(stable).join(",")+"]":v&&typeof v==="object"?"{"+Object.keys(v).sort().map(k=>JSON.stringify(k)+":"+stable(v[k])).join(",")+"}":JSON.stringify(v);
+  function reimport(text){ const {items}=extract(text); return items.map(x=>isOld(x)?null:unpackQ(x)).filter(Boolean).map(packQ); }
+  async function exportPkg(p){
+    if(!isAdmin()||!p||!sb)return;
+    toast("Menyiapkan ekspor paket...");
+    const [a,b]=await Promise.all([ sb.from("packages").select("id,name,menit,kisi,qs").eq("id",p.id).maybeSingle(), sb.from("package_sources").select("src").eq("pkg_id",p.id).maybeSingle() ]);
+    if(a.error||!a.data||!Array.isArray(a.data.qs)){ toast("Gagal mengambil paket: "+((a.error&&a.error.message)||"data kosong")); return; }
+    const row=a.data, asli=!!(b.data&&typeof b.data.src==="string"&&b.data.src.length);
+    let text; if(asli)text=b.data.src; else { const env={nama:row.name,menit:row.menit}; if(row.kisi)env.kisi=row.kisi; env.soal=row.qs; text=JSON.stringify(env,null,2); }
+    let beda=0, n=row.qs.length; try{ const re=reimport(text); if(re.length!==n)beda=Math.max(1,Math.abs(re.length-n)); else re.forEach((q,i)=>{ if(stable(q)!==stable(row.qs[i]))beda++; }); }catch(e){ beda=n; }
+    const fname=String(row.name||"paket").replace(/[\\/:*?"<>|\u0000-\u001f]+/g," ").replace(/\s+/g," ").trim().slice(0,80)||"paket";
+    const a2=document.createElement("a"); a2.href=URL.createObjectURL(new Blob([text],{type:"application/json;charset=utf-8"})); a2.download=fname+".skd27.json"; document.body.appendChild(a2); a2.click(); a2.remove(); setTimeout(()=>URL.revokeObjectURL(a2.href),5000);
+    toast(asli?`Paket "${row.name}" (${n} soal) diekspor: salinan persis berkas JSON yang dulu diimpor.${beda?` Peringatan: ${beda} butir berbeda bila diimpor ulang.`:""}`
+      :`Paket "${row.name}" (${n} soal) diekspor. Berkas asli saat impor tidak tersimpan (paket lama), jadi ini isi paket persis seperti di database. ${beda?`Peringatan: ${beda} butir berbeda bila diimpor ulang.`:"Diperiksa: diimpor ulang menghasilkan soal yang sama persis."}`);
+  }
   async function deletePkg(p){
     if(!isAdmin()||!p)return;
     const a=await activeUsers(p.id);
@@ -5452,7 +5486,7 @@ const PKX=(()=>{
     const id=btn.dataset.pkmenu, p=byId(id); if(!p)return;
     const adm=isAdmin(), ar=isArch(id), done=pkHist(p).length;
     const items=[["info",XIC.info,"Info sumber soal"],done?["hist",XIC.hist,`Riwayat sebelumnya (${done}×)`]:null,(adm&&p.aU)?null:["arch",ar?XIC.unarch:XIC.arch,ar?"Keluarkan dari arsip pribadi":"Arsipkan (pribadi)"],
-      adm?["adm",p.aU?XIC.eye:XIC.admarch,p.aU?"Publikasikan ke peserta":"Arsipkan untuk peserta"]:null,adm?["ren",XIC.pen,"Ganti nama paket"]:null,adm?["del",XIC.bin,"Hapus paket"]:null].filter(Boolean);
+      adm?["adm",p.aU?XIC.eye:XIC.admarch,p.aU?"Publikasikan ke peserta":"Arsipkan untuk peserta"]:null,adm?["ren",XIC.pen,"Ganti nama paket"]:null,adm?["exp",XIC.dl,"Ekspor paket (.json)"]:null,adm?["del",XIC.bin,"Hapus paket"]:null].filter(Boolean);
     pop=document.createElement("div"); pop.className="pkmenu-pop"; pop.setAttribute("role","menu"); pop.dataset.for=id;
     pop.innerHTML=`<div class="pkmenu-h">${esc(p.name)}</div>`+items.map(([k,ic,l])=>`<button type="button" role="menuitem" class="pkm-${k}" data-pkm="${k}">${ic}<span>${l}</span></button>`).join("");
     document.body.appendChild(pop); popBtn=btn; btn.setAttribute("aria-expanded","true"); btn.classList.add("on");
@@ -5470,6 +5504,7 @@ const PKX=(()=>{
     if(k==="arch"){ if(!isArch(id)&&card&&!RM()){ const target=document.querySelector('[data-dkarch="me"]'); if(target&&!card.hidden){ animateArchiveCard(id,card,target,null); return; } } toggleArch(id); reRender(); return; }
     if(k==="adm"){ await setAdm(p,!p.aU); return; }
     if(k==="ren"){ await rename(p); return; }
+    if(k==="exp"){ await exportPkg(p); return; }
     if(k==="del"){ await deletePkg(p); return; }
   }
   const fine=()=>matchMedia("(hover:hover) and (pointer:fine)").matches;
@@ -5509,7 +5544,7 @@ const PKX=(()=>{
   function histLegend(rows){ const att=rows.some(h=>(h.attempt||1)>1), arc=rows.some(h=>{ const p=h.pkg_id&&byId(h.pkg_id); return p&&p.aU; }), gone=rows.some(h=>h.pkg_gone);
     if(!att&&!arc&&!gone)return "";
     return `<div class="hlegend">${att?`<span><i class="lg-att"></i>Pengerjaan ulang (ke-2 dan seterusnya)</span>`:""}${arc?`<span><span class="hico arch">${XIC.admarch}</span>Paket diarsipkan Admin (review tetap bisa dibuka)</span>`:""}${gone?`<span><span class="hico gone">${XIC.gone}</span>Paket dihapus Admin (hanya ringkasan)</span>`:""}</div>`; }
-  return {modalBox,setAdm,rename,deletePkg,summary,notifyGone,histPicker,histBadges,histLegend,closeMenu};
+  return {modalBox,setAdm,rename,deletePkg,exportPkg,summary,notifyGone,histPicker,histBadges,histLegend,closeMenu};
 })();
 function deckCard(p,i){ const c=pkSec(p), n=pkCount(p), L=setLook({n,c}), ai=pkAI(p), secs=["TWK","TIU","TKP"].filter(k=>c[k]), cg=pkCustomGrp(p), ar=isArch(p.id);
   const adm=isAdmArch(p), lock=adm&&!isAdmin(), hs=pkHist(p), done=hs.length>0;
@@ -5974,7 +6009,7 @@ function takeDrop(dt,load){ const fs=[...((dt&&dt.files)||[])];
 document.addEventListener("dragover",e=>{ if(e.dataTransfer&&[...e.dataTransfer.types].includes("Files"))e.preventDefault(); });
 document.addEventListener("drop",e=>{ if(!e.dataTransfer||![...e.dataTransfer.types].includes("Files"))return; e.preventDefault();
   if(S.screen!=="home"){ toast("Impor paket hanya bisa di beranda."); return; } const d=$("#drop"); if(!d)return; d.open=true; d.scrollIntoView({behavior:"smooth",block:"center"});
-  takeDrop(e.dataTransfer,async file=>{ $("#pt").value=await file.text(); if(!$("#pn").value)$("#pn").value=file.name.replace(/\.(skd27\.)?(json|txt)$/i,""); toast(`"${file.name}" siap diimpor. Tekan Simpan paket.`); }); });
+  takeDrop(e.dataTransfer,async file=>{ { const tx=await file.text(), ta=$("#pt"); ta.value=tx; ta._raw={t:tx,v:ta.value}; } if(!$("#pn").value)$("#pn").value=file.name.replace(/\.(skd27\.)?(json|txt)$/i,""); toast(`"${file.name}" siap diimpor. Tekan Simpan paket.`); }); });
 /* Bilah dek: saat label tombol melebar karena hover, tata letak dikunci agar bilah tidak pindah baris (penyebab layar berkedip). Kotak Cari menyusut sebesar pelebaran label. */
 (function(){
   const SEL=".dkf [role=button],.dkcf [role=button],.dkbtn,.dksort-btn,.dkarch-btn,.dkfilt-btn";
@@ -5993,7 +6028,7 @@ document.addEventListener("drop",e=>{ if(!e.dataTransfer||![...e.dataTransfer.ty
 document.addEventListener("toggle",e=>{ const d=e.target; if(d&&d.id==="drop"){ const c=document.querySelector('.qj[data-jump="drop"]'); if(c)c.classList.toggle("on",d.open); } },true);
 function initHome(){
   const f=$("#pf"), d=$("#drop");
-  const load=async file=>{ if(!file)return; $("#pt").value=await file.text(); if(!$("#pn").value)$("#pn").value=file.name.replace(/\.(skd27\.)?(json|txt)$/i,""); };
+  const load=async file=>{ if(!file)return; { const tx=await file.text(), ta=$("#pt"); ta.value=tx; ta._raw={t:tx,v:ta.value}; } if(!$("#pn").value)$("#pn").value=file.name.replace(/\.(skd27\.)?(json|txt)$/i,""); };
   if(f)f.onchange=()=>{ takeDrop({files:f.files},load); f.value=""; };
   if(d){ d.ondragover=e=>{e.preventDefault(); if(!d.classList.contains("on"))d.classList.add("on"); if(!d.open)d.open=true;}; d.ondragleave=()=>d.classList.remove("on"); d.ondrop=e=>{e.preventDefault(); e.stopPropagation(); d.classList.remove("on"); takeDrop(e.dataTransfer,load);}; }
   const rf=$("#rf"); if(rf)rf.onchange=()=>restore(rf.files&&rf.files[0]);
@@ -6344,7 +6379,7 @@ document.addEventListener("click",async ev=>{
   if(d.ldel!=null){if(await confirmBox("Hapus ringkasan nilai ini?","Ringkasan ini akan hilang permanen.","Hapus permanen")){HI.splice(+d.ldel,1);store.set("hist",HI);reRender();} return;}
   if(d.hrem){if(await confirmBox("Hapus dari soal tersulit?","Soal ini akan hilang dari daftar. Bila riwayat dan paketnya sudah tidak ada, soal ini tidak bisa diambil lagi.","Hapus")){ if(await dbSaveAfter("hard",d.hrem))reRender();} return;}
   const a=d.act;
-  if(a==="imp"){const v=$("#pt").value.trim(); if(!v){toast("Pilih file atau tempel JSON dulu.");return;} $("#prep").textContent="Mengunggah paket ke database..."; const pubEl=document.querySelector('input[name="impPub"]:checked'), r=await importPkg(v,$("#pn").value.trim(),!!(pubEl&&pubEl.value==="arch")); if(r.ok){$("#pt").value=""; render(); toast(r.msg); if(r.skip.length&&$("#drop")){$("#drop").open=true; $("#prep").innerHTML=`<b style="color:var(--bad)">${r.skip.length} butir dilewati:</b><br>${r.skip.map(esc).join("<br>")}`;}} else $("#prep").innerHTML=`<b style="color:var(--bad)">Gagal.</b> ${esc(r.msg)}`;}
+  if(a==="imp"){const v=$("#pt").value.trim(); if(!v){toast("Pilih file atau tempel JSON dulu.");return;} $("#prep").textContent="Mengunggah paket ke database..."; const pubEl=document.querySelector('input[name="impPub"]:checked'), r=await importPkg(v,$("#pn").value.trim(),!!(pubEl&&pubEl.value==="arch"),(()=>{ const ta=$("#pt"); return ta._raw&&ta._raw.v===ta.value?ta._raw.t:ta.value; })()); if(r.ok){$("#pt").value=""; render(); toast(r.msg); if(r.skip.length&&$("#drop")){$("#drop").open=true; $("#prep").innerHTML=`<b style="color:var(--bad)">${r.skip.length} butir dilewati:</b><br>${r.skip.map(esc).join("<br>")}`;}} else $("#prep").innerHTML=`<b style="color:var(--bad)">Gagal.</b> ${esc(r.msg)}`;}
   else if(a==="begin")begin();
   else if(a==="home"){S.exam=null;S.result=null;S.screen="home";render();scrollTo(0,0);syncPending(true);}
   else if(a==="syncpend"){syncPending(false);}
@@ -6702,8 +6737,40 @@ var MON=(()=>{
   document.addEventListener("change",ev=>{ const t=ev.target; if(S.screen==="mon"&&t&&t.id==="monInsPkg"){ insPkg=t.value; ins=null; openU=null; const B=$("#monInsBox"); if(B)B.innerHTML=insBoxHTML(); fetchIns(); } });
   return {btn,paint,counts,start,stop,html,mount,unmount,openPage};
 })();
+
+/* Pemberitahuan versi baru (khusus peserta, tidak tampil saat mengerjakan soal). Memeriksa berkas halaman ini di server tiap ±3 menit (permintaan bersyarat ETag, hemat data). */
+var UPD=(function(){
+  let etag=null, found=false, last=0, hideUntil=0, el=null, iv=0, started=false;
+  const busy=()=>S.screen==="exam";
+  const url=()=>location.origin+location.pathname;
+  async function probe(){
+    if(found||!USER||isAdmin()||busy())return; if(location.protocol==="file:"&&!window.__UPD_FORCE)return;
+    last=Date.now();
+    try{ const h={}; if(etag)h["If-None-Match"]=etag;
+      const r=await fetch(url()+"?_v="+Date.now(),{cache:"no-store",headers:h});
+      if(r.status===304||!r.ok)return;
+      const t=await r.text(); etag=r.headers.get("etag")||etag;
+      const m=t.match(/const APP_VER="([^"]+)"/);
+      if(m&&m[1]!==APP_VER){ found=true; loop(); }
+    }catch(e){}
+  }
+  function hide(){ if(el){ el.remove(); el=null; } }
+  function show(){ if(el||!found)return; el=document.createElement("div"); el.className="upd-bar"; el.setAttribute("role","status");
+    el.innerHTML='<i class="upd-dot" aria-hidden="true"></i><span class="upd-tx">Update versi baru terdeteksi, mohon refresh layar secepatnya.</span><button type="button" class="upd-go" data-upd="go">Muat ulang</button><button type="button" class="upd-x" data-upd="x" aria-label="Tutup">\u00d7</button>';
+    document.body.appendChild(el); }
+  function loop(){
+    if(!USER||isAdmin()){ hide(); return; }
+    if(busy()){ hide(); return; }
+    if(found){ if(Date.now()>=hideUntil)show(); return; }
+    if(!document.hidden&&Date.now()-last>18e4)probe();
+  }
+  document.addEventListener("click",ev=>{ const b=ev.target.closest&&ev.target.closest("[data-upd]"); if(!b)return; if(b.dataset.upd==="go")location.reload(); else { hideUntil=Date.now()+6e5; hide(); } });
+  document.addEventListener("visibilitychange",()=>{ if(!document.hidden&&started&&!found&&Date.now()-last>6e4)probe(); });
+  function start(){ if(started)return; started=true; setTimeout(probe,2e4); iv=setInterval(loop,15e3); }
+  return {start,probe,loop};
+})();
 function hdrIcons(){ return USER?`<span class="tbg" role="group" aria-label="Notifikasi dan pantauan">${NTF.btn()+MON.btn()}</span><i class="tbsep" aria-hidden="true"></i>`:""; }
-function afterLogin(){ PRES.start(); NTF.start(); MON.start(); }
+function afterLogin(){ PRES.start(); NTF.start(); MON.start(); UPD.start(); }
 async function backfillPkgMeta(){
   if(!sb||!isAdmin())return;
   const need=PK.filter(p=>!p.meta||!p.meta.n||!Array.isArray(p.meta.ai)||!p.meta.ai.length);
