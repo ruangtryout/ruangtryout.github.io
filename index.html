@@ -690,7 +690,7 @@ html[data-oled] .an-radar text{fill:var(--ink)}html[data-oled] .an-seg button.on
 .greet .nm,.itx .il.nm{color:var(--tiu);font-weight:800}
 /* intro = layar loading: tak bisa dilewati, teks bergoyang selama menunggu, garis memanjang mengikuti proses */
 .introbox{cursor:progress}
-.introbox .itx.wave .il{animation:iwv 1.6s ease-in-out infinite!important;animation-delay:calc(var(--w,0) * 90ms)!important;opacity:1}
+.introbox .itx.wave .il{animation:iwv 1.2s ease-in-out infinite!important;animation-delay:calc(var(--w,0) * 90ms)!important;opacity:1}
 @keyframes iwv{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-.11em) rotate(-3deg) scale(1.05)}75%{transform:translateY(.09em) rotate(3deg)}}
 .idlg{position:absolute;left:0;right:0;text-align:center;font-weight:700;font-size:15px;letter-spacing:.01em;color:var(--muted);pointer-events:none;transition:opacity .3s}
 .idlg .dd{display:inline-block;width:1.3em;text-align:left}
@@ -2967,8 +2967,11 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.1.10(12)";
+const APP_VER="v1.1.10(13)";
 const CHANGELOG=[
+  {v:"v1.1.10(13)",d:"1 Des 2026",items:[
+    "Perbaikan visual: saat teks intro zoom out ke judul beranda, gerakan aneh dan patah-patah sudah hilang. Teks kini hanya mengecil dan meluncur mulus. Penyebabnya, goyangan huruf dilepas mendadak sehingga animasi muncul huruf terputar ulang di tengah zoom out; sekarang goyangan dihentikan halus dulu sebelum zoom out."
+  ]},
   {v:"v1.1.10(12)",d:"1 Des 2026",items:[
     "Setelah teks intro selesai zoom out ke judul beranda, nama panggilan disapu kilau kaca (default biru), lalu warnanya berubah menjadi palet tiga warna TWK, TIU, dan TKP yang bergradasi halus dan terus bergerak. Pada mode tenang, kurangi gerakan, dan Mode Kentang warnanya tetap gradasi tetapi tidak bergerak."
   ]},
@@ -5283,14 +5286,19 @@ function bootIntro(){
     Object.assign(tx.style,{width:"max-content",left:"0px",top:"0px",...fs}); lay();
   };
   const rebuildGreet=()=>{ if(!tx||gone||stage)return; const g=tx.querySelector(".greet"); g.innerHTML=greetHTML2(); ordLetters(g.querySelectorAll(".il")); lay(); };
-  const fly=()=>{ stage=2; cancelAnimationFrame(raf); tx.classList.remove("wave"); scrollTo(0,0);
+  const fly=()=>{ stage=2; cancelAnimationFrame(raf); scrollTo(0,0);
     const h1=document.querySelector(".hero2 h1"), q=h1?h1.getBoundingClientRect():null;
     if(q&&q.width&&!calm){ flew=true; tx.classList.add("fly"); tx.style.transform=`translate(${q.left/Z}px,${q.top/Z}px) scale(1)`; box.classList.add("out"); later(()=>{ tx.style.transition="opacity .18s"; tx.style.opacity="0"; },860); later(clean,1040); }
     else { box.classList.add("out","fade"); later(clean,calm?500:950); } };
+  // goyangan dihentikan halus: tiap huruf menuntaskan siklus yang sedang berjalan (berakhir tepat di posisi diam). Kelas .wave TIDAK dilepas,
+  // karena melepasnya membuat animasi muncul huruf berputar ulang di tengah zoom out.
+  const waves=()=>{ try{ return tx.getAnimations({subtree:true}).filter(a=>a.animationName==="iwv"); }catch(e){ return []; } };
+  const settle=()=>{ waves().forEach(a=>{ try{ const t=a.effect.getComputedTiming(); a.effect.updateTiming({iterations:Math.floor(t.currentIteration==null?0:t.currentIteration)+1}); }catch(e){} }); };
+  const waveDone=()=>!waves().some(a=>a.playState!=="finished");
   const tick=()=>{ if(gone||stage>1)return; const now=performance.now(), e=now-T0; let p;
     if(stage===0){ p=e<MIN?.88*(1-Math.pow(1-e/MIN,2)):.88+.08*(1-Math.exp(-(e-MIN)/5000)); p0=p;
-      if(ready&&e>=MIN){ stage=1; t1=now; msg="Siap"; } }
-    if(stage===1){ const u=Math.min(1,(now-t1)/320); p=p0+(1-p0)*u; if(now-t1>=720)return fly(); }
+      if(ready&&e>=MIN){ stage=1; t1=now; msg="Siap"; settle(); } }
+    if(stage===1){ const u=Math.min(1,(now-t1)/320); p=p0+(1-p0)*u; if(now-t1>=720&&(waveDone()||now-t1>2600))return fly(); }
     bar.style.transform=`scaleX(${p.toFixed(4)})`;
     if(msg!==shown){ shown=msg; dlg.querySelector(".dm").textContent=msg; }
     dlg.querySelector(".dd").textContent=stage===1?"":".".repeat(1+Math.floor(e/380)%3);
