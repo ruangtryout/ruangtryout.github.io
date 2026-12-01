@@ -2075,6 +2075,19 @@ html[data-oled] .fp-layer{background-image:var(--fpD);opacity:.026}
 .ntf-bn{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 12px;border-top:1px solid var(--line)}
 .ntf-bn small{color:var(--muted);font-size:12px}
 .fn-c p{font-size:12.5px;line-height:1.45}
+
+/* ===== v1.2.1(3) ===== */
+.aum-btn{position:relative}
+.aum-btn.on{color:var(--tkp);border-color:color-mix(in srgb,var(--tkp) 60%,transparent);background:color-mix(in srgb,var(--tkp) 12%,var(--surface))}
+.aum-dot{position:absolute;right:-3px;top:-3px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:var(--tkp);color:#fff;font:800 10px/16px var(--f-mono,monospace);text-align:center;box-shadow:0 0 0 2px var(--bg)}
+.brief .bact .btn.big.ibt:hover .lbl,.brief .bact .btn.big.ibt:focus-visible .lbl{max-width:min(380px,58vw)}
+@keyframes lblMq{0%,12%{transform:translateX(0)}46%,60%{transform:translateX(var(--lmq-dist,-40px))}94%,100%{transform:translateX(0)}}
+@media (hover:hover){
+  .ibt.lmq:hover .lbl{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 16px),transparent);mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 16px),transparent)}
+  html:not([data-lite]) .ibt.lmq:hover .lbl i{animation:lblMq var(--lmq-dur,6s) cubic-bezier(.45,.05,.55,.95) .2s infinite;will-change:transform}
+}
+@media (prefers-reduced-motion:reduce){html .ibt.lmq:hover .lbl i{animation:none}}
+@media (max-width:420px){header.top .tbar{flex-wrap:wrap;row-gap:6px;justify-content:center}}
 </style>
 </head>
 <body>
@@ -3336,7 +3349,10 @@ const SB_URL="https://ktaxrnizpszrcokmlgjx.supabase.co";
 const SB_KEY="sb_publishable_SRhZ0WfvWdQ5ucbKJ3Ebgg_vS_k0bRB";
 const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY):null;
 let INTRO_ON=false, USER=null, PROF=null, AUTH_TAB="login", AUTH_MSG=null, CLOUD_BUSY=true, ACCESS_DENIED=false, DENIED_INFO=null;
-const isAdmin=()=>!!(PROF&&PROF.role==="admin");
+const isAdminReal=()=>!!(PROF&&PROF.role==="admin");
+const admUserOn=()=>{ try{ return isAdminReal()&&localStorage.getItem("rtskd:admUser")==="1"; }catch(e){ return false; } };
+// Mode user: tampilan & alur seperti peserta biasa, kecuali di halaman Pantau
+const isAdmin=()=>{ if(!isAdminReal())return false; if(!admUserOn())return true; try{ return S.screen==="mon"; }catch(e){ return true; } };
 
 // ---------- state ----------
 let PK=[];
@@ -3350,8 +3366,14 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.2.1(2)";
+const APP_VER="v1.2.1(3)";
 const CHANGELOG=[
+  {v:"v1.2.1(3)",d:"1 Des 2026",items:[
+    "Mode user untuk Admin: satu tombol di header mengubah tampilan beranda, dek, dan ujian menjadi seperti peserta biasa (alat edit, impor, arsip Admin, dan pengaturan Admin disembunyikan; proteksi anti-screenshot aktif). Ikon Pantau tetap ada dan halaman Pantau tetap lengkap.",
+    "Tombol mulai di halaman persiapan kini menampilkan kalimat penyemangat yang berganti setiap kali paket dibuka, dengan ribuan kombinasi.",
+    "Label tombol yang lebih panjang dari ruangnya kini bergulir halus saat disorot, seperti judul paket di dek mode daftar.",
+    "Hemat kuota Realtime: klasemen live untuk penonton diperbarui tiap sekitar 6 detik (Admin tetap 3 detik), dan siaran berhenti sementara saat tab penonton tidak dibuka lalu diperbarui lagi begitu tab dibuka kembali."
+  ]},
   {v:"v1.2.1(2)",d:"1 Des 2026",items:[
     "Soal ★ tersulit yang berasal dari paket TO Serentak disembunyikan sementara selama event berlangsung (sejak Ruang Steril dibuka sampai ujian ditutup), lalu muncul lagi otomatis.",
     "Sidik halus: layar soal dan pembahasan membawa kode samar per peserta. Admin bisa memperjelas tangkapan layar yang bocor dan mencari pemilik kodenya di Pantau.",
@@ -4890,7 +4912,7 @@ function initDenied(){
         ACCESS_DENIED=false; DENIED_INFO=null; CLOUD_BUSY=true; render();
         dbReady=loadCloudData(); await dbReady;
         CLOUD_BUSY=false; render(); afterLogin();
-        if(isAdmin())backfillPkgMeta();
+        if(isAdminReal())backfillPkgMeta();
         ic.finish().then(()=>{ if(needsName())askName(true).then(()=>reRender()); });
       } else if(acc.purged){
         const em=USER?USER.email:"";
@@ -5509,7 +5531,7 @@ function openSettings(){
     else if(s==="bak")backup();
     else if(s==="wl"){ if(!isAdmin())return; m.style.display="none"; await openWhitelistModal(); m.style.display=""; }
     else if(s==="logout"){ if(await confirmBox("Keluar dari akun?","Semua progresmu sudah aman tersimpan di akun ini.","Keluar")){ clearExamDraft(); m.remove(); document.removeEventListener("keydown",kd,true); await PRES.off(); NTF.stop(); MON.stop(); await sb.auth.signOut(); USER=null; PROF=null; PK=[]; RIW=[]; STATLOG=[]; HARD=[]; S={screen:"home",exam:null,result:null,filter:"all"}; AUTH_MSG=null; render(); } }
-    else if(s==="delacc"){ if(isAdmin()){ toast("Akun Admin dilindungi dan tidak dapat dihapus."); return; } m.style.display="none"; const gone=await deleteAccountFlow(); if(gone){ m.remove(); document.removeEventListener("keydown",kd,true); } else { m.style.display=""; } } });
+    else if(s==="delacc"){ if(isAdminReal()){ toast("Akun Admin dilindungi dan tidak dapat dihapus."); return; } m.style.display="none"; const gone=await deleteAccountFlow(); if(gone){ m.remove(); document.removeEventListener("keydown",kd,true); } else { m.style.display=""; } } });
 }
 
 function openWhitelistModal(){
@@ -5606,7 +5628,7 @@ function openWhitelistModal(){
 function deleteAccountFlow(){
   return new Promise(res=>{
     if(!sb||!USER){ toast("Anda belum masuk ke akun."); res(false); return; }
-    if(isAdmin()){ toast("Akun Admin dilindungi dan tidak dapat dihapus."); res(false); return; }
+    if(isAdminReal()){ toast("Akun Admin dilindungi dan tidak dapat dihapus."); res(false); return; }
     const email=USER.email||"";
     const isGoogle=(USER.app_metadata&&USER.app_metadata.provider==="google")||(Array.isArray(USER.identities)&&USER.identities.length>0&&USER.identities.every(x=>x.provider==="google"));
     const m=document.createElement("div"); m.className="modal";
@@ -5673,7 +5695,7 @@ function deleteAccountFlow(){
         if(cd>0)cdT=setInterval(()=>{ cd--; if(cd<=0){ clearInterval(cdT); cd=0; } sync(); },1000);
         go.onclick=async()=>{
           if(busy||cd>0||(w.value||"").trim()!=="HAPUS")return;
-          if(isAdmin()){ err="Akun Admin dilindungi dan tidak dapat dihapus."; paint(); return; }
+          if(isAdminReal()){ err="Akun Admin dilindungi dan tidak dapat dihapus."; paint(); return; }
           busy=true; err=""; sync();
           const {error}=await sb.rpc("delete_my_account");
           if(error){ busy=false; err="Gagal menghapus akun: "+error.message+" (Pastikan fungsi SQL delete_my_account sudah dijalankan di Supabase.)"; paint(); return; }
@@ -6703,7 +6725,7 @@ function briefHTML(){
   </div>`:""}
   ${extPanel(e)}
   ${e.pkgId&&RIW.filter(h=>catOf(riwLen(h))===catOf(n)).length>=RVL[catOf(n)]?(()=>{const l=RIW.filter(h=>catOf(riwLen(h))===catOf(n)), o=l[l.length-1]; return `<div class="danger brise" role="alert" style="--d:11;margin-top:14px"><b>Batas review ${CAT_LBL[catOf(n)]} sudah penuh (${RVL[catOf(n)]}).</b> Setelah TO ini dikumpulkan, pembahasan tertua tidak bisa dibuka lagi: ${esc(o.title)}, ${tgl(o.t)}. Nilai dan statistiknya tetap ada. Review dulu atau unduh cadangan bila masih dibutuhkan.</div>`;})():""}
-  <div class="bact stagger"><button class="btn big" data-act="begin" style="--d:11">${NM()} siap, mulai sekarang</button><button class="btn ghost" data-act="home" style="--d:12">Batal</button></div><div class="vdock">${viewBtns()}</div></main>`;
+  <div class="bact stagger"><button class="btn big" data-act="begin" style="--d:11">${e.go||(e.go=GOTXT(e))}</button><button class="btn ghost" data-act="home" style="--d:12">Batal</button></div><div class="vdock">${viewBtns()}</div></main>`;
 }
 let _beginBusy=false;
 async function begin(){
@@ -7118,7 +7140,7 @@ var BN=(()=>{
 var RLD=(()=>{
   const t0=Date.now(); let last=0, want=false, el=null, cdT=0, busy=false;
   async function check(force){
-    if(!sb||!USER||busy)return; try{ if(isAdmin())return; }catch(e){}
+    if(!sb||!USER||busy)return; try{ if(isAdminReal())return; }catch(e){}
     if(!force&&document.visibilityState!=="visible"&&!BN.on())return;
     busy=true; last=Date.now();
     try{ const {data,error}=await sb.rpc("reload_check"); if(!error&&data&&data.at){ const off=new Date(data.now).getTime()-Date.now(); if(new Date(data.at).getTime()>t0+off){ want=true; } } }catch(e){}
@@ -7155,7 +7177,7 @@ var FPX=(()=>{
       L=tile("#000"); D=tile("#fff"); paint();
     }catch(e){ code=""; }
   }
-  function want(){ let adm=false; try{ adm=isAdmin(); }catch(e){} return !!(USER&&code&&!adm&&SCR.includes(S.screen)); }
+  function want(){ let adm=false; try{ adm=isAdminReal(); }catch(e){} return !!(USER&&code&&!adm&&SCR.includes(S.screen)); }
   function paint(){
     if(USER&&USER.id!==uid){ ensure(); }
     let el=document.getElementById("fpLayer");
@@ -7180,7 +7202,7 @@ var FPX=(()=>{
 
 var HLK=(()=>{
   let n=0;
-  async function load(){ n=0; if(!sb||!USER)return; try{ if(isAdmin())return; const {data,error}=await sb.rpc("hard_locked_count"); if(!error){ n=+data||0; if(n&&(S.screen==="home"||S.screen==="hard"))render(); } }catch(e){} }
+  async function load(){ n=0; if(!sb||!USER)return; try{ if(isAdminReal())return; const {data,error}=await sb.rpc("hard_locked_count"); if(!error){ n=+data||0; if(n&&(S.screen==="home"||S.screen==="hard"))render(); } }catch(e){} }
   function note(){ return n?`<div class="hlk-note">🔒 <b>${n} soal ★</b> disembunyikan sementara karena berasal dari paket TO Serentak yang sedang berlangsung. Soal itu muncul lagi otomatis setelah ujian ditutup.</div>`:""; }
   return {load,note,get n(){ return n; }};
 })();
@@ -7267,6 +7289,59 @@ var TL12=(()=>{
 })();
 
 (function(){ const r0=render; render=function(){ const r=r0.apply(this,arguments); try{ FPX.paint(); }catch(e){} try{ if(typeof RLD!=="undefined"&&RLD.want)RLD.show(); }catch(e){} return r; }; })();
+// ===== v1.2.1(3): Mode user Admin (AUM), kalimat tombol mulai acak (GOTXT), marquee label tombol ikon =====
+var AUM=(()=>{
+  const K="rtskd:admUser";
+  const IC='<svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M17 11l2 2 3.5-4"/></svg>';
+  function btn(){ if(!isAdminReal())return ""; const on=admUserOn();
+    return `<button type="button" class="hico-btn aum-btn${on?" on":""}" data-aum aria-pressed="${on}" aria-label="${on?"Mode user aktif. Tekan untuk kembali ke mode Admin":"Mode user: kerjakan soal seperti peserta biasa"}" data-tt="${on?"Mode user aktif · kembali ke Admin":"Mode user"}">${IC}${on?'<b class="aum-dot" aria-hidden="true">U</b>':""}</button>`; }
+  function sync(){ document.documentElement.classList.toggle("adm-user",admUserOn()); }
+  function toggle(){
+    if(S.screen==="exam"){ toast("Ganti mode setelah ujian selesai ya."); return; }
+    const on=!admUserOn(); try{ if(on)localStorage.setItem(K,"1"); else localStorage.removeItem(K); }catch(e){}
+    sync(); render();
+    toast(on?"Mode user aktif: beranda, dek, dan ujian tampil seperti peserta biasa (alat edit disembunyikan). Pantau tetap bisa dibuka dari ikon di header.":"Kembali ke mode Admin.");
+  }
+  document.addEventListener("click",ev=>{ const b=ev.target.closest&&ev.target.closest("[data-aum]"); if(b){ ev.preventDefault(); ev.stopPropagation(); toggle(); } },true);
+  setTimeout(sync,0);
+  return {btn,toggle,sync};
+})();
+
+var GOTXT=(()=>{
+  const R=a=>a[Math.floor(Math.random()*a.length)];
+  const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+  const SIAP=["siap","sudah siap","siap tempur","siap beraksi","siap bertanding","siap menaklukkan soal","siap gas","sudah pemanasan","dalam mode fokus","siap jadi juara","siap pecahkan rekor","siap unjuk gigi","sudah di garis start","siap mengukir skor","tinggal satu langkah","siap mengejar NIP","siap all out","sudah membara","siap tancap gas","penuh percaya diri"];
+  const AJAK=["mulai sekarang","gas sekarang","ayo mulai","tancap gas","sikat soalnya","buka soal pertama","jalankan timernya","mulai perjuanganmu","langsung eksekusi","saatnya beraksi","hajar soal nomor satu","nyalakan mesinnya","masuk arena","tunjukkan kemampuanmu","taklukkan paket ini","kejar nilai terbaikmu","buktikan sekarang","satu klik lagi","mulai petualangan soalnya","lepaskan semua latihanmu","kunci fokus dan mulai","mulai dengan tenang","ukir skor barumu","tembus ambang batasnya","jemput skor impianmu","libas satu per satu","mulai babak ini","hidupkan timer dan gas","sapu bersih soalnya","pecahkan rekor pribadimu"];
+  const SERU=["Ayo","Yuk","Gas","Semangat","Waktunya beraksi","Fokus penuh","Tarik napas","Bahu turun, rahang lepas","Pelan tapi pasti","Hari ini milikmu","Tenang dan teliti","Mode juara aktif","Satu soal satu waktu","Mata ke soal","Kepala dingin"];
+  const MOT=["NIP menunggumu","ambang batas sudah menanti","kamu sudah berlatih untuk ini","percayai prosesmu","tenang itu kuncinya","jadikan ini latihan terbaikmu","kalahkan dirimu yang kemarin","setiap soal adalah poin","konsisten mengalahkan bakat","skor bagus lahir dari kepala dingin","jangan biarkan satu soal menahanmu","ragu-ragu? tandai dan lanjut","jebakan ada di kata tidak dan kecuali","TKP itu soal sikap terbaik","waktu adalah sekutumu","yang tenang yang menang","hari ini lebih baik dari kemarin","kamu lebih siap dari yang kamu kira","fokus pada yang bisa dikerjakan","detik ini menentukan"];
+  const WAKTU=()=>{ const h=new Date().getHours(); return h<4?"Begadang belajar ya":h<11?"Selamat pagi":h<15?"Selamat siang":h<18?"Selamat sore":"Selamat malam"; };
+  return function(e){
+    const N=NM(), n=e&&e.n?e.n:0, POL=[
+      ()=>`${N} ${R(SIAP)}, ${R(AJAK)}`,
+      ()=>`${R(SERU)}, ${N}! ${cap(R(AJAK))}`,
+      ()=>`${N}, ${R(MOT)}. ${cap(R(AJAK))}`,
+      ()=>`${cap(R(AJAK))}, ${N}`,
+      ()=>`${WAKTU()}, ${N}. ${cap(R(AJAK))}`,
+      ()=>`${R(SERU)}! ${N} ${R(SIAP)}`,
+      ()=>n?`${n} soal menantimu, ${N}. ${cap(R(AJAK))}`:`${N} ${R(SIAP)}, ${R(AJAK)}`,
+      ()=>`${cap(R(MOT))}, ${N}. ${cap(R(AJAK))}`
+    ];
+    return R(POL)();
+  };
+})();
+
+// label tombol ikon yang lebih panjang dari ruangnya bergulir halus saat disorot (seperti judul di dek mode daftar)
+(function(){
+  if(!(window.matchMedia&&matchMedia("(hover:hover)").matches))return;
+  let tm=0;
+  const off=b=>{ b.classList.remove("lmq"); b.style.removeProperty("--lmq-dist"); b.style.removeProperty("--lmq-dur"); };
+  document.addEventListener("pointerover",ev=>{ const b=ev.target.closest&&ev.target.closest(".ibt"); if(!b||b.contains(ev.relatedTarget))return;
+    const lbl=b.querySelector(":scope > .lbl"), i=lbl&&lbl.querySelector(":scope > i"); if(!i)return;
+    clearTimeout(tm); tm=setTimeout(()=>{ if(!b.matches(":hover"))return; const over=i.scrollWidth-lbl.clientWidth;
+      if(over>4){ const d=over+14; b.style.setProperty("--lmq-dist",`-${d}px`); b.style.setProperty("--lmq-dur",`${Math.max(4.6,d/40+2.6).toFixed(2)}s`); b.classList.add("lmq"); } else off(b); },560);
+  });
+  document.addEventListener("pointerout",ev=>{ const b=ev.target.closest&&ev.target.closest(".ibt"); if(!b||b.contains(ev.relatedTarget))return; clearTimeout(tm); off(b); });
+})();
 var NTF=(()=>{
   let list=[], busy=false, lastFetch=0, pop=null, firstLoad=true, iv=0;
   const KM={new:["📦","Paket baru"],reopen:["📦","Paket tersedia kembali"],arch:["🗄️","Paket diarsipkan Admin"],ren:["✏️","Nama paket diganti"],del:["🗑️","Paket dihapus Admin"],info:["📢","Pengumuman Admin"],event:["🏟️","TO Serentak"]};
@@ -7339,13 +7414,13 @@ var MON=(()=>{
   const seenKey=()=>"monDenSeen:"+(USER?USER.id:"");
   const rfVal=()=>{ const v=PREF.monRf; return RF.includes(v)?v:5; };
   const rfLbl=v=>v==="rt"?"Real-time":`Tiap ${v<60?v+" detik":"1 menit"}`;
-  function btn(){ if(!isAdmin())return ""; return `<button type="button" class="hico-btn mon-btn" data-mon aria-label="Pantau aktivitas peserta" data-tt="Pantau peserta (Admin)">${HIC.pulse}<b class="hdot g"${cnt.online?"":" hidden"}>${cnt.online}</b><i class="hdot r dotonly"${cnt.den?"":" hidden"}></i></button>`; }
+  function btn(){ if(!isAdminReal())return ""; return `<button type="button" class="hico-btn mon-btn" data-mon aria-label="Pantau aktivitas peserta" data-tt="Pantau peserta (Admin)">${HIC.pulse}<b class="hdot g"${cnt.online?"":" hidden"}>${cnt.online}</b><i class="hdot r dotonly"${cnt.den?"":" hidden"}></i></button>`; }
   function paint(){ document.querySelectorAll("[data-mon]").forEach(b=>{ const g=b.querySelector(".hdot.g"), r=b.querySelector(".hdot.r"); if(g){ g.hidden=!cnt.online; g.textContent=cnt.online>99?"99+":String(cnt.online); } if(r)r.hidden=!cnt.den; b.setAttribute("aria-label",`Pantau aktivitas peserta: ${cnt.online} online${cnt.den?`, ${cnt.den} percobaan masuk ditolak baru`:""}`); }); }
   async function counts(){
-    if(!sb||!isAdmin())return;
+    if(!sb||!isAdminReal())return;
     try{ const {data,error}=await sb.rpc("monitor_counts",{p_since:store.get(seenKey(),null)}); if(!error&&data){ cnt.online=Number(data.online)||0; cnt.den=Number(data.denied_new)||0; paint(); } }catch(err){}
   }
-  function start(){ if(!isAdmin())return; counts(); clearInterval(civ); civ=setInterval(()=>{ if(document.visibilityState==="visible"&&S.screen!=="exam"&&S.screen!=="mon")counts(); },30000); }
+  function start(){ if(!isAdminReal())return; counts(); clearInterval(civ); civ=setInterval(()=>{ if(document.visibilityState==="visible"&&S.screen!=="exam"&&S.screen!=="mon")counts(); },30000); }
   function stop(){ clearInterval(civ); cnt={online:0,den:0}; unmount(); }
   // ----- status satu peserta -----
   const nowS=()=>Date.now()+off;
@@ -7534,7 +7609,7 @@ var MON=(()=>{
     const r=$("#monRf"); if(r){ r.oninput=()=>{ const v=RF[+r.value]; const l=$("#monRfL"); if(l)l.textContent=rfLbl(v); }; r.onchange=()=>{ PREF.monRf=RF[+r.value]; store.set("pref",PREF); syncProfile(); arm(); fetchSnap(); }; }
   }
   function unmount(){ if(!mounted)return; mounted=false; EV.admUnmount(); clearInterval(rT); clearInterval(tT); clearInterval(digT); clearTimeout(MON._rtT); if(ch){ try{ sb.removeChannel(ch); }catch(err){} ch=null; } }
-  function openPage(){ if(!isAdmin())return; NTF.close(); S.screen="mon"; render(); scrollTo(0,0); }
+  function openPage(){ if(!isAdminReal())return; NTF.close(); S.screen="mon"; render(); scrollTo(0,0); }
   document.addEventListener("click",async ev=>{
     const t=ev.target; if(!t.closest)return;
     if(t.closest("[data-mon]")){ ev.preventDefault(); ev.stopPropagation(); if(S.screen==="exam"){ toast("Halaman Pantau tidak bisa dibuka saat ujian."); return; } openPage(); return; }
@@ -7573,7 +7648,7 @@ var UPD=(function(){
   const busy=()=>S.screen==="exam";
   const url=()=>location.origin+location.pathname;
   async function probe(){
-    if(found||!USER||isAdmin()||busy())return; if(location.protocol==="file:"&&!window.__UPD_FORCE)return;
+    if(found||!USER||isAdminReal()||busy())return; if(location.protocol==="file:"&&!window.__UPD_FORCE)return;
     last=Date.now();
     try{ const h={}; if(etag)h["If-None-Match"]=etag;
       const r=await fetch(url()+"?_v="+Date.now(),{cache:"no-store",headers:h});
@@ -7588,7 +7663,7 @@ var UPD=(function(){
     el.innerHTML='<i class="upd-dot" aria-hidden="true"></i><span class="upd-tx">Update versi baru terdeteksi, mohon refresh layar secepatnya.</span><button type="button" class="upd-go" data-upd="go">Muat ulang</button><button type="button" class="upd-x" data-upd="x" aria-label="Tutup">\u00d7</button>';
     document.body.appendChild(el); }
   function loop(){
-    if(!USER||isAdmin()){ hide(); return; }
+    if(!USER||isAdminReal()){ hide(); return; }
     if(busy()){ hide(); return; }
     if(found){ if(Date.now()>=hideUntil)show(); return; }
     if(!document.hidden&&Date.now()-last>18e4)probe();
@@ -7603,6 +7678,7 @@ var GUEST=false;
 const TS_SITEKEY="0x4AAAAAAGa85KOCX6pXGTyg"; // Site Key Cloudflare Turnstile (publik). Secret Key hanya di Supabase Auth -> Attack Protection.
 const _evToastBase=toast;
 var EV=(()=>{
+  const isAdmin=()=>typeof isAdminReal==="function"?isAdminReal():!!(PROF&&PROF.role==="admin"); // EV selalu memakai peran asli (Mode user Admin tidak berlaku di sini)
   const toast=(m,...r)=>{ m=String(m==null?"":m); if(/tidak ditemukan/i.test(m)&&!/muat ulang/i.test(m))m=m.replace(/[.\s]*$/,"")+". Mohon muat ulang (refresh) halaman ini."; return _evToastBase(m,...r); };
   const GD="@tamu.ruangtryout.invalid", MIN=60e3, LSK="rtskd:evc";
   const RX=/^[a-z0-9_]{4,20}$/;
@@ -8289,6 +8365,10 @@ var EV=(()=>{
   }
   function boardSec(e){ return `<section class="ev-box ev-board-box"><div class="bd-hd"><h3>🏆 ${e.status==="done"?"Klasemen final":"Klasemen live"}</h3></div><div class="ev-board" data-evboard="${esc(e.id)}"></div></section>`; }
   function bdGC(){ setTimeout(()=>{ if(BD&&!document.querySelector(`[data-evboard="${BD.id}"]`))bdStop(); },50); }
+  // hemat pesan Realtime: penonton berhenti berlangganan bila tab tersembunyi > 20 dtk, ambil ulang saat kembali
+  document.addEventListener("visibilitychange",()=>{ if(!BD||BD.adm||BD.fin)return;
+    if(document.hidden){ clearTimeout(BD.hT); BD.hT=setTimeout(()=>{ if(BD&&document.hidden&&BD.ch){ const c=BD.ch; BD.ch=null; BD.rt=false; BD.paused=true; try{ sb.removeChannel(c); }catch(e){} } },20000); }
+    else { clearTimeout(BD.hT); if(BD.paused){ BD.paused=false; if(!BD.wait)bdSnap().then(()=>{ if(BD&&!BD.wait&&!BD.err)bdSub(); }); } } });
   function bdHdr(){ const h=document.querySelector(".bd-full .bd-fstat"); if(!h||!BD)return; const all=[...BD.rows.values()], {rk,un}=bdSort(all), mine=BD.rows.get(BD.me);
     h.innerHTML=`<span class="bd-live${BD.rt?" on":""}"><i></i>${BD.fin?"Final":BD.rt?"Live":"Berkala"}</span><small>${rk.length} diperingkat · ${all.filter(r=>r.st===1).length} mengerjakan${un.length?` · ${un.length} tidak diperingkat`:""}</small>${mine&&mine.rk?`<b class="bd-pos">Posisimu #${mine.rk}</b>`:""}`; }
   function openFull(e,isAdm){
@@ -8550,10 +8630,10 @@ var EV=(()=>{
   return {mineEv,srvNow:now,actOn,qrMatrix,evMode,sterileWL,preSterile,violHTML,viol,submitExam,code,urlQS,pubHTML,mountPub,guestHTML,mountGuest,enterGuest,homeSlot,mountHome,admHTML,admMount,admUnmount,fetchAdm,liveWarn,unmount,inAppHTML,
     get wantG(){ return wantG; }, set wantG(v){ wantG=!!v; }};
 })();
-function hdrIcons(){ return USER?`<span class="tbg" role="group" aria-label="Notifikasi dan pantauan">${NTF.btn()+MON.btn()}</span><i class="tbsep" aria-hidden="true"></i>`:""; }
+function hdrIcons(){ return USER?`<span class="tbg" role="group" aria-label="Notifikasi dan pantauan">${NTF.btn()+MON.btn()+AUM.btn()}</span><i class="tbsep" aria-hidden="true"></i>`:""; }
 function afterLogin(){ PRES.start(); NTF.start(); MON.start(); UPD.start(); }
 async function backfillPkgMeta(){
-  if(!sb||!isAdmin())return;
+  if(!sb||!isAdminReal())return;
   const need=PK.filter(p=>!p.meta||!p.meta.n||!Array.isArray(p.meta.ai)||!p.meta.ai.length);
   if(!need.length)return;
   const {data,error}=await sb.from("packages").select("id,qs").in("id",need.map(p=>p.id));
@@ -8613,7 +8693,7 @@ async function backfillPkgMeta(){
       render();
       afterLogin();
       syncPending(true);
-      if(isAdmin())backfillPkgMeta();
+      if(isAdminReal())backfillPkgMeta();
       const restored=await checkExamDraft();
       if(!restored&&needsName())after=()=>askName(true).then(()=>reRender());
     } else {
