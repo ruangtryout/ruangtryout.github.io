@@ -1952,6 +1952,27 @@ html.bd-lock,html.bd-lock body{overflow:hidden}
 
 @media (max-width:640px){.bd-h,.bd-r{grid-template-columns:26px 0 minmax(0,1fr) 34px 34px 34px 44px;gap:4px}.bd-r{padding:7px 6px}.bd-c{font-size:12px}.bd-c.tot{font-size:14px}.bd-mv{position:absolute;left:30px;top:1px;background:var(--surface);padding:0 5px;border-radius:6px;z-index:4;font-size:10px;line-height:1.5;box-shadow:0 1px 3px rgba(0,0,0,.15)}}
 @media (prefers-reduced-motion:reduce){.bd-live.on i,.bd-r::before,.bd-rk::after{animation:none!important}.bd-rk::after{display:none}}
+/* ===== v1.2.0(6) TO Serentak tahap akhir ===== */
+.mon-st .mon-pill{white-space:normal;overflow:visible;text-overflow:clip;max-width:none;line-height:1.25;border-radius:10px}
+@media (min-width:721px){.mon-u{grid-template-columns:40px minmax(0,1fr) minmax(170px,.85fr) minmax(0,1.3fr) auto}}
+.hnote.tos{color:#4338ca;border-color:color-mix(in srgb,#4f46e5 55%,transparent);background:color-mix(in srgb,#4f46e5 10%,transparent);font-weight:800}
+:root[data-theme="dark"] .hnote.tos{color:#a5b4fc}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hnote.tos{color:#a5b4fc}}
+html.ev-rvm .rv .hard,html.ev-rvm [data-filter="hard"]{display:none!important}
+.ev-rank{display:inline-flex;align-items:baseline;gap:8px;margin:2px auto 10px;padding:6px 14px;border-radius:99px;background:color-mix(in srgb,#f59e0b 14%,var(--surface));border:1px solid color-mix(in srgb,#f59e0b 45%,var(--line))}
+.ev-rank b{font-size:22px;font-weight:900;color:#b45309}.ev-rank span{font-size:13px;color:var(--muted);font-weight:700}
+.ev-after{justify-content:center}.ev-wait b{font-variant-numeric:tabular-nums}
+.ev-pass{margin-bottom:14px}.ev-pass h3{margin:0 0 6px}
+.ev-pp{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ev-pp li{display:grid;grid-template-columns:minmax(0,1fr) minmax(60px,140px) 70px 64px;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.ev-pp li.cur{border-color:color-mix(in srgb,#4f46e5 55%,var(--line));background:color-mix(in srgb,#4f46e5 6%,var(--surface))}
+.ev-ppt{min-width:0}.ev-ppt b{display:block;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ev-ppt small{font-size:11.5px;color:var(--muted)}
+.ev-ppbar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden}.ev-ppbar i{display:block;height:100%;width:var(--p);background:linear-gradient(90deg,#818cf8,#4f46e5);border-radius:inherit}
+.ev-ppn{text-align:right;font-variant-numeric:tabular-nums}.ev-ppn b{font-size:15px}.ev-ppn small,.ev-ppr small{color:var(--muted);font-size:11px}
+.ev-ppr{text-align:right;font-weight:800;font-size:13px}
+.ev-trend{margin:8px 0 0;font-size:13px;font-weight:700}.ev-trend.up{color:var(--good)}.ev-trend.dn{color:var(--bad)}
+.ev-up{cursor:pointer;position:relative}
+.ev-poster{max-width:560px}.ev-pcv{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 6px 24px rgba(15,23,42,.25);margin-bottom:6px}
+@media (max-width:520px){.ev-pp li{grid-template-columns:minmax(0,1fr) 62px 54px}.ev-ppbar{display:none}}
 </style>
 </head>
 <body>
@@ -3227,8 +3248,18 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.2.0(5)";
+const APP_VER="v1.2.0(6)";
 const CHANGELOG=[
+  {v:"v1.2.0(6)",d:"2 Des 2026",items:[
+    "TO Serentak tahap akhir: event ditutup otomatis oleh server 3 menit setelah ujian berakhir, lalu klasemen final dan peringkat akhir tampil di halaman hasil.",
+    "Setelah ujian ditutup, peserta tamu bisa membuka pembahasan lengkap per soal dan mengunduh paspor riwayat .rtskd yang dikunci tanda tangan server sehingga isinya tidak bisa diubah. Paspor lama bisa diunggah di event berikutnya agar riwayat nilai dan trennya tergabung.",
+    "Hasil whitelist yang ikut TO Serentak otomatis masuk Riwayat dan statistik setelah ujian ditutup, ditandai [TO Serentak], lengkap dengan pembahasannya.",
+    "Tombol di halaman event: whitelist mendapat tombol Ke Beranda (bukan keluar akun), sedangkan tamu yang keluar langsung kembali ke halaman masuk event.",
+    "Klasemen lebih terasa live: jawaban baru dikirim paling lambat sekitar 4 detik setelah dipilih dan server menyiarkan klasemen tiap 3 detik.",
+    "Pembersihan otomatis: akun tamu dan data peserta event dihapus setelah masa pakainya habis, akun tamu yang tidak mendapat slot dibersihkan setelah 24 jam, dan rekap nilai tetap tersimpan untuk Admin.",
+    "Admin: tombol Poster (poster 1080×1350 dengan QR pendaftaran), Rekap CSV untuk event yang sudah selesai, dan Atur paket setelah event ditutup.",
+    "Perbaikan Pantau: label status seperti Tidak fokus · tab lain tidak lagi terpotong."
+  ]},
   {v:"v1.2.0(5)",d:"1 Des 2026",items:[
     "Nama fitur kini TO Serentak, istilah yang lebih universal, di seluruh tampilan dan pesan.",
     "Klasemen untuk penonton (tamu dan peserta lain) tidak lagi menampilkan peserta latihan; Admin tetap melihat semua dan bisa menjadikan peserta latihan sebagai peserta resmi yang ikut diperingkat, atau sebaliknya.",
@@ -4750,7 +4781,8 @@ function syncDocTitle(){ const nm=getName(); document.title=USER&&nm?"Ruang Tryo
 function render(){ syncDocTitle(); const app=$("#app"); clearInterval(timerH); const inEx=S.screen==="exam"; document.documentElement.classList.toggle("in-exam",inEx); document.documentElement.classList.toggle("ev-exam",inEx&&!!(S.exam&&S.exam.ev)); document.documentElement.classList.toggle("adm-sec-off",isAdmin()&&!!PREF.admNoSec); if(!inEx)setExamBlur(false); setWakeLock(inEx); document.querySelectorAll(".pkhist-pop").forEach(x=>x.remove()); if(typeof EV!=="undefined"&&EV)EV.unmount(); if(S.screen!=="mon"&&typeof MON!=="undefined"&&MON)MON.unmount(); if(typeof PRES!=="undefined"&&PRES)PRES.poke();
   if(CLOUD_BUSY){ if(INTRO_ON){ app.innerHTML=""; return; } app.innerHTML=`<main class="auth-scr"><div class="auth-card" style="text-align:center"><div style="display:flex;justify-content:center;margin-bottom:12px">${brand()}</div><p class="muted" style="margin:0">Menghubungkan ke akun &amp; memuat data...</p></div></main>`; return; }
   if(!USER){ if(EV.code()&&!EV.wantG){ app.innerHTML=EV.pubHTML(); EV.mountPub(); } else { app.innerHTML=authHTML(); initAuth(); } return; }
-  if((GUEST||EV.sterileWL())&&S.screen!=="exam"){ app.innerHTML=EV.guestHTML(); EV.mountGuest(); return; }
+  document.documentElement.classList.toggle("ev-rvm",S.screen==="result"&&!!(S.result&&S.result.evrv));
+  if((GUEST||EV.sterileWL())&&S.screen!=="exam"&&!(S.screen==="result"&&S.result&&S.result.evrv)){ app.innerHTML=EV.guestHTML(); EV.mountGuest(); return; }
   if(ACCESS_DENIED){ app.innerHTML=deniedHTML(); initDenied(); return; }
   if(S.screen==="brief"&&S.exam)app.innerHTML=briefHTML();
   else if(S.screen==="exam"&&S.exam){ app.innerHTML=examHTML(); applyExamNetGlow(); const pc=S._pc; if(pc!==S.exam.cur){const c=app.querySelector(".qcard"); if(c)c.classList.add("qin"); S._pc=S.exam.cur; trace(app.querySelector(".side .ngrid"),"data-go",pc,S.exam.cur,b=>b.classList.contains("ans"));} tick(); timerH=setInterval(tick,250); }
@@ -5952,7 +5984,7 @@ const PKX=(()=>{
   addEventListener("scroll",hideTip,{passive:true,capture:true});
 
   // ---- penanda di tabel riwayat ----
-  function histBadges(h){ let o="";
+  function histBadges(h){ let o=""; if(String(h.id||"").startsWith("tos"))o+=` <span class="hnote tos" title="Hasil TO Serentak (event ujian serentak)">[TO Serentak]</span>`;
     if((h.attempt||1)>1)o+=` <span class="hnote att" title="Pengerjaan ulang ke-${h.attempt} untuk paket ini">↻ ke-${h.attempt}</span>`;
     const p=h.pkg_id&&byId(h.pkg_id);
     if(p&&p.aU)o+=` <span class="hico arch" data-tip="[Diarsipkan Admin]" tabindex="0" role="img" aria-label="Diarsipkan Admin">${XIC.admarch}</span>`;
@@ -7379,7 +7411,7 @@ var EV=(()=>{
     if(!home)return `<p class="muted">Memuat...</p>`;
     const uname=String((USER&&USER.email)||"").split("@")[0];
     const e=home.events.find(x=>x.me)||home.events.find(x=>x.code===CODE);
-    const acct=!GUEST?`<section class="ev-box ev-acct"><h3>Mode Event</h3><p>Kamu ikut sebagai <b>${esc(e&&e.me?e.me.disp:"")}</b>. Sampai ujian ditutup, akunmu hanya bisa membuka halaman ini. Beranda, paket lain, riwayat, dan soal tersulit terbuka lagi setelah ujian ditutup.</p></section>`:`<section class="ev-box ev-acct"><h3>Akun peserta TO</h3><p>Username: <b class="mono">${esc(uname)}</b> · nama ini tampil di klasemen.</p>${e?`<p>Akun ini <b>otomatis dihapus ${esc(when(T(e.starts_at)+e.dur_min*MIN+e.guest_ttl_h*3600e3))}</b> (${e.guest_ttl_h} jam setelah ujian ditutup). Sampai saat itu kamu masih bisa login untuk membaca pembahasan dan mengunduh <b>paspor riwayat</b>. Paspor bisa diunggah lagi di event berikutnya (boleh lompat event) agar statistikmu tergabung.</p>`:""}<p class="ev-hint">Simpan username &amp; password. Lupa password? Hubungi Admin.</p></section>`;
+    const acct=!GUEST?`<section class="ev-box ev-acct"><h3>Mode Event</h3><p>Kamu ikut sebagai <b>${esc(e&&e.me?e.me.disp:"")}</b>. Sampai ujian ditutup, akunmu hanya bisa membuka halaman ini. Beranda, paket lain, riwayat, dan soal tersulit terbuka lagi setelah ujian ditutup.</p></section>`:`<section class="ev-box ev-acct"><h3>Akun peserta TO</h3><p>Username: <b class="mono">${esc(uname)}</b> · nama ini tampil di klasemen.</p>${e?`<p>Akun ini <b>otomatis dihapus ${esc(when((e.closed_at?T(e.closed_at):T(e.starts_at)+e.dur_min*MIN)+e.guest_ttl_h*3600e3))}</b> (${e.guest_ttl_h} jam setelah ujian ditutup). Sampai saat itu kamu masih bisa login untuk membaca pembahasan dan mengunduh <b>paspor riwayat</b>. Paspor bisa diunggah lagi di event berikutnya (boleh lompat event) agar statistikmu tergabung.</p>`:""}<p class="ev-hint">Simpan username &amp; password. Lupa password? Hubungi Admin.</p></section>`;
     if(!e)return `${regMsg&&regMsg.t!=="full"?errBox(regMsg.t):""}<div class="ev-nf"><h2>Belum terdaftar di event mana pun</h2><p class="muted">Buka tautan event dari pengumuman untuk mendaftar.</p></div>${acct}`;
     const me=e.me, sg=stage(e), full=!me&&(+e.taken||0)>=(+e.slots||0);
     if(me&&(me.state!=="reg"||sg!=="reg")&&regMsg&&regMsg.ok)regMsg=null;
@@ -7389,9 +7421,9 @@ var EV=(()=>{
     else if(regMsg&&regMsg.t==="full"||full)status=`<div class="ev-me bad"><div><b>Maaf, slot sudah penuh.</b><small>Semua ${e.slots} slot sudah diambil. Ikuti pengumuman event berikutnya ya. Akun ini akan dibersihkan otomatis.</small></div></div>`;
     else status=`<div class="ev-me"><div><b>Kamu belum mengambil slot.</b><small>${sg==="reg"?"Tekan tombol di samping selagi slot masih ada.":sg==="soon"?`Pendaftaran dibuka ${esc(when(e.reg_open_at))}.`:"Pendaftaran sudah ditutup."}</small></div>${sg==="reg"?`<button type="button" class="btn" data-evreg>Ambil slot</button>`:""}</div>`;
     return `${regMsg&&regMsg.ok?okBox(regMsg.t):regMsg&&regMsg.t!=="full"?errBox(regMsg.t):""}${evHead(e,true)}${status}${devNoteHTML()}${slotHTML(e)}
-      <div class="ev-grid"><section class="ev-box"><h3>Jadwal</h3>${tlHTML(e,true)}<div class="ev-acts"><button type="button" class="btn ghost sm" data-evics="${esc(e.code)}">Tambah ke kalender</button>${me&&(sg==="reg"||sg==="soon")?`<button type="button" class="btn ghost sm ev-leave" data-evleave="${esc(e.id)}">Batal ikut</button>`:""}</div></section>${acct}</div>${rulesHTML(e,true)}`;
+      ${GUEST&&me?passHTML(e):""}<div class="ev-grid"><section class="ev-box"><h3>Jadwal</h3>${tlHTML(e,true)}<div class="ev-acts"><button type="button" class="btn ghost sm" data-evics="${esc(e.code)}">Tambah ke kalender</button>${me&&(sg==="reg"||sg==="soon")?`<button type="button" class="btn ghost sm ev-leave" data-evleave="${esc(e.id)}">Batal ikut</button>`:""}</div></section>${acct}</div>${rulesHTML(e,true)}`;
   }
-  function guestHTML(){ return `<header class="top"><div class="wrap">${brand()}<div class="tbar"><span class="tbg" role="group" aria-label="Tampilan">${themeBtn()}</span><i class="tbsep" aria-hidden="true"></i><button type="button" class="btn ghost sm" data-evout>Keluar</button></div></div></header><main class="wrap scr ev-scr ev-z ev-guest"><div id="evGuest">${guestBody()}</div><footer class="copy">© ${new Date().getFullYear()} Syahr0el. All rights reserved.</footer></main>`; }
+  function guestHTML(){ return `<header class="top"><div class="wrap">${brand()}<div class="tbar"><span class="tbg" role="group" aria-label="Tampilan">${themeBtn()}</span><i class="tbsep" aria-hidden="true"></i>${GUEST?`<button type="button" class="btn ghost sm" data-evout>Keluar</button>`:`<button type="button" class="btn ghost sm" data-evhome>Ke Beranda</button>`}</div></div></header><main class="wrap scr ev-scr ev-z ev-guest"><div id="evGuest">${guestBody()}</div><footer class="copy">© ${new Date().getFullYear()} Syahr0el. All rights reserved.</footer></main>`; }
   function mountGuest(){ arm(); if(!home)loadHome(true).then(()=>{ const b=$("#evGuest"); if(b)b.innerHTML=guestBody(); afterPaint(); }); else afterPaint(); }
   // ----- kartu event di beranda whitelist & Admin -----
   function cardHTML(e){
@@ -7461,11 +7493,11 @@ var EV=(()=>{
     if(!adm)return head+`<p class="muted" style="margin:0">Memuat event...</p>`;
     if(!adm.events.length)return head+`<p class="mon-dempty">Belum ada event. Buat event, pilih paket (atau impor JSON baru), atur jadwal, lalu bagikan link-nya ke grup.</p>`;
     return head+`<ul class="ev-al">${adm.events.map(e=>{ const sg=stage(e), live=e.status==="open"&&(sg==="ster"||sg==="live"), endD=e.status==="open"&&sg==="end";
-      return `<li class="ev-ai s-${esc(e.status)}${live?" live":""}"><div class="ev-aih"><b>${esc(e.title)}</b><span class="ev-st">${live?"Berlangsung":endD?"Waktu habis · perlu ditutup":esc(SL[e.status]||e.status)}</span><code>${esc(e.code)}</code></div>
-        <small class="mu">${esc(when(e.starts_at))} · ${esc(pkgLine(e))} · paket: ${esc(e.pkg_name||"(terhapus)")}${e.src==="json"?" (JSON baru)":""}</small>
+      return `<li class="ev-ai s-${esc(e.status)}${live?" live":""}"><div class="ev-aih"><b>${esc(e.title)}</b><span class="ev-st">${live?"Berlangsung":endD?"Waktu habis · ditutup otomatis":esc(SL[e.status]||e.status)}</span><code>${esc(e.code)}</code></div>
+        <small class="mu">${esc(when(e.starts_at))} · ${esc(pkgLine(e))} · paket: ${esc(e.pkg_name||"(terhapus)")}${e.src==="json"?" (JSON baru)":""}${e.closed_at&&e.status!=="open"?` · ditutup ${esc(when(e.closed_at))}${e.cleaned_at?" · data tamu sudah dibersihkan":` · data tamu dihapus ${esc(when(T(e.closed_at)+e.guest_ttl_h*3600e3))}`}`:""}</small>
         <div class="ev-aim"><span><b>${+e.taken||0}</b>/${e.slots} slot tamu</span><span><b>${+e.wl_n||0}</b> whitelist${+e.practice_n?` (${e.practice_n} latihan)`:""}</span>${+e.full_hits?`<span><b>${e.full_hits}</b>× ditolak penuh${e.full_first_at?` · penuh ${esc(hm(e.full_first_at))}`:""}</span>`:""}</div>
-        <div class="ev-aia">${e.status==="open"||e.status==="done"?`<button type="button" class="btn ghost sm" data-evcopy="${esc(linkOf(e.code))}">Salin link</button>`:""}${e.status!=="draft"&&(sg==="live"||sg==="end")?`<button type="button" class="btn sm" data-evbd="${esc(e.id)}">Klasemen</button>`:""}<button type="button" class="btn ghost sm" data-evmem="${esc(e.id)}">Peserta</button>${e.status==="draft"||e.status==="open"?`<button type="button" class="btn ghost sm" data-evedit="${esc(e.id)}">Edit</button><button type="button" class="btn ghost sm" data-evclose="${esc(e.id)}">${endD?"Tutup event":"Tutup / batalkan"}</button>`:""}<button type="button" class="btn ghost sm ev-del" data-evdel="${esc(e.id)}">Hapus</button></div></li>`; }).join("")}</ul>
-      <p class="flg-note">Paket yang dipakai event terbuka otomatis disembunyikan dari dek whitelist, dan riwayat/pembahasannya dikunci sejak Ruang Steril dibuka sampai ujian ditutup.</p>`;
+        <div class="ev-aia">${e.status==="open"||e.status==="done"?`<button type="button" class="btn ghost sm" data-evcopy="${esc(linkOf(e.code))}">Salin link</button>`:""}${e.status!=="draft"&&(sg==="live"||sg==="end")?`<button type="button" class="btn sm" data-evbd="${esc(e.id)}">Klasemen</button>`:""}${e.cleaned_at?"":`<button type="button" class="btn ghost sm" data-evmem="${esc(e.id)}">Peserta</button>`}${e.status==="draft"||e.status==="open"?`<button type="button" class="btn ghost sm" data-evposter="${esc(e.id)}">Poster</button><button type="button" class="btn ghost sm" data-evedit="${esc(e.id)}">Edit</button><button type="button" class="btn ghost sm" data-evclose="${esc(e.id)}">${endD?"Tutup event":"Tutup / batalkan"}</button>`:`<button type="button" class="btn ghost sm" data-evrek="${esc(e.id)}">Rekap CSV</button><button type="button" class="btn ghost sm" data-evclose="${esc(e.id)}">Atur paket</button>`}<button type="button" class="btn ghost sm ev-del" data-evdel="${esc(e.id)}">Hapus</button></div></li>`; }).join("")}</ul>
+      <p class="flg-note">Event ditutup otomatis 3 menit setelah ujian berakhir; hasil whitelist langsung masuk Riwayat mereka. Akun tamu &amp; data peserta dihapus otomatis sesuai masa pakai akun tamu (rekap nilai tetap tersimpan untuk Rekap CSV). Paket yang dipakai event terbuka otomatis disembunyikan dari dek whitelist, dan riwayat/pembahasannya dikunci sejak Ruang Steril dibuka sampai ujian ditutup.</p>`;
   }
   async function fetchAdm(){ if(!admOn||!sb)return; try{ const {data,error}=await sb.rpc("event_admin_list"); if(error)admErr=error.message; else { adm=data; admErr=""; off=T(data.now)-Date.now(); } }catch(e){ admErr="koneksi bermasalah"; }
     const b=$("#monEv"); if(b)b.innerHTML=admHTML(); }
@@ -7553,16 +7585,16 @@ var EV=(()=>{
     load();
   }
   async function closeFlow(id){
-    const e=adm.events.find(x=>x.id===id); if(!e)return; const sg=stage(e), early=e.status!=="open"||sg!=="end";
-    const m=document.createElement("div"); m.className="modal"; m.innerHTML=`<div class="card ev-z" role="dialog" aria-modal="true"><h3>${early?"Batalkan / tutup event":"Tutup event"}</h3>
-      <p class="muted" style="margin:0 0 10px">${early?"Ujian belum selesai, jadi event akan <b>dibatalkan</b>. Peserta melihat status dibatalkan.":"Waktu ujian sudah habis. Tutup event untuk mengakhirinya."}</p>
+    const e=adm.events.find(x=>x.id===id); if(!e)return; const sg=stage(e), fin=e.status==="done"||e.status==="cancel", early=!fin&&(e.status!=="open"||sg!=="end");
+    const m=document.createElement("div"); m.className="modal"; m.innerHTML=`<div class="card ev-z" role="dialog" aria-modal="true"><h3>${fin?"Atur paket soal event":early?"Batalkan / tutup event":"Tutup event"}</h3>
+      <p class="muted" style="margin:0 0 10px">${fin?"Event sudah ditutup. Pilih nasib paket soalnya.":early?"Ujian belum selesai, jadi event akan <b>dibatalkan</b>. Peserta melihat status dibatalkan.":"Waktu ujian sudah habis. Server juga menutupnya otomatis 3 menit setelah ujian berakhir."}</p>
       <fieldset class="ev-fs"><legend>Paket soal setelah event</legend><label class="ev-rad"><input type="radio" name="evcP" value="pub" checked> Terbitkan ke dek (bisa dikerjakan whitelist)</label><label class="ev-rad"><input type="radio" name="evcP" value="arch"> Simpan di Arsip peserta</label><label class="ev-rad"><input type="radio" name="evcP" value="keep"> Biarkan apa adanya</label></fieldset>
-      <div class="acts"><button type="button" class="btn ghost" data-m="no">Batal</button><button type="button" class="btn ${early?"danger":""}" data-m="ok">${early?"Batalkan event":"Tutup event"}</button></div></div>`;
+      <div class="acts"><button type="button" class="btn ghost" data-m="no">Batal</button><button type="button" class="btn ${early?"danger":""}" data-m="ok">${fin?"Simpan":early?"Batalkan event":"Tutup event"}</button></div></div>`;
     document.body.appendChild(m);
     m.onclick=async ev=>{ const b=ev.target.closest("[data-m]"); if(ev.target===m||b&&b.dataset.m==="no"){ m.remove(); return; } if(!b)return;
       const post=(m.querySelector('input[name="evcP"]:checked')||{}).value||"keep"; b.disabled=true;
       const {error}=await sb.rpc("event_admin_close",{p_event:id,p_post:post,p_cancel:early}); b.disabled=false; if(error)return toast("Gagal: "+error.message);
-      m.remove(); toast(early?"Event dibatalkan.":"Event ditutup."); fetchAdm(); home=null; };
+      m.remove(); toast(fin?"Pengaturan paket disimpan.":early?"Event dibatalkan.":"Event ditutup."); fetchAdm(); home=null; };
   }
   // ===== v1.2.0(2)-(3): Ruang Steril, ujian event, lampu fokus, hasil =====
   let sheet={}, chk={}, ack={}, sy=null, syT=0;
@@ -7616,11 +7648,14 @@ var EV=(()=>{
   }
   function paintSter(e){ const b=document.querySelector(`[data-evster="${e.id}"]`); if(b){ b.innerHTML=sterHTML(e); } }
   function resHTML(e,me){
-    const sc=me.sc||{}, dq=me.state==="dq", ended=now()>=T(e.starts_at)+e.dur_min*MIN;
+    const sc=me.sc||{}, dq=me.state==="dq", ended=now()>=T(e.starts_at)+e.dur_min*MIN, closed=e.status==="done";
     return `<section class="ev-res${dq?" dq":""}"><h2>${dq?"Lampu fokus habis":"Jawaban terkumpul"}</h2><p>${dq?`Semua ${me.viol} lampu fokusmu padam, jadi jawaban otomatis dikumpulkan dan nilaimu tidak diperingkat (diskualifikasi).`:"Terima kasih sudah mengikuti TO Serentak dengan jujur."}</p>
       <div class="ev-score"><div class="ev-tot"><small>Nilai</small><b>${me.total==null?"–":me.total}</b><span>/ ${me.max||"–"}</span></div><div class="ev-secs">${["TWK","TIU","TKP"].filter(k=>sc[k]).map(k=>`<span style="--c:var(--${k.toLowerCase()})"><small>${k}</small><b>${sc[k].raw}</b></span>`).join("")}</div></div>
-      <p class="ev-hint">${me.answered||0} soal terjawab · ${me.viol||0} lampu fokus padam.${me.practice?" Kamu ikut sebagai peserta latihan (tidak diperingkat).":""} ${ended?"Ujian sudah ditutup.":`Kunci jawaban &amp; pembahasan dibuka setelah ujian ditutup pukul ${esc(hm(T(e.starts_at)+e.dur_min*MIN))} ${zone()}.`}</p>
-      ${!GUEST&&ended?`<button type="button" class="btn" data-evbackhome>Kembali ke beranda</button>`:""}</section>`;
+      ${closed&&me.rk?`<div class="ev-rank"><b>#${me.rk}</b><span>dari ${me.rn} peserta diperingkat · klasemen final</span></div>`:""}
+      <p class="ev-hint">${me.answered||0} soal terjawab · ${me.viol||0} lampu fokus padam.${me.practice?" Kamu ikut sebagai peserta latihan (tidak diperingkat).":""} ${closed?"Ujian sudah ditutup.":ended?"":`Kunci jawaban &amp; pembahasan dibuka setelah ujian ditutup pukul ${esc(hm(T(e.starts_at)+e.dur_min*MIN))} ${zone()}.`}</p>
+      ${e.status==="cancel"?`<p class="ev-hint">Event ini dibatalkan Admin, jadi pembahasan tidak dibuka.</p>`:ended&&!closed?`<p class="ev-hint ev-wait">Ujian sedang ditutup otomatis oleh server. Pembahasan${GUEST?" &amp; paspor":""} siap dalam <b data-evcd="${Math.max(T(e.starts_at)+e.dur_min*MIN+200e3,now()+30e3)}">…</b>.</p>`:""}
+      ${closed&&GUEST?`<div class="ev-acts ev-after"><button type="button" class="btn" data-evrv="${esc(e.id)}">Buka pembahasan</button><button type="button" class="btn ghost" data-evpass="${esc(e.id)}">Unduh paspor .rtskd</button></div>`:""}
+      ${!GUEST&&ended?`${closed?`<p class="ev-hint">Hasil &amp; pembahasan lengkap sudah masuk ke <b>Riwayat</b> kamu dengan tanda <b>[TO Serentak]</b>.</p>`:""}<button type="button" class="btn" data-evbackhome>Kembali ke beranda</button>`:""}</section>`;
   }
   // --- ujian event: dekripsi, bangun soal dengan urutan acak per peserta (deterministik), sinkron ---
   const b64=s=>Uint8Array.from(atob(String(s).replace(/\s+/g,"")),c=>c.charCodeAt(0));
@@ -7661,7 +7696,7 @@ var EV=(()=>{
     const x=S.exam; if(S.screen!=="exam"||!x||!x.ev||!sy){ clearInterval(syT); return; }
     try{ store.set("evflag:"+x.ev.id,x.flag); }catch(e){}
     if(sy.busy)return; const p=pending(); const since=Date.now()-sy.at;
-    if(!force&&!(p.n>=5||sy.tab>0||since>=20000))return;
+    if(!force&&!((p.n>=1&&since>=4000)||sy.tab>0||since>=20000))return;
     sy.busy=true; const tab=sy.tab; sy.tab=0;
     try{ const {data,error}=await sb.rpc("event_sync",{p_event:x.ev.id,p_delta:p.d,p_tab:tab,p_q:x.cur+1}); if(error)throw error;
       Object.keys(p.d).forEach(k=>{ sy.last[k]=p.d[k]; }); sy.at=Date.now(); off=T(data.now)-Date.now();
@@ -7730,7 +7765,7 @@ var EV=(()=>{
     let A=rk.filter(f), U=un.filter(f), more="";
     if(!full){ const top=rk.slice(0,10); if(mine&&mine.rk>10)top.push(mine); A=top; U=mine&&!mine.rk?[mine]:[];
       more=`<button type="button" class="btn ghost bd-more" data-bdopen>Lihat semua ${all.length} peserta · layar penuh</button>`; }
-    const top=full?"":`<div class="bd-top"><span class="bd-live${BD.rt?" on":""}"><i></i>${BD.rt?"Live":"Diperbarui berkala"}</span><small>${rk.length} diperingkat · ${live} masih mengerjakan${un.length?` · ${un.length} tidak diperingkat`:""}</small>${mine&&mine.rk?`<b class="bd-pos">Posisimu #${mine.rk}</b>`:""}</div>`;
+    const top=full?"":`<div class="bd-top"><span class="bd-live${BD.rt?" on":""}"><i></i>${BD.fin?"Final":BD.rt?"Live":"Diperbarui berkala"}</span><small>${rk.length} diperingkat${BD.fin?"":` · ${live} masih mengerjakan`}${un.length?` · ${un.length} tidak diperingkat`:""}</small>${mine&&mine.rk?`<b class="bd-pos">Posisimu #${mine.rk}</b>`:""}</div>`;
     const gap=!full&&mine&&mine.rk>11?`<li class="bd-gap" aria-hidden="true">⋯</li>`:"";
     const list=A.map((r,k)=>(gap&&k===A.length-1?gap:"")+rowHTML(r,BD.adm)).join("");
     return top+`<ol class="bd-list" data-bdlist>${bdHead()}${list||`<li class="bd-none">Tidak ada nama yang cocok.</li>`}</ol>
@@ -7779,13 +7814,14 @@ var EV=(()=>{
     BD={id:e.id,adm:!!adm,rows:new Map(),seq:0,me:null,nq:e.n_q||0,ch:null,rt:false,wait:0,err:"",bom:e.board_open_min,waitAt:s+e.board_open_min*MIN};
     if(!adm&&now()<BD.waitAt){ BD.wait=BD.waitAt; box.innerHTML=bdBody(box.hasAttribute("data-bdfull")); arm(); return; }
     box.innerHTML=`<p class="muted" style="margin:0">Memuat klasemen...</p>`;
+    if(e.status==="done"||e.status==="cancel"){ BD.fin=true; bdSnap(); return; }
     bdSnap().then(()=>{ if(BD&&!BD.wait&&!BD.err)bdSub(); });
     BD.poll=setInterval(()=>{ if(!BD||document.hidden)return; if(BD.wait&&now()>=BD.wait){ BD.wait=0; bdSnap().then(bdSub); return; } if(!BD.rt||Date.now()%60000<15000)bdSnap(); },15000);
   }
-  function boardSec(e){ return `<section class="ev-box ev-board-box"><div class="bd-hd"><h3>🏆 Klasemen live</h3></div><div class="ev-board" data-evboard="${esc(e.id)}"></div></section>`; }
+  function boardSec(e){ return `<section class="ev-box ev-board-box"><div class="bd-hd"><h3>🏆 ${e.status==="done"?"Klasemen final":"Klasemen live"}</h3></div><div class="ev-board" data-evboard="${esc(e.id)}"></div></section>`; }
   function bdGC(){ setTimeout(()=>{ if(BD&&!document.querySelector(`[data-evboard="${BD.id}"]`))bdStop(); },50); }
   function bdHdr(){ const h=document.querySelector(".bd-full .bd-fstat"); if(!h||!BD)return; const all=[...BD.rows.values()], {rk,un}=bdSort(all), mine=BD.rows.get(BD.me);
-    h.innerHTML=`<span class="bd-live${BD.rt?" on":""}"><i></i>${BD.rt?"Live":"Berkala"}</span><small>${rk.length} diperingkat · ${all.filter(r=>r.st===1).length} mengerjakan${un.length?` · ${un.length} tidak diperingkat`:""}</small>${mine&&mine.rk?`<b class="bd-pos">Posisimu #${mine.rk}</b>`:""}`; }
+    h.innerHTML=`<span class="bd-live${BD.rt?" on":""}"><i></i>${BD.fin?"Final":BD.rt?"Live":"Berkala"}</span><small>${rk.length} diperingkat · ${all.filter(r=>r.st===1).length} mengerjakan${un.length?` · ${un.length} tidak diperingkat`:""}</small>${mine&&mine.rk?`<b class="bd-pos">Posisimu #${mine.rk}</b>`:""}`; }
   function openFull(e,isAdm){
     document.querySelectorAll(".bd-full").forEach(x=>x.remove());
     const m=document.createElement("div"); m.className="bd-full ev-z"; m.setAttribute("role","dialog"); m.setAttribute("aria-modal","true"); m.setAttribute("aria-label","Klasemen "+e.title);
@@ -7808,7 +7844,113 @@ var EV=(()=>{
     L.forEach(el=>{ const ms=+el.dataset.evcd-now(); if(ms<=0)past=true; el.textContent=cdTxt(ms); });
     if(past){ clearInterval(cdT); setTimeout(()=>{ if(!USER&&$("#evPub")){ pub=null; loadPub(); arm(); } else if($("#evGuest")){ loadHome(true).then(()=>{ const b=$("#evGuest"); if(b)b.innerHTML=guestBody(); afterPaint(); arm(); }); } else if($("#evHome")){ paintHome(); arm(); } else if($("#monEv")){ const b=$("#monEv"); b.innerHTML=admHTML(); arm(); } },1200); } },1000); }
   function unmount(){ clearInterval(cdT); bdGC(); }
-  async function logout(){ try{ await sb.auth.signOut(); }catch(e){} USER=null; PROF=null; GUEST=false; home=null; regMsg=null; pub=null; tab="in"; render(); scrollTo(0,0); }
+  async function logout(){ const me0=mineEv(); if(me0&&me0.code)setCode(me0.code); wantG=false; try{ history.replaceState(null,"",location.pathname+urlQS()); }catch(e){} try{ await sb.auth.signOut(); }catch(e){} USER=null; PROF=null; GUEST=false; home=null; regMsg=null; pub=null; tab="in"; render(); scrollTo(0,0); }
+  // ===== v1.2.0(6): setelah ujian ditutup — pembahasan, paspor .rtskd, rekap & poster Admin =====
+  function passHTML(e){ const me=e.me, fin=e.status==="done"&&["done","dq"].includes(me.state);
+    const L=(Array.isArray(me.pp)?me.pp.slice():[]).map(x=>({id:x.id,ti:x.ti,d:x.d,s:+x.s||0,m:+x.m||0,rk:x.rk,n:x.n,st:x.st,pr:x.pr}));
+    if(fin)L.push({id:e.id,ti:e.title,d:e.starts_at,s:+me.total||0,m:+me.max||0,rk:me.rk,n:me.rn,st:me.state,pr:me.practice,cur:true});
+    L.sort((a,b)=>T(a.d)-T(b.d));
+    const pc=x=>x.m?Math.round(x.s/x.m*100):0, last=L[L.length-1], prev=L[L.length-2];
+    const tr=L.length>=2&&last&&prev?(()=>{ const d=last.s-prev.s; return `<p class="ev-trend ${d>0?"up":d<0?"dn":""}">${d>0?`▲ Naik <b>${d}</b> poin`:d<0?`▼ Turun <b>${-d}</b> poin`:"Nilai sama"} dibanding event sebelumnya.</p>`; })():"";
+    const rows=L.length?`<ul class="ev-pp">${L.map(x=>`<li${x.cur?' class="cur"':""}><div class="ev-ppt"><b>${esc(x.ti||"Event")}</b><small>${esc(x.d?new Date(x.d).toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"}):"")}${x.cur?" · event ini":""}</small></div><span class="ev-ppbar" style="--p:${pc(x)}%"><i></i></span><span class="ev-ppn"><b>${x.s}</b><small>/${x.m||"–"}</small></span><span class="ev-ppr">${x.st==="dq"?"DQ":x.pr?"latihan":x.rk?`#${x.rk}<small>/${x.n}</small>`:"–"}</span></li>`).join("")}</ul>`:`<p class="ev-hint">Belum ada riwayat di paspor. Pernah ikut TO Serentak sebelumnya? Unggah paspor lamamu agar statistik tergabung.</p>`;
+    return `<section class="ev-box ev-pass"><h3>🛂 Paspor riwayat</h3><p class="ev-hint">Akun tamu dihapus otomatis, tapi nilaimu tidak ikut hilang: unduh file <b>.rtskd</b> setelah ujian ditutup, lalu unggah lagi di event berikutnya (boleh lompat event). File dikunci tanda tangan server, jadi isinya tidak bisa diubah.</p>${tr}${rows}
+      <div class="ev-acts"><label class="btn ghost sm ev-up">Unggah paspor lama<input type="file" accept=".rtskd,application/json" data-evpup="${esc(e.id)}" hidden></label>${fin?`<button type="button" class="btn sm" data-evpass="${esc(e.id)}">Unduh paspor .rtskd</button>`:`<small class="mu">Paspor bisa diunduh setelah ujian ditutup.</small>`}</div></section>`; }
+  function saveFile(name,text,type){ const b=new Blob([text],{type:type||"application/octet-stream"}), u=URL.createObjectURL(b), a=document.createElement("a"); a.href=u; a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(u); a.remove(); },500); }
+  async function openReview(id,btn){ if(btn)btn.disabled=true; toast("Memuat pembahasan...");
+    try{ const {data,error}=await sb.rpc("event_review",{p_event:id}); if(error)throw error;
+      const rows=(data.qs||[]).map((x,i)=>({q:unpackQ(x),a:data.ans&&data.ans[i]!=null?+data.ans[i]:null})).filter(r=>r.q);
+      if(!rows.length)throw new Error("Soal tidak bisa dibaca.");
+      const ex={title:data.title,qs:rows.map(r=>r.q),ans:rows.map(r=>r.a),flag:rows.map(()=>false),tm:rows.map(()=>0),ext:0,dur:data.dur,base:data.dur,awayCount:0,awaySec:0};
+      S.result={exam:ex,score:score(ex),used:data.used,when:data.t,t:data.t,attempt:1,evrv:true}; S.screen="result"; S.filter="all"; S.rvCur=null; S._rvPrev=null; render(); scrollTo(0,0);
+    }catch(err){ toast("Gagal memuat pembahasan: "+(err.message||err)); }
+    if(btn)btn.disabled=false; }
+  async function passDown(id,btn){ if(btn)btn.disabled=true;
+    try{ const {data,error}=await sb.rpc("event_passport",{p_event:id}); if(error)throw error;
+      const un=String((USER&&USER.email)||"peserta").split("@")[0];
+      saveFile(`paspor-${un}-${new Date().toISOString().slice(0,10)}.rtskd`,JSON.stringify(data),"application/json"); toast("Paspor diunduh. Simpan baik-baik untuk event berikutnya.");
+    }catch(err){ toast("Gagal mengunduh paspor: "+(err.message||err)); }
+    if(btn)btn.disabled=false; }
+  async function passUp(inp){ const f=inp.files&&inp.files[0], id=inp.dataset.evpup; inp.value=""; if(!f)return; if(f.size>200000)return toast("File terlalu besar untuk sebuah paspor.");
+    let blob; try{ blob=JSON.parse(await f.text()); }catch(e){ return toast("File ini bukan paspor .rtskd yang valid."); }
+    try{ const {data,error}=await sb.rpc("event_passport_upload",{p_event:id,p_blob:blob}); if(error)throw error;
+      toast(`Paspor diterima: ${data.e.length} event lama tergabung.`); await loadHome(true); const b=$("#evGuest"); if(b){ b.innerHTML=guestBody(); afterPaint(); }
+    }catch(err){ toast(err.message||String(err)); } }
+  async function rekap(id){ try{ const {data,error}=await sb.rpc("event_admin_results",{p_event:id}); if(error)throw error;
+      const q=v=>{ const t=String(v==null?"":v); return /[",;\n]/.test(t)?`"${t.replace(/"/g,'""')}"`:t; };
+      const L=[["Peringkat","Nama","Peran","Status","TWK","TIU","TKP","Total","Maks","Terjawab"]].concat((data.rows||[]).map(r=>[r.rk||(r.st==="dq"?"DQ":r.pr?"latihan":"-"),r.n,r.r==="wl"?"whitelist":"tamu",r.st==="dq"?"diskualifikasi":r.st==="done"?"selesai":r.st,r.t1,r.t2,r.t3,r.s,r.m,r.a]));
+      saveFile(`rekap-${data.code||"event"}.csv`,"﻿"+L.map(r=>r.map(q).join(",")).join("\r\n"),"text/csv;charset=utf-8"); toast("Rekap diunduh.");
+    }catch(err){ toast("Gagal membuat rekap: "+(err.message||err)); } }
+  // --- QR Code (mode byte, koreksi galat M, versi 1–10) ---
+  function qrMatrix(text){
+    const bytes=Array.from(new TextEncoder().encode(text)), NB=[0,1,1,1,2,2,4,4,4,5,5], EC=[0,10,16,26,18,24,16,18,22,22,26];
+    const raw=v=>{ let r=(16*v+128)*v+64; if(v>=2){ const na=Math.floor(v/7)+2; r-=(25*na-10)*na-55; if(v>=7)r-=36; } return r; };
+    let ver=1; for(;ver<=10;ver++){ const c=Math.floor(raw(ver)/8)-NB[ver]*EC[ver]; if(4+(ver<10?8:16)+bytes.length*8<=c*8)break; } if(ver>10)throw new Error("Teks terlalu panjang untuk QR.");
+    const cap=Math.floor(raw(ver)/8)-NB[ver]*EC[ver], bits=[]; const put=(v,n)=>{ for(let i=n-1;i>=0;i--)bits.push(v>>>i&1); };
+    put(4,4); put(bytes.length,ver<10?8:16); bytes.forEach(b=>put(b,8)); put(0,Math.min(4,cap*8-bits.length)); while(bits.length%8)bits.push(0);
+    const data=[]; for(let i=0;i<bits.length;i+=8)data.push(parseInt(bits.slice(i,i+8).join(""),2)); for(let p=0xEC;data.length<cap;p^=0xEC^0x11)data.push(p);
+    const mul=(x,y)=>{ let z=0; for(let i=7;i>=0;i--){ z=(z<<1)^((z>>>7)*0x11D); z^=((y>>>i)&1)*x; } return z; };
+    const dv=(d=>{ const r=Array(d).fill(0); r[d-1]=1; let root=1; for(let i=0;i<d;i++){ for(let j=0;j<d;j++){ r[j]=mul(r[j],root); if(j+1<d)r[j]^=r[j+1]; } root=mul(root,2); } return r; })(EC[ver]);
+    const remOf=dat=>{ const r=dv.map(()=>0); dat.forEach(b=>{ const f=b^r.shift(); r.push(0); dv.forEach((c,i)=>{ r[i]^=mul(c,f); }); }); return r; };
+    const rawCw=Math.floor(raw(ver)/8), nb=NB[ver], nShort=nb-rawCw%nb, shortLen=Math.floor(rawCw/nb), blocks=[];
+    for(let i=0,k=0;i<nb;i++){ const d=data.slice(k,k+shortLen-EC[ver]+(i<nShort?0:1)); k+=d.length; const ec=remOf(d); if(i<nShort)d.push(0); blocks.push(d.concat(ec)); }
+    const cw=[]; for(let i=0;i<blocks[0].length;i++)blocks.forEach((b,j)=>{ if(i!==shortLen-EC[ver]||j>=nShort)cw.push(b[i]); });
+    const N=ver*4+17, M=Array.from({length:N},()=>Array(N).fill(false)), F=Array.from({length:N},()=>Array(N).fill(false));
+    const setF=(x,y,d)=>{ M[y][x]=d; F[y][x]=true; };
+    for(let i=0;i<N;i++){ setF(6,i,i%2===0); setF(i,6,i%2===0); }
+    const finder=(x,y)=>{ for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){ const d=Math.max(Math.abs(dx),Math.abs(dy)), xx=x+dx, yy=y+dy; if(xx>=0&&xx<N&&yy>=0&&yy<N)setF(xx,yy,d!==2&&d!==4); } };
+    finder(3,3); finder(N-4,3); finder(3,N-4);
+    if(ver>1){ const na=Math.floor(ver/7)+2, step=Math.ceil((ver*4+4)/(na*2-2))*2, ap=[6]; for(let pos=ver*4+10;ap.length<na;pos-=step)ap.splice(1,0,pos);
+      ap.forEach((a,i)=>ap.forEach((b,j)=>{ if(i===0&&j===0||i===0&&j===na-1||i===na-1&&j===0)return; for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)setF(a+dx,b+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1); })); }
+    const fmt=mask=>{ const d=mask; let r=d; for(let i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537); const b=(d<<10|r)^0x5412, g=i=>(b>>>i&1)===1;
+      for(let i=0;i<=5;i++)setF(8,i,g(i)); setF(8,7,g(6)); setF(8,8,g(7)); setF(7,8,g(8)); for(let i=9;i<15;i++)setF(14-i,8,g(i));
+      for(let i=0;i<8;i++)setF(N-1-i,8,g(i)); for(let i=8;i<15;i++)setF(8,N-15+i,g(i)); setF(8,N-8,true); };
+    fmt(0);
+    if(ver>=7){ let r=ver; for(let i=0;i<12;i++)r=(r<<1)^((r>>>11)*0x1F25); const b=ver<<12|r; for(let i=0;i<18;i++){ const bt=(b>>>i&1)===1, a=N-11+i%3, c=Math.floor(i/3); setF(a,c,bt); setF(c,a,bt); } }
+    let bi=0; for(let right=N-1;right>=1;right-=2){ if(right===6)right=5; for(let v=0;v<N;v++)for(let j=0;j<2;j++){ const x=right-j, up=((right+1)&2)===0, y=up?N-1-v:v; if(!F[y][x]&&bi<cw.length*8){ M[y][x]=(cw[bi>>>3]>>>(7-(bi&7))&1)===1; bi++; } } }
+    const MK=[(x,y)=>(x+y)%2===0,(x,y)=>y%2===0,(x,y)=>x%3===0,(x,y)=>(x+y)%3===0,(x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2===0,(x,y)=>x*y%2+x*y%3===0,(x,y)=>(x*y%2+x*y%3)%2===0,(x,y)=>((x+y)%2+x*y%3)%2===0];
+    const apply=k=>{ for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(!F[y][x]&&MK[k](x,y))M[y][x]=!M[y][x]; };
+    const pen=()=>{ let p=0, dark=0;
+      const line=get=>{ let run=1, s=""; for(let i=0;i<N;i++){ const c=get(i); s+=c?"1":"0"; if(i>0){ if(c===get(i-1)){ run++; if(run===5)p+=3; else if(run>5)p++; } else run=1; } }
+        const S2="0000"+s+"0000"; ["00001011101","10111010000"].forEach(pt=>{ let k=-1; while((k=S2.indexOf(pt,k+1))>=0)p+=40; }); };
+      for(let y=0;y<N;y++)line(i=>M[y][i]); for(let x=0;x<N;x++)line(i=>M[i][x]);
+      for(let y=0;y<N-1;y++)for(let x=0;x<N-1;x++){ const c=M[y][x]; if(c===M[y][x+1]&&c===M[y+1][x]&&c===M[y+1][x+1])p+=3; }
+      M.forEach(r=>r.forEach(c=>{ if(c)dark++; })); const t=N*N; p+=Math.max(0,Math.ceil(Math.abs(dark*20-t*10)/t)-1)*10; return p; };
+    let best=0, bp=Infinity; for(let k=0;k<8;k++){ apply(k); fmt(k); const p=pen(); if(p<bp){ bp=p; best=k; } apply(k); }
+    apply(best); fmt(best); return M; }
+  function qrDraw(ctx,M,x,y,size){ const n=M.length+8, c=size/n; ctx.fillStyle="#fff"; ctx.fillRect(x,y,size,size); ctx.fillStyle="#0f172a";
+    M.forEach((r,j)=>r.forEach((v,i)=>{ if(v)ctx.fillRect(Math.floor(x+(i+4)*c),Math.floor(y+(j+4)*c),Math.ceil(c),Math.ceil(c)); })); }
+  function posterDraw(cv,e){ const W=1080,H=1350, x=cv.getContext("2d"); cv.width=W; cv.height=H;
+    const ff=getComputedStyle(document.body).fontFamily||"sans-serif", F=(w,s)=>`${w} ${s}px ${ff}`;
+    const g=x.createLinearGradient(0,0,W,H); g.addColorStop(0,"#0b1026"); g.addColorStop(.55,"#1e1b4b"); g.addColorStop(1,"#312e81"); x.fillStyle=g; x.fillRect(0,0,W,H);
+    x.save(); x.globalAlpha=.10; x.strokeStyle="#a5b4fc"; x.lineWidth=2; for(let i=-H;i<W;i+=54){ x.beginPath(); x.moveTo(i,0); x.lineTo(i+H,H); x.stroke(); } x.restore();
+    const rg=x.createRadialGradient(W-120,170,10,W-120,170,420); rg.addColorStop(0,"rgba(129,140,248,.55)"); rg.addColorStop(1,"rgba(129,140,248,0)"); x.fillStyle=rg; x.fillRect(0,0,W,H);
+    const rr=(X,Y,w,h,r)=>{ x.beginPath(); x.moveTo(X+r,Y); x.arcTo(X+w,Y,X+w,Y+h,r); x.arcTo(X+w,Y+h,X,Y+h,r); x.arcTo(X,Y+h,X,Y,r); x.arcTo(X,Y,X+w,Y,r); x.closePath(); };
+    x.fillStyle="#c7d2fe"; x.font=F(800,30); x.fillText("RUANG TRYOUT SKD",80,110);
+    x.font=F(800,26); const tag="TO SERENTAK · ONLINE", tw=x.measureText(tag).width+44; rr(80,140,tw,52,26); x.fillStyle="#fbbf24"; x.fill(); x.fillStyle="#1f1503"; x.fillText(tag,102,175);
+    x.fillStyle="#fff"; x.font=F(900,80); const words=String(e.title||"TO Serentak").split(/\s+/); let line="", ty=300, lines=0;
+    words.forEach(w=>{ const t=line?line+" "+w:w; if(x.measureText(t).width>W-160&&line){ if(lines<2){ x.fillText(line,80,ty); ty+=92; } lines++; line=w; } else line=t; });
+    if(lines<3){ let t=line; if(lines>=2)while(t.length>3&&x.measureText(t+"…").width>W-160)t=t.slice(0,-1); x.fillText(lines>2&&t!==line?t+"…":t,80,ty); ty+=92; }
+    const s=T(e.starts_at), en=s+e.dur_min*MIN, d=new Date(s).toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+    const cy=Math.max(ty-10,470); rr(80,cy,W-160,186,28); x.fillStyle="rgba(255,255,255,.08)"; x.fill(); x.strokeStyle="rgba(199,210,254,.35)"; x.lineWidth=2; x.stroke();
+    x.fillStyle="#a5b4fc"; x.font=F(800,26); x.fillText("JADWAL UJIAN",116,cy+50); x.fillStyle="#fff"; x.font=F(800,44); x.fillText(d,116,cy+106);
+    x.fillStyle="#e0e7ff"; x.font=F(700,32); x.fillText(`${hm(s)}–${hm(en)} ${zone()} · Ruang Steril dibuka ${hm(s-e.ster_open_min*MIN)}`,116,cy+154);
+    const chips=[e.n_q?`${e.n_q} soal`:"", `${e.dur_min} menit`, `${e.slots} slot peserta`, "Klasemen live"].filter(Boolean); let cx=80; const chy=cy+214; x.font=F(800,28);
+    chips.forEach(c=>{ const w=x.measureText(c).width+40; if(cx+w>W-80)return; rr(cx,chy,w,56,28); x.fillStyle="rgba(165,180,252,.18)"; x.fill(); x.fillStyle="#e0e7ff"; x.fillText(c,cx+20,chy+38); cx+=w+14; });
+    const qs=340, qy=H-140-qs-70; rr(W-80-qs-24,qy-24,qs+48,qs+96,30); x.fillStyle="#fff"; x.fill();
+    try{ qrDraw(x,qrMatrix(linkOf(e.code)),W-80-qs,qy,qs); }catch(err){}
+    x.fillStyle="#1e1b4b"; x.font=F(900,28); x.textAlign="center"; x.fillText("Scan untuk daftar",W-80-qs/2,qy+qs+46); x.textAlign="left";
+    x.fillStyle="#fff"; x.font=F(900,48); x.fillText("Cara ikut",80,qy+20);
+    x.font=F(700,29); x.fillStyle="#e0e7ff"; ["1. Scan QR atau buka link","2. Buat username & password","3. Ambil slot, siapa cepat dapat","4. Masuk Ruang Steril sebelum mulai"].forEach((t,i)=>x.fillText(t,80,qy+78+i*50));
+    x.fillStyle="#fbbf24"; x.font=F(800,28); x.fillText(`Daftar mulai ${dayS(e.reg_open_at)}, ${hm(e.reg_open_at)} ${zone()}`,80,qy+300);
+    x.fillStyle="#a5b4fc"; x.font=F(700,26); const lk=linkOf(e.code).replace(/^https?:\/\//,""); x.fillText(lk.length>46?lk.slice(0,45)+"…":lk,80,H-70); x.textAlign="right"; x.fillText("Kode "+e.code,W-80,H-70); x.textAlign="left"; }
+  function posterFlow(id){ const e=adm&&adm.events.find(x=>x.id===id); if(!e)return;
+    const m=document.createElement("div"); m.className="modal"; m.innerHTML=`<div class="card ev-z ev-poster" role="dialog" aria-modal="true"><h3>Poster &amp; QR</h3><p class="muted" style="margin:0 0 10px">Poster 1080×1350, pas untuk Telegram atau Instagram. QR langsung membuka halaman pendaftaran event ini.</p><canvas class="ev-pcv" aria-label="Pratinjau poster"></canvas>
+      <div class="acts"><button type="button" class="btn ghost" data-m="no">Tutup</button><button type="button" class="btn ghost" data-m="qr">Unduh QR saja</button><button type="button" class="btn" data-m="ok">Unduh poster PNG</button></div></div>`;
+    document.body.appendChild(m); const cv=m.querySelector("canvas"); posterDraw(cv,e);
+    const png=(c,n)=>c.toBlob(b=>{ const u=URL.createObjectURL(b), a=document.createElement("a"); a.href=u; a.download=n; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(u); a.remove(); },500); },"image/png");
+    m.onclick=ev=>{ const b=ev.target.closest("[data-m]"); if(ev.target===m||b&&b.dataset.m==="no"){ m.remove(); return; } if(!b)return;
+      if(b.dataset.m==="ok")png(cv,`poster-${e.code}.png`);
+      if(b.dataset.m==="qr"){ const q=document.createElement("canvas"); q.width=q.height=800; qrDraw(q.getContext("2d"),qrMatrix(linkOf(e.code)),0,0,800); png(q,`qr-${e.code}.png`); } }; }
   // ----- klik -----
   document.addEventListener("click",async ev=>{
     const t=ev.target; if(!t.closest)return;
@@ -7830,6 +7972,11 @@ var EV=(()=>{
     const br=t.closest("[data-evbreath]"); if(br){ const o=document.querySelector("[data-evorb]"); if(o){ const on=!o.classList.contains("on"); o.classList.toggle("on",on); br.textContent=on?"Berhenti":"Mulai napas kotak"; } return; }
     if(t.closest("[data-bdopen]")){ const e=mineEv(); if(e)openFull(e,false); return; }
     if(t.closest("[data-evbackhome]")){ location.reload(); return; }
+    const hb=t.closest("[data-evhome]"); if(hb){ hb.disabled=true; await loadHome(true); hb.disabled=false; if(sterileWL()){ const e=mineEv(); toast(`Beranda terbuka lagi setelah ujian ditutup${e?` pukul ${hm(T(e.starts_at)+e.dur_min*MIN)} ${zone()}`:""}. Sampai saat itu akunmu hanya bisa membuka halaman event.`); return; } location.reload(); return; }
+    const rv=t.closest("[data-evrv]"); if(rv){ openReview(rv.dataset.evrv,rv); return; }
+    const pd=t.closest("[data-evpass]"); if(pd){ passDown(pd.dataset.evpass,pd); return; }
+    const rk=t.closest("[data-evrek]"); if(rk){ rekap(rk.dataset.evrek); return; }
+    const po=t.closest("[data-evposter]"); if(po){ posterFlow(po.dataset.evposter); return; }
     if(t.closest("[data-evmon]")){ MON.openPage(); return; }
     if(S.screen!=="mon"||!isAdmin())return;
     if(t.closest("[data-evnew]")){ formFlow(null); return; }
@@ -7840,12 +7987,12 @@ var EV=(()=>{
     const dl=t.closest("[data-evdel]"); if(dl){ if(!await confirmBox("Hapus event ini?","Event dan daftar pesertanya dihapus permanen. Paket soalnya tidak ikut terhapus.","Hapus"))return;
       const {error}=await sb.rpc("event_admin_delete",{p_event:dl.dataset.evdel}); if(error)return toast("Gagal: "+error.message); toast("Event dihapus."); fetchAdm(); home=null; return; }
   });
-  document.addEventListener("change",ev=>{ const a=ev.target.closest&&ev.target.closest("[data-evack]"); if(!a)return; ack[a.dataset.evack]=a.checked; const e=(home&&home.events||[]).find(x=>x.id===a.dataset.evack); if(e)paintSter(e); });
+  document.addEventListener("change",ev=>{ const pu=ev.target.closest&&ev.target.closest("[data-evpup]"); if(pu){ passUp(pu); return; } const a=ev.target.closest&&ev.target.closest("[data-evack]"); if(!a)return; ack[a.dataset.evack]=a.checked; const e=(home&&home.events||[]).find(x=>x.id===a.dataset.evack); if(e)paintSter(e); });
   document.addEventListener("submit",ev=>{
     const c=ev.target.closest&&ev.target.closest("[data-evcode]"); if(c){ ev.preventDefault(); const v=String(c.c.value||"").trim(); if(!/^[A-Za-z0-9]{4,12}$/.test(v)){ toast("Kode event 4–12 huruf/angka, lihat di pengumuman."); return; } setCode(v.toUpperCase()); wantG=false; pub=null; tab="reg"; regMsg=null; render(); return; }
     const f=ev.target.closest&&ev.target.closest("[data-evform]"); if(!f)return; ev.preventDefault(); submitForm(f); });
   const evMode=()=>GUEST||sterileWL()||!!(S.exam&&S.exam.ev);
-  return {evMode,sterileWL,preSterile,violHTML,viol,submitExam,code,urlQS,pubHTML,mountPub,guestHTML,mountGuest,enterGuest,homeSlot,mountHome,admHTML,admMount,admUnmount,fetchAdm,liveWarn,unmount,inAppHTML,
+  return {qrMatrix,evMode,sterileWL,preSterile,violHTML,viol,submitExam,code,urlQS,pubHTML,mountPub,guestHTML,mountGuest,enterGuest,homeSlot,mountHome,admHTML,admMount,admUnmount,fetchAdm,liveWarn,unmount,inAppHTML,
     get wantG(){ return wantG; }, set wantG(v){ wantG=!!v; }};
 })();
 function hdrIcons(){ return USER?`<span class="tbg" role="group" aria-label="Notifikasi dan pantauan">${NTF.btn()+MON.btn()}</span><i class="tbsep" aria-hidden="true"></i>`:""; }
