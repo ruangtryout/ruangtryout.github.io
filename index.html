@@ -1866,6 +1866,84 @@ html.ev-exam .qnav .btn.hard,html.ev-exam .lgd span:last-child{display:none!impo
 .ev-dev.warn{border-color:color-mix(in srgb,var(--warn) 55%,var(--line));background:color-mix(in srgb,var(--warn) 12%,transparent)}
 @media (prefers-reduced-motion:reduce){.ev-live-dot,.ev-lf.hot i.on{animation:none}.ev-orb.on i{animation-duration:16s}}
 html[data-calm] .ev-orb.on i{animation:evBox 16s ease-in-out infinite}
+/* ===== v1.2.0(4) Klasemen live ===== */
+.ev-board-box{margin-bottom:14px}.bd-hd h3{margin:0 0 10px}
+.bd-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-bottom:10px;font-size:13px;color:var(--muted)}
+.bd-live{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.06em;padding:3px 9px;border-radius:99px;background:var(--soft)}
+.bd-live i{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.bd-live.on{color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}.bd-live.on i{background:var(--bad);animation:evDot 1.6s infinite}
+.bd-pos{margin-left:auto;color:var(--ink);font-size:14px}
+.bd-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.bd-h,.bd-r{display:grid;grid-template-columns:34px 74px minmax(0,1fr) 46px 46px 46px 58px;gap:6px;align-items:center}
+.bd-h{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:0 10px 2px}
+.bd-h span:nth-child(n+4){text-align:right}
+.bd-r{padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);position:relative}
+
+@property --tint{syntax:'<percentage>';inherits:false;initial-value:0%}
+.bd-r{--bdc:#4f46e5;isolation:isolate;overflow:hidden;background:color-mix(in srgb,var(--bdc) var(--tint),var(--surface));transition:--tint .9s ease,border-color .9s ease,box-shadow .9s ease}
+:root[data-theme="dark"] .bd-r{--bdc:#818cf8}
+.bd-r>*{position:relative;z-index:2}
+.bd-r.tn{border-color:color-mix(in srgb,var(--bdc) calc(var(--tint) + 12%),var(--line))}
+.bd-r.tn .bd-rk{color:color-mix(in srgb,var(--bdc) calc(var(--tint) * 2 + 25%),var(--muted))}
+.bd-r::before{content:"";position:absolute;inset:0;z-index:0;opacity:0;transition:opacity .9s ease;background:var(--medal,none);background-size:220% 100%}
+.bd-r::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;background:var(--fc,transparent)}
+.bd-r.m1{--medal:linear-gradient(105deg,#b8860b 0%,#f5c542 22%,#fff3b0 38%,#f5c542 52%,#d4a017 70%,#fff1a8 86%,#b8860b 100%);border-color:#d4a017;box-shadow:0 6px 18px -10px #b8860b}
+.bd-r.m2{--medal:linear-gradient(105deg,#7d8590 0%,#c9ced6 22%,#f7f9fb 38%,#c9ced6 52%,#9aa3ad 70%,#eef1f4 86%,#7d8590 100%);border-color:#9aa3ad;box-shadow:0 6px 18px -12px #6b7280}
+.bd-r.m3{--medal:linear-gradient(105deg,#8a4b22 0%,#c98a4b 22%,#f6c99a 38%,#c98a4b 52%,#a0602e 70%,#f0bf8f 86%,#8a4b22 100%);border-color:#a0602e;box-shadow:0 6px 18px -12px #8a4b22}
+.bd-r.m1::before,.bd-r.m2::before,.bd-r.m3::before{opacity:1;animation:bdSheen 6s ease-in-out infinite}
+.bd-r.m1 .bd-nm b,.bd-r.m2 .bd-nm b,.bd-r.m3 .bd-nm b,.bd-r.m1 .bd-c.tot,.bd-r.m2 .bd-c.tot,.bd-r.m3 .bd-c.tot{color:#1d1606}
+.bd-r.m1 .bd-rk,.bd-r.m2 .bd-rk,.bd-r.m3 .bd-rk{color:#1d1606!important;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.bd-r.m1 .bd-c.t1,.bd-r.m2 .bd-c.t1,.bd-r.m3 .bd-c.t1{color:#8b1a1a}.bd-r.m1 .bd-c.t2,.bd-r.m2 .bd-c.t2,.bd-r.m3 .bd-c.t2{color:#1e3a8a}.bd-r.m1 .bd-c.t3,.bd-r.m2 .bd-c.t3,.bd-r.m3 .bd-c.t3{color:#065f46}
+.bd-r.m1 .bd-nm{--glint:1}
+.bd-r.m1>.bd-rk::after,.bd-r.m2>.bd-rk::after,.bd-r.m3>.bd-rk::after{content:"";position:absolute;inset:-40% -900% -40% -60%;z-index:3;pointer-events:none;background:linear-gradient(100deg,transparent 45%,rgba(255,255,255,.65) 50%,transparent 55%);transform:translateX(-30%);animation:bdGlint 4.8s ease-in-out infinite}
+.bd-r.m2>.bd-rk::after{animation-delay:1.6s}.bd-r.m3>.bd-rk::after{animation-delay:3.2s}
+@keyframes bdSheen{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes bdGlint{0%,62%{transform:translateX(-30%);opacity:0}66%{opacity:1}90%{transform:translateX(70%);opacity:.9}100%{transform:translateX(80%);opacity:0}}
+.bd-r.gain{--fc:linear-gradient(90deg,color-mix(in srgb,var(--good) 55%,transparent),color-mix(in srgb,var(--good) 18%,transparent))}
+.bd-r.lose{--fc:linear-gradient(90deg,color-mix(in srgb,var(--bad) 45%,transparent),color-mix(in srgb,var(--bad) 12%,transparent))}
+.bd-r.gain::after,.bd-r.lose::after{animation:bdFlash 3.2s ease-out}
+@keyframes bdFlash{0%{opacity:0}12%{opacity:1}55%{opacity:.55}100%{opacity:0}}
+.bd-r.me{outline:2px solid var(--tiu);outline-offset:1px}
+html[data-lite] .bd-r::before,html[data-calm] .bd-r::before,html[data-lite] .bd-rk::after,html[data-calm] .bd-rk::after{animation:none!important}
+html[data-calm] .bd-rk::after,html[data-lite] .bd-rk::after{display:none}
+.bd-rk{font-family:var(--f-mono);font-weight:900;font-size:16px;text-align:center}
+
+.bd-mv{font-size:11px;font-weight:800;white-space:nowrap}.bd-mv.up{color:var(--good)}.bd-mv.dn{color:var(--bad)}
+.bd-nm{min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px}.bd-nm b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.bd-you{font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:99px;background:var(--tiu);color:#fff}
+.bd-st{font-style:normal;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;background:var(--soft);color:var(--muted)}
+.bd-st.w{color:var(--tiu);background:color-mix(in srgb,var(--tiu) 12%,transparent)}.bd-st.dq{color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.bd-st.pr{background:color-mix(in srgb,var(--warn) 20%,transparent);color:var(--ink)}.bd-st.pg{color:var(--good);background:color-mix(in srgb,var(--good) 12%,transparent)}
+.bd-v{font-size:11px;color:var(--bad);font-weight:700}
+.bd-c{font-family:var(--f-mono);text-align:right;font-size:13.5px;color:var(--muted)}.bd-c.t1{color:var(--twk)}.bd-c.t2{color:var(--tiu)}.bd-c.t3{color:var(--tkp)}
+.bd-c.tot{font-weight:900;color:var(--ink);font-size:15.5px}.bd-c.bump{text-shadow:0 0 10px color-mix(in srgb,var(--good) 70%,transparent)}
+.bd-r.live .bd-c{opacity:.8}
+.bd-h>:nth-child(1),.bd-r>.bd-rk{grid-column:1}.bd-h>:nth-child(2),.bd-r>.bd-mv{grid-column:2}.bd-h>:nth-child(3),.bd-r>.bd-nm{grid-column:3}
+.bd-h>:nth-child(4),.bd-r>.t1{grid-column:4}.bd-h>:nth-child(5),.bd-r>.t2{grid-column:5}.bd-h>:nth-child(6),.bd-r>.t3{grid-column:6}.bd-h>:nth-child(7),.bd-r>.tot{grid-column:7}
+.bd-h>*,.bd-r>*{grid-row:1}.bd-st,.bd-you,.bd-v{flex:0 0 auto;align-self:center;display:inline-block;width:max-content!important;max-width:100%}
+.bd-unh{margin:14px 0 6px;font-size:13px;color:var(--muted)}.bd-list.un .bd-r{opacity:.78}
+.bd-wait{display:flex;gap:12px;align-items:center;padding:14px;border-radius:12px;border:1.5px dashed color-mix(in srgb,var(--tiu) 40%,var(--line))}
+.bd-wico{font-size:28px}.bd-wait b{display:block}.bd-wait small{color:var(--muted);font-size:13px}.bd-wait em{font-style:normal;font-family:var(--f-mono);font-weight:800;color:var(--tiu)}
+.bd-full{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column}
+html.bd-lock,html.bd-lock body{overflow:hidden}
+.bd-fh{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px clamp(14px,3vw,32px);border-bottom:1px solid var(--line);background:var(--surface)}
+.bd-ft{flex:1 1 260px;min-width:0}.bd-ft h2{margin:2px 0 0;font-size:clamp(18px,2.6vw,24px);font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bd-ft small{font-size:12px}
+.bd-fstat{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13px;color:var(--muted)}.bd-fstat .bd-pos{margin-left:0}
+.bd-q{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:99px;padding:4px 12px;background:var(--bg);flex:0 1 240px;min-width:150px}
+.bd-q input{border:0;background:transparent;color:var(--ink);font:inherit;font-size:14px;width:100%;outline:none}
+.bd-fbody{flex:1;overflow:auto;padding:14px clamp(10px,3vw,32px) 28px;overscroll-behavior:contain}
+.bd-fbody .ev-board{max-width:1100px;margin:0 auto}
+.bd-fbody .bd-h{position:sticky;top:-14px;z-index:6;background:var(--bg);padding-top:10px;padding-bottom:6px}
+.bd-full .bd-r.me{position:sticky;top:26px;bottom:10px;z-index:5}
+.bd-gap{text-align:center;color:var(--muted);letter-spacing:.3em;line-height:1}
+.bd-none{padding:18px;text-align:center;color:var(--muted)}
+.bd-more{width:100%;justify-content:center;margin-top:10px}
+.bd-r.m1 .bd-st,.bd-r.m2 .bd-st,.bd-r.m3 .bd-st{background:rgba(255,255,255,.82);color:#1d1606;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.bd-r.m1 .bd-st.pg,.bd-r.m2 .bd-st.pg,.bd-r.m3 .bd-st.pg{color:#065f46}.bd-r.m1 .bd-st.w,.bd-r.m2 .bd-st.w,.bd-r.m3 .bd-st.w{color:#1e3a8a}
+@media (max-width:640px){.bd-fh{padding:10px 12px;gap:8px}.bd-q{flex:1 1 100%}.bd-ft{flex-basis:100%}}
+
+@media (max-width:640px){.bd-h,.bd-r{grid-template-columns:26px 0 minmax(0,1fr) 34px 34px 34px 44px;gap:4px}.bd-r{padding:7px 6px}.bd-c{font-size:12px}.bd-c.tot{font-size:14px}.bd-mv{position:absolute;left:30px;top:1px;background:var(--surface);padding:0 5px;border-radius:6px;z-index:4;font-size:10px;line-height:1.5;box-shadow:0 1px 3px rgba(0,0,0,.15)}}
+@media (prefers-reduced-motion:reduce){.bd-live.on i,.bd-r::before,.bd-rk::after{animation:none!important}.bd-rk::after{display:none}}
 </style>
 </head>
 <body>
@@ -3141,8 +3219,16 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.2.0(3)";
+const APP_VER="v1.2.0(4)";
 const CHANGELOG=[
+  {v:"v1.2.0(4)",d:"1 Des 2026",items:[
+    "TO Berjamaah tahap 3: klasemen live. Server menyiarkan perubahan nilai tiap 5 detik hanya untuk peserta yang berubah, sehingga hemat kuota. Admin melihat sejak menit pertama dari Pantau; peserta yang sudah mengumpulkan menonton mulai menit ke-30.",
+    "Klasemen bergaya podium: peringkat 1 sampai 3 berwarna emas, perak, dan perunggu dengan kilau bergerak; peringkat 4 sampai 10 bergradasi dari nila pekat ke hampir putih. Saat terjadi salip, kilatan hijau atau merah muncul di atas warna peringkat dan warna baris berpindah mulus ke warna peringkat barunya.",
+    "Klasemen bergerak halus: baris naik-turun dengan animasi, angka bergulir, penanda naik/turun dan menyalip, baris milikmu disorot, tanda lolos PG untuk TO Full. Peserta latihan dan yang lampu fokusnya habis ditampilkan terpisah tanpa peringkat. Urutan mengikuti aturan BKN.",
+    "Klasemen layar penuh untuk Admin dan peserta: daftar bisa digulir untuk ratusan peserta, ada pencarian nama, judul kolom dan baris milikmu menempel saat digulir. Di halaman hasil, peserta melihat 10 besar plus posisinya sendiri.",
+    "Bila koneksi siaran gagal, klasemen otomatis diperbarui berkala.",
+    "Perbaikan: menu Pengaturan untuk peserta TO Berjamaah (akun tamu, whitelist yang sedang mengikuti event, dan saat ujian event) hanya menampilkan pengaturan tampilan dan kenyamanan; akun, cadangan data, hapus akun, dan pengaturan beranda disembunyikan."
+  ]},
   {v:"v1.2.0(3)",d:"1 Des 2026",items:[
     "TO Berjamaah: saran mengerjakan lewat PC, laptop, atau tablet tampil di halaman event, halaman peserta, aturan, dan cek perangkat Ruang Steril (layar kecil diberi tanda kuning).",
     "Panel doa di Ruang Steril diganti Jeda 60 detik: lingkaran napas kotak (tarik, tahan, hembuskan, tahan) dan kalimat penguat yang berganti.",
@@ -5062,6 +5148,12 @@ function applyPrefs(){ const h=document.documentElement;
   h.style.zoom=PREF.size===100?"":String(PREF.size/100);
   h.toggleAttribute("data-lite",!!PREF.lite); h.toggleAttribute("data-dys",!!PREF.dys); h.toggleAttribute("data-hc",!!PREF.hc); h.toggleAttribute("data-calm",!!PREF.calm); h.toggleAttribute("data-lh",!!PREF.lh);
   if(PREF.cb)h.setAttribute("data-cb",PREF.cb); else h.removeAttribute("data-cb"); h.classList.toggle("adm-sec-off",isAdmin()&&!!PREF.admNoSec); }
+function evTrimSettings(mm){
+  const g=mm.querySelector(".sgrp"); if(g){ const nm=GUEST&&USER?String(USER.email||"").split("@")[0]:(getName()||"Peserta");
+    g.innerHTML=`<h4>Akun</h4><div class="srow"><span style="display:flex;align-items:center;gap:10px"><span class="ins-av" style="width:36px;height:36px;font-size:15px" aria-hidden="true">${esc((nm||"P")[0].toUpperCase())}</span><span><b>${esc(nm)}</b><br><small class="muted">Peserta TO Berjamaah · menu akun &amp; data tidak tersedia selama event</small></span></span></div>`; }
+  ["ifx","skdCd","nocd"].forEach(k=>{ const i=mm.querySelector(`[data-pf="${k}"]`); const l=i&&i.closest("label"); if(l)l.remove(); });
+  mm.querySelectorAll("details.sacc").forEach(d=>{ if(d.querySelector('[data-s="bak"],[data-s="delacc"],[data-s="wl"]'))d.remove(); });
+}
 function openSettings(){
   if(document.querySelector(".smodal"))return; const m=document.createElement("div"); m.className="modal smodal";
   const tg=(k,l,d)=>`<label class="sw"><input type="checkbox" data-pf="${k}" ${PREF[k]?"checked":""}><span class="sw-t"><b>${l}</b><small>${d}</small></span><i aria-hidden="true"></i></label>`;
@@ -5116,7 +5208,7 @@ function openSettings(){
       </div>`:`<div class="srow" style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)"><span style="color:var(--bad)">Hapus akun beserta seluruh riwayat dan statistik secara permanen.</span><button class="btn ghost sm" data-s="delacc" style="color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,var(--line))">Hapus akun</button></div>`}
     </div>
    </details>
-   <div class="acts"><button class="btn ghost" data-s="reset">Kembalikan bawaan</button><button class="btn" data-m="x">Selesai</button></div></div>`; };
+   <div class="acts"><button class="btn ghost" data-s="reset">Kembalikan bawaan</button><button class="btn" data-m="x">Selesai</button></div></div>`; if(EV.evMode())evTrimSettings(m); };
   draw(); document.body.appendChild(m);
   const save=()=>{ store.set("pref",PREF); applyPrefs(); syncProfile(); };
   // Slider 3 tingkat Kualitas Animasi
@@ -7354,7 +7446,7 @@ var EV=(()=>{
       return `<li class="ev-ai s-${esc(e.status)}${live?" live":""}"><div class="ev-aih"><b>${esc(e.title)}</b><span class="ev-st">${live?"Berlangsung":endD?"Waktu habis · perlu ditutup":esc(SL[e.status]||e.status)}</span><code>${esc(e.code)}</code></div>
         <small class="mu">${esc(when(e.starts_at))} · ${esc(pkgLine(e))} · paket: ${esc(e.pkg_name||"(terhapus)")}${e.src==="json"?" (JSON baru)":""}</small>
         <div class="ev-aim"><span><b>${+e.taken||0}</b>/${e.slots} slot tamu</span><span><b>${+e.wl_n||0}</b> whitelist${+e.practice_n?` (${e.practice_n} latihan)`:""}</span>${+e.full_hits?`<span><b>${e.full_hits}</b>× ditolak penuh${e.full_first_at?` · penuh ${esc(hm(e.full_first_at))}`:""}</span>`:""}</div>
-        <div class="ev-aia">${e.status==="open"||e.status==="done"?`<button type="button" class="btn ghost sm" data-evcopy="${esc(linkOf(e.code))}">Salin link</button>`:""}<button type="button" class="btn ghost sm" data-evmem="${esc(e.id)}">Peserta</button>${e.status==="draft"||e.status==="open"?`<button type="button" class="btn ghost sm" data-evedit="${esc(e.id)}">Edit</button><button type="button" class="btn ghost sm" data-evclose="${esc(e.id)}">${endD?"Tutup event":"Tutup / batalkan"}</button>`:""}<button type="button" class="btn ghost sm ev-del" data-evdel="${esc(e.id)}">Hapus</button></div></li>`; }).join("")}</ul>
+        <div class="ev-aia">${e.status==="open"||e.status==="done"?`<button type="button" class="btn ghost sm" data-evcopy="${esc(linkOf(e.code))}">Salin link</button>`:""}${e.status!=="draft"&&(sg==="live"||sg==="end")?`<button type="button" class="btn sm" data-evbd="${esc(e.id)}">Klasemen</button>`:""}<button type="button" class="btn ghost sm" data-evmem="${esc(e.id)}">Peserta</button>${e.status==="draft"||e.status==="open"?`<button type="button" class="btn ghost sm" data-evedit="${esc(e.id)}">Edit</button><button type="button" class="btn ghost sm" data-evclose="${esc(e.id)}">${endD?"Tutup event":"Tutup / batalkan"}</button>`:""}<button type="button" class="btn ghost sm ev-del" data-evdel="${esc(e.id)}">Hapus</button></div></li>`; }).join("")}</ul>
       <p class="flg-note">Paket yang dipakai event terbuka otomatis disembunyikan dari dek whitelist, dan riwayat/pembahasannya dikunci sejak Ruang Steril dibuka sampai ujian ditutup.</p>`;
   }
   async function fetchAdm(){ if(!admOn||!sb)return; try{ const {data,error}=await sb.rpc("event_admin_list"); if(error)admErr=error.message; else { adm=data; admErr=""; off=T(data.now)-Date.now(); } }catch(e){ admErr="koneksi bermasalah"; }
@@ -7500,7 +7592,7 @@ var EV=(()=>{
     const sc=me.sc||{}, dq=me.state==="dq", ended=now()>=T(e.starts_at)+e.dur_min*MIN;
     return `<section class="ev-res${dq?" dq":""}"><h2>${dq?"Lampu fokus habis":"Jawaban terkumpul"}</h2><p>${dq?`Semua ${me.viol} lampu fokusmu padam, jadi jawaban otomatis dikumpulkan dan nilaimu tidak diperingkat (diskualifikasi).`:"Terima kasih sudah mengikuti TO Berjamaah dengan jujur."}</p>
       <div class="ev-score"><div class="ev-tot"><small>Nilai</small><b>${me.total==null?"–":me.total}</b><span>/ ${me.max||"–"}</span></div><div class="ev-secs">${["TWK","TIU","TKP"].filter(k=>sc[k]).map(k=>`<span style="--c:var(--${k.toLowerCase()})"><small>${k}</small><b>${sc[k].raw}</b></span>`).join("")}</div></div>
-      <p class="ev-hint">${me.answered||0} soal terjawab · ${me.viol||0} lampu fokus padam.${me.practice?" Kamu ikut sebagai peserta latihan (tidak diperingkat).":""} ${ended?"Ujian sudah ditutup.":`Klasemen live menyusul di pembaruan berikutnya. Kunci jawaban &amp; pembahasan dibuka setelah ujian ditutup pukul ${esc(hm(T(e.starts_at)+e.dur_min*MIN))} ${zone()}.`}</p>
+      <p class="ev-hint">${me.answered||0} soal terjawab · ${me.viol||0} lampu fokus padam.${me.practice?" Kamu ikut sebagai peserta latihan (tidak diperingkat).":""} ${ended?"Ujian sudah ditutup.":`Kunci jawaban &amp; pembahasan dibuka setelah ujian ditutup pukul ${esc(hm(T(e.starts_at)+e.dur_min*MIN))} ${zone()}.`}</p>
       ${!GUEST&&ended?`<button type="button" class="btn" data-evbackhome>Kembali ke beranda</button>`:""}</section>`;
   }
   // --- ujian event: dekripsi, bangun soal dengan urutan acak per peserta (deterministik), sinkron ---
@@ -7573,7 +7665,7 @@ var EV=(()=>{
   function statusHTML(e){
     const me=e.me, sg=stage(e), s=T(e.starts_at), late=now()>=s+e.late_min*MIN;
     if(!me)return null;
-    if(me.state==="done"||me.state==="dq")return resHTML(e,me);
+    if(me.state==="done"||me.state==="dq")return resHTML(e,me)+boardSec(e);
     if(me.state==="absent"||(me.state==="reg"&&sg==="live"&&late)||(sg==="end"&&!["done","dq"].includes(me.state)))return `<div class="ev-me bad"><div><b>Kamu tercatat tidak hadir.</b><small>Batas masuk ujian sudah lewat. Sampai jumpa di event berikutnya.</small></div></div>`;
     if(me.state==="working")return `<div class="ev-me ok"><div><b>Ujianmu sedang berjalan.</b><small>Waktu terus berjalan mengikuti server. Jawaban yang sudah tersinkron aman.</small></div><button type="button" class="btn" data-evgo="${esc(e.id)}">Lanjutkan ujian</button></div>`;
     if(me.state==="checked")return `<div data-evster="${esc(e.id)}">${sterHTML(e)}</div>`;
@@ -7581,12 +7673,114 @@ var EV=(()=>{
     return `<div class="ev-me ok"><span class="ev-badge">${me.slot_no?"Slot no. "+me.slot_no:"Whitelist"}</span><div><b>Kamu terdaftar.</b><small>Ruang Steril dibuka ${esc(when(s-e.ster_open_min*MIN))}. Login lagi sebelum jam itu.</small></div></div>`;
   }
   async function checkin(id){ const {data,error}=await sb.rpc("event_checkin",{p_event:id}); if(error){ toast(error.message); await loadHome(true); render(); return; } off=T(data.now)-Date.now(); await loadHome(true); render(); scrollTo(0,0); }
-  function afterPaint(){ const e=mineEv(); if(e&&e.me&&e.me.state==="checked"&&document.querySelector(`[data-evster="${e.id}"]`))runChecks(e); }
+  function afterPaint(){ const e=mineEv(); if(e&&e.me&&e.me.state==="checked"&&document.querySelector(`[data-evster="${e.id}"]`))runChecks(e); if(e&&document.querySelector(`[data-evboard="${e.id}"]`))bdMount(e,false); }
+  // ===== v1.2.0(4): KLASEMEN LIVE (siaran diff + snapshot, animasi FLIP & count-up di browser) =====
+  let BD=null;
+  const PGV={t1:65,t2:80,t3:166};
+  const noAnim=()=>RM()||document.documentElement.hasAttribute("data-lite")||animLevel()===0;
+  function bdSort(rows){
+    const rk=rows.filter(r=>!r.pr&&r.st!==3), un=rows.filter(r=>r.pr||r.st===3);
+    rk.sort((a,b)=>b.s-a.s||b.t3-a.t3||b.t2-a.t2||b.t1-a.t1||String(a.n).localeCompare(String(b.n)));
+    un.sort((a,b)=>(a.st===3)-(b.st===3)||b.s-a.s);
+    rk.forEach((r,i)=>{ r.rk=i+1; }); un.forEach(r=>{ r.rk=null; }); return {rk,un};
+  }
+  const rkCls=rk=>rk>=1&&rk<=3?" m"+rk:rk>=4&&rk<=10?" tn":"";
+  const rkTint=rk=>rk>=4&&rk<=10?(34-(rk-4)*29/6).toFixed(1)+"%":"0%";
+  function rowHTML(r,adm){
+    const me=BD&&BD.me===r.b, full=BD&&BD.nq>=100, pg=full&&r.st!==1&&r.t1>=PGV.t1&&r.t2>=PGV.t2&&r.t3>=PGV.t3;
+    const stL=r.st===1?`<em class="bd-st w">mengerjakan${adm&&r.q?` · no. ${r.q}`:""}</em>`:r.st===3?`<em class="bd-st dq">lampu habis</em>`:r.pr?`<em class="bd-st pr">latihan</em>`:pg?`<em class="bd-st pg">lolos PG</em>`:"";
+    return `<li class="bd-r${rkCls(r.rk)}${me?" me":""}${r.st===1?" live":""}" data-bd="${r.b}" style="--tint:${rkTint(r.rk)}"><span class="bd-rk">${r.rk||"–"}</span><span class="bd-mv" aria-hidden="true"></span>
+      <span class="bd-nm"><b>${esc(r.n)}</b>${me?`<small class="bd-you">kamu</small>`:""}${stL}${adm&&r.v?`<small class="bd-v">${r.v} lampu padam</small>`:""}</span>
+      <span class="bd-c t1" data-k="t1">${r.t1}</span><span class="bd-c t2" data-k="t2">${r.t2}</span><span class="bd-c t3" data-k="t3">${r.t3}</span><span class="bd-c tot" data-k="s">${r.s}</span></li>`;
+  }
+  function bdHead(){ return `<li class="bd-h" aria-hidden="true"><span>#</span><span></span><span>Peserta</span><span>TWK</span><span>TIU</span><span>TKP</span><span>Total</span></li>`; }
+  function bdBody(full){
+    if(!BD)return "";
+    if(BD.wait)return `<div class="bd-wait"><span class="bd-wico" aria-hidden="true">🏁</span><div><b>Klasemen live dibuka pukul ${esc(hm(BD.wait))} ${zone()}</b><small>Nilai di awal ujian masih naik-turun tajam, jadi klasemen sengaja dibuka setelah menit ke-${BD.bom}. Dibuka dalam <em data-evcd="${BD.wait}">${cdTxt(BD.wait-now())}</em>.</small></div></div>`;
+    if(BD.err)return `<p class="muted" style="margin:0">${esc(BD.err)}</p>`;
+    const all=[...BD.rows.values()], {rk,un}=bdSort(all), mine=BD.rows.get(BD.me), live=all.filter(r=>r.st===1).length;
+    const q=full?String(BD.q||"").trim().toLowerCase():"", f=r=>!q||String(r.n).toLowerCase().includes(q);
+    let A=rk.filter(f), U=un.filter(f), more="";
+    if(!full){ const top=rk.slice(0,10); if(mine&&mine.rk>10)top.push(mine); A=top; U=mine&&!mine.rk?[mine]:[];
+      more=`<button type="button" class="btn ghost bd-more" data-bdopen>Lihat semua ${all.length} peserta · layar penuh</button>`; }
+    const top=full?"":`<div class="bd-top"><span class="bd-live${BD.rt?" on":""}"><i></i>${BD.rt?"Live":"Diperbarui berkala"}</span><small>${rk.length} diperingkat · ${live} masih mengerjakan${un.length?` · ${un.length} tidak diperingkat`:""}</small>${mine&&mine.rk?`<b class="bd-pos">Posisimu #${mine.rk}</b>`:""}</div>`;
+    const gap=!full&&mine&&mine.rk>11?`<li class="bd-gap" aria-hidden="true">⋯</li>`:"";
+    const list=A.map((r,k)=>(gap&&k===A.length-1?gap:"")+rowHTML(r,BD.adm)).join("");
+    return top+`<ol class="bd-list" data-bdlist>${bdHead()}${list||`<li class="bd-none">Tidak ada nama yang cocok.</li>`}</ol>
+      ${U.length?`<h4 class="bd-unh">Tidak diperingkat</h4><ol class="bd-list un">${U.map(r=>rowHTML(r,BD.adm)).join("")}</ol>`:""}${more}
+      <p class="ev-hint" style="margin-top:8px">Urutan: total nilai, bila sama dibandingkan TKP, lalu TIU, lalu TWK (aturan BKN). Peserta yang masih mengerjakan menampilkan nilai sementara.</p>`;
+  }
+  function bdPaint(){ if(!BD)return; document.querySelectorAll(`[data-evboard="${BD.id}"]`).forEach(bdPaintBox); bdHdr(); }
+  function bdPaintBox(box){ const full=box.hasAttribute("data-bdfull");
+    const old=new Map(); if(!noAnim())box.querySelectorAll(".bd-r[data-bd]").forEach(el=>old.set(el.dataset.bd,{top:el.getBoundingClientRect().top,rk:+(el.querySelector(".bd-rk").textContent)||null,v:[...el.querySelectorAll("[data-k]")].map(c=>+c.textContent)}));
+    box.innerHTML=bdBody(full);
+    if(noAnim()||!old.size)return;
+    box.querySelectorAll(".bd-r[data-bd]").forEach(el=>{ const o=old.get(el.dataset.bd); if(!o)return; const r=el.getBoundingClientRect(), dy=o.top-r.top;
+      if(Math.abs(dy)>2)el.animate([{transform:`translateY(${dy}px)`},{transform:"none"}],{duration:620,easing:"cubic-bezier(.2,.9,.25,1)"});
+      const rk=+(el.querySelector(".bd-rk").textContent)||null, mv=el.querySelector(".bd-mv");
+      if(o.rk!==rk){ const nc=rkCls(rk), nt=rkTint(rk); el.classList.remove("m1","m2","m3","tn"); (rkCls(o.rk).trim()?[rkCls(o.rk).trim()]:[]).forEach(c=>el.classList.add(c)); el.style.setProperty("--tint",rkTint(o.rk)); el.classList.add("bd-x"); void el.offsetWidth;
+        requestAnimationFrame(()=>{ el.classList.remove("m1","m2","m3","tn"); if(nc.trim())el.classList.add(nc.trim()); el.style.setProperty("--tint",nt); }); }
+      if(o.rk&&rk&&rk!==o.rk&&mv){ const up=rk<o.rk; mv.textContent=(up?"▲":"▼")+Math.abs(o.rk-rk); mv.className="bd-mv "+(up?"up":"dn"); el.classList.add(up?"gain":"lose"); if(up&&o.rk-rk>=1)mv.textContent+=" menyalip!"; setTimeout(()=>{ mv.textContent=""; mv.className="bd-mv"; el.classList.remove("gain","lose"); },3200); }
+      el.querySelectorAll("[data-k]").forEach((c,i)=>{ const to=+c.textContent, from=o.v[i]; if(from===to||!isFinite(from))return; const t0=performance.now(), D=700;
+        const step=t=>{ const k=Math.min(1,(t-t0)/D), e=1-Math.pow(1-k,3); c.textContent=Math.round(from+(to-from)*e); if(k<1)requestAnimationFrame(step); }; c.textContent=from; requestAnimationFrame(step); c.classList.add("bump"); setTimeout(()=>c.classList.remove("bump"),800); }); });
+  }
+  async function bdSnap(){
+    if(!BD)return; const id=BD.id;
+    try{ const {data,error}=await sb.rpc("event_board",{p_event:id}); if(!BD||BD.id!==id)return;
+      if(error){ if(/BELUM_DIBUKA/.test(error.message)){ BD.wait=BD.waitAt; } else if(/BELUM_SELESAI/.test(error.message)){ BD.err="Klasemen terbuka setelah kamu mengumpulkan jawaban."; } else BD.err=error.message; bdPaint(); return; }
+      off=T(data.now)-Date.now(); BD.wait=0; BD.err=""; BD.seq=+data.seq||0; BD.me=data.me; BD.nq=+data.n_q||0;
+      BD.rows=new Map((data.rows||[]).map(r=>[r.b,r])); bdPaint();
+    }catch(e){ if(BD){ BD.err="Koneksi bermasalah, mencoba lagi..."; bdPaint(); } }
+  }
+  function bdApply(p){
+    if(!BD||!p||!Array.isArray(p.d))return;
+    if(p.s<=BD.seq)return; if(p.s!==BD.seq+1){ bdSnap(); return; }
+    let unknown=false; p.d.forEach(([b,s,a,st,t1,t2,t3])=>{ const r=BD.rows.get(b); if(!r){ unknown=true; return; } Object.assign(r,{s,a,st,t1,t2,t3}); });
+    BD.seq=p.s; if(unknown){ bdSnap(); return; } bdPaint();
+  }
+  async function bdSub(){
+    if(!BD||BD.ch)return; const id=BD.id, topic=(BD.adm?"eva:":"evb:")+id;
+    try{ const ss=await sb.auth.getSession(), tk=ss&&ss.data&&ss.data.session&&ss.data.session.access_token; if(tk&&sb.realtime&&sb.realtime.setAuth)await sb.realtime.setAuth(tk); }catch(e){}
+    try{ BD.ch=sb.channel(topic,{config:{private:true}}).on("broadcast",{event:"d"},m=>bdApply(m&&m.payload)).subscribe(st=>{ if(!BD||BD.id!==id)return;
+        if(st==="SUBSCRIBED"){ BD.rt=true; bdSnap(); } else if(st==="CHANNEL_ERROR"||st==="TIMED_OUT"||st==="CLOSED"){ BD.rt=false; bdPaint(); } }); }catch(e){ BD.rt=false; }
+  }
+  function bdStop(){ if(!BD)return; clearInterval(BD.poll); if(BD.ch){ try{ sb.removeChannel(BD.ch); }catch(e){} } BD=null; }
+  function bdMount(e,adm){
+    const box=document.querySelector(`[data-evboard="${e.id}"]`); if(!box)return;
+    if(BD&&BD.id===e.id&&BD.adm===!!adm){ if(BD.wait&&now()>=BD.wait){ BD.wait=0; box.innerHTML=`<p class="muted" style="margin:0">Memuat klasemen...</p>`; bdSnap().then(bdSub); } else box.innerHTML=bdBody(box.hasAttribute("data-bdfull")); return; }
+    bdStop(); const s=T(e.starts_at);
+    BD={id:e.id,adm:!!adm,rows:new Map(),seq:0,me:null,nq:e.n_q||0,ch:null,rt:false,wait:0,err:"",bom:e.board_open_min,waitAt:s+e.board_open_min*MIN};
+    if(!adm&&now()<BD.waitAt){ BD.wait=BD.waitAt; box.innerHTML=bdBody(box.hasAttribute("data-bdfull")); arm(); return; }
+    box.innerHTML=`<p class="muted" style="margin:0">Memuat klasemen...</p>`;
+    bdSnap().then(()=>{ if(BD&&!BD.wait&&!BD.err)bdSub(); });
+    BD.poll=setInterval(()=>{ if(!BD||document.hidden)return; if(BD.wait&&now()>=BD.wait){ BD.wait=0; bdSnap().then(bdSub); return; } if(!BD.rt||Date.now()%60000<15000)bdSnap(); },15000);
+  }
+  function boardSec(e){ return `<section class="ev-box ev-board-box"><div class="bd-hd"><h3>🏆 Klasemen live</h3></div><div class="ev-board" data-evboard="${esc(e.id)}"></div></section>`; }
+  function bdGC(){ setTimeout(()=>{ if(BD&&!document.querySelector(`[data-evboard="${BD.id}"]`))bdStop(); },50); }
+  function bdHdr(){ const h=document.querySelector(".bd-full .bd-fstat"); if(!h||!BD)return; const all=[...BD.rows.values()], {rk,un}=bdSort(all), mine=BD.rows.get(BD.me);
+    h.innerHTML=`<span class="bd-live${BD.rt?" on":""}"><i></i>${BD.rt?"Live":"Berkala"}</span><small>${rk.length} diperingkat · ${all.filter(r=>r.st===1).length} mengerjakan${un.length?` · ${un.length} tidak diperingkat`:""}</small>${mine&&mine.rk?`<b class="bd-pos">Posisimu #${mine.rk}</b>`:""}`; }
+  function openFull(e,isAdm){
+    document.querySelectorAll(".bd-full").forEach(x=>x.remove());
+    const m=document.createElement("div"); m.className="bd-full ev-z"; m.setAttribute("role","dialog"); m.setAttribute("aria-modal","true"); m.setAttribute("aria-label","Klasemen "+e.title);
+    m.innerHTML=`<header class="bd-fh"><div class="bd-ft"><span class="ev-kicker">Klasemen live${isAdm?" · Admin":""}</span><h2>${esc(e.title)}</h2>${isAdm?`<small class="mu">Admin melihat sejak menit pertama · penonton mulai ${esc(hm(T(e.starts_at)+e.board_open_min*MIN))} ${zone()}</small>`:""}</div>
+      <div class="bd-fstat"></div><label class="bd-q"><span aria-hidden="true">🔎</span><input type="search" placeholder="Cari nama peserta" data-bdq value="${esc(BD&&BD.q||"")}" aria-label="Cari nama peserta"></label>
+      ${!isAdm?`<button type="button" class="btn ghost sm" data-bdme>Ke posisiku</button>`:""}<button type="button" class="btn sm" data-bdx>Tutup</button></header>
+      <div class="bd-fbody"><div class="ev-board" data-evboard="${esc(e.id)}" data-bdfull></div></div>`;
+    document.body.appendChild(m); document.documentElement.classList.add("bd-lock");
+    if(isAdm){ bdStop(); bdMount(e,true); } else if(BD&&BD.id===e.id)bdPaint(); else bdMount(e,false);
+    const box=m.querySelector("[data-evboard]"); if(BD&&BD.id===e.id&&!box.innerHTML)box.innerHTML=bdBody(true); bdHdr();
+    const close=()=>{ m.remove(); document.documentElement.classList.remove("bd-lock"); if(isAdm)bdStop(); else if(BD)BD.q=""; document.removeEventListener("keydown",esc_); };
+    const esc_=ev=>{ if(ev.key==="Escape"){ ev.stopPropagation(); close(); } }; document.addEventListener("keydown",esc_,true);
+    m.addEventListener("click",ev=>{ if(ev.target.closest("[data-bdx]"))close(); else if(ev.target.closest("[data-bdme]")){ const r=m.querySelector(".bd-r.me"); if(r)r.scrollIntoView({behavior:RM()?"auto":"smooth",block:"center"}); else toast("Posisimu belum ada di klasemen."); } });
+    m.addEventListener("input",ev=>{ if(!ev.target.matches("[data-bdq]")||!BD)return; BD.q=ev.target.value; clearTimeout(BD.qt); BD.qt=setTimeout(()=>{ const b=m.querySelector("[data-evboard]"); if(b)b.innerHTML=bdBody(true); },150); });
+    setTimeout(()=>{ const i=m.querySelector("[data-bdq]"); if(i&&!("ontouchstart" in window))i.focus({preventScroll:true}); },50);
+  }
+  async function admBoard(id){ const e=adm&&adm.events.find(x=>x.id===id); if(e)openFull(e,true); }
   // ----- penghitung mundur (satu timer untuk semua elemen [data-evcd]) -----
   function arm(){ clearInterval(cdT); cdT=setInterval(()=>{ const L=document.querySelectorAll("[data-evcd]"); if(!L.length)return; let past=false;
     L.forEach(el=>{ const ms=+el.dataset.evcd-now(); if(ms<=0)past=true; el.textContent=cdTxt(ms); });
     if(past){ clearInterval(cdT); setTimeout(()=>{ if(!USER&&$("#evPub")){ pub=null; loadPub(); arm(); } else if($("#evGuest")){ loadHome(true).then(()=>{ const b=$("#evGuest"); if(b)b.innerHTML=guestBody(); afterPaint(); arm(); }); } else if($("#evHome")){ paintHome(); arm(); } else if($("#monEv")){ const b=$("#monEv"); b.innerHTML=admHTML(); arm(); } },1200); } },1000); }
-  function unmount(){ clearInterval(cdT); }
+  function unmount(){ clearInterval(cdT); bdGC(); }
   async function logout(){ try{ await sb.auth.signOut(); }catch(e){} USER=null; PROF=null; GUEST=false; home=null; regMsg=null; pub=null; tab="in"; render(); scrollTo(0,0); }
   // ----- klik -----
   document.addEventListener("click",async ev=>{
@@ -7607,11 +7801,13 @@ var EV=(()=>{
     const go=t.closest("[data-evgo]"); if(go&&!go.disabled){ startExam(go.dataset.evgo); return; }
     if(t.closest("[data-evretry]")){ const e=mineEv(); if(e){ chk[e.id]={}; delete sheet[e.id]; runChecks(e); } return; }
     const br=t.closest("[data-evbreath]"); if(br){ const o=document.querySelector("[data-evorb]"); if(o){ const on=!o.classList.contains("on"); o.classList.toggle("on",on); br.textContent=on?"Berhenti":"Mulai napas kotak"; } return; }
+    if(t.closest("[data-bdopen]")){ const e=mineEv(); if(e)openFull(e,false); return; }
     if(t.closest("[data-evbackhome]")){ location.reload(); return; }
     if(t.closest("[data-evmon]")){ MON.openPage(); return; }
     if(S.screen!=="mon"||!isAdmin())return;
     if(t.closest("[data-evnew]")){ formFlow(null); return; }
     const ed=t.closest("[data-evedit]"); if(ed){ formFlow(ed.dataset.evedit); return; }
+    const bdb=t.closest("[data-evbd]"); if(bdb){ admBoard(bdb.dataset.evbd); return; }
     const mb=t.closest("[data-evmem]"); if(mb){ memFlow(mb.dataset.evmem); return; }
     const cl=t.closest("[data-evclose]"); if(cl){ closeFlow(cl.dataset.evclose); return; }
     const dl=t.closest("[data-evdel]"); if(dl){ if(!await confirmBox("Hapus event ini?","Event dan daftar pesertanya dihapus permanen. Paket soalnya tidak ikut terhapus.","Hapus"))return;
@@ -7621,7 +7817,8 @@ var EV=(()=>{
   document.addEventListener("submit",ev=>{
     const c=ev.target.closest&&ev.target.closest("[data-evcode]"); if(c){ ev.preventDefault(); const v=String(c.c.value||"").trim(); if(!/^[A-Za-z0-9]{4,12}$/.test(v)){ toast("Kode event 4–12 huruf/angka, lihat di pengumuman."); return; } setCode(v.toUpperCase()); wantG=false; pub=null; tab="reg"; regMsg=null; render(); return; }
     const f=ev.target.closest&&ev.target.closest("[data-evform]"); if(!f)return; ev.preventDefault(); submitForm(f); });
-  return {sterileWL,preSterile,violHTML,viol,submitExam,code,urlQS,pubHTML,mountPub,guestHTML,mountGuest,enterGuest,homeSlot,mountHome,admHTML,admMount,admUnmount,fetchAdm,liveWarn,unmount,inAppHTML,
+  const evMode=()=>GUEST||sterileWL()||!!(S.exam&&S.exam.ev);
+  return {evMode,sterileWL,preSterile,violHTML,viol,submitExam,code,urlQS,pubHTML,mountPub,guestHTML,mountGuest,enterGuest,homeSlot,mountHome,admHTML,admMount,admUnmount,fetchAdm,liveWarn,unmount,inAppHTML,
     get wantG(){ return wantG; }, set wantG(v){ wantG=!!v; }};
 })();
 function hdrIcons(){ return USER?`<span class="tbg" role="group" aria-label="Notifikasi dan pantauan">${NTF.btn()+MON.btn()}</span><i class="tbsep" aria-hidden="true"></i>`:""; }
