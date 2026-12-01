@@ -1973,7 +1973,7 @@ html.ev-rvm .rv .hard,html.ev-rvm [data-filter="hard"]{display:none!important}
 .ev-up{cursor:pointer;position:relative}
 .ev-poster{max-width:560px}.ev-pcv{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 6px 24px rgba(15,23,42,.25);margin-bottom:6px}
 @media (max-width:520px){.ev-pp li{grid-template-columns:minmax(0,1fr) 62px 54px}.ev-ppbar{display:none}}
-</style>
+.ev-rkok{margin-top:10px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--surface) 70%,transparent);border:1px dashed color-mix(in srgb,#f59e0b 55%,var(--line));display:flex;flex-direction:column;gap:6px}.ev-rkok>b{font-size:13.5px}.ev-rkok>small{color:var(--muted);font-size:12px;line-height:1.45}.ev-chk{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;padding:6px 8px;border-radius:10px;cursor:pointer}.ev-chk:hover{background:var(--soft)}.ev-chk input{width:18px;height:18px;margin:0;grid-row:span 2;accent-color:#4f46e5}.ev-chk span{font-weight:700;font-size:14px}.ev-chk small{grid-column:2;color:var(--muted);font-size:11.5px}.ev-fs{min-width:0;max-width:100%}.ev-fs select,.ev-fs input,.ev-fs .ev-rad{max-width:100%;min-width:0}.ev-fs select{width:100%;text-overflow:ellipsis}</style>
 </head>
 <body>
 <div id="app"></div>
@@ -3248,8 +3248,12 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.2.0(7)";
+const APP_VER="v1.2.0(8)";
 const CHANGELOG=[
+  {v:"v1.2.0(8)",d:"1 Des 2026",items:[
+    "Form event TO Serentak: Admin kini bisa mencentang whitelist yang pernah menemui soal paket agar tetap menjadi peserta resmi dan diperingkat, bukan peserta latihan. Pilihan bisa diubah lewat Edit dan tersinkron dengan tombol medali dan topeng di daftar Peserta.",
+    "Perbaikan: form buat event tidak lagi melebar ke samping di layar HP ketika nama paket soal panjang."
+  ]},
   {v:"v1.2.0(7)",d:"1 Des 2026",items:[
     "Captcha Cloudflare Turnstile dipasang di halaman daftar dan masuk peserta tamu TO Serentak untuk menahan pendaftaran massal oleh bot. Login Google whitelist dan Admin tidak berubah."
   ]},
@@ -7534,11 +7538,12 @@ var EV=(()=>{
       <p class="ev-hint">Saran: slot ≤ 150 agar klasemen live aman di batas 200 koneksi (whitelist yang ikut berada di luar slot).</p>
       <div class="acts"><button type="button" class="btn ghost" data-m="no">Batal</button><button type="button" class="btn" data-m="ok">${e?"Simpan perubahan":"Simpan event"}</button></div></div>`;
     document.body.appendChild(m);
-    const srcV=()=>(m.querySelector('input[name="evfSrc"]:checked')||{}).value;
+    const srcV=()=>(m.querySelector('input[name="evfSrc"]:checked')||{}).value, rk=new Set((e&&Array.isArray(e.rank_ok))?e.rank_ok:[]);
     const prev=async()=>{ const box=$("#evfPv"); if(!box)return; if(srcV()==="json"){ box.innerHTML=`<p class="ev-hint" style="margin:0">Paket JSON baru umumnya belum pernah ditemui peserta. Soal yang ternyata sama dengan paket lama tetap terdeteksi per peserta saat mereka menekan Saya ikut.</p>`; return; }
       const id2=$("#evfPk").value; if(!id2){ box.innerHTML=""; return; } box.innerHTML=`<p class="muted" style="margin:0">Memeriksa kebocoran...</p>`;
       try{ const {data,error}=await sb.rpc("event_seen_preview",{p_pkg:id2}); if(error)throw error;
-        box.innerHTML=(data.pkg_users||data.q_users)?`<div class="ev-warn"><b>⚠️ ${data.pkg_users?`${data.pkg_users} whitelist pernah mengerjakan paket ini`:""}${data.pkg_users&&data.q_users?" · ":""}${data.q_users?`${data.q_users} whitelist pernah menemui sebagian soalnya`:""}.</b><p>${esc((data.names||[]).join(", "))} tetap boleh ikut sebagai peserta latihan (tidak diperingkat). Untuk event publik, lebih adil memakai JSON baru.</p></div>`:`<div class="ev-okk">✓ Belum ada whitelist yang pernah menemui soal paket ini.</div>`; }catch(err){ box.innerHTML=errBox("Gagal memeriksa: "+(err.message||err)); } };
+        box.innerHTML=(data.pkg_users||data.q_users)?`<div class="ev-warn"><b>⚠️ ${data.pkg_users?`${data.pkg_users} whitelist pernah mengerjakan paket ini`:""}${data.pkg_users&&data.q_users?" · ":""}${data.q_users?`${data.q_users} whitelist pernah menemui sebagian soalnya`:""}.</b><p>${esc((data.names||[]).join(", "))} tetap boleh ikut sebagai peserta latihan (tidak diperingkat). Untuk event publik, lebih adil memakai JSON baru.</p>${(data.users||[]).length?`<div class="ev-rkok"><b>Hak Admin: tetap jadikan peserta resmi (diperingkat)</b><small>Centang nama yang kamu izinkan. Mereka langsung masuk klasemen tanpa status latihan saat menekan Saya ikut. Bisa diubah lagi lewat Edit atau tombol 🏅/🎭 di daftar Peserta.</small>${data.users.map(u=>`<label class="ev-chk"><input type="checkbox" data-rkok="${esc(u.id)}"${rk.has(u.id)?" checked":""}><span>${esc(u.n)}</span><small>${u.k==="pkg"?"pernah mengerjakan paket ini":`pernah menemui ${u.q||"sebagian"} soal`}</small></label>`).join("")}</div>`:""}</div>`:`<div class="ev-okk">✓ Belum ada whitelist yang pernah menemui soal paket ini.</div>`; }catch(err){ box.innerHTML=errBox("Gagal memeriksa: "+(err.message||err)); } };
+    m.addEventListener("change",ev=>{ const c=ev.target.closest&&ev.target.closest("[data-rkok]"); if(c){ if(c.checked)rk.add(c.dataset.rkok); else rk.delete(c.dataset.rkok); } });
     m.querySelectorAll('input[name="evfSrc"]').forEach(r=>r.onchange=()=>{ const j=srcV()==="json"; m.querySelector(".ev-jsn").hidden=!j; $("#evfPk").disabled=j||!pk.length; prev(); });
     $("#evfPk").onchange=()=>{ const o=$("#evfPk").selectedOptions[0]; if(o&&!e)$("#evfD").value=o.dataset.menit; prev(); };
     if(!pk.length){ const j=m.querySelector('input[value="json"]'); j.checked=true; j.onchange(); } else prev();
@@ -7557,11 +7562,11 @@ var EV=(()=>{
       if(srcV()==="json"){ const f=$("#evfF").files&&$("#evfF").files[0]; if(!f){ b.disabled=false; b.textContent="Simpan event"; return toast("Pilih file JSON paket dulu."); }
         const tx=await f.text(); { let nn=0; try{ nn=extract(tx).items.length; }catch(err){} if(nn<55){ b.disabled=false; b.textContent="Simpan event"; return toast(`File berisi ${nn} soal. Paket TO Serentak harus TO Full atau Mini TO (minimal 55 soal).`); } } const r=await importPkg(tx,v("#evfFn")||title,true,tx); if(!r.ok){ b.disabled=false; b.textContent="Simpan event"; return toast(r.msg); } pkgId=PK[0].id; src="json"; }
       if(!pkgId){ b.disabled=false; return toast("Pilih paket soal."); }
-      const body={id:e?e.id:null,title,code:v("#evfCo").toUpperCase(),info:v("#evfIn"),pkg_id:pkgId,src:e&&src==="pkg"?e.src:src,starts_at:new Date(sMs).toISOString(),reg_open_at:new Date(rMs).toISOString(),dur_min:n("#evfD"),slots:n("#evfSl"),ster_open_min:n("#evfSm"),late_min:n("#evfL"),board_open_min:n("#evfB"),guest_ttl_h:n("#evfG"),viol_max:n("#evfV"),status:v("#evfSt")};
+      const body={id:e?e.id:null,title,code:v("#evfCo").toUpperCase(),info:v("#evfIn"),pkg_id:pkgId,src:e&&src==="pkg"?e.src:src,starts_at:new Date(sMs).toISOString(),reg_open_at:new Date(rMs).toISOString(),dur_min:n("#evfD"),slots:n("#evfSl"),ster_open_min:n("#evfSm"),late_min:n("#evfL"),board_open_min:n("#evfB"),guest_ttl_h:n("#evfG"),viol_max:n("#evfV"),status:v("#evfSt"),rank_ok:[...rk]};
       const {data,error}=await sb.rpc("event_upsert",{p:body}); b.disabled=false; b.textContent=e?"Simpan perubahan":"Simpan event";
       if(error){ const CK={ster_open_min:"Ruang Steril dibuka harus 10–180 menit sebelum ujian.",dur_min:"Durasi ujian harus 5–300 menit.",late_min:"Batas telat harus 0–120 menit.",board_open_min:"Klasemen dibuka harus menit ke-0 sampai 300.",slots:"Slot tamu harus 1–180.",guest_ttl_h:"Akun tamu dihapus harus 1–72 jam setelah ujian ditutup.",viol_max:"Jumlah lampu fokus harus 1–20.",reg_open_at:"Pendaftaran harus dibuka sebelum ujian mulai.",title:"Judul event 3–80 karakter.",code:"Kode link 4–12 huruf besar/angka."};
         const k=Object.keys(CK).find(k=>String(error.message).includes("events_"+k+"_check")); return toast(k?CK[k]:"Gagal menyimpan: "+error.message); }
-      m.remove(); toast(body.status==="open"?`Event tersimpan & diumumkan. Kode ${data.code}.`:"Event tersimpan sebagai draf."); fetchAdm(); home=null; NTF.load(true); };
+      m.remove(); toast((body.status==="open"?`Event tersimpan & diumumkan. Kode ${data.code}.`:"Event tersimpan sebagai draf.")+(data.rank_changed?` Status ${data.rank_changed} whitelist yang sudah ikut ikut diperbarui.`:"")); fetchAdm(); home=null; NTF.load(true); };
   }
   async function memFlow(id){
     const e=adm.events.find(x=>x.id===id); if(!e)return;
