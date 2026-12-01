@@ -3248,8 +3248,11 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.2.0(6)";
+const APP_VER="v1.2.0(7)";
 const CHANGELOG=[
+  {v:"v1.2.0(7)",d:"1 Des 2026",items:[
+    "Captcha Cloudflare Turnstile dipasang di halaman daftar dan masuk peserta tamu TO Serentak untuk menahan pendaftaran massal oleh bot. Login Google whitelist dan Admin tidak berubah."
+  ]},
   {v:"v1.2.0(6)",d:"2 Des 2026",items:[
     "TO Serentak tahap akhir: event ditutup otomatis oleh server 3 menit setelah ujian berakhir, lalu klasemen final dan peringkat akhir tampil di halaman hasil.",
     "Setelah ujian ditutup, peserta tamu bisa membuka pembahasan lengkap per soal dan mengunduh paspor riwayat .rtskd yang dikunci tanda tangan server sehingga isinya tidak bisa diubah. Paspor lama bisa diunggah di event berikutnya agar riwayat nilai dan trennya tergabung.",
@@ -7271,7 +7274,7 @@ var UPD=(function(){
 })();
 /* ---------- 4. TO BERJAMAAH (v1.2.0(1), tahap fondasi): halaman event publik, akun peserta TO (username+password), kartu event whitelist, kelola event Admin ---------- */
 var GUEST=false;
-const TS_SITEKEY=""; // isi dengan Site Key Cloudflare Turnstile setelah captcha dipasang di Supabase Auth
+const TS_SITEKEY="0x4AAAAAAGa85KOCX6pXGTyg"; // Site Key Cloudflare Turnstile (publik). Secret Key hanya di Supabase Auth -> Attack Protection.
 var EV=(()=>{
   const GD="@tamu.ruangtryout.invalid", MIN=60e3, LSK="rtskd:evc";
   const RX=/^[a-z0-9_]{4,20}$/;
@@ -7369,7 +7372,7 @@ var EV=(()=>{
   function pubHTML(){ return `<main class="auth-scr scr ev-scr ev-z">${authBgHTML()}<div class="ev-wrap"><div class="auth-head">${brand()}${themeBtn()}</div><div id="evPub">${pubBody()}</div></div></main>`; }
   function mountPub(){ if(!pub&&!pubBusy)loadPub(); else capInit(); arm(); }
   // ----- captcha (aktif bila TS_SITEKEY diisi) -----
-  function capInit(){ capTok=""; if(!TS_SITEKEY)return; const box=$("#evCap"); if(!box)return;
+  function capInit(keep){ if(!keep)capTok=""; if(!TS_SITEKEY)return; const box=$("#evCap"); if(!box)return;
     const go=()=>{ try{ box.innerHTML=""; capWid=window.turnstile.render(box,{sitekey:TS_SITEKEY,theme:isDark()?"dark":"light",callback:t=>{capTok=t;},"expired-callback":()=>{capTok="";}}); }catch(e){} };
     if(window.turnstile)go(); else if(!document.getElementById("tsjs")){ const s=document.createElement("script"); s.id="tsjs"; s.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"; s.async=true; s.onload=go; document.head.appendChild(s); } else setTimeout(capInit,500); }
   function capReset(){ capTok=""; try{ if(window.turnstile&&capWid!=null)window.turnstile.reset(capWid); }catch(e){} }
@@ -7379,15 +7382,15 @@ var EV=(()=>{
     if(/confirm/i.test(m))return "Akun belum aktif. Admin perlu mematikan Confirm email di Supabase."; if(/signups not allowed/i.test(m))return "Pendaftaran akun sedang ditutup Admin."; return m; }
   async function submitForm(f){
     const kind=f.dataset.evform, u=String(f.u.value||"").trim().toLowerCase(), p=String(f.p.value||""), btn=f.querySelector("button[type=submit]");
-    const fail=t=>{ regMsg={ok:false,t}; const b=$("#evPub"); if(b){ b.innerHTML=pubBody(); capInit(); const nf=document.querySelector(`[data-evform="${kind}"]`); if(nf&&nf.u){ nf.u.value=u; nf.u.focus(); } } };
-    if(!RX.test(u))return fail("Username 4–20 karakter: huruf kecil, angka, atau garis bawah.");
-    if(p.length<8)return fail("Password minimal 8 karakter.");
-    if(kind==="reg"&&p!==String(f.p2.value||""))return fail("Kedua password tidak sama.");
+    const fail=(t,keep)=>{ regMsg={ok:false,t}; const b=$("#evPub"); if(b){ b.innerHTML=pubBody(); capInit(keep); const nf=document.querySelector(`[data-evform="${kind}"]`); if(nf&&nf.u){ nf.u.value=u; nf.u.focus(); } } };
+    if(!RX.test(u))return fail("Username 4–20 karakter: huruf kecil, angka, atau garis bawah.",true);
+    if(p.length<8)return fail("Password minimal 8 karakter.",true);
+    if(kind==="reg"&&p!==String(f.p2.value||""))return fail("Kedua password tidak sama.",true);
     if(TS_SITEKEY&&!capTok)return fail("Selesaikan captcha dulu.");
     btn.disabled=true; btn.textContent=kind==="reg"?"Mendaftarkan...":"Masuk...";
     try{
       let res;
-      if(kind==="reg"){ const {data:chk}=await sb.rpc("guest_name_check",{p_user:u}); if(chk==="taken"){ btn.disabled=false; return fail("Username sudah dipakai. Pilih username lain."); }
+      if(kind==="reg"){ const {data:chk}=await sb.rpc("guest_name_check",{p_user:u}); if(chk==="taken"){ btn.disabled=false; return fail("Username sudah dipakai. Pilih username lain.",true); }
         res=await sb.auth.signUp({email:u+GD,password:p,options:{captchaToken:capTok||undefined,data:{guest:true,username:u}}}); }
       else res=await sb.auth.signInWithPassword({email:u+GD,password:p,options:{captchaToken:capTok||undefined}});
       capReset();
