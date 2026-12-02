@@ -2290,6 +2290,7 @@ html[data-calm] .an-zone{transition:none;opacity:1;transform:none}
 .lstep-soal{font-size:14.5px;line-height:1.6;margin-bottom:12px;color:var(--ink)}
 .lstep-list{list-style:none;margin:0;padding:0}
 .lstep-i{display:flex;gap:11px;align-items:flex-start;padding:8px 0;font-size:15px;line-height:1.6;animation:lStepIn .3s ease}
+.learn-scr [hidden]{display:none!important}
 .lstep-i+.lstep-i{border-top:1px dashed var(--line)}
 @keyframes lStepIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 .lstep-n{flex:none;width:23px;height:23px;border-radius:50%;background:var(--tiu);color:#fff;font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
@@ -3608,8 +3609,11 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.2.1(8)";
+const APP_VER="v1.2.1(9)";
 const CHANGELOG=[
+  {v:"v1.2.1(9)",d:"2 Des 2026",items:[
+    "Perbaikan Belajar Materi: kotak langkah coret-coretan kini benar-benar tersembunyi di awal dan terbuka satu per satu saat tombol ditekan (sebelumnya semua langkah dan jawaban sudah tampil sejak awal sehingga tombol terasa tidak berfungsi). Penyebabnya aturan tampilan menimpa atribut sembunyi; sudah diperbaiki."
+  ]},
   {v:"v1.2.1(8)",d:"2 Des 2026",items:[
     "Fitur baru Belajar Materi: ruang baca materi SKD per sub-bagian dengan tampilan rapi dan nyaman untuk dibaca panjang, dilengkapi daftar isi antarbagian. Materi pertama yang tersedia adalah Silogisme (TIU) — dari kamus simbol, silogisme kondisional dan kategoris, enam trik cepat coret-coretan, delapan jebakan pengecoh, sampai latihan soal.",
     "Materi dilengkapi elemen interaktif: kuis pilihan ganda yang langsung menampilkan kunci dan pembahasan setelah dijawab, serta kotak langkah coret-coretan yang dibuka bertahap. Isi materi disimpan di database sehingga tidak membebani halaman, dan materi baru bisa ditambah tanpa mengubah aplikasi.",
