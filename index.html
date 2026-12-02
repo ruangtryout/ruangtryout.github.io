@@ -2171,13 +2171,6 @@ html:not([data-hswipe]) .exam .opt[data-opt].holding{transform:none;animation:lq
 .an.on .an-zone{opacity:1;transform:none}
 @media (max-width:520px){.an-zone b small{display:none}.an-zone b{left:5px;font-size:10px}}
 html[data-calm] .an-zone{transition:none;opacity:1;transform:none}
-.rvsec{--zc:var(--muted);display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin:22px 0 12px;padding:10px 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--zc) 30%,var(--line));
-  background:linear-gradient(90deg,color-mix(in srgb,var(--zc) 16%,transparent),color-mix(in srgb,var(--zc) 4%,transparent) 70%),repeating-linear-gradient(135deg,color-mix(in srgb,var(--zc) 8%,transparent) 0 1.5px,transparent 1.5px 7px)}
-.rvsec:first-child{margin-top:0}
-.rvsec b{font-size:13px;font-weight:900;letter-spacing:.06em;color:#fff;background:var(--zc);padding:3px 9px;border-radius:7px}
-.rvsec span{font-weight:700;font-size:14px}.rvsec small{margin-left:auto;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
-.rvsec.z-TWK{--zc:var(--twk)}.rvsec.z-TIU{--zc:var(--tiu)}.rvsec.z-TKP{--zc:var(--tkp)}
-@media (max-width:520px){.rvsec span{font-size:13px}.rvsec small{margin-left:0;flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -3462,7 +3455,7 @@ const APP_VER="v1.2.1(7)";
 const CHANGELOG=[
   {v:"v1.2.1(7)",d:"2 Des 2026",items:[
     "Grafik Waktu tiap soal kini punya zona latar per bagian: TWK, TIU, dan TKP diberi warna khas bagian yang transparan dengan arsiran halus, garis batas putus-putus di pergantian bagian, serta label nama bagian dan rentang nomor soal di atasnya.",
-    "Pembahasan mode Semua (gulir) kini diberi pita pembatas setiap pergantian bagian (TWK, TIU, TKP) lengkap dengan rentang nomor dan jumlah soal. Berlaku juga untuk pembahasan TO Serentak dan riwayat."
+    "Pilihan tampilan pembahasan Semua (gulir) dihapus: pembahasan kini selalu per soal (satu kotak per soal dengan tombol Sebelumnya/Berikutnya, panah kiri-kanan, dan klik nomor di peta soal). Berlaku di hasil ujian, Riwayat, dan pembahasan TO Serentak."
   ]},
   {v:"v1.2.1(6)",d:"2 Des 2026",items:[
     "Angka jumlah paket pada tombol kategori dek (Semua, TO Full, Simulasi Mini, Custom, dan kelompok Custom) kini ikut berubah sesuai filter yang aktif: status pengerjaan, durasi, baru diimpor, sumber soal, dan kata pencarian.",
@@ -4785,7 +4778,7 @@ function distHTML(q,a,d,N){
 }
 // ---------- tampilan pembahasan: peta soal + mode per soal ----------
 function rvSection(e,idxs,art,filtersHTML){
-  const inF=new Set(idxs); const mode=S.rvMode||"one";
+  const inF=new Set(idxs); const mode="one"; // v1.2.1(7): mode gulir dihapus, pembahasan selalu per soal
   let cur=S.rvCur; if(!inF.has(cur))cur=idxs.length?idxs[0]:0; S.rvCur=cur;
   let g="",last=null;
   e.qs.forEach((q,k)=>{ if(q.sec!==last){g+=`<div class="gl" style="color:var(--${q.sec.toLowerCase()})">${q.sec}</div>`;last=q.sec;}
@@ -4795,13 +4788,9 @@ function rvSection(e,idxs,art,filtersHTML){
   const pos=idxs.indexOf(cur);
   const body=!idxs.length?`<div class="empty panel">Tidak ada soal pada filter ini.</div>`:mode==="one"
     ?`<div class="rvnav"><button class="btn ghost sm" data-rvnav="-1" ${pos<=0?"disabled":""}>‹ Sebelumnya</button><span class="mono muted">${pos+1} / ${idxs.length}${idxs.length<e.qs.length?" (tersaring)":""}</span><button class="btn ghost sm" data-rvnav="1" ${pos>=idxs.length-1?"disabled":""}>Berikutnya ›</button></div>${art(cur)}<div class="rvnav"><button class="btn ghost sm" data-rvnav="-1" ${pos<=0?"disabled":""}>‹ Sebelumnya</button><span></span><button class="btn sm" data-rvnav="1" ${pos>=idxs.length-1?"disabled":""}>Berikutnya ›</button></div>`
-    :(()=>{ // v1.2.1(7): pembatas bagian saat semua soal ditampilkan
-        const secOf=i=>e.qs[i].sec, many=new Set(idxs.map(secOf)).size>1; if(!many)return idxs.map(art).join("");
-        return idxs.map((i,k)=>{ const sc=secOf(i); if(k&&secOf(idxs[k-1])===sc)return art(i);
-          let z=k; while(z+1<idxs.length&&secOf(idxs[z+1])===sc)z++; const nm={TWK:"Tes Wawasan Kebangsaan",TIU:"Tes Intelegensia Umum",TKP:"Tes Karakteristik Pribadi"}[sc]||sc;
-          return `<div class="rvsec z-${sc}" role="separator" aria-label="Bagian ${sc}"><b>${sc}</b><span>${nm}</span><small>No. ${i+1}–${idxs[z]+1} · ${z-k+1} soal</small></div>`+art(i); }).join(""); })();
+    :"";
   return `<h2 class="sec" id="rvbox">Pembahasan setiap soal</h2>
- <div class="rvbar"><div class="filters" style="margin:0">${filtersHTML}</div><div class="seg" role="group" aria-label="Cara tampil"><button class="${mode==="one"?"on":""}" data-rvmode="one">Per soal</button><button class="${mode==="list"?"on":""}" data-rvmode="list">Semua (gulir)</button></div></div>
+ <div class="rvbar"><div class="filters" style="margin:0">${filtersHTML}</div></div>
  <div class="exam rvlay"><div class="rvmain">${body}</div>
  <aside class="side rvside"><div class="box"><h4>Peta soal</h4><div class="ngrid">${g}</div>
   <div class="lgd"><span><i style="background:var(--good);border-color:var(--good)"></i>Benar / skor 5</span><span><i style="background:color-mix(in srgb,var(--good) 55%,var(--surface));border-color:var(--good)"></i>Skor 4</span><span><i style="background:var(--warn);border-color:var(--warn)"></i>Skor 3</span><span><i style="background:var(--bad);border-color:var(--bad)"></i>Salah / skor 1-2</span><span><i></i>Kosong</span><span><i class="dot"></i>Ragu-ragu</span></div>
@@ -4809,9 +4798,9 @@ function rvSection(e,idxs,art,filtersHTML){
 }
 function rvClick(ev){
   const b=ev.target.closest("[data-rv],[data-rvmode],[data-rvnav]"); if(!b||S.screen!=="result")return false; const d=b.dataset;
-  if(d.rvmode){ S.rvMode=d.rvmode; S.rvJump=true; render(); return true; }
+  
   if(d.rv!=null){ const k=+d.rv; S.rvCur=k;
-    if((S.rvMode||"one")==="list"){ const el=document.getElementById("rv"+k); if(el){el.scrollIntoView({behavior:"smooth",block:"start"}); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");} else { S.filter="all"; render(); const e2=document.getElementById("rv"+k); if(e2)e2.scrollIntoView({block:"start"}); } return true; }
+    if(false){ const el=document.getElementById("rv"+k); if(el){el.scrollIntoView({behavior:"smooth",block:"start"}); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");} else { S.filter="all"; render(); const e2=document.getElementById("rv"+k); if(e2)e2.scrollIntoView({block:"start"}); } return true; }
     if(b.classList.contains("dim"))S.filter="all"; S.rvJump=true; render(); return true; }
   if(d.rvnav){ rvStep(+d.rvnav); return true; }
   return false;
@@ -4822,8 +4811,7 @@ function jumpToReview(idx){
   if(S.screen!=="result"||!S.result||!S.result.exam||!S.result.exam.qs[idx])return;
   const e=S.result.exam, t=Array.isArray(e.tm)?e.tm[idx]:0;
   S.rvCur=idx;
-  const mode=S.rvMode||"one";
-  if(mode==="list"){
+  if(false){
     let el=document.getElementById("rv"+idx);
     if(!el){ S.filter="all"; render(); el=document.getElementById("rv"+idx); }
     if(el){ el.scrollIntoView({behavior:RM()?"auto":"smooth",block:"start"}); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
@@ -7184,7 +7172,7 @@ document.addEventListener("click",async ev=>{
   else if(a==="backup")backup();
 });
 document.addEventListener("keydown",ev=>{
-  if(S.screen==="result"&&(S.rvMode||"one")==="one"&&!document.querySelector(".modal")&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||"")){ if(ev.key==="ArrowRight"){rvStep(1);return;} if(ev.key==="ArrowLeft"){rvStep(-1);return;} }
+  if(S.screen==="result"&&!document.querySelector(".modal")&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||"")){ if(ev.key==="ArrowRight"){rvStep(1);return;} if(ev.key==="ArrowLeft"){rvStep(-1);return;} }
   if(S.screen!=="exam"||document.querySelector(".modal")||ev.ctrlKey||ev.metaKey||ev.altKey)return; const e=S.exam,k=ev.key.toUpperCase();
   if(k.length===1&&"ABCDE".includes(k)){e.ans[e.cur]="ABCDE".indexOf(k);saveExamDraft(true);render();}
   else if(ev.key==="ArrowRight"){ if(!goNext(e))toast("Semua soal sudah terjawab. Tekan Selesai bila sudah yakin."); else saveExamDraft(true); }
