@@ -2242,10 +2242,41 @@ html[data-calm] .an-zone{transition:none;opacity:1;transform:none}
 .ltoc-fab:active{transform:scale(.95)}
 .ltoc-fab:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .ltoc-fab svg{width:24px;height:24px}
-.ltoc-pop{position:fixed;right:20px;top:66px;z-index:60;width:min(300px,86vw);max-height:72vh;overflow-y:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 48px -14px rgba(0,0,0,.5);padding:10px;animation:lStepIn .18s ease}
+.lshow-tocwrap{position:relative;flex:none}
+.ltoc-pop{position:absolute;top:calc(100% + 8px);right:0;z-index:40;width:min(300px,80vw);max-height:66vh;overflow-y:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 48px -14px rgba(0,0,0,.5);padding:10px;animation:lStepIn .18s ease}
+.ltoc-resetall{width:100%;margin-top:8px;justify-content:center}
+.lreset-sec{margin-top:8px}
 .ltoc-pop-h{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:4px 8px 8px}
 .ltoc-pop-list .ltoc-i{font-size:14.5px}
-@media(max-width:480px){.ltoc-fab{right:14px;bottom:16px}.ltoc-pop{right:10px;left:10px;width:auto;top:60px}}
+@media(max-width:480px){.ltoc-fab{right:14px;bottom:16px}.ltoc-pop{width:min(280px,82vw)}}
+/* ===== Animasi kinetik cover ===== */
+.lanim{cursor:pointer;user-select:none;display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:2px}
+.lanim .la-cap{font-size:12.5px;color:var(--muted);font-weight:600}
+.la-track{display:flex;align-items:center}
+.la-node{width:44px;height:44px;border-radius:50%;background:color-mix(in srgb,var(--tiu) 14%,var(--surface));border:2px solid var(--tiu);color:var(--tiu);font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center;font-family:var(--f-mono)}
+.la-line{position:relative;width:92px;height:3px;background:color-mix(in srgb,var(--tiu) 35%,var(--line))}
+.la-line:after{content:"";position:absolute;right:-1px;top:-5px;border-left:9px solid var(--tiu);border-top:7px solid transparent;border-bottom:7px solid transparent}
+.la-dot{position:absolute;top:-4px;left:0;width:11px;height:11px;border-radius:50%;background:var(--tiu);box-shadow:0 0 10px color-mix(in srgb,var(--tiu) 70%,transparent)}
+.la-arrow.play .la-dot{animation:laDot 2.8s ease-in-out infinite}
+@keyframes laDot{0%{left:0;opacity:0}8%{opacity:1}40%{left:81px;opacity:1}50%{left:81px;background:var(--tiu)}60%{background:var(--warn)}92%{left:0;opacity:1;background:var(--warn)}100%{left:0;opacity:0}}
+.la-sets svg{width:150px;height:108px;overflow:visible}
+.la-c{fill:none;stroke-width:2.5}
+.la-cb{stroke:var(--tiu);fill:color-mix(in srgb,var(--tiu) 7%,transparent)}
+.la-ca{stroke:var(--tkp);fill:color-mix(in srgb,var(--tkp) 13%,transparent);transform-box:fill-box;transform-origin:center}
+.la-t{fill:var(--muted);font-size:13px;font-weight:800;font-family:var(--f-mono)}
+.la-orb{fill:var(--good)}
+.la-sets.play .la-orb{transform-box:view-box;transform-origin:70px 54px;animation:laOrb 3.6s linear infinite}
+@keyframes laOrb{to{transform:rotate(360deg)}}
+.la-sets.play .la-ca{animation:laPulse 2.8s ease-in-out infinite}
+@keyframes laPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+.la-form{position:relative;font-family:var(--f-mono);font-size:25px;font-weight:800;color:var(--ink);letter-spacing:3px;padding:8px 6px}
+.la-form b{color:var(--tiu);font-weight:800}
+.la-k1,.la-k2{position:absolute;height:3px;background:var(--bad);border-radius:2px;top:50%;width:0}
+.la-k1{left:30%}.la-k2{left:60%}
+.la-coret.play .la-k1{animation:laK 3s ease-in-out infinite}
+.la-coret.play .la-k2{animation:laK 3s ease-in-out infinite .45s}
+@keyframes laK{0%,18%{width:0}42%,82%{width:15px}100%{width:0}}
+html[data-calm] .lanim *,html[data-lite] .lanim *{animation:none!important}
 /* ===== Mode Slideshow ===== */
 .lshow{max-width:840px;display:flex;flex-direction:column;min-height:calc(100dvh - 96px)}
 .lshow-top{display:flex;align-items:center;gap:10px;margin:2px 0 12px}
@@ -3646,8 +3677,14 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.2.1(12)";
+const APP_VER="v1.2.1(13)";
 const CHANGELOG=[
+  {v:"v1.2.1(13)",d:"3 Des 2026",items:[
+    "Perbaikan penting kuis: tiap kuis kini punya identitas sendiri. Sebelumnya menjawab satu kuis bisa ikut menandai kuis lain di bab yang sama (kadang benar kadang salah saat slide berikutnya) — bug ini sudah diperbaiki.",
+    "Bisa mengulang kuis: ada tombol Ulangi kuis bagian ini di cover tiap bab, dan Reset semua kuis di dalam Daftar isi, sehingga soal yang sudah dijawab bisa dikosongkan dan dicoba lagi.",
+    "Cover beberapa bab kini punya animasi kinetik yang berkaitan dengan materi (panah implikasi maju-mundur, lingkaran himpunan, mencoret variabel kembar) — ketuk untuk memutar ulang.",
+    "Daftar isi tidak lagi menutupi bilah atas; sekarang muncul tepat di bawah tombolnya."
+  ]},
   {v:"v1.2.1(12)",d:"2 Des 2026",items:[
     "Belajar Materi kini tampil sebagai slideshow interaktif, bukan halaman panjang yang digulir. Materi dipecah jadi slide ringkas (tiap sub-bagian, kuis, dan langkah punya slide sendiri), lengkap dengan bar kemajuan, tombol Lanjut/Sebelumnya, panah kiri-kanan di keyboard, dan geser kiri/kanan di layar sentuh. Daftar isi di pojok untuk melompat antarbagian; jawaban kuis tetap tersimpan saat berpindah slide. Isi materinya sama persis, hanya cara membacanya yang lebih hidup."
   ]},
@@ -9042,7 +9079,7 @@ async function openLearnList(){
   render(); scrollTo(0,0);
 }
 async function openMateri(slug){
-  S.screen="learn"; LEARN.err=null; LEARN.loading=true; LEARN.cur={slug,loading:true}; render(); scrollTo(0,0);
+  S.screen="learn"; LEARN.err=null; LEARN.ans={}; LEARN.i=0; LEARN.loading=true; LEARN.cur={slug,loading:true}; render(); scrollTo(0,0);
   try{
     const {data,error}=await sb.rpc("learn_get",{p_slug:slug}); if(error)throw error;
     const row=Array.isArray(data)?data[0]:data; if(!row)throw new Error("Materi tidak ditemukan.");
@@ -9090,24 +9127,24 @@ function learnReader(m){
   const i=LEARN.i;
   const toc=(m.body.sections||[]).map(s=>`<a class="ltoc-i" data-ltoc="${esc(s.id)}" role="button" tabindex="0">${s.ikon?`<span class="ltoc-ic">${esc(s.ikon)}</span>`:""}<span>${esc(s.judul)}</span></a>`).join("");
   return `<main class="wrap scr learn-scr lread lshow">
-   <div class="lshow-top"><button class="btn ghost sm" data-lback>← Semua materi</button><div class="lshow-ttl"><span class="chip ${cm.c}">${esc(m.kategori)}</span><b>${esc(m.sub||m.judul)}</b></div>${(m.body.sections||[]).length>1?`<button type="button" class="btn ghost sm lshow-toc" data-ltocfab aria-label="Daftar isi">Daftar isi</button>`:""}</div>
+   <div class="lshow-top"><button class="btn ghost sm" data-lback>← Semua materi</button><div class="lshow-ttl"><span class="chip ${cm.c}">${esc(m.kategori)}</span><b>${esc(m.sub||m.judul)}</b></div>${(m.body.sections||[]).length>1?`<div class="lshow-tocwrap"><button type="button" class="btn ghost sm lshow-toc" data-ltocfab aria-label="Daftar isi">Daftar isi</button><div class="ltoc-pop" hidden role="menu" aria-label="Daftar isi"><div class="ltoc-pop-h">Daftar isi</div><div class="ltoc-pop-list">${toc}</div><button type="button" class="btn ghost sm ltoc-resetall" data-lresetall>↺ Reset semua kuis</button></div></div>`:""}</div>
    <div class="lprogwrap"><div class="lprog"><i style="width:${((i+1)/N*100)}%"></i></div><span class="lprog-n">${i+1} / ${N}</span></div>
    <div class="lstage slin" id="lstage">${learnSlideHTML(sls[i])}</div>
    <div class="lnav"><button type="button" class="btn ghost lnav-b" data-lprev${i===0?" disabled":""}>← Sebelumnya</button><button type="button" class="btn lnav-b lnav-next" data-lnext>${i===N-1?"Selesai ✓":"Lanjut →"}</button></div>
-   <div class="ltoc-pop" hidden role="menu" aria-label="Daftar isi"><div class="ltoc-pop-h">Daftar isi</div><div class="ltoc-pop-list">${toc}</div></div>
    </main>`;
 }
 function learnSlides(body){
-  const secs=(body&&body.sections)||[]; const slides=[]; const secIndex={};
+  const secs=(body&&body.sections)||[]; const slides=[]; const secIndex={}; let uid=0;
   secs.forEach(s=>{
     secIndex[s.id]=slides.length;
-    slides.push({kind:"cover",judul:s.judul,ikon:s.ikon||""});
+    const nq=(s.blocks||[]).filter(b=>b.t==="quiz").length;
+    slides.push({kind:"cover",judul:s.judul,ikon:s.ikon||"",secId:s.id,anim:LANIM[s.id]||null,nQuiz:nq});
     let buf=[];
     const flush=()=>{ if(buf.length){ slides.push({kind:"content",secId:s.id,secJudul:s.judul,blocks:buf}); buf=[]; } };
     (s.blocks||[]).forEach(b=>{
       if(b.t==="divider"){ flush(); return; }
       if(b.t==="h"){ flush(); buf.push(b); return; }
-      if(b.t==="quiz"||b.t==="langkah"){ flush(); slides.push({kind:"solo",secId:s.id,secJudul:s.judul,blocks:[b]}); return; }
+      if(b.t==="quiz"||b.t==="langkah"){ flush(); slides.push({kind:"solo",secId:s.id,secJudul:s.judul,blocks:[b],uid:uid++}); return; }
       buf.push(b);
     });
     flush();
@@ -9116,8 +9153,12 @@ function learnSlides(body){
 }
 function learnSlideHTML(sl){
   if(!sl)return "";
-  if(sl.kind==="cover") return `<div class="lslide lcover"><div class="lcover-ic">${esc(sl.ikon||"📖")}</div><div class="lcover-k">Bagian</div><h2 class="lcover-h">${esc(sl.judul)}</h2></div>`;
-  const inner=(sl.blocks||[]).map((b,bi)=>learnBlock(b,sl.secId,bi)).join("");
+  if(sl.kind==="cover"){
+    const vis=sl.anim?learnAnim(sl.anim):`<div class="lcover-ic">${esc(sl.ikon||"📖")}</div>`;
+    return `<div class="lslide lcover">${vis}<div class="lcover-k">Bagian</div><h2 class="lcover-h">${esc(sl.judul)}</h2>${sl.nQuiz?`<button type="button" class="btn ghost sm lreset-sec" data-lreset="${esc(sl.secId)}">↺ Ulangi kuis bagian ini</button>`:""}</div>`;
+  }
+  const key=sl.uid!=null?("s"+sl.uid):sl.secId;
+  const inner=(sl.blocks||[]).map((b,bi)=>learnBlock(b,key,bi)).join("");
   return `<div class="lslide">${sl.secJudul?`<div class="lslide-sec">${esc(sl.secJudul)}</div>`:""}<div class="lslide-body">${inner}</div></div>`;
 }
 function renderLearnSlide(){
@@ -9137,6 +9178,20 @@ function learnGo(d){
   if(i>=n){ learnBackList(); return; }
   LEARN.i=i; renderLearnSlide();
   try{ if(typeof PRES!=="undefined"&&PRES)PRES.poke(); }catch(e){}
+}
+const LANIM={kondisional:"arrow",kategoris:"sets",trik:"coret"};
+function learnAnim(t){
+  if(t==="arrow") return `<div class="lanim la-arrow play" role="img" aria-label="Animasi panah implikasi (klik untuk ulang)"><div class="la-track"><span class="la-node">p</span><span class="la-line"><i class="la-dot"></i></span><span class="la-node">q</span></div><div class="la-cap">maju dari p, mundur dari ~q</div></div>`;
+  if(t==="sets") return `<div class="lanim la-sets play" role="img" aria-label="Animasi himpunan (klik untuk ulang)"><svg viewBox="0 0 140 104" aria-hidden="true"><circle class="la-c la-cb" cx="70" cy="54" r="40"/><circle class="la-c la-ca" cx="60" cy="58" r="22"/><text x="92" y="28" class="la-t">B</text><text x="55" y="63" class="la-t">A</text><circle class="la-orb" cx="70" cy="14" r="4.5"/></svg><div class="la-cap">Semua A termasuk B</div></div>`;
+  if(t==="coret") return `<div class="lanim la-coret play" role="img" aria-label="Animasi coret variabel kembar (klik untuk ulang)"><div class="la-form">A <b>→</b> K <b>→</b> R<span class="la-k1"></span><span class="la-k2"></span></div><div class="la-cap">coret variabel kembar</div></div>`;
+  return `<div class="lcover-ic">📖</div>`;
+}
+function learnReset(secId){
+  if(!LEARN.cur||!LEARN.cur._sl)return;
+  LEARN.ans=LEARN.ans||{};
+  (LEARN.cur._sl.slides||[]).forEach(sl=>{ if(sl.kind==="solo"&&sl.uid!=null&&sl.blocks&&sl.blocks[0]&&sl.blocks[0].t==="quiz"&&(secId==null||sl.secId===secId)){ delete LEARN.ans["lqs"+sl.uid+"_0"]; } });
+  renderLearnSlide();
+  try{ toast(secId?"Jawaban kuis bagian ini direset":"Semua jawaban kuis materi direset"); }catch(e){}
 }
 
 function learnBlock(b,si,bi){
@@ -9189,6 +9244,9 @@ document.addEventListener("click",ev=>{
   const fab=ev.target.closest("[data-ltocfab]"); if(fab){ const pop=document.querySelector(".ltoc-pop"); if(pop){ pop.hidden=!pop.hidden; if(!pop.hidden)pop.scrollTop=0; } return; }
   const toc=ev.target.closest("[data-ltoc]"); if(toc){ const pop=document.querySelector(".ltoc-pop"); if(pop)pop.hidden=true; if(LEARN.cur&&LEARN.cur._sl){ const t=LEARN.cur._sl.secIndex[toc.dataset.ltoc]; if(t!=null){ LEARN.i=t; renderLearnSlide(); } } return; }
   const openPop=document.querySelector(".ltoc-pop:not([hidden])"); if(openPop&&!ev.target.closest(".ltoc-pop")&&!ev.target.closest("[data-ltocfab]"))openPop.hidden=true;
+  const an=ev.target.closest(".lanim"); if(an){ an.classList.remove("play"); void an.offsetWidth; an.classList.add("play"); return; }
+  const rs=ev.target.closest("[data-lreset]"); if(rs){ learnReset(rs.dataset.lreset); return; }
+  const ra=ev.target.closest("[data-lresetall]"); if(ra){ const pp=document.querySelector(".ltoc-pop"); if(pp)pp.hidden=true; learnReset(null); return; }
   const prev=ev.target.closest("[data-lprev]"); if(prev){ learnGo(-1); return; }
   const next=ev.target.closest("[data-lnext]"); if(next){ learnGo(1); return; }
   const matr=ev.target.closest("[data-matr]"); if(matr){ openMateri(matr.dataset.matr); return; }
