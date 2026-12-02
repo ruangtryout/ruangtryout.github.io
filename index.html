@@ -2154,6 +2154,30 @@ html:not([data-hswipe]) .exam .opt[data-opt].holding{transform:none;animation:lq
 .tag.sc.s5{background:var(--good);color:#fff}.tag.sc.s4{background:var(--sc4);color:var(--ink);box-shadow:inset 0 0 0 1px var(--good)}.tag.sc.s3{background:var(--warn);color:#1b1300}.tag.sc.s12{background:var(--bad);color:#fff}
 .dst ul li.t5:not(.bl){--bc:var(--good)}.dst ul li.t4:not(.bl){--bc:var(--sc4)}.dst ul li.t3:not(.bl){--bc:var(--warn)}.dst ul li.t12:not(.bl){--bc:var(--bad)}
 .dst li.t4 .db i{box-shadow:inset 0 0 0 1px var(--good)}
+
+/* ===== v1.2.1(7): zona bagian di belakang grafik Waktu tiap soal ===== */
+.an-time-wrap.zoned{padding-top:26px}
+.an-time-wrap.zoned .an-time{position:relative;z-index:1}
+.an-zones{position:absolute;left:0;right:0;bottom:0;top:2px;display:flex;gap:2px;pointer-events:none;z-index:0}
+.an-zone{--zc:var(--muted);position:relative;flex:var(--n) 1 calc((var(--n) - 1)*2px);min-width:0;border-radius:10px 10px 3px 3px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--zc) 4%,transparent),color-mix(in srgb,var(--zc) 13%,transparent)),
+  repeating-linear-gradient(135deg,color-mix(in srgb,var(--zc) 9%,transparent) 0 1.5px,transparent 1.5px 7px);
+  box-shadow:inset 0 1px 0 color-mix(in srgb,var(--zc) 30%,transparent);
+  opacity:0;transform:translateY(6px);transition:opacity .6s ease calc(var(--k)*.12s),transform .6s cubic-bezier(.2,.9,.3,1) calc(var(--k)*.12s)}
+.an-zone+.an-zone::before{content:"";position:absolute;left:-2px;top:0;bottom:0;border-left:1.5px dashed color-mix(in srgb,var(--zc) 55%,transparent)}
+.an-zone b{position:absolute;left:8px;top:5px;display:inline-flex;align-items:baseline;gap:5px;font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--zc);white-space:nowrap;max-width:calc(100% - 12px);overflow:hidden}
+.an-zone b small{font-family:var(--f-mono);font-size:10px;font-weight:600;opacity:.75;letter-spacing:0}
+.an-zone.z-TWK{--zc:var(--twk)}.an-zone.z-TIU{--zc:var(--tiu)}.an-zone.z-TKP{--zc:var(--tkp)}
+.an.on .an-zone{opacity:1;transform:none}
+@media (max-width:520px){.an-zone b small{display:none}.an-zone b{left:5px;font-size:10px}}
+html[data-calm] .an-zone{transition:none;opacity:1;transform:none}
+.rvsec{--zc:var(--muted);display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin:22px 0 12px;padding:10px 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--zc) 30%,var(--line));
+  background:linear-gradient(90deg,color-mix(in srgb,var(--zc) 16%,transparent),color-mix(in srgb,var(--zc) 4%,transparent) 70%),repeating-linear-gradient(135deg,color-mix(in srgb,var(--zc) 8%,transparent) 0 1.5px,transparent 1.5px 7px)}
+.rvsec:first-child{margin-top:0}
+.rvsec b{font-size:13px;font-weight:900;letter-spacing:.06em;color:#fff;background:var(--zc);padding:3px 9px;border-radius:7px}
+.rvsec span{font-weight:700;font-size:14px}.rvsec small{margin-left:auto;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.rvsec.z-TWK{--zc:var(--twk)}.rvsec.z-TIU{--zc:var(--tiu)}.rvsec.z-TKP{--zc:var(--tkp)}
+@media (max-width:520px){.rvsec span{font-size:13px}.rvsec small{margin-left:0;flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -3055,7 +3079,8 @@ const AN=(()=>{
  </div>
  ${timed?(()=>{
    const peakR=slowBad[0]||tr.slice().sort((a,b)=>b.t-a.t)[0], peakNo=peakR?peakR.no:-1;
-   return `<div class="an-card"><div class="an-head"><h3>Waktu tiap soal</h3>${canJump?`<span class="an-jbadge"><i></i>Klik batang untuk tinjau soal</span>`:""}</div><div class="an-time-wrap">${canJump?`<div class="an-tt" aria-hidden="true"></div>`:""}<div class="an-time${canJump?" is-rv":""}">${rs.map((r,i)=>{const st=r.blank?"kosong":r.sec==="TKP"?"skor "+r.v:r.ok?"benar":"salah"; return `<i class="${r.blank?"b":r.ok?"o":r.sec==="TKP"?(r.v===4?"m4":r.v===3?"m":"x"):"x"}${canJump&&r.no===peakNo?" peak":""}" ${canJump?`data-jumpq="${i}" data-jtip="No. ${r.no} · ${mmss(r.t)} · ${st} · klik tinjau ↘" role="button" tabindex="0" aria-label="Soal ${r.no}, ${mmss(r.t)}, ${st}"`:""} style="--h:${Math.max(3,r.t/qmax*100)}%;--i:${i}" title="No. ${r.no} · ${h(r.sub)} · ${mmss(r.t)} · ${st}${canJump?" (klik untuk meninjau)":""}"></i>`;}).join("")}</div></div>
+   const zoneRuns=[]; rs.forEach(r=>{ const L=zoneRuns[zoneRuns.length-1]; if(L&&L.sec===r.sec){ L.n++; L.b=r.no; } else zoneRuns.push({sec:r.sec,n:1,a:r.no,b:r.no}); });
+   return `<div class="an-card"><div class="an-head"><h3>Waktu tiap soal</h3>${canJump?`<span class="an-jbadge"><i></i>Klik batang untuk tinjau soal</span>`:""}</div><div class="an-time-wrap${zoneRuns.length>1?" zoned":""}">${canJump?`<div class="an-tt" aria-hidden="true"></div>`:""}${zoneRuns.length>1?`<div class="an-zones" aria-hidden="true">${zoneRuns.map((z,k)=>`<span class="an-zone z-${z.sec}" style="--n:${z.n};--k:${k}"><b>${z.sec}<small>${z.a}–${z.b}</small></b></span>`).join("")}</div>`:""}<div class="an-time${canJump?" is-rv":""}">${rs.map((r,i)=>{const st=r.blank?"kosong":r.sec==="TKP"?"skor "+r.v:r.ok?"benar":"salah"; return `<i class="${r.blank?"b":r.ok?"o":r.sec==="TKP"?(r.v===4?"m4":r.v===3?"m":"x"):"x"}${canJump&&r.no===peakNo?" peak":""}" ${canJump?`data-jumpq="${i}" data-jtip="No. ${r.no} · ${mmss(r.t)} · ${st} · klik tinjau ↘" role="button" tabindex="0" aria-label="Soal ${r.no}, ${mmss(r.t)}, ${st}"`:""} style="--h:${Math.max(3,r.t/qmax*100)}%;--i:${i}" title="No. ${r.no} · ${h(r.sub)} · ${mmss(r.t)} · ${st}${canJump?" (klik untuk meninjau)":""}"></i>`;}).join("")}</div></div>
    <div class="an-key"><span><i style="background:var(--good)"></i>Benar / skor 5</span>${rs.some(r=>r.sec==="TKP")?`<span><i style="background:var(--sc4);box-shadow:inset 0 0 0 1px var(--good)"></i>Skor 4</span><span><i style="background:var(--warn)"></i>Skor 3</span>`:""}<span><i style="background:var(--bad)"></i>Salah${rs.some(r=>r.sec==="TKP")?" / skor 1-2":""}</span><span><i style="background:var(--line)"></i>Kosong</span><span>Tinggi batang = lama dikerjakan${canJump?" · titik merah = terlama":""}</span></div>
    <div class="an-two"><div><h4>Paling lama tapi benar</h4>${qs(slowOk)}</div><div><h4>Paling lama dan salah</h4>${qs(slowBad)}</div></div></div>`;
  })():`<div class="an-card muted">Waktu per soal belum direkam untuk pengerjaan ini. Mulai pengerjaan berikutnya, kecepatan tiap soal ikut dianalisis.</div>`}
@@ -3433,8 +3458,12 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.2.1(6)";
+const APP_VER="v1.2.1(7)";
 const CHANGELOG=[
+  {v:"v1.2.1(7)",d:"2 Des 2026",items:[
+    "Grafik Waktu tiap soal kini punya zona latar per bagian: TWK, TIU, dan TKP diberi warna khas bagian yang transparan dengan arsiran halus, garis batas putus-putus di pergantian bagian, serta label nama bagian dan rentang nomor soal di atasnya.",
+    "Pembahasan mode Semua (gulir) kini diberi pita pembatas setiap pergantian bagian (TWK, TIU, TKP) lengkap dengan rentang nomor dan jumlah soal. Berlaku juga untuk pembahasan TO Serentak dan riwayat."
+  ]},
   {v:"v1.2.1(6)",d:"2 Des 2026",items:[
     "Angka jumlah paket pada tombol kategori dek (Semua, TO Full, Simulasi Mini, Custom, dan kelompok Custom) kini ikut berubah sesuai filter yang aktif: status pengerjaan, durasi, baru diimpor, sumber soal, dan kata pencarian.",
     "Warna skor TKP diseragamkan di seluruh pembahasan mengikuti peta soal: skor 5 hijau, skor 4 hijau redup, skor 3 kuning, skor 1-2 merah. Berlaku di grafik waktu tiap soal, diagram distribusi jawaban, kotak opsi pembahasan, label skor, dan sebaran jawaban TO Serentak."
@@ -4766,7 +4795,11 @@ function rvSection(e,idxs,art,filtersHTML){
   const pos=idxs.indexOf(cur);
   const body=!idxs.length?`<div class="empty panel">Tidak ada soal pada filter ini.</div>`:mode==="one"
     ?`<div class="rvnav"><button class="btn ghost sm" data-rvnav="-1" ${pos<=0?"disabled":""}>‹ Sebelumnya</button><span class="mono muted">${pos+1} / ${idxs.length}${idxs.length<e.qs.length?" (tersaring)":""}</span><button class="btn ghost sm" data-rvnav="1" ${pos>=idxs.length-1?"disabled":""}>Berikutnya ›</button></div>${art(cur)}<div class="rvnav"><button class="btn ghost sm" data-rvnav="-1" ${pos<=0?"disabled":""}>‹ Sebelumnya</button><span></span><button class="btn sm" data-rvnav="1" ${pos>=idxs.length-1?"disabled":""}>Berikutnya ›</button></div>`
-    :idxs.map(art).join("");
+    :(()=>{ // v1.2.1(7): pembatas bagian saat semua soal ditampilkan
+        const secOf=i=>e.qs[i].sec, many=new Set(idxs.map(secOf)).size>1; if(!many)return idxs.map(art).join("");
+        return idxs.map((i,k)=>{ const sc=secOf(i); if(k&&secOf(idxs[k-1])===sc)return art(i);
+          let z=k; while(z+1<idxs.length&&secOf(idxs[z+1])===sc)z++; const nm={TWK:"Tes Wawasan Kebangsaan",TIU:"Tes Intelegensia Umum",TKP:"Tes Karakteristik Pribadi"}[sc]||sc;
+          return `<div class="rvsec z-${sc}" role="separator" aria-label="Bagian ${sc}"><b>${sc}</b><span>${nm}</span><small>No. ${i+1}–${idxs[z]+1} · ${z-k+1} soal</small></div>`+art(i); }).join(""); })();
   return `<h2 class="sec" id="rvbox">Pembahasan setiap soal</h2>
  <div class="rvbar"><div class="filters" style="margin:0">${filtersHTML}</div><div class="seg" role="group" aria-label="Cara tampil"><button class="${mode==="one"?"on":""}" data-rvmode="one">Per soal</button><button class="${mode==="list"?"on":""}" data-rvmode="list">Semua (gulir)</button></div></div>
  <div class="exam rvlay"><div class="rvmain">${body}</div>
