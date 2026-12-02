@@ -2088,6 +2088,60 @@ html[data-oled] .fp-layer{background-image:var(--fpD);opacity:.026}
 }
 @media (prefers-reduced-motion:reduce){html .ibt.lmq:hover .lbl i{animation:none}}
 @media (max-width:420px){header.top .tbar{flex-wrap:wrap;row-gap:6px;justify-content:center}}
+/* ===== v1.2.1(4): animasi simpan cair (riak dari tengah), ragu bertepi lembut ===== */
+html:not([data-hswipe]) .exam .opt[data-opt]::before{content:"";position:absolute;inset:-70% -20%;z-index:-1;pointer-events:none;opacity:0;transform:scale(0);background:radial-gradient(closest-side,transparent 0 46%,color-mix(in srgb,var(--good) 30%,transparent) 55%,transparent 64%,transparent 72%,color-mix(in srgb,var(--tiu) 22%,transparent) 80%,transparent 90%)}
+html:not([data-hswipe]) .exam .opt[data-opt].holding::after,html:not([data-hswipe]) .exam .opt[data-opt].saved::after{inset:-70% -20%;transform-origin:50% 50%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--good) 46%,transparent) 0,color-mix(in srgb,var(--good) 34%,transparent) 42%,color-mix(in srgb,var(--tiu) 20%,transparent) 66%,transparent 100%)}
+html:not([data-hswipe]) .exam .opt[data-opt].holding::after{transform:scale(0);animation:lqGrow .75s cubic-bezier(.32,.08,.4,1) forwards}
+html:not([data-hswipe]) .exam .opt[data-opt].holding::before{animation:lqRip .75s cubic-bezier(.2,.6,.35,1) forwards}
+html:not([data-hswipe]) .exam .opt[data-opt].saved::after{transform:none;animation:lqSettle .5s cubic-bezier(.3,1.3,.5,1)}
+html:not([data-hswipe]) .exam .opt[data-opt].saved::before,html:not([data-hswipe]) .exam .opt[data-opt].saved-doubt::before{animation:lqRip .6s ease-out}
+html:not([data-hswipe]) .exam .opt[data-opt].saved-doubt::before{background:radial-gradient(closest-side,transparent 0 46%,color-mix(in srgb,var(--warn) 34%,transparent) 55%,transparent 64%,transparent 72%,color-mix(in srgb,var(--warn) 20%,transparent) 80%,transparent 90%)}
+html:not([data-hswipe]) .exam .opt[data-opt].swiping::after{background:linear-gradient(90deg,color-mix(in srgb,var(--warn) 34%,transparent) 0,color-mix(in srgb,var(--warn) 30%,transparent) 55%,color-mix(in srgb,var(--warn) 12%,transparent) 82%,transparent 100%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent)}
+html:not([data-hswipe]) .exam .opt[data-opt].saved-doubt::after{inset:-70% -20%;transform-origin:50% 50%;transform:none;border-radius:50%;-webkit-mask-image:none;mask-image:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--warn) 44%,transparent) 0,color-mix(in srgb,var(--warn) 30%,transparent) 45%,color-mix(in srgb,var(--warn) 12%,transparent) 72%,transparent 100%);animation:lqSettle .5s cubic-bezier(.3,1.3,.5,1)}
+html:not([data-hswipe]) .exam .opt[data-opt].holding{transform:none;animation:lqBreath .75s ease-in-out}
+@keyframes lqGrow{0%{transform:scale(0);opacity:.55}55%{opacity:1}78%{transform:scale(1.06,.97)}90%{transform:scale(.98,1.02)}100%{transform:scale(1)}}
+@keyframes lqRip{0%{transform:scale(.15);opacity:0}25%{opacity:1}100%{transform:scale(1.15);opacity:0}}
+@keyframes lqSettle{0%{transform:scale(.9);opacity:.6}60%{transform:scale(1.03)}100%{transform:none;opacity:1}}
+@keyframes lqBreath{0%,100%{transform:none}50%{transform:scale(.992)}}
+/* ===== v1.2.1(4): kartu fitur bergilir di halaman masuk ===== */
+.auth-rot{position:relative;margin:0 0 16px;padding:12px 14px 14px;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--soft) 55%,transparent);cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;overflow:hidden}
+.auth-rot .ar-st{display:grid;min-height:56px}
+.auth-rot .ar-c{grid-area:1/1;display:grid;grid-template-columns:34px 1fr;gap:11px;align-items:center}
+.auth-rot .af-i{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;font-size:16px;line-height:1;color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--surface));border:1px solid color-mix(in srgb,var(--c) 30%,var(--line))}
+.auth-rot b{display:block;font-size:14px;line-height:1.25}.auth-rot small{display:block;margin-top:2px;font-size:12.5px;line-height:1.35;color:var(--muted)}
+.auth-rot .ar-c.in{animation:arIn .6s cubic-bezier(.2,.9,.3,1) both}.auth-rot .ar-c.out{animation:arOut .45s cubic-bezier(.5,0,.75,.4) both;pointer-events:none}
+.auth-rot .ar-c.in .af-i{animation:arIc .7s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes arIn{from{opacity:0;transform:translateY(14px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes arOut{to{opacity:0;transform:translateY(-12px);filter:blur(6px)}}
+@keyframes arIc{0%{transform:scale(.5) rotate(-20deg)}100%{transform:none}}
+.auth-rot .ar-ft{display:flex;align-items:center;gap:10px;margin-top:10px}
+.auth-rot .ar-pg{flex:1;height:3px;border-radius:99px;background:color-mix(in srgb,var(--line) 70%,transparent);overflow:hidden}
+.auth-rot .ar-pg i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);border-radius:inherit;background:linear-gradient(90deg,var(--twk),var(--tiu),var(--tkp))}
+.auth-rot .ar-pg i.run{animation:arPg var(--ms,4200ms) linear forwards}.auth-rot.paused .ar-pg i.run{animation-play-state:paused}
+@keyframes arPg{to{transform:scaleX(1)}}
+.auth-rot .ar-n{font-family:var(--f-mono);font-size:11px;color:var(--muted);white-space:nowrap}
+/* ===== v1.2.1(4): sebaran jawaban peserta TO Serentak ===== */
+.dst{margin-top:12px;padding:12px 14px 10px;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--soft) 60%,transparent)}
+.dst-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 10px;margin-bottom:8px}
+.dst-h b{font-size:13.5px;display:inline-flex;align-items:center;gap:6px}.dst-h b svg{width:15px;height:15px;color:var(--tiu)}
+.dst-h small{font-size:12px;color:var(--muted)}
+.dst ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px 9px}
+.dst li{display:contents;--bc:color-mix(in srgb,var(--muted) 55%,var(--surface))}
+.dst li.k{--bc:var(--good)}.dst li.me:not(.k):not(.bl){--bc:var(--bad)}.dst li.bl{--bc:color-mix(in srgb,var(--muted) 70%,var(--surface))}
+.dst .dl{display:grid;place-items:center;justify-self:start;min-width:26px;height:22px;padding:0 6px;box-sizing:border-box;border-radius:7px;font-size:12px;font-weight:800;background:color-mix(in srgb,var(--bc) 16%,var(--surface));color:var(--ink);border:1px solid color-mix(in srgb,var(--bc) 40%,var(--line))}
+.dst li.bl .dl{font-weight:700;font-size:11.5px;color:var(--muted);border-style:dashed}
+.dst li.me .dl{box-shadow:0 0 0 2px color-mix(in srgb,var(--bc) 55%,transparent)}
+.dst .db{position:relative;height:10px;border-radius:99px;background:color-mix(in srgb,var(--line) 60%,transparent);overflow:hidden}
+.dst .db i{position:absolute;inset:0 auto 0 0;width:var(--p);min-width:3px;border-radius:inherit;background:var(--bc);transform-origin:0 50%;animation:dstGrow .8s cubic-bezier(.2,.9,.3,1) both;animation-delay:calc(var(--d,0)*60ms)}
+.dst li.z .db i{min-width:0;width:0}
+.dst li.bl .db i{background:repeating-linear-gradient(135deg,var(--bc) 0 5px,color-mix(in srgb,var(--bc) 60%,transparent) 5px 10px)}
+.dst .dv{min-width:54px;text-align:right;font-family:var(--f-mono);font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dst .dv small{display:inline;margin-left:4px;font-weight:500;color:var(--muted);font-size:11px}
+.dst li.top .dv{color:var(--ink)}.dst li.k .dv{color:var(--good)}
+.dst-k{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:9px;font-size:11.5px;color:var(--muted)}
+.dst-k span{display:inline-flex;align-items:center;gap:5px}.dst-k i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+@keyframes dstGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (max-width:420px){.dst{padding:10px 11px 9px}.dst ul{gap:6px 7px}.dst .dv small{display:none}.dst .dv{min-width:48px;font-size:12px}}
 </style>
 </head>
 <body>
@@ -3366,8 +3420,15 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.2.1(3)";
+const APP_VER="v1.2.1(4)";
 const CHANGELOG=[
+  {v:"v1.2.1(4)",d:"2 Des 2026",items:[
+    "Animasi tahan opsi untuk simpan dan lanjut kini bergaya cair: warna muncul dari tengah opsi, tepinya lembut menyatu dengan latar, lalu melebar ke seluruh opsi diiringi riak seperti gelombang air. Animasi lama (isi geser kiri ke kanan) tetap tersedia di Pengaturan, Efek dan Alur Ujian, Animasi simpan klasik.",
+    "Animasi geser untuk ragu-ragu kini bertepi lembut dan memudar perlahan ke transparan sehingga menyatu dengan latar.",
+    "Halaman masuk lebih ringkas: keunggulan web tampil satu per satu bergantian dengan transisi halus, diambil dari puluhan fitur.",
+    "Paket Custom lebih longgar: bebas pindah tab tanpa dicatat, tanpa peringatan saat menutup halaman, dan pintasan alat pengembang tidak diblokir. Proteksi anti-screenshot dan anti-salin tetap aktif. Aturan di halaman persiapan ikut disesuaikan.",
+    "TO Serentak: pembahasan kini menampilkan sebaran jawaban seluruh peserta untuk tiap opsi (persen satu desimal dan bar), plus persentase yang tidak menjawab bila ada. Juga tampil di Riwayat whitelist berlabel TO Serentak."
+  ]},
   {v:"v1.2.1(3)",d:"1 Des 2026",items:[
     "Mode user untuk Admin: satu tombol di header mengubah tampilan beranda, dek, dan ujian menjadi seperti peserta biasa (alat edit, impor, arsip Admin, dan pengaturan Admin disembunyikan; proteksi anti-screenshot aktif). Ikon Pantau tetap ada dan halaman Pantau tetap lengkap.",
     "Tombol mulai di halaman persiapan kini menampilkan kalimat penyemangat yang berganti setiap kali paket dibuka, dengan ribuan kombinasi.",
@@ -4285,10 +4346,13 @@ async function openHistory(id){
     if(error||!data||!Array.isArray(data.qs)||!data.qs.length){toast("Gagal memuat pembahasan: "+(error?error.message:"data kosong"));return;}
     h.qs=data.qs; h.ans=data.ans||[]; h.flag=data.flag||[]; h.tm=data.tm||null;
   }
-  const rows=h.qs.map((x,i)=>({q:unpackQ(x),a:h.ans[i],f:h.flag[i],t:h.tm?h.tm[i]:0})).filter(r=>r.q);
+  if(String(h.id||"").startsWith("tos")&&h._dist===undefined&&sb&&USER){ h._dist=null; try{ const {data}=await sb.rpc("event_dist_hist",{p_hid:h.id}); if(data&&Array.isArray(data.d)&&data.n)h._dist=data; }catch(err){} }
+  const hd=h._dist&&h._dist.d;
+  const rows=h.qs.map((x,i)=>({q:unpackQ(x),a:h.ans[i],f:h.flag[i],t:h.tm?h.tm[i]:0,d:hd?hd[i]:null})).filter(r=>r.q);
   if(!rows.length){toast("Riwayat ini tidak bisa dibaca.");return;}
   const aw=h.sc&&h.sc._away;
   const e={title:h.title,qs:rows.map(r=>r.q),ans:rows.map(r=>r.a),flag:rows.map(r=>!!r.f),tm:rows.map(r=>r.t),ext:h.ext||0,dur:h.dur,base:h.base,awayCount:aw?Number(aw.c)||0:0,awaySec:aw?Number(aw.s)||0:0};
+  if(hd){ e.dist=rows.map(r=>r.d); e.distN=+h._dist.n; }
   S.result={exam:e,score:score(e),used:h.used,when:h.t,t:h.t,attempt:h.attempt||1}; S.screen="result"; S.filter="all"; S.rvCur=null; S._rvPrev=null; render(); scrollTo(0,0);
 }
 const warnBox=()=>`<details class="info"><summary class="cloud-ok">☁ Tersimpan di akun cloud</summary><div>Semua riwayat pengerjaan, pembahasan per soal, statistik gabungan, dan daftar soal tersulit otomatis tersimpan di akun <b>${esc(USER?USER.email:"")}</b>. Data tetap aman walau cache peramban dibersihkan atau Anda login dari perangkat lain. Tombol <b>Gabungkan cadangan</b> di bawah tetap bisa dipakai untuk mengimpor riwayat lama dari file cadangan offline (.json).</div></details>`;
@@ -4490,6 +4554,8 @@ window.addEventListener("popstate",()=>{
 });
 // Anti-Screenshot 3 Lapis & Anti-Salin (dapat dimatikan khusus Admin lewat Pengaturan)
 const isSecActive=()=>S.screen==="exam"&&!(isAdmin()&&PREF.admNoSec);
+// v1.2.1(4): paket Custom (bukan TO Serentak) bebas pindah tab; hanya anti-screenshot & anti-salin yang tetap aktif
+const isLooseExam=()=>!!(S.screen==="exam"&&S.exam&&!S.exam.ev&&catOf((S.exam.qs&&S.exam.qs.length)||S.exam.n||0)==="custom");
 let _secBlurT=null, _wmCache={key:"",url:""};
 function setExamBlur(on,tempMs){
   clearTimeout(_secBlurT); _secBlurT=null;
@@ -4544,7 +4610,7 @@ document.addEventListener("keydown",ev=>{
     handlePrintScreen({key:"PrintScreen",preventDefault:()=>ev.preventDefault()});
     return;
   }
-  const blocked=k==="F12"||((ev.ctrlKey||ev.metaKey)&&((ev.shiftKey&&["I","J","C"].includes(k))||["U","C","P"].includes(k)));
+  const blocked=isLooseExam()?((ev.ctrlKey||ev.metaKey)&&!ev.shiftKey&&["C","P"].includes(k)):(k==="F12"||((ev.ctrlKey||ev.metaKey)&&((ev.shiftKey&&["I","J","C"].includes(k))||["U","C","P"].includes(k))));
   if(blocked){
     ev.preventDefault(); ev.stopPropagation();
     toast("Pintasan ini dinonaktifkan selama ujian berlangsung.");
@@ -4562,6 +4628,7 @@ function onExamReturn(){
   if(!_awayAt||S.screen!=="exam"||!S.exam){ _awayAt=0; return; }
   const sec=Math.round((Date.now()-_awayAt)/1000); _awayAt=0;
   if(S.exam.ev){ if(sec>=1)EV.viol(sec); return; }
+  if(isLooseExam())return;
   if(sec>=3){
     S.exam.awayCount=(S.exam.awayCount||0)+1;
     S.exam.awaySec=(S.exam.awaySec||0)+sec;
@@ -4574,7 +4641,7 @@ function onExamReturn(){
 window.addEventListener("blur",onExamLeave);
 window.addEventListener("focus",onExamReturn);
 window.addEventListener("pagehide",()=>{ if(S.screen==="exam")saveExamDraft(true); });
-window.addEventListener("beforeunload",e=>{ if(S.screen==="exam"){ saveExamDraft(true); e.preventDefault(); e.returnValue=""; } });
+window.addEventListener("beforeunload",e=>{ if(S.screen==="exam"){ saveExamDraft(true); if(isLooseExam())return; e.preventDefault(); e.returnValue=""; } });
 function checkExamDraft(){
   const kq=draftQKey(), ks=draftSKey(), ko=draftOldKey();
   if(!kq||!ks)return Promise.resolve(false);
@@ -4656,6 +4723,17 @@ function checkExamDraft(){
   });
 }
 
+
+// ---------- v1.2.1(4): sebaran jawaban peserta TO Serentak di pembahasan ----------
+function distHTML(q,a,d,N){
+  if(!Array.isArray(d)||!N)return "";
+  const pf=c=>(Math.round(c/N*1000)/10).toFixed(1).replace(".",",")+"%", mx=Math.max(...q.o.map((o,j)=>+d[j]||0));
+  const rows=q.o.map((o,j)=>{ const c=+d[j]||0, key=q.sec==="TKP"?q.s[j]===5:j===q.a;
+    const cls=[key?"k":"",a===j?"me":"",c&&c===mx?"top":"",c?"":"z"].filter(Boolean).join(" ");
+    return `<li class="${cls}" style="--p:${(c/N*100).toFixed(2)}%;--d:${j}"><span class="dl" aria-hidden="true">${LET[j]}</span><span class="db"><i></i></span><span class="dv" aria-label="Opsi ${LET[j]}: ${pf(c)} (${c} peserta)">${pf(c)}<small>${c}</small></span></li>`; }).join("");
+  const b=+d[5]||0, bl=b>0?`<li class="bl${a==null?" me":""}" style="--p:${(b/N*100).toFixed(2)}%;--d:${q.o.length}"><span class="dl" aria-hidden="true">Kosong</span><span class="db"><i></i></span><span class="dv" aria-label="Tidak dijawab: ${pf(b)} (${b} peserta)">${pf(b)}<small>${b}</small></span></li>`:"";
+  return `<div class="dst" role="group" aria-label="Sebaran jawaban peserta"><div class="dst-h"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Sebaran jawaban peserta</b><small>${N} peserta TO Serentak</small></div><ul>${rows}${bl}</ul><div class="dst-k"><span><i style="--c:var(--good)"></i>${q.sec==="TKP"?"Skor 5":"Kunci"}</span>${a!=null&&!(q.sec==="TKP"?q.s[a]===5:a===q.a)?`<span><i style="--c:var(--bad)"></i>Jawabanmu</span>`:""}<span><i style="--c:color-mix(in srgb,var(--muted) 55%,var(--surface))"></i>Opsi lain</span></div></div>`;
+}
 // ---------- tampilan pembahasan: peta soal + mode per soal ----------
 function rvSection(e,idxs,art,filtersHTML){
   const inF=new Set(idxs); const mode=S.rvMode||"one";
@@ -4811,24 +4889,78 @@ function authBgHTML(){
   _authBgCache={seed:st.seed,html:out};
   return out;
 }
+
+// ---------- v1.2.1(4): kartu fitur bergilir di halaman masuk ----------
+var AROT=(()=>{
+  const C=["var(--twk)","var(--tiu)","var(--tkp)","var(--warn)","var(--sul)","var(--good)"];
+  const F=[
+    ["📦","Paket TO Full, Mini, dan Custom","Soal diacak tiap pengerjaan, nilai dihitung server."],
+    ["📊","Pembahasan dan statistik per materi","Lihat materi yang kuat dan yang masih bolong."],
+    ["★","Soal tersulit dan latihan ulang","Simpan soal yang bikin salah, ulangi kapan saja."],
+    ["☁️","Progres tersimpan di akunmu","Lanjut dari HP atau laptop tanpa mulai dari nol."],
+    ["⏱️","Timer ala CAT BKN","Waktu mengacu jam server, jadi terasa seperti ujian asli."],
+    ["🔐","Kunci jawaban aman di server","Tidak ada kunci yang dikirim ke browser selama ujian."],
+    ["👆","Gestur cepat saat menjawab","Tahan opsi untuk simpan dan lanjut, geser untuk tandai ragu."],
+    ["⌨️","Pintasan keyboard","Tombol A sampai E memilih jawaban, panah untuk pindah soal."],
+    ["🏁","TO Serentak","Ujian bareng di jam yang sama dengan peserta lain."],
+    ["🏆","Klasemen live","Posisimu diperbarui selama event berlangsung."],
+    ["👥","Sebaran jawaban peserta","Lihat berapa persen peserta memilih tiap opsi saat pembahasan."],
+    ["🛂","Paspor riwayat .rtskd","Nilai TO Serentak tetap tercatat dari event ke event."],
+    ["🧘","Ruang steril dan pemanasan","Napas kotak, tabel Schulte, dan hitung kilat sebelum ujian."],
+    ["🧩","Soal figural","Serial gambar, analogi gambar, dan penalaran matriks."],
+    ["🗓️","Countdown SKD","Hitung mundur menuju hari tes yang kamu pilih."],
+    ["📈","Analitik per bagian","Grafik capaian TWK, TIU, TKP dibanding garis ambang."],
+    ["🎯","Saran prioritas belajar","Tahu bagian mana yang masih di bawah ambang batas."],
+    ["🔍","Pembahasan tiap opsi","Bukan cuma kunci, tiap pilihan dijelaskan alasannya."],
+    ["💡","Konsep kunci","Ringkasan konsep di bawah setiap pembahasan soal."],
+    ["⏳","Waktu per soal","Lihat soal mana yang paling menyita waktumu."],
+    ["💾","Aman dari refresh","Jawaban tersimpan otomatis dan sesi bisa dipulihkan."],
+    ["📶","Tahan internet putus","Tetap kerjakan, jawaban dinilai saat koneksi pulih."],
+    ["👑","Mode Sultan dan tambahan waktu","Latihan paket Custom dengan waktu longgar."],
+    ["🌙","Tema gelap dan mode OLED","Nyaman untuk belajar malam hari."],
+    ["🔤","Mode disleksia","Huruf ramah disleksia dan jarak baca lebih lega."],
+    ["🎨","Mode buta warna","Benar dan salah juga ditandai simbol, bukan hanya warna."],
+    ["🔎","Ukuran tampilan 80 sampai 140%","Atur besar huruf sesuai layar dan matamu."],
+    ["🥔","Mode Kentang","Animasi bisa dimatikan agar ringan di HP lama."],
+    ["🔔","Notifikasi pengumuman","Kabar paket baru dan info Admin lewat ikon bel."],
+    ["📥","Unduh cadangan data","Riwayat dan statistik bisa diunduh kapan saja."],
+    ["🗂️","Arsip paket","Rapikan paket yang sudah selesai dikerjakan."],
+    ["🛡️","Anti-screenshot 3 lapis","Soal dilindungi watermark dan buram otomatis."]
+  ];
+  const MS=4200; let order=null, pos=0, tm=0, paused=false;
+  const shuf=()=>{ const o=F.map((x,i)=>i); for(let i=o.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [o[i],o[j]]=[o[j],o[i]]; } return o; };
+  const card=(k,cls)=>{ const f=F[k]; return `<div class="ar-c${cls?" "+cls:""}"><span class="af-i" style="--c:${C[k%C.length]}">${f[0]}</span><div><b>${f[1]}</b><small>${f[2]}</small></div></div>`; };
+  const root=()=>document.querySelector("[data-arot]");
+  function html(){ if(!order){ order=shuf(); pos=0; }
+    return `<div class="auth-rot" data-arot role="group" aria-roledescription="carousel" aria-label="Fitur Ruang Tryout SKD" title="Ketuk untuk fitur berikutnya"><div class="ar-st" aria-live="polite">${card(order[pos],"")}</div><div class="ar-ft"><span class="ar-pg"><i></i></span><span class="ar-n">${pos+1}/${F.length} fitur</span></div></div>`; }
+  function arm(){ clearTimeout(tm); const r=root(); if(!r)return; const bar=r.querySelector(".ar-pg i"); if(bar){ bar.classList.remove("run"); void bar.offsetWidth; bar.style.setProperty("--ms",MS+"ms"); bar.classList.add("run"); }
+    tm=setTimeout(tick,MS); }
+  function tick(){ const r=root(); if(!r)return; if(paused||document.hidden){ tm=setTimeout(tick,600); return; } next(); }
+  function next(){ const r=root(); if(!r)return; const st=r.querySelector(".ar-st"); pos=(pos+1)%F.length;
+    st.querySelectorAll(".ar-c.out").forEach(x=>x.remove());
+    const old=st.querySelector(".ar-c"); if(old){ old.classList.remove("in"); old.classList.add("out"); setTimeout(()=>old.remove(),460); }
+    st.insertAdjacentHTML("beforeend",card(order[pos],"in")); const n=r.querySelector(".ar-n"); if(n)n.textContent=`${pos+1}/${F.length} fitur`; arm(); }
+  function mount(){ const r=root(); if(!r||r.dataset.on)return; r.dataset.on="1";
+    r.addEventListener("click",()=>next());
+    r.addEventListener("pointerenter",ev=>{ if(ev.pointerType==="mouse"){ paused=true; r.classList.add("paused"); } });
+    r.addEventListener("pointerleave",()=>{ paused=false; r.classList.remove("paused"); });
+    arm(); }
+  new MutationObserver(()=>{ if(root())mount(); }).observe(document.documentElement,{childList:true,subtree:true});
+  return {html,mount,next,n:F.length};
+})();
 function authHTML(){
   const isFile=window.location.protocol==="file:";
   const gIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47a5.53 5.53 0 0 1-2.4 3.63v3h3.88c2.27-2.09 3.54-5.17 3.54-8.87z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.09A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.28 14.29a7.2 7.2 0 0 1 0-4.58V6.62H1.29a12 12 0 0 0 0 10.76l3.99-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.62l3.99 3.09c.95-2.85 3.6-4.96 6.72-4.96z"/></svg>';
   return `<main class="auth-scr scr">${authBgHTML()}<div class="auth-card">
     <div class="auth-head">${brand()}${themeBtn()}</div>
     <h1 class="auth-h">Latihan SKD yang rasanya seperti <em>ujian sungguhan</em></h1>
-    <p class="auth-sub">Kerjakan paket TWK, TIU, dan TKP dengan timer dan penilaian ala CAT, lalu bedah hasilnya sampai tahu persis bagian mana yang perlu diasah.</p>
-    <ul class="auth-feat" aria-label="Yang kamu dapat">
-      <li><span class="af-i" style="--c:var(--twk)">📦</span><div><b>Paket TO Full, Mini, dan Custom</b><small>Soal diacak tiap pengerjaan, nilai dihitung server.</small></div></li>
-      <li><span class="af-i" style="--c:var(--tiu)">📊</span><div><b>Pembahasan dan statistik per materi</b><small>Lihat materi yang kuat dan yang masih bolong.</small></div></li>
-      <li><span class="af-i" style="--c:var(--tkp)">★</span><div><b>Soal tersulit dan latihan ulang</b><small>Simpan soal yang bikin salah, ulangi kapan saja.</small></div></li>
-      <li><span class="af-i" style="--c:var(--muted)">☁️</span><div><b>Progres tersimpan di akunmu</b><small>Lanjut dari HP atau laptop tanpa mulai dari nol.</small></div></li>
-    </ul>
+    <p class="auth-sub">Paket TWK, TIU, dan TKP dengan timer dan penilaian ala CAT, lalu bedah hasilnya sampai tahu bagian mana yang perlu diasah.</p>
+    ${AROT.html()}
     ${isFile?`<div class="auth-msg err" role="alert" style="margin-bottom:14px"><b>Perhatian:</b> Halaman ini sedang dibuka dari file lokal (<code>file://</code>). Otorisasi Google (Gmail) hanya dapat berjalan jika aplikasi dibuka melalui alamat web (misalnya <b>GitHub Pages</b> atau <code>http://localhost</code>).</div>`:""}
     ${AUTH_MSG?`<div class="auth-msg ${AUTH_MSG.ok?"ok":"err"}" role="alert" style="margin-bottom:14px">${esc(AUTH_MSG.text)}</div>`:""}
     ${EV.inAppHTML()}
     <button type="button" class="btn-google" id="btnGoogle" ${isFile?"disabled":""}>${gIcon}<span>Masuk dengan Google (Gmail)</span></button>
-    <p class="auth-note">Tidak perlu daftar atau mengingat kata sandi: akunmu dibuat otomatis saat pertama kali masuk. Akses dibuka untuk email yang sudah didaftarkan Admin, jadi kalau belum bisa masuk, kabari Admin ya.</p>
+    <p class="auth-note">Tanpa daftar dan kata sandi. Akses khusus email yang didaftarkan Admin, kalau belum bisa masuk kabari Admin ya.</p>
     <div class="auth-ev ev-z" data-evact${EV.actOn()?"":" hidden"}>${EV.code()?`Kamu membuka TO Serentak <b>${esc(EV.code())}</b>. <button type="button" class="btn ghost sm" data-evback>Kembali ke halaman event</button>`:`Ikut <b>TO Serentak</b> dengan akun peserta (username)? Masukkan kode event dari pengumuman.<form data-evcode><input type="text" name="c" maxlength="12" placeholder="KODE" aria-label="Kode event" autocapitalize="characters"><button type="submit" class="btn sm">Buka</button></form>`}</div>
   </div></main>`;
 }
@@ -5337,7 +5469,7 @@ document.addEventListener("click",ev=>{ const b=ev.target.closest&&ev.target.clo
   if(S.result._insN>=L.length)b.remove(); else { const i=b.querySelector(".lbl i"); if(i)i.textContent=`Lanjutkan catatan (${L.length-S.result._insN} lagi)`; else b.textContent=`Lanjutkan catatan (${L.length-S.result._insN} lagi)`; } });
 
 // ---------- pengaturan tampilan ----------
-const PREF_D={font:"bawaan",size:100,dys:false,cb:"",hc:false,calm:false,lh:false,nocd:false,lite:false,trace:true,ifx:true,ifxV2:true,hPage:10,arch:[],admNoSec:false,admHideImp:false,skdDate:"",skdCd:true,ntSeen:0,monRf:5,monSeen:0};
+const PREF_D={font:"bawaan",size:100,dys:false,cb:"",hc:false,calm:false,lh:false,nocd:false,lite:false,trace:true,ifx:true,ifxV2:true,hPage:10,arch:[],admNoSec:false,admHideImp:false,skdDate:"",skdCd:true,ntSeen:0,monRf:5,monSeen:0,hswipe:false};
 let PREF=Object.assign({},PREF_D,store.get("pref",{}));
 const animLevel=()=>PREF.calm?0:PREF.lite?1:2;
 function setAnimLevel(k){ PREF.calm=(k===0); PREF.lite=(k<=1); }
@@ -5350,7 +5482,7 @@ const FONTS={bawaan:["Bawaan (Plus Jakarta Sans)",'"Plus Jakarta Sans",ui-sans-s
 function applyPrefs(){ const h=document.documentElement;
   h.style.setProperty("--f-ui",(PREF.dys?'OpenDyslexic,"Comic Sans MS",Verdana,':"")+(FONTS[PREF.font]||FONTS.bawaan)[1]);
   h.style.zoom=PREF.size===100?"":String(PREF.size/100);
-  h.toggleAttribute("data-lite",!!PREF.lite); h.toggleAttribute("data-dys",!!PREF.dys); h.toggleAttribute("data-hc",!!PREF.hc); h.toggleAttribute("data-calm",!!PREF.calm); h.toggleAttribute("data-lh",!!PREF.lh);
+  h.toggleAttribute("data-lite",!!PREF.lite); h.toggleAttribute("data-dys",!!PREF.dys); h.toggleAttribute("data-hc",!!PREF.hc); h.toggleAttribute("data-calm",!!PREF.calm); h.toggleAttribute("data-lh",!!PREF.lh); h.toggleAttribute("data-hswipe",!!PREF.hswipe);
   if(PREF.cb)h.setAttribute("data-cb",PREF.cb); else h.removeAttribute("data-cb"); h.classList.toggle("adm-sec-off",isAdmin()&&!!PREF.admNoSec); }
 function evTrimSettings(mm){
   const g=mm.querySelector(".sgrp"); if(g){ const nm=GUEST&&USER?String(USER.email||"").split("@")[0]:(getName()||"Peserta");
@@ -5371,7 +5503,7 @@ function openSettings(){
   const draw=()=>{
     const ak=animLevel(), am=AQ[ak];
     const readOn=[PREF.dys&&"Disleksia",PREF.lh&&"Lega",PREF.hc&&"Kontras",PREF.cb&&"Buta warna"].filter(Boolean);
-    const fxOn=[PREF.trace&&"Jejak",PREF.ifx&&"Intro",PREF.skdCd&&"Countdown",PREF.nocd&&"Tanpa 3-2-1"].filter(Boolean);
+    const fxOn=[PREF.trace&&"Jejak",PREF.ifx&&"Intro",PREF.skdCd&&"Countdown",PREF.nocd&&"Tanpa 3-2-1",PREF.hswipe&&"Simpan klasik"].filter(Boolean);
     m.innerHTML=`<div class="card sset" role="dialog" aria-modal="true" aria-labelledby="sT"><div class="sset-h"><h3 id="sT">Pengaturan</h3><button class="hdel" data-m="x" aria-label="Tutup">×</button></div>
    <div class="sgrp" style="border-top:0;padding-top:6px"><h4>Akun</h4><div class="srow"><span style="display:flex;align-items:center;gap:10px"><span class="ins-av" style="width:36px;height:36px;font-size:15px" aria-hidden="true">${esc((getName()||"K")[0].toUpperCase())}</span><span><b>${NM()}</b> ${isAdmin()?`<span class="role-adm">Admin</span>`:""}<br><small class="muted">${esc(USER?USER.email:"")}</small></span></span><div style="display:flex;gap:6px"><button class="btn ghost sm" data-s="nama">Ganti nama</button><button class="btn ghost sm" data-s="logout" style="color:var(--bad)">Keluar</button></div></div></div>
    <div class="sgrp"><h4>Kualitas Animasi</h4>
@@ -5400,7 +5532,7 @@ function openSettings(){
     <small class="muted">Dalam mode buta warna, jawaban benar dan salah juga diberi tanda ✓ dan ✗, tidak hanya warna.</small></div>
    </details>
    <details class="sacc"><summary><span class="sic">${SIC.fx}</span><span>Efek &amp; Alur Ujian</span><span class="smeta">${fxOn.length?fxOn.join(", "):"Mati"}</span><i class="schev" aria-hidden="true"></i></summary>
-    <div class="sacc-b">${tg("trace","Jejak perpindahan soal","Saat pindah soal, kotak nomor pada peta soal berpendar berurutan mengikuti arah nomor tujuan.")}${tg("ifx","Animasi Intro","Tampilkan animasi masuk bergaya siaran dengan bilah warna dan bentuk figural saat membuka beranda. Aktif secara bawaan.")}${tg("skdCd","Tampilkan Countdown to SKD","Tampilkan hitung mundur menuju hari tes SKD di beranda. Matikan jika ingin beranda lebih ringkas.")}${tg("nocd","Lewati hitung mundur","Tes langsung dimulai tanpa 3, 2, 1.")}</div>
+    <div class="sacc-b">${tg("trace","Jejak perpindahan soal","Saat pindah soal, kotak nomor pada peta soal berpendar berurutan mengikuti arah nomor tujuan.")}${tg("ifx","Animasi Intro","Tampilkan animasi masuk bergaya siaran dengan bilah warna dan bentuk figural saat membuka beranda. Aktif secara bawaan.")}${tg("skdCd","Tampilkan Countdown to SKD","Tampilkan hitung mundur menuju hari tes SKD di beranda. Matikan jika ingin beranda lebih ringkas.")}${tg("nocd","Lewati hitung mundur","Tes langsung dimulai tanpa 3, 2, 1.")}${tg("hswipe","Animasi simpan klasik (geser)","Saat menahan opsi, warna mengisi dari kiri ke kanan seperti versi lama. Lebih ringan untuk HP lama. Matikan untuk animasi riak cair dari tengah.")}</div>
    </details>
    <details class="sacc"><summary><span class="sic">${SIC.data}</span><span>Data &amp; ${isAdmin()?"Akses Admin":"Keamanan Akun"}</span><span class="smeta">${isAdmin()?"Admin":"Cadangan"}</span><i class="schev" aria-hidden="true"></i></summary>
     <div class="sacc-b">
@@ -6658,22 +6790,22 @@ function briefRulesHTML(e,n,secs){
   const cat=catOf(n), isCustom=cat==="custom", hasTkp=secs.includes("TKP"), hasTwkTiu=secs.includes("TWK")||secs.includes("TIU");
   const secPerQ=Math.round((e.base||0)/Math.max(1,n));
   const strip=isCustom
-    ?`<div class="bpre-strip"><span>⚡</span><span><b>Paket Custom (${n} soal · ~${secPerQ} dtk/soal)</b> — Mode timer fleksibel di bawah, dan timer otomatis jeda jika sesi sempat terhenti.</span></div>`
+    ?`<div class="bpre-strip"><span>⚡</span><span><b>Paket Custom (${n} soal · ~${secPerQ} dtk/soal)</b> — Mode latihan santai: bebas pindah tab, timer fleksibel, dan timer otomatis jeda jika halaman sempat tertutup.</span></div>`
     :`<div class="bpre-strip is-warn"><span>🛡️</span><span><b>${CAT_LBL[cat]} (${n} soal · Mode Panitia BKN)</b> — Timer berjalan live di latar belakang &amp; Audit Fokus pindah tab aktif.</span></div>`;
   const tabAturan=`<ul class="bpre-list" data-bpre-p="aturan">
-    <li class="is-alert"><span class="bpi">👁</span><span><b>Dilarang pindah tab / keluar layar (laptop maupun HP):</b> ${isCustom?"Pada paket Custom timer akan dijeda jika terhenti, namun tetap biasakan fokus penuh di satu layar.":"Meninggalkan layar ujian ≥ 3 detik otomatis <b>tercatat di Audit Fokus</b> pada halaman hasil dan riwayat permanenmu."}</span></li>
-    <li><span class="bpi">⏱</span><span><b>Aturan waktu:</b> ${isCustom?"Timer mulai berjalan setelah tombol mulai ditekan. Kamu bisa memilih tambahan waktu atau Mode Sultan pada panel Mode timer di bawah.":"Timer terkunci di <b>Mode Panitia BKN</b> dan terus menghitung mundur meski tab sempat tertutup/refresh (anti-pause)."}</span></li>
+    ${isCustom?`<li class="is-good"><span class="bpi">🔀</span><span><b>Boleh pindah tab / aplikasi:</b> Paket Custom tidak memakai Audit Fokus, jadi kamu bebas membuka catatan atau tab lain. Soal hanya dikaburkan sementara saat layar ujian tidak aktif dan langsung jelas lagi begitu kamu kembali.</span></li>`:`<li class="is-alert"><span class="bpi">👁</span><span><b>Dilarang pindah tab / keluar layar (laptop maupun HP):</b> Meninggalkan layar ujian ≥ 3 detik otomatis <b>tercatat di Audit Fokus</b> pada halaman hasil dan riwayat permanenmu.</span></li>`}
+    <li><span class="bpi">⏱</span><span><b>Aturan waktu:</b> ${isCustom?"Timer mulai berjalan setelah tombol mulai ditekan dan otomatis jeda bila halaman ditutup, lalu lanjut saat sesi dipulihkan. Kamu bisa memilih tambahan waktu atau Mode Sultan pada panel Mode timer di bawah.":"Timer terkunci di <b>Mode Panitia BKN</b> dan terus menghitung mundur meski tab sempat tertutup/refresh (anti-pause)."}</span></li>
     <li class="is-good"><span class="bpi">🎯</span><span><b>Sistem penilaian:</b> ${hasTwkTiu&&hasTkp?"TWK &amp; TIU benar +5 / salah 0, TKP berskala 1–5. Tidak ada pengurangan nilai — pastikan semua soal terisi!":hasTkp?"Paket ini berisi TKP dengan rentang skor 1–5 tiap opsi. Tidak ada nilai minus, jawab seluruh butir sebelum waktu habis.":"Benar bernilai +5, salah atau kosong 0 (tanpa sistem minus). Jangan biarkan soal kosong!"}</span></li>
     <li><span class="bpi">📊</span><span><b>Deteksi anomali:</b> Pengumpulan terlalu cepat atau jawaban terlalu sedikit/monoton akan memunculkan konfirmasi agar statistik belajarmu tetap bersih.</span></li>
   </ul>`;
   const tabAman=`<ul class="bpre-list" data-bpre-p="aman" hidden>
-    <li class="is-alert"><span class="bpi">🔒</span><span><b>Proteksi Anti-Screenshot &amp; Anti-Salin:</b> Kartu soal dilindungi watermark identitas, blokir salin/cetak, dan otomatis <b>mengabur (blur)</b> jika layar kehilangan fokus, membuka Snipping Tool, atau menarik bar notifikasi HP.</span></li>
+    <li class="is-alert"><span class="bpi">🔒</span><span><b>Proteksi Anti-Screenshot &amp; Anti-Salin${isCustom?" (tetap aktif)":""}:</b> Kartu soal dilindungi watermark identitas, blokir salin/cetak, dan otomatis <b>mengabur (blur)</b> jika layar kehilangan fokus, membuka Snipping Tool, atau menarik bar notifikasi HP.${isCustom?" Proteksi lain dilonggarkan pada paket Custom: tidak ada pencatatan pindah tab, tidak ada peringatan saat menutup halaman, dan pintasan alat pengembang tidak diblokir.":""}</span></li>
     <li class="is-good"><span class="bpi">☁️</span><span><b>Aman dari refresh &amp; internet putus:</b> Progres jawaban tersimpan otomatis di perangkat secara berkala. Jika internet terputus saat ujian, tetaplah fokus — jawaban tetap aman dan otomatis dinilai server saat koneksi pulih (jangan hapus cache browser).</span></li>
     <li><span class="bpi">🛡️</span><span><b>Pengacakan &amp; penilaian server:</b> Urutan soal, opsi A–E, dan kunci jawaban diproses langsung di server Supabase — tidak ada kunci jawaban yang dikirim ke peramban selama ujian berlangsung.</span></li>
   </ul>`;
   const tabKontrol=`<ul class="bpre-list" data-bpre-p="kontrol" hidden>
     <li><span class="bpi">⌨️</span><span><b>Pintasan keyboard (Laptop/PC):</b> Tekan <b>A–E</b> untuk memilih jawaban, <b>panah kiri/kanan</b> berpindah soal, <b>R</b> menandai ragu-ragu, dan <b>S</b> menandai ★ soal tersulit.</span></li>
-    <li><span class="bpi">👆</span><span><b>Gestur cepat (HP &amp; Mouse):</b> <b>Tahan</b> opsi kurang dari 1 detik untuk langsung simpan &amp; lanjut. <b>Geser opsi ke kanan</b> untuk menyimpan sekaligus menandai ragu-ragu.</span></li>
+    <li><span class="bpi">👆</span><span><b>Gestur cepat (HP &amp; Mouse):</b> <b>Tahan</b> opsi kurang dari 1 detik untuk langsung simpan &amp; lanjut (animasi riak cair; versi geser klasik bisa dipilih di Pengaturan). <b>Geser opsi ke kanan</b> untuk menyimpan sekaligus menandai ragu-ragu.</span></li>
     <li><span class="bpi">★</span><span><b>Tandai soal tersulit:</b> Soal yang ditandai ★ selama ujian otomatis masuk ke daftar <b>★ Soal tersulit</b> setelah ujian dikumpulkan untuk latihan ulang.</span></li>
   </ul>`;
   return `<section class="panel" style="--d:9;margin:0" data-bpre>
@@ -6959,7 +7091,7 @@ function resultHTML(){
     const opts=q.o.map((o,j)=>{let c="opt"; if(q.sec==="TKP"){if(q.s[j]===5)c+=" right"; else if(a===j)c+=" wrong";} else {if(j===q.a)c+=" right"; else if(a===j)c+=" wrong";}
       return `<div class="${c}"><span class="L">${LET[j]}</span><span style="flex:1">${q.oh?o:escM(o)}</span>${a===j?`<span class="tag you">Jawaban ${NM()}</span>`:""}${q.sec==="TKP"?`<span class="tag sc">skor ${q.s[j]}</span>`:j===q.a?`<span class="tag key">Kunci</span>`:""}<div class="why">${escM(q.oe[j])}</div></div>`;}).join("");
     const head=q.sec==="TKP"?(a==null?"Tidak dijawab (0)":`Skor ${q.s[a]} dari 5`):(a==null?"Tidak dijawab (0)":ok?"Benar (+5)":"Salah (0)");
-    return `<article class="rv ${q.sec==="TKP"?"tkp":a==null?"skip":ok?"ok":"no"}" id="rv${i}"><div class="qmeta"><span class="num">No. ${i+1}</span><span class="chip ${q.sec}">${q.sec}</span><span class="chip">${esc(q.sub)}</span>${p26chip(q)}${rsChip(q)}${aiChip(q)}${e.flag[i]?`<span class="chip">Ragu-ragu</span>`:""}<b style="font-size:14px">${head}</b><button class="btn ghost sm hard ${isHard(q)?"on":""}" data-hard="${i}" style="margin-left:auto">${isHard(q)?"★ Tersulit ✓":"☆ Tandai tersulit"}</button></div><div class="qtext">${txt(q.q)}</div>${q.qh||""}${tblHTML(q.tb)}<div class="opts">${opts}</div>${q.ex?`<div class="concept"><b>Konsep kunci</b>${txt(q.ex)}</div>`:""}</article>`;};
+    return `<article class="rv ${q.sec==="TKP"?"tkp":a==null?"skip":ok?"ok":"no"}" id="rv${i}"><div class="qmeta"><span class="num">No. ${i+1}</span><span class="chip ${q.sec}">${q.sec}</span><span class="chip">${esc(q.sub)}</span>${p26chip(q)}${rsChip(q)}${aiChip(q)}${e.flag[i]?`<span class="chip">Ragu-ragu</span>`:""}<b style="font-size:14px">${head}</b><button class="btn ghost sm hard ${isHard(q)?"on":""}" data-hard="${i}" style="margin-left:auto">${isHard(q)?"★ Tersulit ✓":"☆ Tandai tersulit"}</button></div><div class="qtext">${txt(q.q)}</div>${q.qh||""}${tblHTML(q.tb)}<div class="opts">${opts}</div>${e.dist?distHTML(q,a,e.dist[i],e.distN):""}${q.ex?`<div class="concept"><b>Konsep kunci</b>${txt(q.ex)}</div>`:""}</article>`;};
   const cntF=k=>e.qs.filter((q,i)=>{const a=e.ans[i]; if(k==="all")return true; if(["TWK","TIU","TKP"].includes(k))return q.sec===k; if(k==="blank")return a==null; if(k==="flag")return e.flag[i]; if(k==="hard")return isHard(q); return k==="ok"?isOk(q,a):(!isOk(q,a)&&a!=null);}).length;
   return `<header class="top"><div class="wrap">${brand()}<div class="tbar"><button class="btn ghost sm" data-act="home">Kembali ke beranda</button><i class="tbsep" aria-hidden="true"></i>${viewBtns()}</div></div></header>
 <main class="wrap scr">${(S.result.attempt||1)>1?`<div class="status att-note" style="max-width:none">↻ <b>Pengerjaan ulang ke-${S.result.attempt}</b> untuk paket ini. Baris riwayatnya ditandai warna emas agar mudah dibandingkan dengan pengerjaan sebelumnya.</div>`:""}${S.result.practice?`<div class="status" style="max-width:none">Mode <b>Latihan Ulang ★ Soal Tersulit</b> — hasil dan pembahasan ditampilkan lengkap untuk evaluasi mandiri (tidak mengubah statistik tryout resmi).</div>`:S.result.unsaved?`<div class="status" style="max-width:none">Pengerjaan ini <b>tidak disimpan ke riwayat &amp; statistik</b> atas pilihanmu (terdeteksi anomali). Pembahasan tetap bisa kamu pelajari di bawah.</div>`:""}${S.result.pending?`<div class="pend-bar" role="alert" style="margin-top:14px"><div><b>⚠ Riwayat ini belum terbackup ke server.</b><br>Server tak bisa menyimpan riwayatmu sekarang, dan akan tersimpan di penyimpanan lokal perangkatmu. Hubungkan segera ke internet agar riwayatmu ditambahkan, jangan hapus cache/data browsermu sebelum terhubung ke internet.</div><button type="button" class="btn sm" data-act="syncpend">Coba sinkronkan</button></div>`:""}${S.result.when?`<div class="status" style="max-width:none">${NM()} sedang meninjau riwayat pengerjaan ${tgl(S.result.when)}.</div>`:""}<div class="res-head"><div class="total"><div class="muted" style="font-weight:700">Hasil ${NM()} · ${esc(e.title)} · ${e.qs.length} soal · ${fmtT(used)} terpakai</div>${e.ext?`<div style="margin-top:6px">${extTag(e.ext)}</div>`:""}<div class="big" style="margin-top:10px">${r.total}<small> / ${r.max}</small></div>${verdict}</div><div class="total"><div class="secbars">${bars}</div></div></div>
@@ -8407,9 +8539,11 @@ var EV=(()=>{
   function saveFile(name,text,type){ const b=new Blob([text],{type:type||"application/octet-stream"}), u=URL.createObjectURL(b), a=document.createElement("a"); a.href=u; a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(u); a.remove(); },500); }
   async function openReview(id,btn){ if(btn)btn.disabled=true; toast("Memuat pembahasan...");
     try{ const {data,error}=await sb.rpc("event_review",{p_event:id}); if(error)throw error;
-      const rows=(data.qs||[]).map((x,i)=>({q:unpackQ(x),a:data.ans&&data.ans[i]!=null?+data.ans[i]:null})).filter(r=>r.q);
+      const dd=data.dist&&Array.isArray(data.dist.d)?data.dist.d:null;
+      const rows=(data.qs||[]).map((x,i)=>({q:unpackQ(x),a:data.ans&&data.ans[i]!=null?+data.ans[i]:null,d:dd?dd[i]:null})).filter(r=>r.q);
       if(!rows.length)throw new Error("Soal tidak bisa dibaca.");
       const ex={title:data.title,qs:rows.map(r=>r.q),ans:rows.map(r=>r.a),flag:rows.map(()=>false),tm:rows.map(()=>0),ext:0,dur:data.dur,base:data.dur,awayCount:0,awaySec:0};
+      if(dd&&data.dist.n){ ex.dist=rows.map(r=>r.d); ex.distN=+data.dist.n; }
       S.result={exam:ex,score:score(ex),used:data.used,when:data.t,t:data.t,attempt:1,evrv:true}; S.screen="result"; S.filter="all"; S.rvCur=null; S._rvPrev=null; render(); scrollTo(0,0);
     }catch(err){ toast("Gagal memuat pembahasan: "+(err.message||err)); }
     if(btn)btn.disabled=false; }
