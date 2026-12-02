@@ -2236,6 +2236,16 @@ html[data-calm] .an-zone{transition:none;opacity:1;transform:none}
 .ltoc-i:hover{background:color-mix(in srgb,var(--tiu) 12%,transparent);color:var(--tiu)}
 .ltoc-i:focus-visible{outline:2px solid var(--tiu);outline-offset:1px}
 .ltoc-ic{font-size:16px;flex:none}
+/* Daftar isi melayang (selalu bisa diakses) */
+.ltoc-fab{position:fixed;right:20px;bottom:22px;z-index:60;width:50px;height:50px;border-radius:50%;border:0;cursor:pointer;background:var(--tiu);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px -8px color-mix(in srgb,var(--tiu) 70%,transparent);transition:transform .15s ease,box-shadow .15s ease}
+.ltoc-fab:hover{transform:translateY(-2px);box-shadow:0 14px 30px -8px color-mix(in srgb,var(--tiu) 80%,transparent)}
+.ltoc-fab:active{transform:scale(.95)}
+.ltoc-fab:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.ltoc-fab svg{width:24px;height:24px}
+.ltoc-pop{position:fixed;right:20px;bottom:82px;z-index:60;width:min(300px,86vw);max-height:62vh;overflow-y:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 48px -14px rgba(0,0,0,.5);padding:10px;animation:lStepIn .18s ease}
+.ltoc-pop-h{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:4px 8px 8px}
+.ltoc-pop-list .ltoc-i{font-size:14.5px}
+@media(max-width:480px){.ltoc-fab{right:14px;bottom:16px}.ltoc-pop{right:14px;bottom:74px}}
 
 /* Bagian & teks baca (longform, nyaman) */
 .lsec{scroll-margin-top:76px;margin-bottom:12px}
@@ -3609,8 +3619,11 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.2.1(9)";
+const APP_VER="v1.2.1(10)";
 const CHANGELOG=[
+  {v:"v1.2.1(10)",d:"2 Des 2026",items:[
+    "Belajar Materi: daftar isi kini selalu bisa diakses. Ada tombol daftar isi melayang di pojok kanan bawah yang muncul terus selama membaca — diketuk mana saja (di tengah, di bawah, di mana pun posisi halaman) langsung membuka daftar bagian, pilih satu untuk meluncur ke sana. Tutup dengan mengetuk di luar atau menekan Esc."
+  ]},
   {v:"v1.2.1(9)",d:"2 Des 2026",items:[
     "Perbaikan Belajar Materi: kotak langkah coret-coretan kini benar-benar tersembunyi di awal dan terbuka satu per satu saat tombol ditekan (sebelumnya semua langkah dan jawaban sudah tampil sejak awal sehingga tombol terasa tidak berfungsi). Penyebabnya aturan tampilan menimpa atribut sembunyi; sudah diperbaiki."
   ]},
@@ -9049,6 +9062,7 @@ function learnReader(m){
      ${body}
      <div class="lart-end">Selesai membaca. Sekarang buktikan di tryout — <button class="btn sm ghost" data-act="home">kembali ke beranda</button></div>
    </article>
+   ${secs.length>1?`<button type="button" class="ltoc-fab" data-ltocfab aria-label="Buka daftar isi" title="Daftar isi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="20" y2="12"/><line x1="8" y1="18" x2="20" y2="18"/><circle cx="3.6" cy="6" r="1.2" fill="currentColor" stroke="none"/><circle cx="3.6" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="3.6" cy="18" r="1.2" fill="currentColor" stroke="none"/></svg></button><div class="ltoc-pop" hidden role="menu" aria-label="Daftar isi"><div class="ltoc-pop-h">Daftar isi</div><div class="ltoc-pop-list">${toc}</div></div>`:""}
    <div style="height:60px"></div></main>`;
 }
 
@@ -9101,13 +9115,16 @@ function learnAnswer(id,i){
 
 document.addEventListener("click",ev=>{
   if(S.screen!=="learn"||!ev.target.closest)return;
+  const fab=ev.target.closest("[data-ltocfab]"); if(fab){ const pop=document.querySelector(".ltoc-pop"); if(pop){ pop.hidden=!pop.hidden; if(!pop.hidden)pop.scrollTop=0; } return; }
+  const toc=ev.target.closest("[data-ltoc]"); if(toc){ const el=document.getElementById(toc.dataset.ltoc); if(el)el.scrollIntoView({behavior:RM()?"auto":"smooth",block:"start"}); const pop=document.querySelector(".ltoc-pop"); if(pop)pop.hidden=true; return; }
+  const openPop=document.querySelector(".ltoc-pop:not([hidden])"); if(openPop&&!ev.target.closest(".ltoc-pop"))openPop.hidden=true;
   const matr=ev.target.closest("[data-matr]"); if(matr){ openMateri(matr.dataset.matr); return; }
   const back=ev.target.closest("[data-lback]"); if(back){ learnBackList(); return; }
-  const toc=ev.target.closest("[data-ltoc]"); if(toc){ const el=document.getElementById(toc.dataset.ltoc); if(el)el.scrollIntoView({behavior:RM()?"auto":"smooth",block:"start"}); return; }
   const st=ev.target.closest("[data-lstep]"); if(st){ learnStep(st.dataset.lstep); return; }
   const q=ev.target.closest("[data-lq]"); if(q){ learnAnswer(q.dataset.lq,+q.dataset.i); return; }
 });
 document.addEventListener("keydown",ev=>{
+  if(S.screen==="learn"&&ev.key==="Escape"){ const op=document.querySelector(".ltoc-pop:not([hidden])"); if(op){ op.hidden=true; return; } }
   if(!ev.target||!ev.target.matches)return;
   if((ev.key==="Enter"||ev.key===" ")){
     if(ev.target.matches(".learn-entry")){ ev.preventDefault(); ev.target.click(); return; }
