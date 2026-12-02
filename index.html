@@ -3420,8 +3420,11 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.2.1(4)";
+const APP_VER="v1.2.1(5)";
 const CHANGELOG=[
+  {v:"v1.2.1(5)",d:"2 Des 2026",items:[
+    "Kartu fitur bergilir di halaman masuk dipangkas menjadi 10 keunggulan utama (simulasi CAT, pembahasan tiap opsi, analitik, saran prioritas, soal tersulit, TO Serentak, sebaran jawaban, soal figural, dan progres di akun) agar lebih fokus dan menarik."
+  ]},
   {v:"v1.2.1(4)",d:"2 Des 2026",items:[
     "Animasi tahan opsi untuk simpan dan lanjut kini bergaya cair: warna muncul dari tengah opsi, tepinya lembut menyatu dengan latar, lalu melebar ke seluruh opsi diiringi riak seperti gelombang air. Animasi lama (isi geser kiri ke kanan) tetap tersedia di Pengaturan, Efek dan Alur Ujian, Animasi simpan klasik.",
     "Animasi geser untuk ragu-ragu kini bertepi lembut dan memudar perlahan ke transparan sehingga menyatu dengan latar.",
@@ -4895,37 +4898,15 @@ var AROT=(()=>{
   const C=["var(--twk)","var(--tiu)","var(--tkp)","var(--warn)","var(--sul)","var(--good)"];
   const F=[
     ["📦","Paket TO Full, Mini, dan Custom","Soal diacak tiap pengerjaan, nilai dihitung server."],
-    ["📊","Pembahasan dan statistik per materi","Lihat materi yang kuat dan yang masih bolong."],
+    ["⏱️","Simulasi ala CAT BKN","Timer dan penilaian TWK, TIU, TKP seperti ujian sungguhan."],
+    ["🔍","Pembahasan tiap opsi","Bukan cuma kunci, setiap pilihan jawaban dijelaskan alasannya."],
+    ["📈","Analitik per materi","Tahu persis materi yang kuat dan yang masih bolong."],
+    ["🎯","Saran prioritas belajar","Lihat bagian yang masih di bawah ambang batas kelulusan."],
     ["★","Soal tersulit dan latihan ulang","Simpan soal yang bikin salah, ulangi kapan saja."],
-    ["☁️","Progres tersimpan di akunmu","Lanjut dari HP atau laptop tanpa mulai dari nol."],
-    ["⏱️","Timer ala CAT BKN","Waktu mengacu jam server, jadi terasa seperti ujian asli."],
-    ["🔐","Kunci jawaban aman di server","Tidak ada kunci yang dikirim ke browser selama ujian."],
-    ["👆","Gestur cepat saat menjawab","Tahan opsi untuk simpan dan lanjut, geser untuk tandai ragu."],
-    ["⌨️","Pintasan keyboard","Tombol A sampai E memilih jawaban, panah untuk pindah soal."],
-    ["🏁","TO Serentak","Ujian bareng di jam yang sama dengan peserta lain."],
-    ["🏆","Klasemen live","Posisimu diperbarui selama event berlangsung."],
-    ["👥","Sebaran jawaban peserta","Lihat berapa persen peserta memilih tiap opsi saat pembahasan."],
-    ["🛂","Paspor riwayat .rtskd","Nilai TO Serentak tetap tercatat dari event ke event."],
-    ["🧘","Ruang steril dan pemanasan","Napas kotak, tabel Schulte, dan hitung kilat sebelum ujian."],
-    ["🧩","Soal figural","Serial gambar, analogi gambar, dan penalaran matriks."],
-    ["🗓️","Countdown SKD","Hitung mundur menuju hari tes yang kamu pilih."],
-    ["📈","Analitik per bagian","Grafik capaian TWK, TIU, TKP dibanding garis ambang."],
-    ["🎯","Saran prioritas belajar","Tahu bagian mana yang masih di bawah ambang batas."],
-    ["🔍","Pembahasan tiap opsi","Bukan cuma kunci, tiap pilihan dijelaskan alasannya."],
-    ["💡","Konsep kunci","Ringkasan konsep di bawah setiap pembahasan soal."],
-    ["⏳","Waktu per soal","Lihat soal mana yang paling menyita waktumu."],
-    ["💾","Aman dari refresh","Jawaban tersimpan otomatis dan sesi bisa dipulihkan."],
-    ["📶","Tahan internet putus","Tetap kerjakan, jawaban dinilai saat koneksi pulih."],
-    ["👑","Mode Sultan dan tambahan waktu","Latihan paket Custom dengan waktu longgar."],
-    ["🌙","Tema gelap dan mode OLED","Nyaman untuk belajar malam hari."],
-    ["🔤","Mode disleksia","Huruf ramah disleksia dan jarak baca lebih lega."],
-    ["🎨","Mode buta warna","Benar dan salah juga ditandai simbol, bukan hanya warna."],
-    ["🔎","Ukuran tampilan 80 sampai 140%","Atur besar huruf sesuai layar dan matamu."],
-    ["🥔","Mode Kentang","Animasi bisa dimatikan agar ringan di HP lama."],
-    ["🔔","Notifikasi pengumuman","Kabar paket baru dan info Admin lewat ikon bel."],
-    ["📥","Unduh cadangan data","Riwayat dan statistik bisa diunduh kapan saja."],
-    ["🗂️","Arsip paket","Rapikan paket yang sudah selesai dikerjakan."],
-    ["🛡️","Anti-screenshot 3 lapis","Soal dilindungi watermark dan buram otomatis."]
+    ["🏁","TO Serentak dan klasemen live","Bersaing dengan peserta lain di jam yang sama."],
+    ["👥","Sebaran jawaban peserta","Bandingkan pilihanmu dengan peserta lain saat pembahasan."],
+    ["🧩","Soal figural interaktif","Serial gambar, analogi gambar, dan penalaran matriks."],
+    ["☁️","Progres aman di akunmu","Lanjut dari HP atau laptop, tahan refresh dan internet putus."]
   ];
   const MS=4200; let order=null, pos=0, tm=0, paused=false;
   const shuf=()=>{ const o=F.map((x,i)=>i); for(let i=o.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [o[i],o[j]]=[o[j],o[i]]; } return o; };
