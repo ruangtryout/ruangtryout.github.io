@@ -2171,6 +2171,163 @@ html:not([data-hswipe]) .exam .opt[data-opt].holding{transform:none;animation:lq
 .an.on .an-zone{opacity:1;transform:none}
 @media (max-width:520px){.an-zone b small{display:none}.an-zone b{left:5px;font-size:10px}}
 html[data-calm] .an-zone{transition:none;opacity:1;transform:none}
+
+/* ===== Belajar Materi ===== */
+/* ================= BELAJAR MATERI (v1.2.1(8)) ================= */
+/* Entry di beranda */
+.learn-entry{display:flex;align-items:center;gap:16px;margin-bottom:30px;padding:18px 20px;border-radius:16px;cursor:pointer;
+  border:1px solid color-mix(in srgb,var(--tiu) 30%,var(--line));
+  background:linear-gradient(120deg,color-mix(in srgb,var(--tiu) 10%,var(--surface)),var(--surface));
+  transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.learn-entry:hover{transform:translateY(-2px);box-shadow:0 14px 30px -18px color-mix(in srgb,var(--tiu) 60%,transparent);border-color:color-mix(in srgb,var(--tiu) 50%,var(--line))}
+.learn-entry:focus-visible{outline:2px solid var(--tiu);outline-offset:2px}
+.learn-entry .le-ic{font-size:34px;line-height:1;flex:none}
+.learn-entry .le-tx{flex:1;min-width:0}
+.learn-entry .le-tx h3{margin:0 0 3px;font-size:18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.learn-entry .le-tx p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.5}
+.learn-entry .le-go{flex:none;align-self:center;font-weight:700;font-size:13px;color:var(--tiu);white-space:nowrap}
+.le-badge{font-size:10.5px;font-weight:800;padding:1px 8px;border-radius:99px;background:color-mix(in srgb,var(--tiu) 18%,transparent);color:var(--tiu);letter-spacing:.02em}
+.le-badge.draft{background:color-mix(in srgb,var(--warn) 20%,transparent);color:var(--warn)}
+@media(max-width:560px){.learn-entry .le-go{display:none}}
+
+/* Loading */
+.le-load{display:flex;align-items:center;gap:12px;justify-content:center;color:var(--muted);padding:40px 20px;font-weight:600}
+.le-spin{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--soft);border-top-color:var(--tiu);animation:leSpin .8s linear infinite;flex:none}
+@keyframes leSpin{to{transform:rotate(360deg)}}
+
+/* Daftar materi (dunia baru) */
+.learn-hero{display:flex;gap:16px;align-items:flex-start;margin:6px 0 26px;padding:22px 22px;border-radius:18px;
+  border:1px solid var(--line);background:linear-gradient(135deg,color-mix(in srgb,var(--tiu) 9%,var(--surface)),var(--surface))}
+.learn-hero .lh-ic{font-size:40px;line-height:1;flex:none}
+.learn-hero h1{margin:0 0 6px;font-size:26px;letter-spacing:-.02em}
+.learn-hero p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.55;max-width:60ch}
+.lgrp{margin-bottom:26px}
+.lgrp-h{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.lgrp-h h3{margin:0;font-size:16px;color:var(--ink)}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.lcard{display:flex;align-items:flex-start;gap:14px;padding:16px;border-radius:14px;border:1px solid var(--line);background:var(--surface);
+  cursor:pointer;text-align:left;transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease}
+.lcard:hover{transform:translateY(-2px);box-shadow:0 12px 26px -18px rgba(0,0,0,.5);border-color:color-mix(in srgb,var(--tiu) 40%,var(--line))}
+.lcard:focus-visible{outline:2px solid var(--tiu);outline-offset:2px}
+.lcard .lcard-ic{font-size:26px;line-height:1;flex:none;margin-top:2px}
+.lcard .lcard-b{flex:1;min-width:0}
+.lcard h4{margin:0 0 4px;font-size:15.5px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.lcard p{margin:0 0 9px;color:var(--muted);font-size:13px;line-height:1.5}
+.lcard-meta{display:flex;flex-wrap:wrap;gap:10px;font-size:11.5px;color:var(--muted);font-weight:600}
+.lcard-go{flex:none;align-self:center;font-size:18px;color:var(--muted);transition:transform .14s ease,color .14s ease}
+.lcard:hover .lcard-go{transform:translateX(3px);color:var(--tiu)}
+.lcard.soon{cursor:default;border-style:dashed;opacity:.9}
+.lcard.soon:hover{transform:none;box-shadow:none;border-color:var(--line)}
+
+/* ---- Pembaca (blog estetik) ---- */
+.lread{max-width:800px}
+.lread-top{margin:4px 0 14px}
+.lart{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:34px clamp(18px,4vw,46px) 30px;max-width:760px;margin:0 auto}
+.lart-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.lart-meta{font-size:12.5px;color:var(--muted);font-weight:600}
+.lart-title{margin:0 0 10px;font-size:clamp(23px,4.2vw,31px);line-height:1.22;letter-spacing:-.02em}
+.lart-lead{margin:0 0 18px;font-size:16px;line-height:1.6;color:var(--muted)}
+.lart-end{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+
+/* Daftar isi */
+.ltoc{margin:0 0 26px;padding:14px 16px;border-radius:12px;background:color-mix(in srgb,var(--tiu) 6%,var(--soft));border:1px solid var(--line)}
+.ltoc-t{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:8px}
+.ltoc-i{display:flex;align-items:center;gap:9px;padding:7px 8px;border-radius:8px;cursor:pointer;color:var(--ink);font-size:14px;font-weight:600;text-decoration:none}
+.ltoc-i:hover{background:color-mix(in srgb,var(--tiu) 12%,transparent);color:var(--tiu)}
+.ltoc-i:focus-visible{outline:2px solid var(--tiu);outline-offset:1px}
+.ltoc-ic{font-size:16px;flex:none}
+
+/* Bagian & teks baca (longform, nyaman) */
+.lsec{scroll-margin-top:76px;margin-bottom:12px}
+.lsec+.lsec{margin-top:30px;padding-top:26px;border-top:1px solid var(--line)}
+.lsec-h{font-size:21px;letter-spacing:-.01em;margin:0 0 14px;display:flex;align-items:center;gap:10px}
+.lsec-ic{font-size:21px;flex:none}
+.lp{font-size:16.5px;line-height:1.75;margin:0 0 15px;color:var(--ink)}
+.lh3{font-size:16.5px;margin:22px 0 10px;letter-spacing:-.01em;color:var(--ink)}
+.lhr{border:0;border-top:1px solid var(--line);margin:22px 0}
+.llist{font-size:16px;line-height:1.72;margin:0 0 15px;padding-left:22px}
+.llist li{margin-bottom:7px}
+.lart code.lmono{font-family:var(--f-mono);font-size:.92em;background:var(--soft);padding:1px 6px;border-radius:6px}
+.lart b{font-weight:700}
+
+/* Callout */
+.lcall{margin:16px 0;padding:13px 16px;border-radius:12px;border:1px solid var(--line);border-left-width:4px;background:var(--soft);font-size:15px;line-height:1.65}
+.lcall-h{font-weight:800;font-size:13.5px;margin-bottom:4px;letter-spacing:.01em}
+.lcall-b{color:var(--ink)}
+.lcall.tip{border-left-color:var(--good);background:color-mix(in srgb,var(--good) 9%,var(--surface))}
+.lcall.tip .lcall-h{color:var(--good)}
+.lcall.warn{border-left-color:var(--warn);background:color-mix(in srgb,var(--warn) 11%,var(--surface))}
+.lcall.warn .lcall-h{color:var(--warn)}
+.lcall.info{border-left-color:var(--tiu);background:color-mix(in srgb,var(--tiu) 8%,var(--surface))}
+.lcall.info .lcall-h{color:var(--tiu)}
+.lcall.key{border-left-color:var(--tiu);background:color-mix(in srgb,var(--tiu) 10%,var(--surface))}
+.lcall.key .lcall-h{color:var(--tiu)}
+
+/* Tabel */
+.ltbl-wrap{margin:16px 0 6px;overflow-x:auto;border:1px solid var(--line);border-radius:12px;-webkit-overflow-scrolling:touch}
+.ltbl{border-collapse:collapse;width:100%;font-size:14px;min-width:360px}
+.ltbl-wrap.wide .ltbl{min-width:560px}
+.ltbl th,.ltbl td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.5}
+.ltbl th{background:var(--soft);font-weight:700;font-size:12.5px;white-space:nowrap;position:sticky;top:0}
+.ltbl tr:last-child td,.ltbl tbody tr:last-child td{border-bottom:0}
+.ltbl td:first-child{font-weight:600}
+.ltbl-cap{font-size:12.5px;color:var(--muted);margin:0 0 14px;padding-left:2px}
+
+/* Contoh premis */
+.lex{margin:16px 0;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 3%,var(--surface))}
+.lex-h{font-weight:800;font-size:13.5px;margin-bottom:8px;color:var(--ink)}
+.lex-pr{list-style:none;margin:0 0 10px;padding:0}
+.lex-pr li{font-size:14.5px;line-height:1.6;padding:3px 0 3px 16px;position:relative;color:var(--ink)}
+.lex-pr li:before{content:"";position:absolute;left:2px;top:12px;width:6px;height:6px;border-radius:50%;background:var(--muted)}
+.lex-cor{font-size:13.5px;color:var(--muted);margin-bottom:9px;font-family:var(--f-mono)}
+.lex-ks{display:flex;gap:10px;align-items:baseline;padding:10px 12px;border-radius:9px;background:color-mix(in srgb,var(--good) 12%,var(--surface));font-size:15px;line-height:1.55}
+.lex-ks-l{flex:none;font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--good)}
+.lex-nb{margin-top:9px;font-size:13px;color:var(--muted);line-height:1.55;font-style:italic}
+
+/* Langkah coret-coretan (interaktif) */
+.lstepbox{margin:16px 0;padding:16px;border-radius:13px;border:1px solid color-mix(in srgb,var(--tiu) 24%,var(--line));background:color-mix(in srgb,var(--tiu) 5%,var(--surface))}
+.lstep-h{font-weight:800;font-size:14.5px;margin-bottom:8px;color:var(--tiu)}
+.lstep-soal{font-size:14.5px;line-height:1.6;margin-bottom:12px;color:var(--ink)}
+.lstep-list{list-style:none;margin:0;padding:0}
+.lstep-i{display:flex;gap:11px;align-items:flex-start;padding:8px 0;font-size:15px;line-height:1.6;animation:lStepIn .3s ease}
+.lstep-i+.lstep-i{border-top:1px dashed var(--line)}
+@keyframes lStepIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.lstep-n{flex:none;width:23px;height:23px;border-radius:50%;background:var(--tiu);color:#fff;font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.lstep-hasil{display:flex;gap:10px;align-items:baseline;margin-top:12px;padding:11px 13px;border-radius:9px;background:color-mix(in srgb,var(--good) 14%,var(--surface));font-size:15px;line-height:1.55;animation:lStepIn .3s ease}
+.lstep-hasil-l{flex:none;font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--good)}
+.lstep-btn{margin-top:12px}
+
+/* Kuis (interaktif, gaya Brilliant) */
+.lquiz{margin:18px 0;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--surface)}
+.lq-label{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);margin-bottom:7px}
+.lq-soal{font-size:15.5px;line-height:1.6;margin-bottom:13px;font-weight:600;color:var(--ink)}
+.lq-opts{display:flex;flex-direction:column;gap:9px}
+.lq-opt{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:11px 13px;border-radius:11px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-size:14.5px;line-height:1.45;cursor:pointer;transition:border-color .13s ease,background .13s ease,transform .1s ease}
+.lq-opt:hover:not(:disabled){border-color:color-mix(in srgb,var(--tiu) 55%,var(--line));background:color-mix(in srgb,var(--tiu) 6%,var(--surface))}
+.lq-opt:active:not(:disabled){transform:scale(.99)}
+.lq-opt:focus-visible{outline:2px solid var(--tiu);outline-offset:1px}
+.lq-opt:disabled{cursor:default}
+.lq-let{flex:none;width:25px;height:25px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:var(--muted)}
+.lq-tx{flex:1}
+.lq-opt.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 13%,var(--surface))}
+.lq-opt.ok .lq-let{border-color:var(--good);background:var(--good);color:#fff}
+.lq-opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--surface))}
+.lq-opt.no .lq-let{border-color:var(--bad);background:var(--bad);color:#fff}
+.lq-opt.ok:after{content:"✓";margin-left:auto;font-weight:800;color:var(--good)}
+.lq-opt.no:after{content:"✗";margin-left:auto;font-weight:800;color:var(--bad)}
+.lq-bahas{margin-top:13px;padding:13px 15px;border-radius:11px;background:var(--soft);border:1px solid var(--line);animation:lStepIn .25s ease}
+.lq-verdict{font-weight:800;font-size:14px;margin-bottom:5px}
+.lq-verdict.ok{color:var(--good)}
+.lq-verdict.no{color:var(--bad)}
+.lq-ex{font-size:14.5px;line-height:1.6;color:var(--ink)}
+
+@media(max-width:480px){
+  .lart{padding:24px 16px 24px;border-radius:14px}
+  .learn-hero{flex-direction:column;gap:10px;padding:18px}
+  .learn-hero h1{font-size:22px}
+  .lgrid{grid-template-columns:1fr}
+  .lp,.llist{font-size:16px}
+}
 </style>
 </head>
 <body>
@@ -3451,8 +3608,13 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.2.1(7)";
+const APP_VER="v1.2.1(8)";
 const CHANGELOG=[
+  {v:"v1.2.1(8)",d:"2 Des 2026",items:[
+    "Fitur baru Belajar Materi: ruang baca materi SKD per sub-bagian dengan tampilan rapi dan nyaman untuk dibaca panjang, dilengkapi daftar isi antarbagian. Materi pertama yang tersedia adalah Silogisme (TIU) — dari kamus simbol, silogisme kondisional dan kategoris, enam trik cepat coret-coretan, delapan jebakan pengecoh, sampai latihan soal.",
+    "Materi dilengkapi elemen interaktif: kuis pilihan ganda yang langsung menampilkan kunci dan pembahasan setelah dijawab, serta kotak langkah coret-coretan yang dibuka bertahap. Isi materi disimpan di database sehingga tidak membebani halaman, dan materi baru bisa ditambah tanpa mengubah aplikasi.",
+    "Bagan Nilai ambang batas di beranda diganti dengan pintu masuk Belajar Materi. Angka ambang batas kelulusan tetap dipakai pada penilaian dan saran prioritas di hasil tryout."
+  ]},
   {v:"v1.2.1(7)",d:"2 Des 2026",items:[
     "Grafik Waktu tiap soal kini punya zona latar per bagian: TWK, TIU, dan TKP diberi warna khas bagian yang transparan dengan arsiran halus, garis batas putus-putus di pergantian bagian, serta label nama bagian dan rentang nomor soal di atasnya.",
     "Pilihan tampilan pembahasan Semua (gulir) dihapus: pembahasan kini selalu per soal (satu kotak per soal dengan tombol Sebelumnya/Berikutnya, panah kiri-kanan, dan klik nomor di peta soal). Berlaku di hasil ujian, Riwayat, dan pembahasan TO Serentak."
@@ -5095,6 +5257,7 @@ function render(){ syncDocTitle(); const app=$("#app"); clearInterval(timerH); c
   if(S.screen==="brief"&&S.exam)app.innerHTML=briefHTML();
   else if(S.screen==="exam"&&S.exam){ app.innerHTML=examHTML(); applyExamNetGlow(); const pc=S._pc; if(pc!==S.exam.cur){const c=app.querySelector(".qcard"); if(c)c.classList.add("qin"); S._pc=S.exam.cur; trace(app.querySelector(".side .ngrid"),"data-go",pc,S.exam.cur,b=>b.classList.contains("ans"));} tick(); timerH=setInterval(tick,250); }
   else if(S.screen==="hard")app.innerHTML=hardHTML();
+  else if(S.screen==="learn")app.innerHTML=learnHTML();
   else if(S.screen==="result"&&S.result){ app.innerHTML=resultHTML(); rvAfter(); }
   else if(S.screen==="mon"&&isAdmin()){ app.innerHTML=MON.html(); MON.mount(); }
   else { S.screen="home"; app.innerHTML=homeHTML(); initHome(); }
@@ -5144,7 +5307,7 @@ const BTI=(()=>{
     if(d.filter)return {all:I.grid,no:I.x,ok:I.check,blank:I.empty,flag:I.ask,hard:I.star}[d.filter]||null;
     if(b.hasAttribute("data-pickmode"))return /batal/i.test(t)?I.x:I.square; if(b.hasAttribute("data-pickdl"))return I.down; if(b.hasAttribute("data-pickall"))return I.check;
     if(b.id==="rvlGo")return I.eye; if(b.hasAttribute("data-anx"))return I.x; if(b.tagName==="LABEL"&&/gabung|impor/i.test(t))return I.merge; return null; };
-  function one(b){ if(b.closest(".modal,.pkmenu-pop,.pkhist-pop,.ntf-pop,.mon,.upd-bar,.ev-z")||b.classList.contains("pk-mini")||b.classList.contains("pk-sug")||[...b.children].some(c=>c.classList.contains("ic")))return;
+  function one(b){ if(b.closest(".modal,.pkmenu-pop,.pkhist-pop,.ntf-pop,.mon,.upd-bar,.ev-z,.learn-scr")||b.classList.contains("pk-mini")||b.classList.contains("pk-sug")||[...b.children].some(c=>c.classList.contains("ic")))return;
     let t=b.textContent.replace(/\s+/g," ").trim().replace(/^[^A-Za-z]+|[^A-Za-z0-9)?]+$/g,""); if(!t)return; const ic=pick(b,t); if(!ic)return;
     let cnt=""; if(b.dataset.filter||b.dataset.anf||b.hasAttribute("data-pickdl")){ const m=t.match(/^(.*?)\s*\(?(\d+)\)?$/); if(m){t=m[1]; cnt=m[2];} }
     b.classList.add("ibt"); if(b.dataset.anf)b.classList.add("anf-"+b.dataset.anf); b.setAttribute("aria-label",cnt?t+" "+cnt:t); b.removeAttribute("title");
@@ -5986,7 +6149,7 @@ function bootIntro(){
 }
 // ---------- paket saya: dek kartu (coverflow) atau daftar ringkas, tinggi tetap agar riwayat tidak tenggelam ----------
 function quickNav(){ const nR=RIW.length+STATLOG.filter(x=>!RIW.some(h=>h.id===x.id)).length+HI.length;
-  return `<nav class="qjump" aria-label="Pintasan"><button type="button" class="qj" data-jump="riw">${XIC.clock}<span>Riwayat</span><b>${nR}</b></button><button type="button" class="qj" data-jumpstat>${XIC.stat}<span>Statistik</span></button><button type="button" class="qj" data-jump="hardsec"><span class="st">★</span><span>Soal tersulit</span><b>${HARD.length}</b></button>${isAdmin()&&!PREF.admHideImp?`<button type="button" class="qj" data-jump="drop">${XIC.doc}<span>Impor paket (Admin)</span></button>`:""}</nav>`; }
+  return `<nav class="qjump" aria-label="Pintasan"><button type="button" class="qj" data-jump="riw">${XIC.clock}<span>Riwayat</span><b>${nR}</b></button><button type="button" class="qj" data-jumpstat>${XIC.stat}<span>Statistik</span></button><button type="button" class="qj" data-jump="hardsec"><span class="st">★</span><span>Soal tersulit</span><b>${HARD.length}</b></button><button type="button" class="qj" data-act="learn">${XIC.doc}<span>Belajar Materi</span></button>${isAdmin()&&!PREF.admHideImp?`<button type="button" class="qj" data-jump="drop">${XIC.doc}<span>Impor paket (Admin)</span></button>`:""}</nav>`; }
 const pkCount=p=>(p.meta&&p.meta.n!=null)?p.meta.n:(Array.isArray(p.qs)?p.qs.length:0);
 const pkSec=p=>(p.meta&&p.meta.c)?p.meta.c:(Array.isArray(p.qs)?cnt(p.qs):{TWK:0,TIU:0,TKP:0});
 const pkAI=p=>{ if(p.meta&&Array.isArray(p.meta.ai)&&p.meta.ai.length)return p.meta.ai; if(!Array.isArray(p.qs))return []; const c={}; p.qs.forEach(x=>{const b=byOf(x); const k=b.a+"|"+String(b.m||"").toLowerCase(); c[k]=c[k]||{by:{a:b.a,m:b.m||"",s:1},n:0}; c[k].n++;}); return Object.values(c).sort((x,y)=>y.n-x.n); };
@@ -6753,11 +6916,7 @@ function homeHTML(){
   <div class="row"><label class="field">Nama paket (opsional)<input type="text" id="pn" maxlength="80" placeholder="mis. Tryout SKD Paket #1"></label><button class="btn sm" data-act="imp">Simpan ke database</button></div>
   <div id="prep" class="muted" style="font-size:14px;margin-top:8px"></div></div></details>`:""}
  ${historyHTML()}
- <details class="panel pgfold" style="margin-bottom:30px"><summary>Nilai ambang batas (Kepmenpan RB 674/2026)</summary><div style="overflow-x:auto"><table class="pg"><thead><tr><th>Jalur</th><th>TWK</th><th>TIU</th><th>TKP</th><th>Kumulatif</th></tr></thead><tbody>
-  <tr><td>Umum</td><td class="mono">65</td><td class="mono">80</td><td class="mono">166</td><td class="mono">-</td></tr>
-  <tr><td>Cumlaude dan diaspora</td><td class="mono">-</td><td class="mono">min 85</td><td class="mono">-</td><td class="mono">min 311</td></tr>
-  <tr><td>Disabilitas dan putra/putri Papua</td><td class="mono">-</td><td class="mono">min 60</td><td class="mono">-</td><td class="mono">min 286</td></tr></tbody></table></div>
-  <div class="muted" style="font-size:13px;margin-top:8px">Hasil tryout dinilai dengan ambang jalur umum.</div></details>
+ <section class="learn-entry" data-act="learn" role="button" tabindex="0" aria-label="Buka Belajar Materi"><div class="le-ic" aria-hidden="true">📚</div><div class="le-tx"><h3>Belajar Materi<span class="le-badge">Baru</span></h3><p>Dunia materi SKD per sub-bagian — dari konsep sampai trik cepat, lengkap dengan latihan interaktif. Baca santai, pahami, lalu buktikan di tryout.</p></div><div class="le-go" aria-hidden="true">Mulai belajar →</div></section>
  <footer class="copy">© ${new Date().getFullYear()} Syahr0el. All rights reserved.<br>Ruang Tryout SKD. Hak cipta dilindungi. Dilarang menyalin, mengubah, atau menyebarluaskan tanpa izin pembuat.</footer>
 </main>`;
 }
@@ -7169,6 +7328,7 @@ document.addEventListener("click",async ev=>{
   else if(a==="hard"){const e=S.exam; if(e.sessionId){ e.hardMark=e.hardMark||Array(e.qs.length).fill(false); e.hardMark[e.cur]=!e.hardMark[e.cur]; saveExamDraft(true); toast(e.hardMark[e.cur]?"Ditandai tersulit (otomatis disimpan setelah ujian selesai).":"Tanda soal tersulit dibatalkan."); if(S.screen==="exam")render(); } else { await toggleHard(e.qs[e.cur],e.title,e.ans[e.cur]); if(S.screen==="exam")render(); } }
   else if(a==="hardlist"){await hydrateHard(); S.screen="hard";render();scrollTo(0,0);}
   else if(a==="hardrun"){await hydrateHard(); const qs=HARD.map(h=>h.q).filter(Boolean); if(qs.length)prep({name:"Latihan ulang soal tersulit",menit:Math.max(1,Math.round(qs.length*100/110)),qs});}
+  else if(a==="learn")openLearnList();
   else if(a==="backup")backup();
 });
 document.addEventListener("keydown",ev=>{
@@ -8807,6 +8967,150 @@ async function backfillPkgMeta(){
   }
   if(updated&&S.screen==="home")reRender();
 }
+/* ================= BELAJAR MATERI (v1.2.1(8)) ================= */
+var LEARN={list:null,cur:null,err:null,loading:false};
+// Format inline aman: **tebal**, `mono`, dan <br> (konten tepercaya dari Admin/DB).
+function lmi(s){
+  s=esc(String(s==null?"":s));
+  s=s.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+  s=s.replace(/`([^`]+)`/g,'<code class="lmono">$1</code>');
+  s=s.replace(/&lt;br&gt;/g,'<br>');
+  return s;
+}
+const LCAT={TWK:{c:"twk",n:"Wawasan Kebangsaan"},TIU:{c:"tiu",n:"Intelegensia Umum"},TKP:{c:"tkp",n:"Karakteristik Pribadi"}};
+const lcatMeta=k=>LCAT[k]||{c:"",n:k};
+
+async function openLearnList(){
+  S.exam=null; S.result=null; S.screen="learn"; LEARN.cur=null; LEARN.err=null;
+  if(!LEARN.list){
+    LEARN.loading=true; render(); scrollTo(0,0);
+    try{ const {data,error}=await sb.rpc("learn_list"); if(error)throw error; LEARN.list=data||[]; }
+    catch(e){ LEARN.err=e.message||String(e); }
+    LEARN.loading=false;
+  }
+  render(); scrollTo(0,0);
+}
+async function openMateri(slug){
+  S.screen="learn"; LEARN.err=null; LEARN.loading=true; LEARN.cur={slug,loading:true}; render(); scrollTo(0,0);
+  try{
+    const {data,error}=await sb.rpc("learn_get",{p_slug:slug}); if(error)throw error;
+    const row=Array.isArray(data)?data[0]:data; if(!row)throw new Error("Materi tidak ditemukan.");
+    LEARN.cur=row;
+  }catch(e){ LEARN.err=e.message||String(e); LEARN.cur=null; }
+  LEARN.loading=false; render(); scrollTo(0,0);
+}
+function learnBackList(){ LEARN.cur=null; LEARN.err=null; render(); scrollTo(0,0); }
+
+function learnHTML(){
+  const head=`<header class="top"><div class="wrap">${brand()}<div class="tbar"><button class="btn ghost sm" data-act="home">Kembali ke beranda</button><i class="tbsep" aria-hidden="true"></i>${viewBtns()}</div></div></header>`;
+  if(LEARN.cur&&!LEARN.cur.loading&&LEARN.cur.body) return head+learnReader(LEARN.cur);
+  if(LEARN.loading||(LEARN.cur&&LEARN.cur.loading)) return head+`<main class="wrap scr learn-scr"><div class="le-load panel"><span class="le-spin" aria-hidden="true"></span> Memuat materi...</div></main>`;
+  return head+learnListHTML();
+}
+
+function learnListHTML(){
+  if(LEARN.err) return `<main class="wrap scr learn-scr"><div class="empty panel">Gagal memuat daftar materi: ${esc(LEARN.err)}<div style="margin-top:12px"><button class="btn sm" data-act="learn">Coba lagi</button></div></div></main>`;
+  const list=LEARN.list||[];
+  const groups={}; list.forEach(m=>{ (groups[m.kategori]=groups[m.kategori]||[]).push(m); });
+  const order=["TWK","TIU","TKP"]; const keys=order.filter(k=>groups[k]).concat(Object.keys(groups).filter(k=>order.indexOf(k)<0));
+  const soon=`<article class="lcard soon" aria-disabled="true"><div class="lcard-ic">⏳</div><div class="lcard-b"><h4>Materi lain menyusul</h4><p class="muted">Sub-materi berikutnya sedang disiapkan dan akan muncul di sini.</p></div></article>`;
+  const cards=keys.map(k=>{ const cm=lcatMeta(k);
+    const items=groups[k].map(m=>`<article class="lcard" data-matr="${esc(m.slug)}" role="button" tabindex="0" aria-label="Buka materi ${esc(m.sub)}">
+      <div class="lcard-ic">${esc(m.ikon||"📘")}</div>
+      <div class="lcard-b"><h4>${esc(m.sub)}${m.status!=="published"?' <span class="le-badge draft">Draf</span>':''}</h4>
+      <p>${esc(m.ringkas||m.judul||"")}</p>
+      <div class="lcard-meta"><span>${m.n_sections||0} bagian</span>${m.estimasi_menit?`<span>±${m.estimasi_menit} mnt baca</span>`:""}</div></div>
+      <div class="lcard-go" aria-hidden="true">→</div></article>`).join("");
+    return `<section class="lgrp"><div class="lgrp-h"><span class="chip ${cm.c}">${k}</span><h3>${esc(cm.n)}</h3></div><div class="lgrid">${items}</div></section>`;
+  }).join("");
+  return `<main class="wrap scr learn-scr">
+   <section class="learn-hero"><div class="lh-ic">📚</div><div class="lh-tx"><h1>Belajar Materi</h1><p>Pahami tiap sub-bagian SKD dengan tenang — konsep, trik cepat, jebakan, dan latihan interaktif. Baca di sini, buktikan di tryout.</p></div></section>
+   ${list.length?cards:`<div class="empty panel">Belum ada materi yang tersedia. Nantikan ya!</div>`}
+   <section class="lgrp"><div class="lgrid">${soon}</div></section>
+   <div style="height:40px"></div></main>`;
+}
+
+function learnReader(m){
+  const secs=(m.body&&m.body.sections)||[];
+  const cm=lcatMeta(m.kategori);
+  const toc=secs.map(s=>`<a class="ltoc-i" data-ltoc="ls-${esc(s.id)}" role="button" tabindex="0">${s.ikon?`<span class="ltoc-ic">${esc(s.ikon)}</span>`:""}<span>${esc(s.judul)}</span></a>`).join("");
+  const body=secs.map((s,si)=>`<section class="lsec" id="ls-${esc(s.id)}"><h2 class="lsec-h">${s.ikon?`<span class="lsec-ic">${esc(s.ikon)}</span>`:""}${esc(s.judul)}</h2>${(s.blocks||[]).map((b,bi)=>learnBlock(b,si,bi)).join("")}</section>`).join("");
+  return `<main class="wrap scr learn-scr lread">
+   <div class="lread-top"><button class="btn ghost sm" data-lback>← Semua materi</button></div>
+   <article class="lart">
+     <div class="lart-head"><span class="chip ${cm.c}">${esc(m.kategori)}</span>${m.estimasi_menit?`<span class="lart-meta">±${m.estimasi_menit} menit baca</span>`:""}</div>
+     <h1 class="lart-title">${esc(m.judul)}</h1>
+     ${m.ringkas?`<p class="lart-lead">${esc(m.ringkas)}</p>`:""}
+     ${secs.length>1?`<nav class="ltoc" aria-label="Daftar isi"><div class="ltoc-t">Daftar isi</div>${toc}</nav>`:""}
+     ${body}
+     <div class="lart-end">Selesai membaca. Sekarang buktikan di tryout — <button class="btn sm ghost" data-act="home">kembali ke beranda</button></div>
+   </article>
+   <div style="height:60px"></div></main>`;
+}
+
+function learnBlock(b,si,bi){
+  const t=b.t;
+  if(t==="p") return `<p class="lp">${lmi(b.html)}</p>`;
+  if(t==="h") return `<h3 class="lh3">${esc(b.teks)}</h3>`;
+  if(t==="divider") return `<hr class="lhr">`;
+  if(t==="list"){ const tag=b.ol?"ol":"ul"; return `<${tag} class="llist">${(b.item||[]).map(x=>`<li>${lmi(x)}</li>`).join("")}</${tag}>`; }
+  if(t==="callout"){ const g=["tip","warn","info","key"].indexOf(b.gaya)>=0?b.gaya:"info";
+    return `<div class="lcall ${g}">${b.judul?`<div class="lcall-h">${esc(b.judul)}</div>`:""}<div class="lcall-b">${lmi(b.html)}</div></div>`; }
+  if(t==="table"){
+    const head=(b.head||[]).map(h=>`<th>${lmi(h)}</th>`).join("");
+    const rows=(b.rows||[]).map(r=>`<tr>${r.map(c=>`<td>${lmi(c)}</td>`).join("")}</tr>`).join("");
+    return `<div class="ltbl-wrap${b.wide?" wide":""}"><table class="ltbl">${b.head?`<thead><tr>${head}</tr></thead>`:""}<tbody>${rows}</tbody></table></div>${b.cap?`<div class="ltbl-cap">${lmi(b.cap)}</div>`:""}`;
+  }
+  if(t==="contoh"){
+    const pr=(b.premis||[]).map(x=>`<li>${lmi(x)}</li>`).join("");
+    return `<div class="lex">${b.judul?`<div class="lex-h">${esc(b.judul)}</div>`:""}<ul class="lex-pr">${pr}</ul>${b.coretan?`<div class="lex-cor"><b>Coretan:</b> ${lmi(b.coretan)}</div>`:""}<div class="lex-ks"><span class="lex-ks-l">Kesimpulan</span><span>${lmi(b.kesimpulan)}</span></div>${b.nb?`<div class="lex-nb">${lmi(b.nb)}</div>`:""}</div>`;
+  }
+  if(t==="langkah"){
+    const id=`lg${si}_${bi}`; const steps=(b.steps||[]).map((x,i)=>`<li class="lstep-i" data-i="${i}" hidden><span class="lstep-n">${i+1}</span><span>${lmi(x)}</span></li>`).join("");
+    return `<div class="lstepbox" id="${id}" data-total="${(b.steps||[]).length}">${b.judul?`<div class="lstep-h">${esc(b.judul)}</div>`:""}<div class="lstep-soal">${lmi(b.soal)}</div><ol class="lstep-list">${steps}</ol><div class="lstep-hasil" hidden><span class="lstep-hasil-l">Jawaban</span><span>${lmi(b.hasil)}</span></div><button type="button" class="btn sm ghost lstep-btn" data-lstep="${id}">Buka langkah pertama</button></div>`;
+  }
+  if(t==="quiz"){
+    const id=`lq${si}_${bi}`;
+    const opts=(b.opsi||[]).map((o,i)=>`<button type="button" class="lq-opt" data-lq="${id}" data-i="${i}"><span class="lq-let">${LET[i]||""}</span><span class="lq-tx">${lmi(o)}</span></button>`).join("");
+    return `<div class="lquiz" id="${id}" data-benar="${b.benar}">${b.label?`<div class="lq-label">${esc(b.label)}</div>`:""}<div class="lq-soal">${lmi(b.soal)}</div><div class="lq-opts">${opts}</div><div class="lq-bahas" hidden><div class="lq-verdict"></div><div class="lq-ex">${lmi(b.bahas)}</div></div></div>`;
+  }
+  return "";
+}
+
+function learnStep(id){
+  const box=document.getElementById(id); if(!box)return;
+  const total=+box.dataset.total||0, next=box.querySelector(".lstep-i[hidden]"), btn=box.querySelector(".lstep-btn");
+  if(!next)return;
+  next.hidden=false;
+  const shown=box.querySelectorAll(".lstep-i:not([hidden])").length;
+  if(shown>=total){ const h=box.querySelector(".lstep-hasil"); if(h)h.hidden=false; if(btn)btn.hidden=true; }
+  else if(btn)btn.textContent="Buka langkah berikutnya";
+}
+function learnAnswer(id,i){
+  const box=document.getElementById(id); if(!box||box.dataset.done)return;
+  const benar=+box.dataset.benar; box.dataset.done="1";
+  box.querySelectorAll(".lq-opt").forEach((o,k)=>{ o.disabled=true; if(k===benar)o.classList.add("ok"); if(k===i&&i!==benar)o.classList.add("no"); if(k===i)o.classList.add("picked"); });
+  const ok=i===benar, bh=box.querySelector(".lq-bahas"), vd=box.querySelector(".lq-verdict");
+  if(vd){ vd.className="lq-verdict "+(ok?"ok":"no"); vd.textContent=ok?"Benar ✓":"Belum tepat ✗"; }
+  if(bh)bh.hidden=false;
+}
+
+document.addEventListener("click",ev=>{
+  if(S.screen!=="learn"||!ev.target.closest)return;
+  const matr=ev.target.closest("[data-matr]"); if(matr){ openMateri(matr.dataset.matr); return; }
+  const back=ev.target.closest("[data-lback]"); if(back){ learnBackList(); return; }
+  const toc=ev.target.closest("[data-ltoc]"); if(toc){ const el=document.getElementById(toc.dataset.ltoc); if(el)el.scrollIntoView({behavior:RM()?"auto":"smooth",block:"start"}); return; }
+  const st=ev.target.closest("[data-lstep]"); if(st){ learnStep(st.dataset.lstep); return; }
+  const q=ev.target.closest("[data-lq]"); if(q){ learnAnswer(q.dataset.lq,+q.dataset.i); return; }
+});
+document.addEventListener("keydown",ev=>{
+  if(!ev.target||!ev.target.matches)return;
+  if((ev.key==="Enter"||ev.key===" ")){
+    if(ev.target.matches(".learn-entry")){ ev.preventDefault(); ev.target.click(); return; }
+    if(S.screen==="learn"&&ev.target.matches("[data-matr],[data-ltoc]")){ ev.preventDefault(); ev.target.click(); }
+  }
+});
+
 (async function bootApp(){
   const ic=bootIntro(); let after=null;
   render();
