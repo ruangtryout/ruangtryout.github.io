@@ -3677,8 +3677,11 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.2.1(13)";
+const APP_VER="v1.2.1(14)";
 const CHANGELOG=[
+  {v:"v1.2.1(14)",d:"3 Des 2026",items:[
+    "Belajar Materi untuk sementara bersifat eksperimental dan hanya tampil untuk Admin. Ada sakelar baru di Pengaturan (bagian Data & Akses Admin): Sembunyikan menu Belajar Materi, untuk menyembunyikan menu dan pintasannya dari beranda. Akses materi juga dikunci di server sehingga hanya Admin yang bisa membukanya."
+  ]},
   {v:"v1.2.1(13)",d:"3 Des 2026",items:[
     "Perbaikan penting kuis: tiap kuis kini punya identitas sendiri. Sebelumnya menjawab satu kuis bisa ikut menandai kuis lain di bab yang sama (kadang benar kadang salah saat slide berikutnya) — bug ini sudah diperbaiki.",
     "Bisa mengulang kuis: ada tombol Ulangi kuis bagian ini di cover tiap bab, dan Reset semua kuis di dalam Daftar isi, sehingga soal yang sudah dijawab bisa dikosongkan dan dicoba lagi.",
@@ -5738,7 +5741,7 @@ document.addEventListener("click",ev=>{ const b=ev.target.closest&&ev.target.clo
   if(S.result._insN>=L.length)b.remove(); else { const i=b.querySelector(".lbl i"); if(i)i.textContent=`Lanjutkan catatan (${L.length-S.result._insN} lagi)`; else b.textContent=`Lanjutkan catatan (${L.length-S.result._insN} lagi)`; } });
 
 // ---------- pengaturan tampilan ----------
-const PREF_D={font:"bawaan",size:100,dys:false,cb:"",hc:false,calm:false,lh:false,nocd:false,lite:false,trace:true,ifx:true,ifxV2:true,hPage:10,arch:[],admNoSec:false,admHideImp:false,skdDate:"",skdCd:true,ntSeen:0,monRf:5,monSeen:0,hswipe:false};
+const PREF_D={font:"bawaan",size:100,dys:false,cb:"",hc:false,calm:false,lh:false,nocd:false,lite:false,trace:true,ifx:true,ifxV2:true,hPage:10,arch:[],admNoSec:false,admHideImp:false,skdDate:"",skdCd:true,ntSeen:0,monRf:5,monSeen:0,hswipe:false,materiHide:false};
 let PREF=Object.assign({},PREF_D,store.get("pref",{}));
 const animLevel=()=>PREF.calm?0:PREF.lite?1:2;
 function setAnimLevel(k){ PREF.calm=(k===0); PREF.lite=(k<=1); }
@@ -5810,6 +5813,7 @@ function openSettings(){
       <div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)">
         ${tg("admNoSec","Matikan proteksi anti-screenshot & anti-salin (Admin)","Nonaktifkan watermark, auto-blur, blokir PrintScreen/Snipping Tool, dan blokir klik-kanan khusus akun Admin agar bebas screenshot soal saat revisi tampilan.")}
         ${tg("admHideImp","Sembunyikan bagan impor paket di beranda (Admin)","Sembunyikan kotak impor JSON & tombol pintasan Impor di beranda agar tampilan lebih ringkas seperti peserta.")}
+        ${tg("materiHide","Sembunyikan menu Belajar Materi (Admin)","Fitur Belajar Materi masih eksperimental dan untuk sekarang hanya tampil untuk Admin. Aktifkan untuk menyembunyikan menu &amp; pintasannya dari beranda.")}
       </div>`:`<div class="srow" style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)"><span style="color:var(--bad)">Hapus akun beserta seluruh riwayat dan statistik secara permanen.</span><button class="btn ghost sm" data-s="delacc" style="color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,var(--line))">Hapus akun</button></div>`}
     </div>
    </details>
@@ -5921,7 +5925,7 @@ function openSettings(){
     ev.preventDefault(); ev.stopPropagation(); animFontTo(v,false);
   });
   m.addEventListener("input",ev=>{ const el=ev.target.closest("[data-pf]"); if(!el)return; const k=el.dataset.pf;
-    PREF[k]=el.type==="checkbox"?el.checked:k==="size"?+el.value:el.value; save(); });
+    PREF[k]=el.type==="checkbox"?el.checked:k==="size"?+el.value:el.value; save(); if(k==="materiHide")render(); });
   const close=()=>{ m.remove(); document.removeEventListener("keydown",kd,true); reRender(); };
   const kd=ev=>{ if(document.querySelector(".nmodal"))return; ev.stopPropagation(); if(ev.key==="Escape")close(); };
   document.addEventListener("keydown",kd,true);
@@ -6236,7 +6240,7 @@ function bootIntro(){
 }
 // ---------- paket saya: dek kartu (coverflow) atau daftar ringkas, tinggi tetap agar riwayat tidak tenggelam ----------
 function quickNav(){ const nR=RIW.length+STATLOG.filter(x=>!RIW.some(h=>h.id===x.id)).length+HI.length;
-  return `<nav class="qjump" aria-label="Pintasan"><button type="button" class="qj" data-jump="riw">${XIC.clock}<span>Riwayat</span><b>${nR}</b></button><button type="button" class="qj" data-jumpstat>${XIC.stat}<span>Statistik</span></button><button type="button" class="qj" data-jump="hardsec"><span class="st">★</span><span>Soal tersulit</span><b>${HARD.length}</b></button><button type="button" class="qj" data-act="learn">${XIC.doc}<span>Belajar Materi</span></button>${isAdmin()&&!PREF.admHideImp?`<button type="button" class="qj" data-jump="drop">${XIC.doc}<span>Impor paket (Admin)</span></button>`:""}</nav>`; }
+  return `<nav class="qjump" aria-label="Pintasan"><button type="button" class="qj" data-jump="riw">${XIC.clock}<span>Riwayat</span><b>${nR}</b></button><button type="button" class="qj" data-jumpstat>${XIC.stat}<span>Statistik</span></button><button type="button" class="qj" data-jump="hardsec"><span class="st">★</span><span>Soal tersulit</span><b>${HARD.length}</b></button>${(isAdmin()&&!PREF.materiHide)?`<button type="button" class="qj" data-act="learn">${XIC.doc}<span>Belajar Materi</span></button>`:""}${isAdmin()&&!PREF.admHideImp?`<button type="button" class="qj" data-jump="drop">${XIC.doc}<span>Impor paket (Admin)</span></button>`:""}</nav>`; }
 const pkCount=p=>(p.meta&&p.meta.n!=null)?p.meta.n:(Array.isArray(p.qs)?p.qs.length:0);
 const pkSec=p=>(p.meta&&p.meta.c)?p.meta.c:(Array.isArray(p.qs)?cnt(p.qs):{TWK:0,TIU:0,TKP:0});
 const pkAI=p=>{ if(p.meta&&Array.isArray(p.meta.ai)&&p.meta.ai.length)return p.meta.ai; if(!Array.isArray(p.qs))return []; const c={}; p.qs.forEach(x=>{const b=byOf(x); const k=b.a+"|"+String(b.m||"").toLowerCase(); c[k]=c[k]||{by:{a:b.a,m:b.m||"",s:1},n:0}; c[k].n++;}); return Object.values(c).sort((x,y)=>y.n-x.n); };
@@ -7003,7 +7007,7 @@ function homeHTML(){
   <div class="row"><label class="field">Nama paket (opsional)<input type="text" id="pn" maxlength="80" placeholder="mis. Tryout SKD Paket #1"></label><button class="btn sm" data-act="imp">Simpan ke database</button></div>
   <div id="prep" class="muted" style="font-size:14px;margin-top:8px"></div></div></details>`:""}
  ${historyHTML()}
- <section class="learn-entry" data-act="learn" role="button" tabindex="0" aria-label="Buka Belajar Materi"><div class="le-ic" aria-hidden="true">📚</div><div class="le-tx"><h3>Belajar Materi<span class="le-badge">Baru</span></h3><p>Dunia materi SKD per sub-bagian — dari konsep sampai trik cepat, lengkap dengan latihan interaktif. Baca santai, pahami, lalu buktikan di tryout.</p></div><div class="le-go" aria-hidden="true">Mulai belajar →</div></section>
+${(isAdmin()&&!PREF.materiHide)?` <section class="learn-entry" data-act="learn" role="button" tabindex="0" aria-label="Buka Belajar Materi"><div class="le-ic" aria-hidden="true">📚</div><div class="le-tx"><h3>Belajar Materi<span class="le-badge">Admin · uji coba</span></h3><p>Dunia materi SKD per sub-bagian — dari konsep sampai trik cepat, lengkap dengan latihan interaktif. Baca santai, pahami, lalu buktikan di tryout.</p></div><div class="le-go" aria-hidden="true">Mulai belajar →</div></section>`:""}
  <footer class="copy">© ${new Date().getFullYear()} Syahr0el. All rights reserved.<br>Ruang Tryout SKD. Hak cipta dilindungi. Dilarang menyalin, mengubah, atau menyebarluaskan tanpa izin pembuat.</footer>
 </main>`;
 }
@@ -9069,6 +9073,7 @@ const LCAT={TWK:{c:"twk",n:"Wawasan Kebangsaan"},TIU:{c:"tiu",n:"Intelegensia Um
 const lcatMeta=k=>LCAT[k]||{c:"",n:k};
 
 async function openLearnList(){
+  if(!isAdmin()||PREF.materiHide)return;
   S.exam=null; S.result=null; S.screen="learn"; LEARN.cur=null; LEARN.err=null;
   if(!LEARN.list){
     LEARN.loading=true; render(); scrollTo(0,0);
