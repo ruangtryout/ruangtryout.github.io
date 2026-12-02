@@ -2127,7 +2127,7 @@ html:not([data-hswipe]) .exam .opt[data-opt].holding{transform:none;animation:lq
 .dst-h small{font-size:12px;color:var(--muted)}
 .dst ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px 9px}
 .dst li{display:contents;--bc:color-mix(in srgb,var(--muted) 55%,var(--surface))}
-.dst li.k{--bc:var(--good)}.dst li.me:not(.k):not(.bl){--bc:var(--bad)}.dst li.bl{--bc:color-mix(in srgb,var(--muted) 70%,var(--surface))}
+.dst li.k{--bc:var(--good)}.dst li.me:not(.k):not(.bl):not(.tk){--bc:var(--bad)}.dst li.bl{--bc:color-mix(in srgb,var(--muted) 70%,var(--surface))}
 .dst .dl{display:grid;place-items:center;justify-self:start;min-width:26px;height:22px;padding:0 6px;box-sizing:border-box;border-radius:7px;font-size:12px;font-weight:800;background:color-mix(in srgb,var(--bc) 16%,var(--surface));color:var(--ink);border:1px solid color-mix(in srgb,var(--bc) 40%,var(--line))}
 .dst li.bl .dl{font-weight:700;font-size:11.5px;color:var(--muted);border-style:dashed}
 .dst li.me .dl{box-shadow:0 0 0 2px color-mix(in srgb,var(--bc) 55%,transparent)}
@@ -2142,6 +2142,18 @@ html:not([data-hswipe]) .exam .opt[data-opt].holding{transform:none;animation:lq
 .dst-k span{display:inline-flex;align-items:center;gap:5px}.dst-k i{width:10px;height:10px;border-radius:3px;background:var(--c)}
 @keyframes dstGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media (max-width:420px){.dst{padding:10px 11px 9px}.dst ul{gap:6px 7px}.dst .dv small{display:none}.dst .dv{min-width:48px;font-size:12px}}
+
+/* ===== v1.2.1(6): warna skor TKP seragam (5 hijau, 4 hijau redup, 3 kuning, 1-2 merah) ===== */
+:root{--sc4:color-mix(in srgb,var(--good) 55%,var(--surface))}
+.dkf [data-dkf].z:not(.on),.dkcf [data-dkcf].z:not(.on){opacity:.55}
+.an-time i.m4{background:var(--sc4);box-shadow:inset 0 0 0 1px var(--good)}
+.opt.sc4{border-color:color-mix(in srgb,var(--good) 70%,var(--line));background:color-mix(in srgb,var(--good) 5%,var(--surface))}
+.opt.sc4 .L{background:var(--sc4);color:var(--ink);box-shadow:inset 0 0 0 1px var(--good)}
+.opt.sc3{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 8%,var(--surface))}
+.opt.sc3 .L{background:var(--warn);color:#1b1300}
+.tag.sc.s5{background:var(--good);color:#fff}.tag.sc.s4{background:var(--sc4);color:var(--ink);box-shadow:inset 0 0 0 1px var(--good)}.tag.sc.s3{background:var(--warn);color:#1b1300}.tag.sc.s12{background:var(--bad);color:#fff}
+.dst ul li.t5:not(.bl){--bc:var(--good)}.dst ul li.t4:not(.bl){--bc:var(--sc4)}.dst ul li.t3:not(.bl){--bc:var(--warn)}.dst ul li.t12:not(.bl){--bc:var(--bad)}
+.dst li.t4 .db i{box-shadow:inset 0 0 0 1px var(--good)}
 </style>
 </head>
 <body>
@@ -3043,14 +3055,15 @@ const AN=(()=>{
  </div>
  ${timed?(()=>{
    const peakR=slowBad[0]||tr.slice().sort((a,b)=>b.t-a.t)[0], peakNo=peakR?peakR.no:-1;
-   return `<div class="an-card"><div class="an-head"><h3>Waktu tiap soal</h3>${canJump?`<span class="an-jbadge"><i></i>Klik batang untuk tinjau soal</span>`:""}</div><div class="an-time-wrap">${canJump?`<div class="an-tt" aria-hidden="true"></div>`:""}<div class="an-time${canJump?" is-rv":""}">${rs.map((r,i)=>{const st=r.blank?"kosong":r.sec==="TKP"?"skor "+r.v:r.ok?"benar":"salah"; return `<i class="${r.blank?"b":r.ok?"o":r.sec==="TKP"?"m":"x"}${canJump&&r.no===peakNo?" peak":""}" ${canJump?`data-jumpq="${i}" data-jtip="No. ${r.no} · ${mmss(r.t)} · ${st} · klik tinjau ↘" role="button" tabindex="0" aria-label="Soal ${r.no}, ${mmss(r.t)}, ${st}"`:""} style="--h:${Math.max(3,r.t/qmax*100)}%;--i:${i}" title="No. ${r.no} · ${h(r.sub)} · ${mmss(r.t)} · ${st}${canJump?" (klik untuk meninjau)":""}"></i>`;}).join("")}</div></div>
-   <div class="an-key"><span><i style="background:var(--good)"></i>Benar / skor 5</span><span><i style="background:var(--warn)"></i>TKP skor 1-4</span><span><i style="background:var(--bad)"></i>Salah</span><span><i style="background:var(--line)"></i>Kosong</span><span>Tinggi batang = lama dikerjakan${canJump?" · titik merah = terlama":""}</span></div>
+   return `<div class="an-card"><div class="an-head"><h3>Waktu tiap soal</h3>${canJump?`<span class="an-jbadge"><i></i>Klik batang untuk tinjau soal</span>`:""}</div><div class="an-time-wrap">${canJump?`<div class="an-tt" aria-hidden="true"></div>`:""}<div class="an-time${canJump?" is-rv":""}">${rs.map((r,i)=>{const st=r.blank?"kosong":r.sec==="TKP"?"skor "+r.v:r.ok?"benar":"salah"; return `<i class="${r.blank?"b":r.ok?"o":r.sec==="TKP"?(r.v===4?"m4":r.v===3?"m":"x"):"x"}${canJump&&r.no===peakNo?" peak":""}" ${canJump?`data-jumpq="${i}" data-jtip="No. ${r.no} · ${mmss(r.t)} · ${st} · klik tinjau ↘" role="button" tabindex="0" aria-label="Soal ${r.no}, ${mmss(r.t)}, ${st}"`:""} style="--h:${Math.max(3,r.t/qmax*100)}%;--i:${i}" title="No. ${r.no} · ${h(r.sub)} · ${mmss(r.t)} · ${st}${canJump?" (klik untuk meninjau)":""}"></i>`;}).join("")}</div></div>
+   <div class="an-key"><span><i style="background:var(--good)"></i>Benar / skor 5</span>${rs.some(r=>r.sec==="TKP")?`<span><i style="background:var(--sc4);box-shadow:inset 0 0 0 1px var(--good)"></i>Skor 4</span><span><i style="background:var(--warn)"></i>Skor 3</span>`:""}<span><i style="background:var(--bad)"></i>Salah${rs.some(r=>r.sec==="TKP")?" / skor 1-2":""}</span><span><i style="background:var(--line)"></i>Kosong</span><span>Tinggi batang = lama dikerjakan${canJump?" · titik merah = terlama":""}</span></div>
    <div class="an-two"><div><h4>Paling lama tapi benar</h4>${qs(slowOk)}</div><div><h4>Paling lama dan salah</h4>${qs(slowBad)}</div></div></div>`;
  })():`<div class="an-card muted">Waktu per soal belum direkam untuk pengerjaan ini. Mulai pengerjaan berikutnya, kecepatan tiap soal ikut dianalisis.</div>`}
  <div class="an-card"><div class="an-head"><h3>Distribusi jawaban percobaan ini</h3><span class="muted" style="font-size:12px">Sorot atau klik irisan untuk detail</span></div>${donutHTML([
    {l:"Benar / Skor 5",v:rs.filter(r=>r.ok).length,c:"var(--good)"},
-   {l:"TKP Skor 1–4",v:rs.filter(r=>!r.blank&&!r.ok&&r.sec==="TKP").length,c:"var(--warn)"},
-   {l:"Salah (TWK/TIU)",v:rs.filter(r=>!r.blank&&!r.ok&&r.sec!=="TKP").length,c:"var(--bad)"},
+   {l:"TKP Skor 4",v:rs.filter(r=>!r.blank&&!r.ok&&r.sec==="TKP"&&r.v===4).length,c:"var(--sc4)"},
+   {l:"TKP Skor 3",v:rs.filter(r=>!r.blank&&!r.ok&&r.sec==="TKP"&&r.v===3).length,c:"var(--warn)"},
+   {l:"Salah / TKP Skor 1–2",v:rs.filter(r=>!r.blank&&!r.ok&&(r.sec!=="TKP"||r.v<=2)).length,c:"var(--bad)"},
    {l:"Kosong",v:blank,c:"var(--muted)"}
  ],pct(total,max)+"%","Capaian total","soal")}</div>
  <div class="an-card"><h3>Rincian per sub-materi</h3><div class="an-scroll"><table class="an-tb"><thead><tr><th>Sub-materi</th><th>Benar</th><th>Salah</th><th>Kosong</th><th>Capaian</th><th>Rata-rata waktu</th></tr></thead><tbody>${G.map((g,i)=>{const p=pct(g.raw,g.max); return `<tr><td>${chip(g.sec)} ${h(g.sub)}${g.fr?` <small class="an-fr">${g.fr===g.n?"FR":g.fr+" soal FR"}</small>`:""}</td><td class="mono">${g.sec==="TKP"?g.raw+"/"+g.max:g.ok}</td><td class="mono">${g.sec==="TKP"?"-":wrongN(g)}</td><td class="mono">${g.blank}</td><td><span class="an-bar"><i style="--w:${p}%;--i:${i};background:${tone(p)}"></i></span><b class="mono">${p}%</b></td><td>${g.tn?`<span class="an-bar t"><i style="--w:${g.t/g.tn/tmax*100}%;--i:${i}"></i></span><span class="mono">${mmss(g.t/g.tn)}</span>`:"-"}</td></tr>`;}).join("")}</tbody></table></div></div>
@@ -3420,8 +3433,12 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.2.1(5)";
+const APP_VER="v1.2.1(6)";
 const CHANGELOG=[
+  {v:"v1.2.1(6)",d:"2 Des 2026",items:[
+    "Angka jumlah paket pada tombol kategori dek (Semua, TO Full, Simulasi Mini, Custom, dan kelompok Custom) kini ikut berubah sesuai filter yang aktif: status pengerjaan, durasi, baru diimpor, sumber soal, dan kata pencarian.",
+    "Warna skor TKP diseragamkan di seluruh pembahasan mengikuti peta soal: skor 5 hijau, skor 4 hijau redup, skor 3 kuning, skor 1-2 merah. Berlaku di grafik waktu tiap soal, diagram distribusi jawaban, kotak opsi pembahasan, label skor, dan sebaran jawaban TO Serentak."
+  ]},
   {v:"v1.2.1(5)",d:"2 Des 2026",items:[
     "Kartu fitur bergilir di halaman masuk dipangkas menjadi 10 keunggulan utama (simulasi CAT, pembahasan tiap opsi, analitik, saran prioritas, soal tersulit, TO Serentak, sebaran jawaban, soal figural, dan progres di akun) agar lebih fokus dan menarik."
   ]},
@@ -4419,7 +4436,7 @@ function hardHTML(){
   return `<header class="top"><div class="wrap">${brand()}<div class="tbar"><button class="btn ghost sm" data-act="home">Kembali ke beranda</button><i class="tbsep" aria-hidden="true"></i>${viewBtns()}</div></div></header>
 <main class="wrap scr"><h2 class="sec">★ Soal tersulit (${items.length}/${HARD_MAX})</h2><p class="muted" style="font-size:14.5px">Klik soal untuk membuka kunci dan pembahasannya.</p>${HLK.note()}
  ${items.length?items.map(({h,q})=>`<details class="rv hd"><summary><span class="chip ${q.sec}">${q.sec}</span> <span class="chip">${esc(q.sub)}</span> ${p26chip(q)} ${rsChip(q)} ${esc(q.q.replace(/\s+/g," ").slice(0,120))}${q.q.length>120?"...":""}<small class="muted" style="display:block">${esc(h.title)} · ditandai ${tgl(h.t)}</small></summary>
-  <div class="qtext" style="margin-top:12px">${txt(q.q)}</div>${q.qh||""}${tblHTML(q.tb)}<div class="opts">${q.o.map((o,j)=>{const key=q.sec==="TKP"?q.s[j]===5:j===q.a; return `<div class="opt ${key?"right":h.ans===j?"wrong":""}"><span class="L">${LET[j]}</span><span style="flex:1">${q.oh?o:escM(o)}</span>${h.ans===j?`<span class="tag you">Jawaban ${NM()}</span>`:""}${q.sec==="TKP"?`<span class="tag sc">skor ${q.s[j]}</span>`:key?`<span class="tag key">Kunci</span>`:""}<div class="why">${escM(q.oe[j])}</div></div>`;}).join("")}</div>${q.ex?`<div class="concept"><b>Konsep kunci</b>${txt(q.ex)}</div>`:""}
+  <div class="qtext" style="margin-top:12px">${txt(q.q)}</div>${q.qh||""}${tblHTML(q.tb)}<div class="opts">${q.o.map((o,j)=>{const key=q.sec==="TKP"?q.s[j]===5:j===q.a; return `<div class="opt ${key?"right":h.ans===j?(q.sec==="TKP"&&q.s[j]===4?"sc4":q.sec==="TKP"&&q.s[j]===3?"sc3":"wrong"):""}"><span class="L">${LET[j]}</span><span style="flex:1">${q.oh?o:escM(o)}</span>${h.ans===j?`<span class="tag you">Jawaban ${NM()}</span>`:""}${q.sec==="TKP"?`<span class="tag sc s${q.s[j]>=3?q.s[j]:"12"}">skor ${q.s[j]}</span>`:key?`<span class="tag key">Kunci</span>`:""}<div class="why">${escM(q.oe[j])}</div></div>`;}).join("")}</div>${q.ex?`<div class="concept"><b>Konsep kunci</b>${txt(q.ex)}</div>`:""}
   <div style="margin-top:12px"><button class="btn ghost sm" data-hrem="${h.k}" style="color:var(--bad)">Hapus dari soal tersulit</button></div></details>`).join(""):`<div class="empty panel">Belum ada soal tersulit.</div>`}<div style="height:40px"></div></main>`;
 }
 async function backup(){
@@ -4732,10 +4749,10 @@ function distHTML(q,a,d,N){
   if(!Array.isArray(d)||!N)return "";
   const pf=c=>(Math.round(c/N*1000)/10).toFixed(1).replace(".",",")+"%", mx=Math.max(...q.o.map((o,j)=>+d[j]||0));
   const rows=q.o.map((o,j)=>{ const c=+d[j]||0, key=q.sec==="TKP"?q.s[j]===5:j===q.a;
-    const cls=[key?"k":"",a===j?"me":"",c&&c===mx?"top":"",c?"":"z"].filter(Boolean).join(" ");
+    const tk=q.sec==="TKP"?" tk t"+(q.s[j]>=3?q.s[j]:"12"):""; const cls=[key?"k":"",a===j?"me":"",c&&c===mx?"top":"",c?"":"z"].filter(Boolean).join(" ")+tk;
     return `<li class="${cls}" style="--p:${(c/N*100).toFixed(2)}%;--d:${j}"><span class="dl" aria-hidden="true">${LET[j]}</span><span class="db"><i></i></span><span class="dv" aria-label="Opsi ${LET[j]}: ${pf(c)} (${c} peserta)">${pf(c)}<small>${c}</small></span></li>`; }).join("");
   const b=+d[5]||0, bl=b>0?`<li class="bl${a==null?" me":""}" style="--p:${(b/N*100).toFixed(2)}%;--d:${q.o.length}"><span class="dl" aria-hidden="true">Kosong</span><span class="db"><i></i></span><span class="dv" aria-label="Tidak dijawab: ${pf(b)} (${b} peserta)">${pf(b)}<small>${b}</small></span></li>`:"";
-  return `<div class="dst" role="group" aria-label="Sebaran jawaban peserta"><div class="dst-h"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Sebaran jawaban peserta</b><small>${N} peserta TO Serentak</small></div><ul>${rows}${bl}</ul><div class="dst-k"><span><i style="--c:var(--good)"></i>${q.sec==="TKP"?"Skor 5":"Kunci"}</span>${a!=null&&!(q.sec==="TKP"?q.s[a]===5:a===q.a)?`<span><i style="--c:var(--bad)"></i>Jawabanmu</span>`:""}<span><i style="--c:color-mix(in srgb,var(--muted) 55%,var(--surface))"></i>Opsi lain</span></div></div>`;
+  return `<div class="dst" role="group" aria-label="Sebaran jawaban peserta"><div class="dst-h"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Sebaran jawaban peserta</b><small>${N} peserta TO Serentak</small></div><ul>${rows}${bl}</ul><div class="dst-k">${q.sec==="TKP"?`<span><i style="--c:var(--good)"></i>Skor 5</span><span><i style="--c:var(--sc4);box-shadow:inset 0 0 0 1px var(--good)"></i>Skor 4</span><span><i style="--c:var(--warn)"></i>Skor 3</span><span><i style="--c:var(--bad)"></i>Skor 1-2</span><span>Huruf bercincin = jawabanmu</span>`:`<span><i style="--c:var(--good)"></i>Kunci</span>${a!=null&&a!==q.a?`<span><i style="--c:var(--bad)"></i>Jawabanmu</span>`:""}<span><i style="--c:color-mix(in srgb,var(--muted) 55%,var(--surface))"></i>Opsi lain</span>`}</div></div>`;
 }
 // ---------- tampilan pembahasan: peta soal + mode per soal ----------
 function rvSection(e,idxs,art,filtersHTML){
@@ -6375,6 +6392,7 @@ const DECK=(()=>{
     const fe=fl.includes(s.f)?s.f:"all", cfe=cfl.includes(s.cf)?s.cf:"all"; // kategori yang tidak ada di mode ini dianggap "Semua"
     const ds=s.ds||"all", du=s.du||"all", nw=!!s.nw, srcList=[...document.querySelectorAll('#dkfilt [data-dkx^="src:"]')].map(e=>e.dataset.dkx.slice(4)), src=srcList.includes(s.src)&&srcList.length>2?s.src:"all", t0=Date.now();
     const cfBox=document.getElementById("dkcf"); if(cfBox)cfBox.hidden=!(fe==="custom"&&cfBox.children.length>1);
+    const cnt={all:0}, ccnt={all:0};
     const ab=document.getElementById("dkarchBar"); if(ab)ab.hidden=!archMode;
     d.querySelectorAll(".pkc").forEach(c=>{
       const isA=c.dataset.archState==="1", isU=adm&&c.dataset.adm==="1";
@@ -6383,8 +6401,13 @@ const DECK=(()=>{
       const okSub=fe!=="custom"||cfe==="all"||c.dataset.cgrp===cfe;
       const dn=+c.dataset.done||0, mn=+c.dataset.menit||0;
       const okAdv=((ds==="all"||(ds==="todo"?dn===0:ds==="done"?dn>0:dn>1))&&(du==="all"||(du==="s"?mn<=30:du==="m"?(mn>30&&mn<=90):mn>90))&&(!nw||t0-(+c.dataset.created||0)<=6048e5)&&(src==="all"||(" "+(c.dataset.ai||"")+" ").includes(" "+src+" ")));
-      c.hidden=!(okArch&&okCat&&okSub&&okAdv&&(!qq||c.dataset.q.includes(qq))); c.classList.remove("flip");
+      const okQ=!qq||c.dataset.q.includes(qq), base=okArch&&okAdv&&okQ;
+      if(base){ cnt.all++; cnt[c.dataset.cat]=(cnt[c.dataset.cat]||0)+1; if(c.dataset.cat==="custom"){ ccnt.all++; ccnt[c.dataset.cgrp]=(ccnt[c.dataset.cgrp]||0)+1; } }
+      c.hidden=!(base&&okCat&&okSub); c.classList.remove("flip");
     });
+    // v1.2.1(6): angka di tombol kategori mengikuti filter yang sedang aktif
+    const setN=(sel,key,m)=>document.querySelectorAll(sel).forEach(e=>{ const v=m[e.dataset[key]]||0, b=e.querySelector("b"); if(b&&b.textContent!==String(v))b.textContent=v; e.classList.toggle("z",!v); const al=e.getAttribute("aria-label")||""; e.setAttribute("aria-label",al.replace(/\(\d+\)$/,"("+v+")")); });
+    setN("#dkf [data-dkf]","dkf",cnt); setN("#dkcf [data-dkcf]","dkcf",ccnt);
     syncFilt(); const fc=document.getElementById("dkfpc"); if(fc){ const k=vis(d).length; fc.textContent=k?`${k} paket cocok`:"Tidak ada paket yang cocok"; }
     d.scrollLeft=0; d.scrollTop=0; opening(d); replay(d,user); kick(); requestAnimationFrame(syncMarquee); }
   const opening=d=>{ fx(); if(!d.classList.contains("flow"))return; const cs=vis(d); center(cs[Math.min(2,cs.length-1)],false); };
@@ -7069,8 +7092,8 @@ function resultHTML(){
   const fbtn=(k,l)=>`<button class="${F===k?"on":""}" data-filter="${k}">${l} <span class="mono">${e.qs.filter(keep.bind(null)).length&&k===F?e.qs.filter((q,i)=>keep(q,i)).length:""}</span></button>`;
   const idxs=e.qs.map((q,i)=>i).filter(i=>keep(e.qs[i],i));
   const art=i=>{const q=e.qs[i], a=e.ans[i], ok=isOk(q,a);
-    const opts=q.o.map((o,j)=>{let c="opt"; if(q.sec==="TKP"){if(q.s[j]===5)c+=" right"; else if(a===j)c+=" wrong";} else {if(j===q.a)c+=" right"; else if(a===j)c+=" wrong";}
-      return `<div class="${c}"><span class="L">${LET[j]}</span><span style="flex:1">${q.oh?o:escM(o)}</span>${a===j?`<span class="tag you">Jawaban ${NM()}</span>`:""}${q.sec==="TKP"?`<span class="tag sc">skor ${q.s[j]}</span>`:j===q.a?`<span class="tag key">Kunci</span>`:""}<div class="why">${escM(q.oe[j])}</div></div>`;}).join("");
+    const opts=q.o.map((o,j)=>{let c="opt"; if(q.sec==="TKP"){if(q.s[j]===5)c+=" right"; else if(a===j)c+=q.s[j]===4?" sc4":q.s[j]===3?" sc3":" wrong";} else {if(j===q.a)c+=" right"; else if(a===j)c+=" wrong";}
+      return `<div class="${c}"><span class="L">${LET[j]}</span><span style="flex:1">${q.oh?o:escM(o)}</span>${a===j?`<span class="tag you">Jawaban ${NM()}</span>`:""}${q.sec==="TKP"?`<span class="tag sc s${q.s[j]>=3?q.s[j]:"12"}">skor ${q.s[j]}</span>`:j===q.a?`<span class="tag key">Kunci</span>`:""}<div class="why">${escM(q.oe[j])}</div></div>`;}).join("");
     const head=q.sec==="TKP"?(a==null?"Tidak dijawab (0)":`Skor ${q.s[a]} dari 5`):(a==null?"Tidak dijawab (0)":ok?"Benar (+5)":"Salah (0)");
     return `<article class="rv ${q.sec==="TKP"?"tkp":a==null?"skip":ok?"ok":"no"}" id="rv${i}"><div class="qmeta"><span class="num">No. ${i+1}</span><span class="chip ${q.sec}">${q.sec}</span><span class="chip">${esc(q.sub)}</span>${p26chip(q)}${rsChip(q)}${aiChip(q)}${e.flag[i]?`<span class="chip">Ragu-ragu</span>`:""}<b style="font-size:14px">${head}</b><button class="btn ghost sm hard ${isHard(q)?"on":""}" data-hard="${i}" style="margin-left:auto">${isHard(q)?"★ Tersulit ✓":"☆ Tandai tersulit"}</button></div><div class="qtext">${txt(q.q)}</div>${q.qh||""}${tblHTML(q.tb)}<div class="opts">${opts}</div>${e.dist?distHTML(q,a,e.dist[i],e.distN):""}${q.ex?`<div class="concept"><b>Konsep kunci</b>${txt(q.ex)}</div>`:""}</article>`;};
   const cntF=k=>e.qs.filter((q,i)=>{const a=e.ans[i]; if(k==="all")return true; if(["TWK","TIU","TKP"].includes(k))return q.sec===k; if(k==="blank")return a==null; if(k==="flag")return e.flag[i]; if(k==="hard")return isHard(q); return k==="ok"?isOk(q,a):(!isOk(q,a)&&a!=null);}).length;
