@@ -3685,8 +3685,12 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.2.1(16)";
+const APP_VER="v1.2.1(17)";
 const CHANGELOG=[
+  {v:"v1.2.1(17)",d:"4 Des 2026",items:[
+    "Pembahasan TO Serentak kini menampilkan soal persis seperti lembar yang kamu kerjakan: nomor soal dan urutan huruf opsi A sampai E sama dengan saat ujian. Sebelumnya pembahasan memakai urutan asli paket, padahal lembar ujian tiap peserta diacak sendiri-sendiri, sehingga nomor 38 di ujian bisa muncul sebagai nomor lain di pembahasan dan pilihan yang kamu klik bisa berpindah huruf.",
+    "Kunci jawaban, jawabanmu, skor TKP, dan grafik sebaran jawaban peserta ikut menyesuaikan posisi opsi yang baru, jadi semuanya tetap menunjuk pilihan yang benar."
+  ]},
   {v:"v1.2.1(16)",d:"4 Des 2026",items:[
     "Perbaikan peta soal pada pembahasan TO Serentak: urutan soal kini selalu mengikuti bagian TWK, TIU, lalu TKP seperti saat ujian berlangsung. Sebelumnya pembahasan memakai urutan mentah dari paket, sehingga sebagian soal TIU bisa muncul di atas blok TWK dan peta soal terlihat terpecah."
   ]},
@@ -8856,8 +8860,27 @@ var EV=(()=>{
   async function openReview(id,btn){ if(btn)btn.disabled=true; toast("Memuat pembahasan...");
     try{ const {data,error}=await sb.rpc("event_review",{p_event:id}); if(error)throw error;
       const dd=data.dist&&Array.isArray(data.dist.d)?data.dist.d:null;
-      const rows=(data.qs||[]).map((x,i)=>({q:unpackQ(x),a:data.ans&&data.ans[i]!=null?+data.ans[i]:null,d:dd?dd[i]:null})).filter(r=>r.q);
-      const SORD={TWK:0,TIU:1,TKP:2}, sOrd=r=>SORD[r.q&&r.q.sec]==null?9:SORD[r.q.sec]; rows.sort((a,b)=>sOrd(a)-sOrd(b)); // v1.2.1(16): pembahasan ikut urutan bagian TWK->TIU->TKP (stabil di dalam bagian)
+      const QS=data.qs||[], ansOf=qi=>(data.ans&&data.ans[qi]!=null?+data.ans[qi]:null);
+      // v1.2.1(17): susun ulang pembahasan PERSIS seperti lembar yang dikerjakan peserta.
+      // buildQs deterministik dengan benih (id user|id event) yang sama dengan saat ujian,
+      // jadi nomor soal dan huruf opsi di pembahasan sama dengan yang dilihat peserta.
+      let rows=null;
+      try{
+        const bq=buildQs(QS,(USER&&USER.id||"")+"|"+id);
+        if(bq.length===QS.length&&bq.length){
+          rows=bq.map(q=>{
+            const om=Array.isArray(q._om)?q._om:[0,1,2,3,4], qi=q._qi, n=Object.assign({},q);
+            if(n.sec==="TKP"){ if(Array.isArray(q.s))n.s=om.map(i=>q.s[i]); }
+            else if(Number.isInteger(q.a))n.a=om.indexOf(q.a);
+            const a0=ansOf(qi), d0=dd?dd[qi]:null;
+            return {q:n,a:(a0==null?null:om.indexOf(a0)),d:Array.isArray(d0)?om.map(i=>+d0[i]||0).concat(+d0[5]||0):d0};
+          });
+        }
+      }catch(err){ rows=null; }
+      if(!rows){ // cadangan bila ada soal yang tidak terbaca: minimal tetap urut bagian (perilaku v1.2.1(16))
+        rows=QS.map((x,i)=>({q:unpackQ(x),a:ansOf(i),d:dd?dd[i]:null})).filter(r=>r.q);
+        const SORD={TWK:0,TIU:1,TKP:2}, sOrd=r=>SORD[r.q&&r.q.sec]==null?9:SORD[r.q.sec]; rows.sort((a,b)=>sOrd(a)-sOrd(b));
+      }
       if(!rows.length)throw new Error("Soal tidak bisa dibaca.");
       const ex={title:data.title,qs:rows.map(r=>r.q),ans:rows.map(r=>r.a),flag:rows.map(()=>false),tm:rows.map(()=>0),ext:0,dur:data.dur,base:data.dur,awayCount:0,awaySec:0};
       if(dd&&data.dist.n){ ex.dist=rows.map(r=>r.d); ex.distN=+data.dist.n; }
