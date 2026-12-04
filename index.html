@@ -3685,8 +3685,11 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.2.1(15)";
+const APP_VER="v1.2.1(16)";
 const CHANGELOG=[
+  {v:"v1.2.1(16)",d:"4 Des 2026",items:[
+    "Perbaikan peta soal pada pembahasan TO Serentak: urutan soal kini selalu mengikuti bagian TWK, TIU, lalu TKP seperti saat ujian berlangsung. Sebelumnya pembahasan memakai urutan mentah dari paket, sehingga sebagian soal TIU bisa muncul di atas blok TWK dan peta soal terlihat terpecah."
+  ]},
   {v:"v1.2.1(15)",d:"4 Des 2026",items:[
     "Kecepatan klasemen live sekarang bisa diatur Admin. Buka klasemen layar penuh dari halaman Pantau, lalu geser dua slider di bagian atas: satu untuk Admin, satu untuk peserta. Jeda terkecil 3 detik karena mesin pembaruan di server memang berdetak tiap 3 detik. Kalau peserta sedikit, jeda bisa dipendekkan supaya klasemen terasa lebih langsung; kalau peserta banyak, panjangkan jeda supaya kuota lebih hemat. Ada perkiraan beban di bawah slider sebagai panduan.",
     "Pengaturan ini berlaku untuk semua event dan tersimpan di server, jadi tidak hilang saat ganti perangkat."
@@ -8854,6 +8857,7 @@ var EV=(()=>{
     try{ const {data,error}=await sb.rpc("event_review",{p_event:id}); if(error)throw error;
       const dd=data.dist&&Array.isArray(data.dist.d)?data.dist.d:null;
       const rows=(data.qs||[]).map((x,i)=>({q:unpackQ(x),a:data.ans&&data.ans[i]!=null?+data.ans[i]:null,d:dd?dd[i]:null})).filter(r=>r.q);
+      const SORD={TWK:0,TIU:1,TKP:2}, sOrd=r=>SORD[r.q&&r.q.sec]==null?9:SORD[r.q.sec]; rows.sort((a,b)=>sOrd(a)-sOrd(b)); // v1.2.1(16): pembahasan ikut urutan bagian TWK->TIU->TKP (stabil di dalam bagian)
       if(!rows.length)throw new Error("Soal tidak bisa dibaca.");
       const ex={title:data.title,qs:rows.map(r=>r.q),ans:rows.map(r=>r.a),flag:rows.map(()=>false),tm:rows.map(()=>0),ext:0,dur:data.dur,base:data.dur,awayCount:0,awaySec:0};
       if(dd&&data.dist.n){ ex.dist=rows.map(r=>r.d); ex.distN=+data.dist.n; }
