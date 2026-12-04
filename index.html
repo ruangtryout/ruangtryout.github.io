@@ -1948,7 +1948,15 @@ html.bd-lock,html.bd-lock body{overflow:hidden}
 .bd-more{width:100%;justify-content:center;margin-top:10px}
 .bd-r.m1 .bd-st,.bd-r.m2 .bd-st,.bd-r.m3 .bd-st{background:rgba(255,255,255,.82);color:#1d1606;box-shadow:0 1px 3px rgba(0,0,0,.18)}
 .bd-r.m1 .bd-st.pg,.bd-r.m2 .bd-st.pg,.bd-r.m3 .bd-st.pg{color:#065f46}.bd-r.m1 .bd-st.w,.bd-r.m2 .bd-st.w,.bd-r.m3 .bd-st.w{color:#1e3a8a}
-@media (max-width:640px){.bd-fh{padding:10px 12px;gap:8px}.bd-q{flex:1 1 100%}.bd-ft{flex-basis:100%}}
+.bd-rate{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.bd-rate[hidden]{display:none!important}
+.bd-rt-hd{flex:1 1 100%;display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;font-size:13px}
+.bd-rt{flex:1 1 220px;display:flex;flex-direction:column;gap:4px;font-size:12px;min-width:0}
+.bd-rt>span{display:flex;justify-content:space-between;gap:8px}
+.bd-rt b{font-variant-numeric:tabular-nums}
+.bd-rt input[type=range]{width:100%;accent-color:var(--accent);margin:0}
+.bd-rt-est{flex:1 1 100%;font-size:11px;line-height:1.5;margin:0}
+@media (max-width:640px){.bd-fh{padding:10px 12px;gap:8px}.bd-rt{flex-basis:100%}.bd-q{flex:1 1 100%}.bd-ft{flex-basis:100%}}
 
 @media (max-width:640px){.bd-h,.bd-r{grid-template-columns:26px 0 minmax(0,1fr) 34px 34px 34px 44px;gap:4px}.bd-r{padding:7px 6px}.bd-c{font-size:12px}.bd-c.tot{font-size:14px}.bd-mv{position:absolute;left:30px;top:1px;background:var(--surface);padding:0 5px;border-radius:6px;z-index:4;font-size:10px;line-height:1.5;box-shadow:0 1px 3px rgba(0,0,0,.15)}}
 @media (prefers-reduced-motion:reduce){.bd-live.on i,.bd-r::before,.bd-rk::after{animation:none!important}.bd-rk::after{display:none}}
@@ -3677,8 +3685,12 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.2.1(14)";
+const APP_VER="v1.2.1(15)";
 const CHANGELOG=[
+  {v:"v1.2.1(15)",d:"4 Des 2026",items:[
+    "Kecepatan klasemen live sekarang bisa diatur Admin. Buka klasemen layar penuh dari halaman Pantau, lalu geser dua slider di bagian atas: satu untuk Admin, satu untuk peserta. Jeda terkecil 3 detik karena mesin pembaruan di server memang berdetak tiap 3 detik. Kalau peserta sedikit, jeda bisa dipendekkan supaya klasemen terasa lebih langsung; kalau peserta banyak, panjangkan jeda supaya kuota lebih hemat. Ada perkiraan beban di bawah slider sebagai panduan.",
+    "Pengaturan ini berlaku untuk semua event dan tersimpan di server, jadi tidak hilang saat ganti perangkat."
+  ]},
   {v:"v1.2.1(14)",d:"3 Des 2026",items:[
     "Belajar Materi untuk sementara bersifat eksperimental dan hanya tampil untuk Admin. Ada sakelar baru di Pengaturan (bagian Data & Akses Admin): Sembunyikan menu Belajar Materi, untuk menyembunyikan menu dan pintasannya dari beranda. Akses materi juga dikunci di server sehingga hanya Admin yang bisa membukanya."
   ]},
@@ -8761,6 +8773,30 @@ var EV=(()=>{
         if(st==="SUBSCRIBED"){ BD.rt=true; bdSnap(); } else if(st==="CHANNEL_ERROR"||st==="TIMED_OUT"||st==="CLOSED"){ BD.rt=false; bdPaint(); } }); }catch(e){ BD.rt=false; }
   }
   function bdStop(){ if(!BD)return; clearInterval(BD.poll); if(BD.ch){ try{ sb.removeChannel(BD.ch); }catch(e){} } BD=null; }
+  function bdArmPoll(ms){ if(!BD)return; ms=Math.max(5000,Math.min(30000,+ms||15000)); BD.pollMs=ms; clearInterval(BD.poll);
+    BD.poll=setInterval(()=>{ if(!BD||document.hidden)return; if(BD.wait&&now()>=BD.wait){ BD.wait=0; bdSnap().then(bdSub); return; } if(!BD.rt||Date.now()%60000<ms)bdSnap(); },ms); }
+  const RT_A0=3000, RT_A1=30000, RT_U0=3000, RT_U1=60000;
+  function rtTxt(ms){ return (ms/1000).toFixed(1).replace(".",",")+" dtk"; }
+  function bdRateHTML(){ return `<div class="bd-rate" data-bdrate hidden><div class="bd-rt-hd"><strong>Kecepatan klasemen</strong><small class="mu" data-rt-note>Memuat pengaturan...</small></div><label class="bd-rt"><span>Admin <b data-rt-al>-</b></span><input type="range" min="${RT_A0}" max="${RT_A1}" step="500" value="3000" data-rt-a aria-label="Jeda penyegaran klasemen untuk admin"></label><label class="bd-rt"><span>Peserta <b data-rt-ul>-</b></span><input type="range" min="${RT_U0}" max="${RT_U1}" step="500" value="5500" data-rt-u aria-label="Jeda penyegaran klasemen untuk peserta"></label><small class="mu bd-rt-est" data-rt-est></small></div>`; }
+  async function bdRateInit(m){
+    const box=m.querySelector("[data-bdrate]"); if(!box)return;
+    const a=box.querySelector("[data-rt-a]"), u=box.querySelector("[data-rt-u]"), al=box.querySelector("[data-rt-al]"),
+          ul=box.querySelector("[data-rt-ul]"), note=box.querySelector("[data-rt-note]"), est=box.querySelector("[data-rt-est]");
+    const paint=()=>{ al.textContent=rtTxt(+a.value); ul.textContent=rtTxt(+u.value);
+      const n=BD?BD.rows.size:0, pm=Math.round(60000/Math.max(1000,+u.value)*n);
+      est.textContent="Perkiraan beban: sekitar "+pm+" pesan per menit untuk "+n+" peserta di papan ini. Makin kecil jeda, makin boros kuota."; };
+    try{ const r=await sb.rpc("ev_rate_get"); if(r.error)throw r.error; const dt=r.data||{};
+      a.value=Math.min(RT_A1,Math.max(RT_A0,+dt.adm_ms||3000)); u.value=Math.min(RT_U1,Math.max(RT_U0,+dt.usr_ms||5500));
+      note.textContent="Berlaku untuk semua event"; box.hidden=false; paint(); bdArmPoll(+a.value);
+    }catch(err){ note.textContent="Gagal memuat pengaturan"; box.hidden=false; paint(); return; }
+    let t=0;
+    box.addEventListener("input",ev=>{ if(!ev.target.matches("[data-rt-a],[data-rt-u]"))return; paint(); clearTimeout(t);
+      t=setTimeout(async()=>{ note.textContent="Menyimpan...";
+        try{ const r=await sb.rpc("ev_rate_set",{p_adm:+a.value,p_usr:+u.value}); if(r.error)throw r.error; const dt=r.data||{};
+          a.value=dt.adm_ms; u.value=dt.usr_ms; paint(); bdArmPoll(+a.value); note.textContent="Tersimpan "+hm(Date.now())+" "+zone();
+        }catch(err){ note.textContent="Gagal menyimpan"; toast("Gagal menyimpan kecepatan klasemen"); }
+      },600); });
+  }
   function bdMount(e,adm){
     const box=document.querySelector(`[data-evboard="${e.id}"]`); if(!box)return;
     if(BD&&BD.id===e.id&&BD.adm===!!adm){ if(BD.wait&&now()>=BD.wait){ BD.wait=0; box.innerHTML=`<p class="muted" style="margin:0">Memuat klasemen...</p>`; bdSnap().then(bdSub); } else box.innerHTML=bdBody(box.hasAttribute("data-bdfull")); return; }
@@ -8770,7 +8806,7 @@ var EV=(()=>{
     box.innerHTML=`<p class="muted" style="margin:0">Memuat klasemen...</p>`;
     if(e.status==="done"||e.status==="cancel"){ BD.fin=true; bdSnap(); return; }
     bdSnap().then(()=>{ if(BD&&!BD.wait&&!BD.err)bdSub(); });
-    BD.poll=setInterval(()=>{ if(!BD||document.hidden)return; if(BD.wait&&now()>=BD.wait){ BD.wait=0; bdSnap().then(bdSub); return; } if(!BD.rt||Date.now()%60000<15000)bdSnap(); },15000);
+    bdArmPoll(BD.pollMs||15000);
   }
   function boardSec(e){ return `<section class="ev-box ev-board-box"><div class="bd-hd"><h3>🏆 ${e.status==="done"?"Klasemen final":"Klasemen live"}</h3></div><div class="ev-board" data-evboard="${esc(e.id)}"></div></section>`; }
   function bdGC(){ setTimeout(()=>{ if(BD&&!document.querySelector(`[data-evboard="${BD.id}"]`))bdStop(); },50); }
@@ -8785,10 +8821,10 @@ var EV=(()=>{
     const m=document.createElement("div"); m.className="bd-full ev-z"; m.setAttribute("role","dialog"); m.setAttribute("aria-modal","true"); m.setAttribute("aria-label","Klasemen "+e.title);
     m.innerHTML=`<header class="bd-fh"><div class="bd-ft"><span class="ev-kicker">Klasemen live${isAdm?" · Admin":""}</span><h2>${esc(e.title)}</h2>${isAdm?`<small class="mu">Admin melihat sejak menit pertama · penonton mulai ${esc(hm(T(e.starts_at)+e.board_open_min*MIN))} ${zone()}</small>`:""}</div>
       <div class="bd-fstat"></div><label class="bd-q"><span aria-hidden="true">🔎</span><input type="search" placeholder="Cari nama peserta" data-bdq value="${esc(BD&&BD.q||"")}" aria-label="Cari nama peserta"></label>
-      ${!isAdm?`<button type="button" class="btn ghost sm" data-bdme>Ke posisiku</button>`:""}<button type="button" class="btn sm" data-bdx>Tutup</button></header>
+      ${!isAdm?`<button type="button" class="btn ghost sm" data-bdme>Ke posisiku</button>`:""}<button type="button" class="btn sm" data-bdx>Tutup</button>${isAdm?bdRateHTML():""}</header>
       <div class="bd-fbody"><div class="ev-board" data-evboard="${esc(e.id)}" data-bdfull></div></div>`;
     document.body.appendChild(m); document.documentElement.classList.add("bd-lock");
-    if(isAdm){ bdStop(); bdMount(e,true); } else if(BD&&BD.id===e.id)bdPaint(); else bdMount(e,false);
+    if(isAdm){ bdStop(); bdMount(e,true); bdRateInit(m); } else if(BD&&BD.id===e.id)bdPaint(); else bdMount(e,false);
     const box=m.querySelector("[data-evboard]"); if(BD&&BD.id===e.id&&!box.innerHTML)box.innerHTML=bdBody(true); bdHdr();
     const close=()=>{ m.remove(); document.documentElement.classList.remove("bd-lock"); if(isAdm)bdStop(); else if(BD)BD.q=""; document.removeEventListener("keydown",esc_); };
     const esc_=ev=>{ if(ev.key==="Escape"){ ev.stopPropagation(); close(); } }; document.addEventListener("keydown",esc_,true);
