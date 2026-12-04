@@ -3685,8 +3685,12 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.2.1(18)";
+const APP_VER="v1.2.1(19)";
 const CHANGELOG=[
+  {v:"v1.2.1(19)",d:"4 Des 2026",items:[
+    "Catatan waktu per soal di TO Serentak tidak lagi hilang kalau ujianmu ditutup server lebih dulu. Sebelumnya waktu hanya terkirim saat menekan Kumpulkan, padahal peserta yang mengerjakan sampai detik terakhir justru sering ditutup otomatis oleh server, sehingga catatan waktunya raib. Sekarang ikut terkirim saat waktu habis maupun saat lampu fokus padam.",
+    "Ada juga penyimpanan cadangan tiap 90 detik selama ujian, jadi kalau perangkat mati atau tab tertutup mendadak, yang hilang paling banyak 90 detik terakhir, bukan seluruh catatan."
+  ]},
   {v:"v1.2.1(18)",d:"4 Des 2026",items:[
     "Waktu pengerjaan tiap soal kini ikut tersimpan di TO Serentak. Dulu angkanya dihitung selama ujian tapi hilang begitu jawaban dikumpulkan, sehingga di pembahasan muncul tulisan Waktu per soal belum direkam. Sekarang grafik kecepatan per soal dan zona bagian tampil seperti di tryout biasa.",
     "Catatan waktu dikirim sekali saja saat menekan Kumpulkan, jadi tidak menambah beban selama ujian berlangsung. Pengerjaan lama yang sudah telanjur ditutup tetap tanpa catatan waktu."
@@ -8661,7 +8665,7 @@ var EV=(()=>{
       const left=T(data.ends_at)-T(data.now), dur=e.dur_min*60;
       const x={ev:{id,code:e.code,vmax:data.viol_max,viol:data.viol||0},pkgId:null,sessionId:"ev:"+id,title:e.title,n,qs,ans,flag,hardMark:Array(n).fill(false),cur:0,dur,base:dur,ext:0,startAt:Date.now()-(T(data.now)-T(data.started_at)),endAt:0,quote:MOTIV[Math.floor(Math.random()*MOTIV.length)],awayCount:0,awaySec:0};
       armMonoClock(x,left); x.cur=Math.max(0,ans.findIndex(a=>a==null));
-      sy={id,last:origMap(x),at:Date.now(),tab:0,busy:false};
+      sy={id,last:origMap(x),at:Date.now(),tab:0,busy:false,tmAt:Date.now()};
       S.exam=x; S._pc=null; S.screen="exam"; armExamGuard(); render(); scrollTo(0,0);
       clearInterval(syT); syT=setInterval(syncTick,2000);
       toast(data.viol?`Ujian dilanjutkan. Lampu fokus tersisa ${Math.max(0,data.viol_max-data.viol)} dari ${data.viol_max}.`:"Ujian dimulai. Semangat dan jujur ya!");
@@ -8678,7 +8682,11 @@ var EV=(()=>{
     try{ const {data,error}=await sb.rpc("event_sync",{p_event:x.ev.id,p_delta:p.d,p_tab:tab,p_q:x.cur+1}); if(error)throw error;
       Object.keys(p.d).forEach(k=>{ sy.last[k]=p.d[k]; }); sy.at=Date.now(); off=T(data.now)-Date.now();
       if(S.exam===x){ x.ev.viol=+data.viol||0; paintViol(); }
-      if(data.state==="dq"||data.state==="done"){ await exitExam(data.state==="dq"?"Semua lampu fokus padam. Jawaban otomatis dikumpulkan.":"Waktu habis. Jawaban sudah dikumpulkan."); }
+      // v1.2.1(19) cadangan berkala: kalau tab ditutup/mati mendadak, yang hilang paling banyak 90 detik terakhir
+      if(S.exam===x&&Date.now()-(sy.tmAt||0)>=90000){ sy.tmAt=Date.now(); sendTm(x); }
+      if(data.state==="dq"||data.state==="done"){
+        await sendTm(x); // v1.2.1(19): server menutup duluan -> submitExam DILEWATI, jadi kirim di sini
+        await exitExam(data.state==="dq"?"Semua lampu fokus padam. Jawaban otomatis dikumpulkan.":"Waktu habis. Jawaban sudah dikumpulkan."); }
     }catch(err){ if(sy)sy.tab+=tab; }
     if(sy)sy.busy=false;
   }
@@ -8687,6 +8695,14 @@ var EV=(()=>{
   function viol(sec){ const x=S.exam; if(!x||!x.ev||!sy)return; sy.tab++; x.ev.viol=(x.ev.viol||0)+1; paintViol();
     try{ if(navigator.vibrate)navigator.vibrate([180,80,180]); }catch(e){}
     const left=(x.ev.vmax||5)-x.ev.viol; toast(left>1?`Satu lampu fokus padam (sisa ${left} dari ${x.ev.vmax}): layar ujian ditinggalkan ${sec} dtk. Tetap di halaman ini ya.`:left===1?`Tinggal 1 lampu fokus! Sekali lagi meninggalkan layar, ujian otomatis dikumpulkan.`:"Semua lampu fokus padam."); syncTick(true); }
+  // v1.2.1(19): catatan waktu per soal dikirim dari BEBERAPA jalur, bukan cuma tombol Kumpulkan.
+  function tmPayload(x){ try{ if(!x||!x.ev||!x.qs)return null; AN.tick(x); const T=AN.times(x);
+      if(!T||T.length!==x.qs.length)return null;
+      const o=Array(x.qs.length).fill(0);
+      x.qs.forEach((q,i)=>{ const qi=Number.isInteger(q._qi)?q._qi:i; if(qi>=0&&qi<o.length)o[qi]=T[i]; });
+      return o; }catch(e){ return null; } }
+  async function sendTm(x){ const o=tmPayload(x); if(!o)return false;
+      try{ const r=await sb.rpc("event_tm_set",{p_event:x.ev.id,p_tm:o}); return !(r&&r.error); }catch(e){ return false; } }
   async function submitExam(){
     const x=S.exam; if(!x||!x.ev)return; clearInterval(syT); clearInterval(timerH);
     const ov=document.createElement("div"); ov.className="modal ev-z"; ov.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>Mengumpulkan jawaban...</h3><p class="muted" style="margin:0" id="evSubM">Mengirim ke server.</p></div>`; document.body.appendChild(ov);
@@ -8694,12 +8710,7 @@ var EV=(()=>{
     for(let i=0;i<8&&!ok;i++){ try{ const {data,error}=await sb.rpc("event_submit",{p_event:x.ev.id,p_delta:p.d}); if(error)throw error; ok=true; me=data.me; }
       catch(err){ const m=$("#evSubM"); if(m)m.textContent=`Koneksi bermasalah, mencoba lagi (${i+1}/8)... Jawaban yang sudah tersinkron sebelumnya tetap aman di server.`; await new Promise(r=>setTimeout(r,3000)); } }
     // v1.2.1(18): kirim catatan waktu per soal (dipetakan ke indeks asli paket lewat _qi)
-    if(ok)try{ AN.tick(x); const T=AN.times(x);
-      if(T&&T.length===x.qs.length){ const orig=Array(x.qs.length).fill(0);
-        x.qs.forEach((q,i)=>{ const qi=Number.isInteger(q._qi)?q._qi:i; if(qi>=0&&qi<orig.length)orig[qi]=T[i]; });
-        const mm=$("#evSubM"); if(mm)mm.textContent="Menyimpan catatan waktu per soal...";
-        await sb.rpc("event_tm_set",{p_event:x.ev.id,p_tm:orig}); }
-    }catch(err){}
+    if(ok){ const mm=$("#evSubM"); if(mm)mm.textContent="Menyimpan catatan waktu per soal..."; await sendTm(x); }
     ov.remove(); await exitExam(ok?"Jawaban terkumpul.":"Server belum bisa dihubungi. Jawaban yang tersinkron terakhir tetap dihitung; muat ulang halaman saat internet pulih.");
   }
   async function exitExam(msg){
