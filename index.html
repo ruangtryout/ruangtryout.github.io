@@ -3685,8 +3685,12 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.2.1(19)";
+const APP_VER="v1.2.1(20)";
 const CHANGELOG=[
+  {v:"v1.2.1(20)",d:"5 Des 2026",items:[
+    "Admin bisa membuka layar pembahasan sebuah TO Serentak untuk mengevaluasi tiap soal: kunci, pembahasan, dan sebaran jawaban peserta per pilihan. Tombol Pembahasan muncul di kartu event pada halaman Pantau, dan baru ada setelah event ditutup, sama seperti saat pembahasan terbuka untuk peserta.",
+    "Di tinjauan admin, soal ditampilkan memakai urutan paket (TWK, TIU, lalu TKP) supaya nomornya tetap sama tiap kali dibuka, bukan mengikuti lembar acak salah satu peserta."
+  ]},
   {v:"v1.2.1(19)",d:"4 Des 2026",items:[
     "Catatan waktu per soal di TO Serentak tidak lagi hilang kalau ujianmu ditutup server lebih dulu. Sebelumnya waktu hanya terkirim saat menekan Kumpulkan, padahal peserta yang mengerjakan sampai detik terakhir justru sering ditutup otomatis oleh server, sehingga catatan waktunya raib. Sekarang ikut terkirim saat waktu habis maupun saat lampu fokus padam.",
     "Ada juga penyimpanan cadangan tiap 90 detik selama ujian, jadi kalau perangkat mati atau tab tertutup mendadak, yang hilang paling banyak 90 detik terakhir, bukan seluruh catatan."
@@ -8376,7 +8380,7 @@ var EV=(()=>{
       return `<li class="ev-ai s-${esc(e.status)}${live?" live":""}"><div class="ev-aih"><b>${esc(e.title)}</b><span class="ev-st">${live?"Berlangsung":endD?"Waktu habis · ditutup otomatis":esc(SL[e.status]||e.status)}</span><code>${esc(e.code)}</code></div>
         <small class="mu">${esc(when(e.starts_at))} · ${esc(pkgLine(e))} · paket: ${esc(e.pkg_name||"(terhapus)")}${e.src==="json"?" (JSON baru)":""}${e.closed_at&&e.status!=="open"?` · ditutup ${esc(when(e.closed_at))}${e.cleaned_at?" · data tamu sudah dibersihkan":` · data tamu dihapus ${esc(when(T(e.closed_at)+e.guest_ttl_h*3600e3))}`}`:""}</small>
         <div class="ev-aim"><span><b>${+e.taken||0}</b>/${e.slots} slot tamu</span><span><b>${+e.wl_n||0}</b> whitelist${+e.practice_n?` (${e.practice_n} latihan)`:""}</span>${+e.full_hits?`<span><b>${e.full_hits}</b>× ditolak penuh${e.full_first_at?` · penuh ${esc(hm(e.full_first_at))}`:""}</span>`:""}</div>
-        <div class="ev-aia">${e.status==="open"||e.status==="done"?`<button type="button" class="btn ghost sm" data-evcopy="${esc(linkOf(e.code))}">Salin link</button>`:""}${e.status!=="draft"&&(sg==="live"||sg==="end")?`<button type="button" class="btn sm" data-evbd="${esc(e.id)}">Klasemen</button>`:""}${e.cleaned_at?"":`<button type="button" class="btn ghost sm" data-evmem="${esc(e.id)}">Peserta</button>`}${e.status==="draft"||e.status==="open"?`<button type="button" class="btn ghost sm" data-evposter="${esc(e.id)}">Poster</button><button type="button" class="btn ghost sm" data-evedit="${esc(e.id)}">Edit</button><button type="button" class="btn ghost sm" data-evclose="${esc(e.id)}">${endD?"Tutup event":"Tutup / batalkan"}</button>`:`<button type="button" class="btn ghost sm" data-evrek="${esc(e.id)}">Rekap CSV</button>${pkgOpt(e)?`<button type="button" class="btn ghost sm" data-evclose="${esc(e.id)}">Atur paket</button>`:""}`}${e.status!=="draft"?`<button type="button" class="btn ghost sm" data-evfun="${esc(e.id)}">Data gelombang</button>`:""}<button type="button" class="btn ghost sm ev-del" data-evdel="${esc(e.id)}">Hapus</button></div></li>`; }).join("")}</ul>
+        <div class="ev-aia">${e.status==="open"||e.status==="done"?`<button type="button" class="btn ghost sm" data-evcopy="${esc(linkOf(e.code))}">Salin link</button>`:""}${e.status!=="draft"&&(sg==="live"||sg==="end")?`<button type="button" class="btn sm" data-evbd="${esc(e.id)}">Klasemen</button>`:""}${e.status==="done"?`<button type="button" class="btn ghost sm" data-evrvadm="${esc(e.id)}">Pembahasan</button>`:""}${e.cleaned_at?"":`<button type="button" class="btn ghost sm" data-evmem="${esc(e.id)}">Peserta</button>`}${e.status==="draft"||e.status==="open"?`<button type="button" class="btn ghost sm" data-evposter="${esc(e.id)}">Poster</button><button type="button" class="btn ghost sm" data-evedit="${esc(e.id)}">Edit</button><button type="button" class="btn ghost sm" data-evclose="${esc(e.id)}">${endD?"Tutup event":"Tutup / batalkan"}</button>`:`<button type="button" class="btn ghost sm" data-evrek="${esc(e.id)}">Rekap CSV</button>${pkgOpt(e)?`<button type="button" class="btn ghost sm" data-evclose="${esc(e.id)}">Atur paket</button>`:""}`}${e.status!=="draft"?`<button type="button" class="btn ghost sm" data-evfun="${esc(e.id)}">Data gelombang</button>`:""}<button type="button" class="btn ghost sm ev-del" data-evdel="${esc(e.id)}">Hapus</button></div></li>`; }).join("")}</ul>
       <p class="flg-note">Event ditutup otomatis 3 menit setelah ujian berakhir; hasil whitelist langsung masuk Riwayat mereka. Akun tamu &amp; data peserta dihapus otomatis sesuai masa pakai akun tamu (rekap nilai tetap tersimpan untuk Rekap CSV). Paket yang dipakai event terbuka otomatis disembunyikan dari dek whitelist, dan riwayat/pembahasannya dikunci sejak Ruang Steril dibuka sampai ujian ditutup.</p>`;
   }
   async function fetchAdm(){ if(!admOn||!sb)return; try{ const {data,error}=await sb.rpc("event_admin_list"); if(error)admErr=error.message; else { adm=data; admErr=""; off=T(data.now)-Date.now(); } }catch(e){ admErr="koneksi bermasalah"; }
@@ -8889,8 +8893,8 @@ var EV=(()=>{
       // jadi nomor soal dan huruf opsi di pembahasan sama dengan yang dilihat peserta.
       let rows=null;
       try{
-        const bq=buildQs(QS,(USER&&USER.id||"")+"|"+id);
-        if(bq.length===QS.length&&bq.length){
+        const bq=data.adm?null:buildQs(QS,(USER&&USER.id||"")+"|"+id); // admin: urutan paket (TWK,TIU,TKP), bukan lembar peserta
+        if(bq&&bq.length===QS.length&&bq.length){
           rows=bq.map(q=>{
             const om=Array.isArray(q._om)?q._om:[0,1,2,3,4], qi=q._qi, n=Object.assign({},q);
             if(n.sec==="TKP"){ if(Array.isArray(q.s))n.s=om.map(i=>q.s[i]); }
@@ -8905,7 +8909,7 @@ var EV=(()=>{
         const SORD={TWK:0,TIU:1,TKP:2}, sOrd=r=>SORD[r.q&&r.q.sec]==null?9:SORD[r.q.sec]; rows.sort((a,b)=>sOrd(a)-sOrd(b));
       }
       if(!rows.length)throw new Error("Soal tidak bisa dibaca.");
-      const ex={title:data.title,qs:rows.map(r=>r.q),ans:rows.map(r=>r.a),flag:rows.map(()=>false),tm:rows.map(r=>+r.t||0),ext:0,dur:data.dur,base:data.dur,awayCount:0,awaySec:0};
+      const ex={title:data.adm?data.title+" \u00b7 tinjauan admin":data.title,qs:rows.map(r=>r.q),ans:rows.map(r=>r.a),flag:rows.map(()=>false),tm:rows.map(r=>+r.t||0),ext:0,dur:data.dur,base:data.dur,awayCount:0,awaySec:0};
       if(dd&&data.dist.n){ ex.dist=rows.map(r=>r.d); ex.distN=+data.dist.n; }
       S.result={exam:ex,score:score(ex),used:data.used,when:data.t,t:data.t,attempt:1,evrv:true}; S.screen="result"; S.filter="all"; S.rvCur=null; S._rvPrev=null; render(); scrollTo(0,0);
     }catch(err){ toast("Gagal memuat pembahasan: "+(err.message||err)); }
@@ -9114,6 +9118,7 @@ var EV=(()=>{
     if(t.closest("[data-evnew]")){ formFlow(null); return; }
     const ed=t.closest("[data-evedit]"); if(ed){ formFlow(ed.dataset.evedit); return; }
     const bdb=t.closest("[data-evbd]"); if(bdb){ admBoard(bdb.dataset.evbd); return; }
+    const rva=t.closest("[data-evrvadm]"); if(rva){ openReview(rva.dataset.evrvadm,rva); return; } // v1.2.1(20): tinjauan admin
     const mb=t.closest("[data-evmem]"); if(mb){ memFlow(mb.dataset.evmem); return; }
     const cl=t.closest("[data-evclose]"); if(cl){ closeFlow(cl.dataset.evclose); return; }
     const dl=t.closest("[data-evdel]"); if(dl){ if(!await confirmBox("Hapus event ini?","Event dan daftar pesertanya dihapus permanen. Paket soalnya tidak ikut terhapus.","Hapus"))return;
