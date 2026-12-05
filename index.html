@@ -3685,8 +3685,11 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.2.1(21)";
+const APP_VER="v1.2.1(22)";
 const CHANGELOG=[
+  {v:"v1.2.1(22)",d:"6 Des 2026",items:[
+    "Di halaman event, kolom password sekarang punya tombol mata. Tekan sekali untuk melihat password yang sedang kamu ketik, tekan lagi untuk menyembunyikannya. Berlaku di form daftar akun peserta, form masuk, dan form ganti password lewat pertanyaan pengaman."
+  ]},
   {v:"v1.2.1(21)",d:"5 Des 2026",items:[
     "Sapaan di halaman pembuka kini memanggil namamu, bukan lagi kata kamu. Peserta tamu disapa dengan nama panggilan yang dipilih saat ikut event; kalau belum mengisi nama panggilan, dipakai username-nya."
   ]},
@@ -8125,6 +8128,14 @@ var UPD=(function(){
 })();
 /* ---------- 4. TO BERJAMAAH (v1.2.0(1), tahap fondasi): halaman event publik, akun peserta TO (username+password), kartu event whitelist, kelola event Admin ---------- */
 var GUEST=false;
+  const PW_EYE_ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  const PW_EYE_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.5 0-10-7-10-7a21.8 21.8 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c6.5 0 10 7 10 7a21.8 21.8 0 0 1-3.17 4.49M1 1l22 22"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/></svg>';
+  const pwEye=()=>'<button type="button" class="pw-eye" data-pweye aria-label="Tampilkan kata sandi" title="Tampilkan kata sandi">'+PW_EYE_ON+'</button>';
+  document.addEventListener("click",ev=>{ try{ const b=ev.target&&ev.target.closest&&ev.target.closest("[data-pweye]"); if(!b)return;
+    const w=b.closest(".pw-wrap"), i=w&&w.querySelector("input"); if(!i)return;
+    const show=i.type==="password"; i.type=show?"text":"password"; b.innerHTML=show?PW_EYE_OFF:PW_EYE_ON;
+    const lb=show?"Sembunyikan kata sandi":"Tampilkan kata sandi"; b.title=lb; b.setAttribute("aria-label",lb);
+    try{ i.focus(); const n=i.value.length; i.setSelectionRange(n,n); }catch(e2){} }catch(e3){} });
 const TS_SITEKEY="0x4AAAAAAGa85KOCX6pXGTyg"; // Site Key Cloudflare Turnstile (publik). Secret Key hanya di Supabase Auth -> Attack Protection.
 const _evToastBase=toast;
 var EV=(()=>{
@@ -8211,8 +8222,8 @@ var EV=(()=>{
         ${tab==="reg"?(canReg?`<form class="ev-form" data-evform="reg" autocomplete="off">
           <label class="field">Username<input type="text" name="u" maxlength="20" autocapitalize="none" spellcheck="false" placeholder="mis. budi_cpns27" required></label>
           <p class="ev-hint"><b>Username ini akan menjadi nama kamu di klasemen.</b> 4–20 karakter: huruf kecil, angka, atau garis bawah ( _ ).</p>
-          <label class="field">Password<input type="password" name="p" minlength="8" maxlength="72" autocomplete="new-password" required></label>
-          <label class="field">Ulangi password<input type="password" name="p2" minlength="8" maxlength="72" autocomplete="new-password" required></label>
+          <label class="field">Password<span class="pw-wrap"><input type="password" name="p" minlength="8" maxlength="72" autocomplete="new-password" required>${pwEye()}</span></label>
+          <label class="field">Ulangi password<span class="pw-wrap"><input type="password" name="p2" minlength="8" maxlength="72" autocomplete="new-password" required>${pwEye()}</span></label>
           <fieldset class="ev-rq"><legend>Pertanyaan pengaman <small>(untuk lupa password)</small></legend>
             <label class="field"><span class="sr">Pertanyaan</span><select name="rq" required><option value="">Pilih pertanyaan</option>${RQ.map((q,i)=>`<option value="${i}">${esc(q)}</option>`).join("")}</select></label>
             <label class="field">Jawaban<input type="text" name="ra" maxlength="60" autocomplete="off" spellcheck="false" placeholder="Jawaban yang mudah kamu ingat" required></label>
@@ -8222,7 +8233,7 @@ var EV=(()=>{
           <p class="ev-hint">Simpan username &amp; password. Kalau lupa password, pakai <b>Lupa password</b> dengan pertanyaan pengaman di atas. Akun ini khusus event ini dan otomatis dihapus ${e.guest_ttl_h} jam setelah ujian ditutup.</p></form>`
           :`<p class="ev-closed">${esc(regNote)}</p>${sg==="soon"?`<p class="ev-cdbig">Dibuka dalam <em data-evcd="${T(e.reg_open_at)}">${cdTxt(T(e.reg_open_at)-now())}</em></p>`:""}`)
         :fp?fpHTML():`<form class="ev-form" data-evform="in"><label class="field">Username<input type="text" name="u" maxlength="20" autocapitalize="none" spellcheck="false" required></label>
-          <label class="field">Password<input type="password" name="p" maxlength="72" autocomplete="current-password" required></label><div id="evCap" class="ev-cap"></div>
+          <label class="field">Password<span class="pw-wrap"><input type="password" name="p" maxlength="72" autocomplete="current-password" required>${pwEye()}</span></label><div id="evCap" class="ev-cap"></div>
           <button type="submit" class="btn big ev-go">Masuk</button><p class="ev-hint"><button type="button" class="ev-lnk" data-evfp>Lupa password?</button> Pulihkan sendiri dengan pertanyaan pengaman.</p></form>`}
       </section></div>
       ${rulesHTML(e,true)}
@@ -8241,8 +8252,8 @@ var EV=(()=>{
       <div class="acts"><button type="button" class="btn ghost" data-evfpx>Batal</button><button type="submit" class="btn">Lanjut</button></div></form>`
     :`<form class="ev-form" data-evform="fp2"><h4 class="ev-fph">Lupa password · <span class="mono">${esc(fp.u)}</span></h4><p class="ev-rqq">${esc(RQ[fp.q]||"Pertanyaan pengaman")}</p>
       <label class="field">Jawaban pengaman<input type="text" name="ra" maxlength="60" autocomplete="off" spellcheck="false" required></label>
-      <label class="field">Password baru<input type="password" name="p" minlength="8" maxlength="72" autocomplete="new-password" required></label>
-      <label class="field">Ulangi password baru<input type="password" name="p2" minlength="8" maxlength="72" autocomplete="new-password" required></label>
+      <label class="field">Password baru<span class="pw-wrap"><input type="password" name="p" minlength="8" maxlength="72" autocomplete="new-password" required>${pwEye()}</span></label>
+      <label class="field">Ulangi password baru<span class="pw-wrap"><input type="password" name="p2" minlength="8" maxlength="72" autocomplete="new-password" required>${pwEye()}</span></label>
       <p class="ev-hint">Sisa ${fp.left} percobaan. Salah 5 kali, pemulihan dikunci 1 jam.</p>
       <div class="acts"><button type="button" class="btn ghost" data-evfpx>Batal</button><button type="submit" class="btn">Ganti password</button></div></form>`; }
   async function fpSubmit(f){ const btn=f.querySelector("button[type=submit]"), rp=()=>{ const b=$("#evPub"); if(b){ b.innerHTML=pubBody(); capInit(true); } };
