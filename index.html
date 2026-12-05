@@ -3685,8 +3685,11 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.2.1(20)";
+const APP_VER="v1.2.1(21)";
 const CHANGELOG=[
+  {v:"v1.2.1(21)",d:"5 Des 2026",items:[
+    "Sapaan di halaman pembuka kini memanggil namamu, bukan lagi kata kamu. Peserta tamu disapa dengan nama panggilan yang dipilih saat ikut event; kalau belum mengisi nama panggilan, dipakai username-nya."
+  ]},
   {v:"v1.2.1(20)",d:"5 Des 2026",items:[
     "Admin bisa membuka layar pembahasan sebuah TO Serentak untuk mengevaluasi tiap soal: kunci, pembahasan, dan sebaran jawaban peserta per pilihan. Tombol Pembahasan muncul di kartu event pada halaman Pantau, dan baru ada setelah event ditutup, sama seperti saat pembahasan terbuka untuk peserta.",
     "Di tinjauan admin, soal ditampilkan memakai urutan paket (TWK, TIU, lalu TKP) supaya nomornya tetap sama tiap kali dibuka, bukan mengikuti lembar acak salah satu peserta."
@@ -5556,7 +5559,14 @@ function greetIdx(){ if(GREET_I!=null)return GREET_I; const g=store.get("greet",
   let v=Math.floor(Math.random()*32); if(g&&v===g.v)v=(v+7)%32;
   let f=Math.floor(Math.random()*50); if(g&&f===g.f)f=(f+1+Math.floor(Math.random()*49))%50;
   store.set("greet",{i,t:now,v,f}); GREET_V=v; GREET_F=f; return GREET_I=i; }
-const greetParts=()=>{ const [a,b]=GREET[greetIdx()].split("{n}"); return [a,getName()||"kamu",b]; };
+// v1.2.1(21): peserta tamu disapa memakai nama panggilannya; bila belum diisi, pakai username.
+// Urutan untuk tamu: nama panggilan di event -> username event -> nama profil -> bagian depan email.
+// Untuk whitelist nama profil tetap didahulukan karena itu nama asli mereka.
+const evNick=()=>{ try{ const e=(typeof EV!=="undefined"&&EV&&EV.mineEv)?EV.mineEv():null, m=e&&e.me;
+    if(m)return cleanName(m.nick||m.disp||""); }catch(err){} return ""; };
+const mailName=()=>{ try{ if(USER&&USER.email)return cleanName(String(USER.email).split("@")[0]); }catch(err){} return ""; };
+const whoName=()=>(typeof GUEST!=="undefined"&&GUEST)?(evNick()||getName()||mailName()):(getName()||evNick());
+const greetParts=()=>{ const [a,b]=GREET[greetIdx()].split("{n}"); return [a,whoName()||"kamu",b]; };
 const greetHTML=()=>{ const [a,n,b]=greetParts(); return `<span class="greet">${esc(a)}<b class="nm" data-t="${esc(n)}">${esc(n)}</b>${esc(b)}</span>`; };
 function askName(first){ return new Promise(res=>{ const m=document.createElement("div"); m.className="modal nmodal";
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true" aria-labelledby="nmT"><div class="nm-ico" aria-hidden="true">👋</div><h3 id="nmT">${first?"Kenalan dulu, yuk!":"Ganti nama panggilan"}</h3><p class="muted" style="margin:0 0 12px">${first?"Siapa nama panggilanmu? Nama ini dipakai untuk menyapamu, di catatan hasil tes, statistik, dan pembahasan. Tersimpan aman di akunmu.":"Nama baru langsung dipakai di sapaan, hasil, statistik, dan pembahasan."}</p>
@@ -6208,7 +6218,7 @@ function bootIntro(){
   const box=document.createElement("div"); box.className="introbox iv"+(V%8)+(PREF.ifx?" fx":"")+(calm?" calm":""); box.setAttribute("aria-hidden","true");
   box.innerHTML='<div class="ibg"></div>'+(calm?"":introFX().replace('class="ifx','class="ifx hold'));
   INTRO_ON=true; root.classList.add("intro"); if(app)app.inert=true; document.body.appendChild(box);
-  let flew=false, tx=null, bar=null, dlg=null, T0=0, ready=false, stage=0, t1=0, p0=0, raf=0, Z=1, gone=false, msg="Menghubungkan ke akun", shown="", usedName=getName(), dots=0, timers=[];
+  let flew=false, tx=null, bar=null, dlg=null, T0=0, ready=false, stage=0, t1=0, p0=0, raf=0, Z=1, gone=false, msg="Menghubungkan ke akun", shown="", usedName=whoName(), dots=0, timers=[];
   let resolve; const P=new Promise(r=>{resolve=r;}); const later=(f,ms)=>{ const t=setTimeout(f,ms); timers.push(t); return t; };
   // serah-terima mulus: judul asli ditampilkan SAAT teks intro tiba (bukan setelah teks intro hilang), lalu teks intro memudar di atasnya,
   // jadi tidak ada jeda kosong yang terlihat seperti teks berkedip. Kilau nama dan gradasi palet dimulai dari sini.
@@ -6226,7 +6236,7 @@ function bootIntro(){
     tn.forEach(t=>{ const v=t.nodeValue; for(let i=0;i<v.length;i++){ if(v[i]===" "||v[i]==="\n"){ inw=false; continue; } if(!inw){ inw=true; wi++; const r=document.createRange(); r.setStart(t,i); r.setEnd(t,i+1); const top=Math.round(r.getBoundingClientRect().top); if(lastTop!==null&&top>lastTop+2)out.add(wi); lastTop=top; } } }); return out; };
   const ordLetters=L=>{ const V8=Math.floor(V/8)%4, m=L.length, rnd=[...Array(m).keys()].sort(()=>Math.random()-.5);
     L.forEach((el,k)=>{ el.style.setProperty("--i",V8===1?m-1-k:V8===2?Math.round(Math.abs(k-(m-1)/2)*1.4):V8===3?rnd[k]:k); el.style.setProperty("--w",(m>1?k/(m-1)*8:0).toFixed(2)); }); };
-  const greetHTML2=()=>{ const [ga,gn,gb]=greetParts(); usedName=getName(); return letterize([[ga,"g"],[gn,"g nm"],[gb,"g"]],brG,{n:0}); };
+  const greetHTML2=()=>{ const [ga,gn,gb]=greetParts(); usedName=whoName(); return letterize([[ga,"g"],[gn,"g nm"],[gb,"g"]],brG,{n:0}); };
   const lay=()=>{ const VW=innerWidth/Z, VH=innerHeight/Z; tx.style.transform="none"; const o=tx.getBoundingClientRect();
     // lebar isi sebenarnya (kata terlebar), supaya teks terpusat walau kotaknya lebih lebar
     let w=0; tx.querySelectorAll(".greet>span,.tl>span").forEach(e=>{ w=Math.max(w,(e.getBoundingClientRect().right-o.left)/Z); }); w=Math.max(w,1);
@@ -6267,7 +6277,7 @@ function bootIntro(){
     if(!calm)later(()=>{ if(tx&&stage===0)tx.classList.add("wave"); },2300); raf=requestAnimationFrame(tick); }));
   if(window.requestIdleCallback)requestIdleCallback(go,{timeout:300}); else setTimeout(go,60);
   later(()=>{ ready=true; },30000); // jaring pengaman jika server tak menjawab: tetap tidak macet selamanya
-  return { say(t){ msg=t; }, finish(){ ready=true; if(tx&&getName()!==usedName)rebuildGreet(); return P; } };
+  return { say(t){ msg=t; }, finish(){ ready=true; if(tx&&whoName()!==usedName)rebuildGreet(); return P; } };
 }
 // ---------- paket saya: dek kartu (coverflow) atau daftar ringkas, tinggi tetap agar riwayat tidak tenggelam ----------
 function quickNav(){ const nR=RIW.length+STATLOG.filter(x=>!RIW.some(h=>h.id===x.id)).length+HI.length;
