@@ -1749,6 +1749,35 @@ html[data-lite] .upd-bar,html[data-lite] .upd-dot{animation:none}
 .ev-rules li+li{margin-top:5px}
 .ev-alt{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:8px;align-items:flex-start;font-size:13.5px;color:var(--muted)}
 .ev-alt p{margin:0}
+/* v1.2.1(23) pintu whitelist di halaman event: dikecilkan & ditutup, supaya peserta TO tidak salah masuk */
+.ev-walt{display:block;align-items:stretch}
+.ev-walt>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px;color:var(--muted);padding:8px 10px;border:1px dashed var(--line);border-radius:10px}
+.ev-walt>summary::-webkit-details-marker{display:none}
+.ev-walt>summary:hover{color:var(--ink);border-color:color-mix(in srgb,var(--ink) 25%,var(--line))}
+.ev-walt[open]>summary{margin-bottom:10px}
+.ev-walt p{margin:0 0 8px}
+.ev-walt .ev-wbad{color:var(--bad)}
+/* v1.2.1(23) langkah peserta di halaman event */
+.ev-steps{display:flex;gap:8px;margin:0 0 14px;padding:0;list-style:none;flex-wrap:wrap;counter-reset:evs}
+.ev-steps li{flex:1;min-width:150px;display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.45;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.ev-steps li b{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;background:color-mix(in srgb,var(--tiu) 18%,transparent);color:var(--tiu)}
+.ev-steps li.on{border-color:color-mix(in srgb,var(--tiu) 45%,var(--line))}
+.ev-steps li small{display:block;color:var(--muted);font-size:12px}
+/* v1.2.1(23) kartu salah-pintu: akun Google membuka link event tapi bukan peserta */
+.ev-mis{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start;padding:16px 18px;margin-bottom:14px;border-radius:16px;border:1px solid color-mix(in srgb,var(--warn) 55%,var(--line));background:color-mix(in srgb,var(--warn) 10%,var(--surface))}
+.ev-mis-i{font-size:26px;line-height:1;flex:none}
+.ev-mis-b{flex:1 1 200px;min-width:0;font-size:13.5px;line-height:1.55}
+.ev-mis-b b{display:block;font-size:15px;margin-bottom:6px}
+.ev-mis-b p{margin:0 0 8px}
+.ev-mis-a{display:flex;flex-direction:column;gap:8px;align-items:stretch;flex:1 1 200px;min-width:0}
+/* teks tombol WAJIB boleh turun baris: di layar 360 judul event membuat halaman bisa digeser samping */
+.ev-mis-a .btn{white-space:normal;text-align:center;justify-content:center;word-break:break-word}
+@media (max-width:560px){.ev-mis{padding:14px}.ev-mis-a{flex-basis:100%}}
+.wl-badge.wrong{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn);border-color:color-mix(in srgb,var(--warn) 45%,transparent)}
+/* v1.2.1(23) penanda tidak diperingkat saat lampu fokus habis */
+.lbl-dq{font-size:10.5px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent);border-radius:6px;padding:2px 5px;margin-left:6px}
+.ev-dqbar{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;margin-bottom:12px;font-size:13px;line-height:1.5;border:1px solid color-mix(in srgb,var(--bad) 45%,var(--line));background:color-mix(in srgb,var(--bad) 8%,transparent)}
+.ev-dqbar[hidden]{display:none!important}
 .ev-inapp{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--warn) 14%,transparent);color:var(--ink);border:1px solid color-mix(in srgb,var(--warn) 40%,transparent)}
 .ev-nf{text-align:center;padding:26px 10px}.ev-nf h2{font-size:20px;margin:0 0 6px}
 .ev-me{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);margin-bottom:12px;flex-wrap:wrap}
@@ -3685,8 +3714,16 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.2.1(22)";
+const APP_VER="v1.2.1(23)";
 const CHANGELOG=[
+  {v:"v1.2.1(23)",d:"8 Des 2026",items:[
+    "Salah pintu masuk TO Serentak sudah ditambal. Kalau kamu membuka link event tapi sudah login dengan akun Google, sekarang muncul kartu petunjuk di beranda dengan tombol untuk keluar dan langsung kembali ke halaman event. Layar Akses terbatas juga tidak lagi menyuruh menghubungi Admin bila kamu sebenarnya peserta TO.",
+    "Halaman event dirapikan: ada tiga langkah di atas supaya jelas harus mulai dari mana, dan tombol Masuk dengan Google dipindahkan ke bagian tertutup dengan keterangan bahwa itu khusus whitelist, bukan jalan masuk peserta.",
+    "Kartu event tidak lagi lenyap dari beranda tepat saat waktu ujian habis, dan ada tombol Lihat klasemen untuk peserta yang sudah selesai.",
+    "Lampu fokus padam tidak lagi menghentikan ujianmu. Kamu tetap bisa melanjutkan sampai selesai, tetapi nilaimu keluar dari peringkat dan ditandai terdiskualifikasi di klasemen.",
+    "Kalimat di pertanyaan pengaman diperjelas: huruf besar-kecil dan spasi berlebih tidak masalah, tetapi tanda baca dan ejaan harus persis sama.",
+    "Untuk Admin: jawaban, catatan waktu, dan rincian pelanggaran tiap peserta kini diarsipkan server sebelum akun tamu dihapus, jadi analisis butir soal masih bisa dilakukan setelah event lama dibersihkan."
+  ]},
   {v:"v1.2.1(22)",d:"6 Des 2026",items:[
     "Di halaman event, kolom password sekarang punya tombol mata. Tekan sekali untuk melihat password yang sedang kamu ketik, tekan lagi untuk menyembunyikannya. Berlaku di form daftar akun peserta, form masuk, dan form ganti password lewat pertanyaan pengaman."
   ]},
@@ -5293,6 +5330,23 @@ function initAuth(){
 }
 function deniedHTML(){
   const hasData=!!(DENIED_INFO&&DENIED_INFO.has_data);
+  // v1.2.1(23) SALAH PINTU: peserta TO yang menekan "Masuk dengan Google" mendarat di sini, lalu membaca
+  // "hubungi Admin untuk mendaftarkan email" - itulah sumber banjir permintaan verifikasi saat TO perdana.
+  // Bila ada kode event dan akun ini belum punya data whitelist, arahkan balik ke halaman event.
+  const evc=(typeof EV!=="undefined"&&EV)?EV.code():"";
+  if(evc&&!hasData)return `<main class="auth-scr scr">${authBgHTML()}<div class="auth-card">
+    <div class="auth-head">${brand()}${themeBtn()}</div>
+    <span class="wl-badge wrong" style="margin-bottom:10px">Salah pintu masuk</span>
+    <h3 style="font-size:20px;margin:0 0 8px">Ini bukan jalan masuk peserta TO Serentak</h3>
+    <p class="muted" style="margin:0 0 10px;font-size:14.5px">Kamu membuka link TO Serentak <b style="color:var(--ink)">${esc(evc)}</b>, lalu menekan <b>Masuk dengan Google</b>. Pintu Google hanya untuk Gmail yang sudah didaftarkan Admin.</p>
+    <p class="muted" style="margin:0 0 14px;font-size:14.5px">Peserta TO memakai <b style="color:var(--ink)">akun peserta</b> (username + password) yang dibuat sendiri di halaman event. <b style="color:var(--ink)">Tidak perlu minta Admin memverifikasi email kamu.</b></p>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <button type="button" class="btn" id="btnDeniedEv" style="justify-content:center">Kembali ke halaman event ${esc(evc)}</button>
+      <button type="button" class="btn ghost" id="btnRetryAccess" style="justify-content:center">Saya whitelist, periksa akses lagi</button>
+      <button type="button" class="btn ghost" id="btnDeniedOut" style="justify-content:center;color:var(--bad)">Keluar / ganti akun Google</button>
+    </div>
+    <p class="auth-note">Kalau kamu memang teman yang dapat akses dari Admin tapi tetap ditolak, baru kabari Admin ya.</p>
+  </div></main>`;
   const hc=DENIED_INFO&&DENIED_INFO.hist_count||0, sc=DENIED_INFO&&DENIED_INFO.hard_count||0;
   const sumParts=[]; if(hc)sumParts.push(`${hc} riwayat tryout`); if(sc)sumParts.push(`${sc} soal tersulit`);
   return `<main class="auth-scr scr">${authBgHTML()}<div class="auth-card">
@@ -5338,6 +5392,7 @@ async function verifyAccess(){
 }
 function initDenied(){
   const b=$("#btnDeniedBackup"), r=$("#btnRetryAccess"), o=$("#btnDeniedOut");
+  const ev=$("#btnDeniedEv"); if(ev)ev.onclick=()=>{ ev.disabled=true; EV.misGo(); };
   if(b)b.onclick=async()=>{
     b.disabled=true; b.textContent="Menyiapkan file cadangan...";
     await downloadDeniedBackup();
@@ -8184,13 +8239,21 @@ var EV=(()=>{
     return `<ol class="ev-tl">${L.map((p,i)=>{ const st=p.t<=n?"done":i===nextI?"next":"";
       return `<li class="${st}"><i aria-hidden="true"></i><div><b>${esc(p.l)}</b><span class="ev-tlt">${esc(when(p.t))}</span>${p.d?`<small>${esc(p.d)}</small>`:""}${st==="next"?`<em class="ev-cd" data-evcd="${p.t}">${cdTxt(p.t-n)}</em>`:""}</div></li>`; }).join("")}</ol>`;
   }
+  // v1.2.1(23): tiga langkah peserta, supaya yang baru datang dari link tahu harus mulai dari mana
+  function stepsHTML(e,sg){
+    const s=T(e.starts_at), reg=sg==="reg"||sg==="soon";
+    return `<ol class="ev-steps" aria-label="Langkah ikut TO Serentak">
+      <li class="${reg?"on":""}"><b>1</b><span>Daftar <b>akun peserta</b> di bawah<small>Username + password buatan sendiri. Bukan Gmail.</small></span></li>
+      <li class="${sg==="ster"?"on":""}"><b>2</b><span>Masuk <b>Ruang Steril</b><small>Dibuka ${esc(hm(s-e.ster_open_min*MIN))} ${zone()}. Login lagi pakai username tadi.</small></span></li>
+      <li class="${sg==="live"?"on":""}"><b>3</b><span>Kerjakan ujian serentak<small>Mulai ${esc(hm(s))} ${zone()} untuk semua peserta.</small></span></li></ol>`;
+  }
   function slotHTML(e){ const tk=+e.taken||0, sl=+e.slots||0, pc=sl?Math.min(100,Math.round(tk/sl*100)):0;
     return `<div class="ev-slot${tk>=sl?" full":""}"><div class="ev-slot-h"><b>${tk>=sl?"Slot penuh":`Slot tersisa ${sl-tk}`}</b><small>${tk}/${sl} terisi</small></div><span class="ev-bar"><i style="width:${pc}%"></i></span></div>`; }
   function rulesHTML(e,guest){
     return `<details class="ev-rules"${guest?" open":""}><summary>Aturan pelaksanaan</summary><ul>
       <li>Masuk <b>Ruang Steril</b> mulai ${esc(hm(T(e.starts_at)-e.ster_open_min*MIN))} ${zone()}. Di sana kamu cek perangkat, membaca aturan, dan berdoa.</li>
       <li>Ujian dimulai <b>serentak ${esc(hm(e.starts_at))} ${zone()}</b> dan ditutup <b>${esc(hm(T(e.starts_at)+e.dur_min*MIN))} ${zone()}</b>.${e.late_min>0?` Telat paling lambat ${e.late_min} menit, waktunya terpotong.`:""}</li>
-      <li>Kamu punya <b>${e.viol_max} lampu fokus</b>. Pindah tab/aplikasi atau koneksi putus lebih dari 30 detik <b>memadamkan 1 lampu</b>. Bila semua lampu padam, jawaban otomatis dikumpulkan dan nilaimu <b>tidak diperingkat</b> (diskualifikasi).</li>
+      <li>Kamu punya <b>${e.viol_max} lampu fokus</b>. Pindah tab/aplikasi atau koneksi putus lebih dari 30 detik <b>memadamkan 1 lampu</b>. Bila semua lampu padam, kamu <b>tetap bisa melanjutkan sampai selesai</b>, tetapi nilaimu <b>keluar dari peringkat</b> (terdiskualifikasi) dan ditandai di klasemen.</li>
       <li>💻 <b>Sangat disarankan mengerjakan lewat PC, laptop, atau tablet</b>, karena ukuran layar smartphone terbatas.</li>
       <li>Klasemen live dibuka menit ke-${e.board_open_min} untuk peserta yang sudah selesai. Pembahasan per soal dibuka setelah ujian ditutup.</li>
       <li>Pakai satu perangkat, koneksi stabil, baterai cukup. Screenshot diblokir dan layar diberi tanda air.</li>
@@ -8215,7 +8278,7 @@ var EV=(()=>{
     if(!pub.found)return `<div class="ev-nf"><h2>Event tidak ditemukan</h2><p class="muted">Kode <b>${esc(CODE)}</b> tidak dikenal atau belum dipublikasikan Admin. Periksa lagi tautan dari pengumuman.</p><button type="button" class="btn ghost" data-evclear>Kembali ke halaman masuk</button></div>`;
     const e=pub, sg=stage(e), full=(+e.taken||0)>=(+e.slots||0), canReg=sg==="reg"&&!full;
     const regNote=sg==="soon"?`Pendaftaran dibuka ${when(e.reg_open_at)}.`:sg==="reg"&&full?"Slot sudah penuh. Ikuti pengumuman event berikutnya ya.":sg!=="reg"?"Pendaftaran sudah ditutup.":"";
-    return `${evHead(e,true)}${devNoteHTML()}${slotHTML(e)}
+    return `${evHead(e,true)}${devNoteHTML()}${stepsHTML(e,sg)}${slotHTML(e)}
       <div class="ev-grid"><section class="ev-box"><h3>Jadwal</h3>${tlHTML(e,true)}</section>
       <section class="ev-box ev-acc"><div class="ev-tabs" role="tablist"><button type="button" role="tab" data-evtab="reg" class="${tab==="reg"?"on":""}" aria-selected="${tab==="reg"}">Daftar akun peserta</button><button type="button" role="tab" data-evtab="in" class="${tab==="in"?"on":""}" aria-selected="${tab==="in"}">Sudah punya akun</button></div>
         ${regMsg?(regMsg.ok?okBox(regMsg.t):errBox(regMsg.t)):""}
@@ -8227,7 +8290,7 @@ var EV=(()=>{
           <fieldset class="ev-rq"><legend>Pertanyaan pengaman <small>(untuk lupa password)</small></legend>
             <label class="field"><span class="sr">Pertanyaan</span><select name="rq" required><option value="">Pilih pertanyaan</option>${RQ.map((q,i)=>`<option value="${i}">${esc(q)}</option>`).join("")}</select></label>
             <label class="field">Jawaban<input type="text" name="ra" maxlength="60" autocomplete="off" spellcheck="false" placeholder="Jawaban yang mudah kamu ingat" required></label>
-            <p class="ev-hint">Huruf besar/kecil dan spasi berlebih diabaikan. Jangan pakai jawaban yang mudah ditebak orang lain.</p></fieldset>
+            <p class="ev-hint">Huruf besar-kecil dan spasi berlebih tidak masalah - <b>Budi</b> sama dengan <b>budi</b>. Tapi tanda baca dan ejaan harus persis sama. Jangan pakai jawaban yang mudah ditebak orang lain.</p></fieldset>
           <div id="evCap" class="ev-cap"></div>
           <button type="submit" class="btn big ev-go">Daftar &amp; ambil slot</button>
           <p class="ev-hint">Simpan username &amp; password. Kalau lupa password, pakai <b>Lupa password</b> dengan pertanyaan pengaman di atas. Akun ini khusus event ini dan otomatis dihapus ${e.guest_ttl_h} jam setelah ujian ditutup.</p></form>`
@@ -8237,7 +8300,11 @@ var EV=(()=>{
           <button type="submit" class="btn big ev-go">Masuk</button><p class="ev-hint"><button type="button" class="ev-lnk" data-evfp>Lupa password?</button> Pulihkan sendiri dengan pertanyaan pengaman.</p></form>`}
       </section></div>
       ${rulesHTML(e,true)}
-      <div class="ev-alt"><p>Peserta <b>whitelist</b> (Gmail terdaftar)? Masuk dengan Google lalu tekan <b>Saya ikut</b> di beranda.</p>${inAppHTML()}<button type="button" class="btn ghost sm" data-evgoogle>Masuk dengan Google</button></div>`;
+      <details class="ev-alt ev-walt"><summary><span aria-hidden="true">\u{1F511}</span>Bukan peserta TO - saya whitelist / Admin</summary>
+        <p class="ev-wbad"><b>Pintu ini BUKAN untuk peserta TO Serentak.</b></p>
+        <p>Kalau kamu datang dari link pengumuman, pakai form <b>Daftar akun peserta</b> di atas. Menekan tombol Google akan membawamu ke halaman lain dan kamu harus keluar lagi - <b>tidak perlu minta Admin memverifikasi Gmail-mu</b>.</p>
+        <p class="ev-hint">Hanya untuk Gmail yang sudah didaftarkan Admin (whitelist). Setelah masuk, tekan <b>Saya ikut</b> di beranda.</p>
+        ${inAppHTML()}<button type="button" class="btn ghost sm" data-evgoogle>Masuk dengan Google (whitelist)</button></details>`;
   }
   function pubHTML(){ return `<main class="auth-scr scr ev-scr ev-z">${authBgHTML()}<div class="ev-wrap"><div class="auth-head">${brand()}${themeBtn()}</div><div id="evPub">${pubBody()}</div></div></main>`; }
   let ACT=null, ACT_T=0;
@@ -8329,7 +8396,7 @@ var EV=(()=>{
     const st=sg==="soon"?"Segera":sg==="reg"?"Pendaftaran dibuka":sg==="ster"?"Ruang Steril dibuka":sg==="live"?"Sedang berlangsung":"Selesai";
     let act="";
     if(adm)act=`<button type="button" class="btn sm" data-evmon>Kelola di Pantau</button><button type="button" class="btn ghost sm" data-evcopy="${esc(linkOf(e.code))}">Salin link peserta</button>`;
-    else if(me&&(me.state==="done"||me.state==="dq"))act=`<span class="ev-joined">✓ Selesai · nilai <b>${me.total==null?"–":me.total}</b></span>`;
+    else if(me&&(me.state==="done"||me.state==="dq"))act=`<span class="ev-joined">✓ Selesai · nilai <b>${me.total==null?"–":me.total}</b>${(me.dqd||me.state==="dq")?` <em class="ev-prac" title="Semua lampu fokusmu padam, jadi nilaimu tidak diperingkat">terdiskualifikasi</em>`:""}</span>`;
     else if(me&&me.state==="reg"&&(sg==="ster"||(sg==="live"&&now()<s+e.late_min*MIN)))act=`<button type="button" class="btn sm" data-evin="${esc(e.id)}">Masuk Ruang Steril</button>`;
     else if(me)act=`<span class="ev-joined">✓ Kamu ikut sebagai <b>${esc(me.nick||me.disp)}</b>${me.practice?` <em class="ev-prac" title="Kamu pernah menemui soal event ini, jadi nilaimu tidak diperingkat">latihan</em>`:""}</span>${sg==="reg"||sg==="soon"?`<button type="button" class="btn ghost sm" data-evleave="${esc(e.id)}">Batal ikut</button>`:""}`;
     else if(sg==="reg"||sg==="soon")act=`<button type="button" class="btn sm" data-evjoin="${esc(e.id)}">Saya ikut</button>`;
@@ -8338,12 +8405,40 @@ var EV=(()=>{
     return `<article class="ev-card" data-evid="${esc(e.id)}"><div class="ev-card-l"><span class="ev-kicker">TO Serentak · <b>${esc(st)}</b></span><h3>${esc(e.title)}</h3>
       <p class="ev-sub">${esc(pkgLine(e))} · ${esc(dayS(s))}, <b>${esc(hm(s))} ${zone()}</b></p>
       <p class="ev-meta"><span>${+e.taken||0}/${e.slots} slot tamu</span><span>${+e.wl_n||0} whitelist ikut</span>${nx?`<span>${esc(nx.l)} dalam <em data-evcd="${nx.t}">${cdTxt(nx.t-now())}</em></span>`:""}</p></div>
-      <div class="ev-card-r">${act}${me&&!["done","dq","absent"].includes(me.state)&&typeof BN!=="undefined"?BN.btnHTML():""}<button type="button" class="ev-more" data-evdet="${esc(e.id)}" aria-expanded="false">Jadwal &amp; aturan</button></div>
+      <div class="ev-card-r">${act}${bdOkMe(e)&&!adm?`<button type="button" class="btn ghost sm" data-evbdme="${esc(e.id)}">Lihat klasemen</button>`:""}${me&&!["done","dq","absent"].includes(me.state)&&typeof BN!=="undefined"?BN.btnHTML():""}<button type="button" class="ev-more" data-evdet="${esc(e.id)}" aria-expanded="false">Jadwal &amp; aturan</button></div>
       <div class="ev-det" hidden>${tlHTML(e,false)}${rulesHTML(e,false)}<p class="ev-hint">Sejak masuk Ruang Steril sampai ujian ditutup, akun whitelist yang ikut hanya bisa membuka halaman event (sama seperti peserta tamu). Riwayatnya masuk setelah event selesai.</p></div></article>`;
   }
-  function homeSlot(){ const L=home&&home.events?home.events.filter(e=>stage(e)!=="end"):[]; return `<section id="evHome" class="ev-home ev-z"${L.length?"":" hidden"}>${L.map(cardHTML).join("")}</section>`; }
-  function paintHome(){ const b=$("#evHome"); if(!b)return; const L=home&&home.events?home.events.filter(e=>stage(e)!=="end"):[]; b.hidden=!L.length; b.innerHTML=L.map(cardHTML).join("");
-    if(CODE&&L.length){ const c=L.find(e=>e.code===CODE)||L[0]; const el=b.querySelector(`[data-evid="${c.id}"]`); if(el){ setTimeout(()=>{ el.scrollIntoView({behavior:RM()?"auto":"smooth",block:"center"}); el.classList.add("picked"); setTimeout(()=>el.classList.remove("picked"),2600); },300); } setCode(""); if(history.replaceState)history.replaceState(null,"",location.pathname); } }
+  // v1.2.1(23) BUG NYATA TO perdana: kartu event hilang tepat saat waktu habis, membawa serta satu-satunya
+  // pintu peserta whitelist ke klasemen. Sekarang kartu dipertahankan selama peserta masih punya baris di
+  // event itu DAN masa baca belum lewat. Tanpa batas masa baca, event lama akan menumpuk di beranda.
+  const readUntil=e=>T(e.starts_at)+e.dur_min*MIN+Math.max(1,+e.guest_ttl_h||12)*3600e3;
+  const keepEv=e=>stage(e)!=="end"||!!(e.me&&["working","done","dq"].includes(e.me.state)&&now()<readUntil(e));
+  const evList=()=>home&&home.events?home.events.filter(keepEv):[];
+  // klasemen boleh dibuka peserta: sudah selesai DAN (event ditutup ATAU menit pembuka klasemen terlewati)
+  const bdOkMe=e=>!!(e.me&&["done","dq"].includes(e.me.state)&&(e.status==="done"||now()>=T(e.starts_at)+e.board_open_min*MIN));
+  // v1.2.1(23) SALAH PINTU: akun Google membuka ?to=KODE padahal bukan peserta event itu.
+  // Ini penyebab "email nyasar minta verifikasi" saat TO perdana 6 Des 2026.
+  function misEv(){ if(!CODE||!USER||GUEST||isAdmin())return null;
+    const e=(home&&home.events||[]).find(x=>x.code===CODE); if(e&&e.me)return null; return {code:CODE,ev:e||null}; }
+  function misHTML(){ const m=misEv(); if(!m)return "";
+    return `<section class="ev-mis" role="alert"><div class="ev-mis-i" aria-hidden="true">\u{1F6AA}</div>
+      <div class="ev-mis-b"><b>Kamu membuka link TO Serentak ${esc(m.code)}, tapi masuk lewat akun Google.</b>
+      <p>Akun Google ini bukan peserta event tersebut, jadi kamu mendarat di beranda. Peserta TO Serentak memakai <b>akun peserta</b> (username + password) yang dibuat sendiri di halaman event - bukan Gmail.</p>
+      <p class="ev-hint">${m.ev?"":"Kalau kodenya salah, periksa lagi tautan dari pengumuman. "}Tidak perlu minta Admin memverifikasi Gmail-mu.</p></div>
+      <div class="ev-mis-a"><button type="button" class="btn big" data-evmisgo>Keluar &amp; buka halaman event ${esc(m.code)}</button>
+      <button type="button" class="btn ghost sm" data-evmisx>Abaikan, tetap di beranda</button></div></section>`; }
+  // keluar dari akun Google lalu kembali ke halaman event dengan kode yang sama
+  async function misGo(){ const c=CODE; wantG=false;
+    try{ await sb.auth.signOut(); }catch(e){}
+    USER=null; PROF=null; GUEST=false; ACCESS_DENIED=false; DENIED_INFO=null; home=null; pub=null; regMsg=null; tab="reg"; fp=null;
+    setCode(c); try{ history.replaceState(null,"",location.pathname+urlQS()); }catch(e){}
+    render(); scrollTo(0,0); }
+  function homeSlot(){ const L=evList(), m=misHTML(); return `<section id="evHome" class="ev-home ev-z"${(L.length||m)?"":" hidden"}>${m}${L.map(cardHTML).join("")}</section>`; }
+  function paintHome(){ const b=$("#evHome"); if(!b)return; const L=evList(), m=misHTML(); b.hidden=!(L.length||m); b.innerHTML=m+L.map(cardHTML).join("");
+    // v1.2.1(23): kode HANYA dibersihkan bila eventnya benar-benar ada di daftar. Dulu selalu dibersihkan
+    // (|| L[0]), sehingga kartu salah-pintu tidak pernah sempat tampil.
+    const c=CODE?L.find(e=>e.code===CODE):null;
+    if(c){ const el=b.querySelector(`[data-evid="${c.id}"]`); if(el){ setTimeout(()=>{ el.scrollIntoView({behavior:RM()?"auto":"smooth",block:"center"}); el.classList.add("picked"); setTimeout(()=>el.classList.remove("picked"),2600); },300); } setCode(""); if(history.replaceState)history.replaceState(null,"",location.pathname); } }
   function mountHome(){ arm(); if(!USER||GUEST)return; const stale=!home||Date.now()-homeAt>60000; if(stale)loadHome(true).then(paintHome); else if(CODE)paintHome(); }
   // ----- gabung whitelist -----
   async function joinFlow(id){
@@ -8654,8 +8749,10 @@ var EV=(()=>{
   }
   function paintSter(e){ const b=document.querySelector(`[data-evster="${e.id}"]`); if(b){ b.innerHTML=sterHTML(e); mountPlay(); } }
   function resHTML(e,me){
-    const sc=me.sc||{}, dq=me.state==="dq", ended=now()>=T(e.starts_at)+e.dur_min*MIN, closed=e.status==="done";
-    return `<section class="ev-res${dq?" dq":""}"><h2>${dq?"Lampu fokus habis":"Jawaban terkumpul"}</h2><p>${dq?`Semua ${me.viol} lampu fokusmu padam, jadi jawaban otomatis dikumpulkan dan nilaimu tidak diperingkat (diskualifikasi).`:"Terima kasih sudah mengikuti TO Serentak dengan jujur."}</p>
+    // v1.2.1(23): dua rasa diskualifikasi. state 'dq' = pengerjaan lama yang dihentikan server.
+    // dqd = lampu habis tetapi peserta tetap menyelesaikan sendiri (perilaku baru).
+    const sc=me.sc||{}, dqOld=me.state==="dq", dq=dqOld||!!me.dqd, ended=now()>=T(e.starts_at)+e.dur_min*MIN, closed=e.status==="done";
+    return `<section class="ev-res${dq?" dq":""}"><h2>${dq?"Lampu fokus habis":"Jawaban terkumpul"}</h2><p>${dqOld?`Semua ${me.viol} lampu fokusmu padam, jadi jawaban otomatis dikumpulkan dan nilaimu tidak diperingkat (diskualifikasi).`:dq?`Semua ${me.viol} lampu fokusmu padam, jadi nilaimu keluar dari peringkat (terdiskualifikasi). Jawabanmu tetap dinilai dan pembahasannya tetap bisa kamu buka.`:"Terima kasih sudah mengikuti TO Serentak dengan jujur."}</p>
       <div class="ev-score"><div class="ev-tot"><small>Nilai</small><b>${me.total==null?"–":me.total}</b><span>/ ${me.max||"–"}</span></div><div class="ev-secs">${["TWK","TIU","TKP"].filter(k=>sc[k]).map(k=>`<span style="--c:var(--${k.toLowerCase()})"><small>${k}</small><b>${sc[k].raw}</b></span>`).join("")}</div></div>
       ${closed&&me.rk?`<div class="ev-rank"><b>#${me.rk}</b><span>dari ${me.rn} peserta diperingkat · klasemen final</span></div>`:""}
       <p class="ev-hint">${me.answered||0} soal terjawab · ${me.viol||0} lampu fokus padam.${me.practice?" Kamu ikut sebagai peserta latihan (tidak diperingkat).":""} ${closed?"Ujian sudah ditutup.":ended?"":`Kunci jawaban &amp; pembahasan dibuka setelah ujian ditutup pukul ${esc(hm(T(e.starts_at)+e.dur_min*MIN))} ${zone()}.`}</p>
@@ -8688,7 +8785,7 @@ var EV=(()=>{
       const ans=qs.map(q=>{ const o=srv[q._qi]; return o==null?null:q._om.indexOf(+o); });
       const flg=store.get("evflag:"+id,null); const flag=Array.isArray(flg)&&flg.length===n?flg:Array(n).fill(false);
       const left=T(data.ends_at)-T(data.now), dur=e.dur_min*60;
-      const x={ev:{id,code:e.code,vmax:data.viol_max,viol:data.viol||0},pkgId:null,sessionId:"ev:"+id,title:e.title,n,qs,ans,flag,hardMark:Array(n).fill(false),cur:0,dur,base:dur,ext:0,startAt:Date.now()-(T(data.now)-T(data.started_at)),endAt:0,quote:MOTIV[Math.floor(Math.random()*MOTIV.length)],awayCount:0,awaySec:0};
+      const x={ev:{id,code:e.code,vmax:data.viol_max,viol:data.viol||0,dqd:(data.viol||0)>=(+data.viol_max||5)},pkgId:null,sessionId:"ev:"+id,title:e.title,n,qs,ans,flag,hardMark:Array(n).fill(false),cur:0,dur,base:dur,ext:0,startAt:Date.now()-(T(data.now)-T(data.started_at)),endAt:0,quote:MOTIV[Math.floor(Math.random()*MOTIV.length)],awayCount:0,awaySec:0};
       armMonoClock(x,left); x.cur=Math.max(0,ans.findIndex(a=>a==null));
       sy={id,last:origMap(x),at:Date.now(),tab:0,busy:false,tmAt:Date.now()};
       S.exam=x; S._pc=null; S.screen="exam"; armExamGuard(); render(); scrollTo(0,0);
@@ -8706,20 +8803,26 @@ var EV=(()=>{
     sy.busy=true; const tab=sy.tab; sy.tab=0;
     try{ const {data,error}=await sb.rpc("event_sync",{p_event:x.ev.id,p_delta:p.d,p_tab:tab,p_q:x.cur+1}); if(error)throw error;
       Object.keys(p.d).forEach(k=>{ sy.last[k]=p.d[k]; }); sy.at=Date.now(); off=T(data.now)-Date.now();
-      if(S.exam===x){ x.ev.viol=+data.viol||0; paintViol(); }
+      if(S.exam===x){ x.ev.viol=+data.viol||0;
+        // v1.2.1(23): server kini mengirim dqd. Lampu habis = keluar peringkat, BUKAN keluar ujian.
+        const wasDq=!!x.ev.dqd; x.ev.dqd=data.dqd==null?(x.ev.viol>=(+x.ev.vmax||5)):!!data.dqd; paintViol();
+        if(x.ev.dqd&&!wasDq)toast("Semua lampu fokus padam. Kamu tetap bisa melanjutkan sampai selesai, tapi nilaimu keluar dari peringkat.");
+      }
       // v1.2.1(19) cadangan berkala: kalau tab ditutup/mati mendadak, yang hilang paling banyak 90 detik terakhir
       if(S.exam===x&&Date.now()-(sy.tmAt||0)>=90000){ sy.tmAt=Date.now(); sendTm(x); }
+      // v1.2.1(23): hanya state 'done' yang mengakhiri ujian. State 'dq' tetap ditangani untuk
+      // pengerjaan lama / server yang belum dimigrasi, supaya tidak menggantung.
       if(data.state==="dq"||data.state==="done"){
         await sendTm(x); // v1.2.1(19): server menutup duluan -> submitExam DILEWATI, jadi kirim di sini
         await exitExam(data.state==="dq"?"Semua lampu fokus padam. Jawaban otomatis dikumpulkan.":"Waktu habis. Jawaban sudah dikumpulkan."); }
     }catch(err){ if(sy)sy.tab+=tab; }
     if(sy)sy.busy=false;
   }
-  function violHTML(){ const x=S.exam; if(!x||!x.ev)return ""; const v=Math.min(x.ev.viol||0,x.ev.vmax||5), m=x.ev.vmax||5, left=m-v; return `<span class="ev-lf${left<=1?" hot":v?" dim":""}" id="evVm" role="img" aria-label="Lampu fokus tersisa ${left} dari ${m}" title="Lampu fokus: pindah tab/aplikasi atau koneksi putus lebih dari 30 detik memadamkan 1 lampu">${Array.from({length:m},(_,i)=>`<i class="${i<left?"on":"off"}"></i>`).join("")}<b class="lbl-lf">fokus</b></span>`; }
+  function violHTML(){ const x=S.exam; if(!x||!x.ev)return ""; const v=Math.min(x.ev.viol||0,x.ev.vmax||5), m=x.ev.vmax||5, left=m-v; return `<span class="ev-lf${left<=1?" hot":v?" dim":""}" id="evVm" role="img" aria-label="Lampu fokus tersisa ${left} dari ${m}" title="Lampu fokus: pindah tab/aplikasi atau koneksi putus lebih dari 30 detik memadamkan 1 lampu">${Array.from({length:m},(_,i)=>`<i class="${i<left?"on":"off"}"></i>`).join("")}<b class="lbl-lf">fokus</b>${x.ev.dqd?`<b class="lbl-dq" title="Semua lampu fokus padam: kamu tetap bisa menyelesaikan ujian, tapi nilaimu tidak diperingkat">tidak diperingkat</b>`:""}</span>`; }
   function paintViol(){ const el=$("#evVm"); if(el)el.outerHTML=violHTML(); }
   function viol(sec){ const x=S.exam; if(!x||!x.ev||!sy)return; sy.tab++; x.ev.viol=(x.ev.viol||0)+1; paintViol();
     try{ if(navigator.vibrate)navigator.vibrate([180,80,180]); }catch(e){}
-    const left=(x.ev.vmax||5)-x.ev.viol; toast(left>1?`Satu lampu fokus padam (sisa ${left} dari ${x.ev.vmax}): layar ujian ditinggalkan ${sec} dtk. Tetap di halaman ini ya.`:left===1?`Tinggal 1 lampu fokus! Sekali lagi meninggalkan layar, ujian otomatis dikumpulkan.`:"Semua lampu fokus padam."); syncTick(true); }
+    const left=(x.ev.vmax||5)-x.ev.viol; toast(left>1?`Satu lampu fokus padam (sisa ${left} dari ${x.ev.vmax}): layar ujian ditinggalkan ${sec} dtk. Tetap di halaman ini ya.`:left===1?`Tinggal 1 lampu fokus! Sekali lagi meninggalkan layar, nilaimu keluar dari peringkat.`:"Semua lampu fokus padam. Ujian tetap bisa kamu lanjutkan, tapi nilaimu keluar dari peringkat."); syncTick(true); }
   // v1.2.1(19): catatan waktu per soal dikirim dari BEBERAPA jalur, bukan cuma tombol Kumpulkan.
   function tmPayload(x){ try{ if(!x||!x.ev||!x.qs)return null; AN.tick(x); const T=AN.times(x);
       if(!T||T.length!==x.qs.length)return null;
@@ -8948,7 +9051,7 @@ var EV=(()=>{
     }catch(err){ toast(err.message||String(err)); } }
   async function rekap(id){ try{ const {data,error}=await sb.rpc("event_admin_results",{p_event:id}); if(error)throw error;
       const q=v=>{ const t=String(v==null?"":v); return /[",;\n]/.test(t)?`"${t.replace(/"/g,'""')}"`:t; };
-      const L=[["Peringkat","Nama","Peran","Status","TWK","TIU","TKP","Total","Maks","Terjawab"]].concat((data.rows||[]).map(r=>[r.rk||(r.st==="dq"?"DQ":r.pr?"latihan":"-"),r.n,r.r==="wl"?"whitelist":"tamu",r.st==="dq"?"diskualifikasi":r.st==="done"?"selesai":r.st,r.t1,r.t2,r.t3,r.s,r.m,r.a]));
+      const L=[["Peringkat","Nama","Peran","Status","TWK","TIU","TKP","Total","Maks","Terjawab"]].concat((data.rows||[]).map(r=>[r.rk||(r.dq||r.st==="dq"?"DQ":r.pr?"latihan":"-"),r.n,r.r==="wl"?"whitelist":"tamu",r.dq||r.st==="dq"?"diskualifikasi":r.st==="done"?"selesai":r.st,r.t1,r.t2,r.t3,r.s,r.m,r.a]));
       saveFile(`rekap-${data.code||"event"}.csv`,"﻿"+L.map(r=>r.map(q).join(",")).join("\r\n"),"text/csv;charset=utf-8"); toast("Rekap diunduh.");
     }catch(err){ toast("Gagal membuat rekap: "+(err.message||err)); } }
   // --- QR Code (mode byte, koreksi galat M, versi 1–10) ---
@@ -9113,6 +9216,9 @@ var EV=(()=>{
     if(t.closest("[data-evfpx]")){ fp=null; regMsg=null; const b=$("#evPub"); if(b){ b.innerHTML=pubBody(); capInit(); } return; }
     const tb=t.closest("[data-evtab]"); if(tb){ tab=tb.dataset.evtab; regMsg=null; fp=null; const b=$("#evPub"); if(b){ b.innerHTML=pubBody(); capInit(); } return; }
     if(t.closest("[data-evgoogle]")){ wantG=true; render(); return; }
+    if(t.closest("[data-evmisgo]")){ misGo(); return; }
+    if(t.closest("[data-evmisx]")){ setCode(""); try{ history.replaceState(null,"",location.pathname); }catch(e){} paintHome(); return; }
+    const bm=t.closest("[data-evbdme]"); if(bm){ const e=(home&&home.events||[]).find(x=>x.id===bm.dataset.evbdme); if(e)openFull(e,false); return; }
     if(t.closest("[data-evback]")){ wantG=false; render(); return; }
     if(t.closest("[data-evclear]")){ setCode(""); pub=null; if(history.replaceState)history.replaceState(null,"",location.pathname); render(); return; }
     if(t.closest("[data-evout]")){ const w=exitWarn("Keluar"); if(await confirmBox(w.t,w.m,w.b))logout(); return; }
@@ -9150,7 +9256,7 @@ var EV=(()=>{
     const c=ev.target.closest&&ev.target.closest("[data-evcode]"); if(c){ ev.preventDefault(); const v=String(c.c.value||"").trim(); if(!/^[A-Za-z0-9]{4,12}$/.test(v)){ toast("Kode event 4–12 huruf/angka, lihat di pengumuman."); return; } setCode(v.toUpperCase()); wantG=false; pub=null; tab="reg"; regMsg=null; render(); return; }
     const f=ev.target.closest&&ev.target.closest("[data-evform]"); if(!f)return; ev.preventDefault(); if(/^fp/.test(f.dataset.evform))fpSubmit(f); else submitForm(f); });
   const evMode=()=>GUEST||sterileWL()||!!(S.exam&&S.exam.ev);
-  return {mineEv,srvNow:now,actOn,qrMatrix,evMode,sterileWL,preSterile,violHTML,viol,submitExam,code,urlQS,pubHTML,mountPub,guestHTML,mountGuest,enterGuest,homeSlot,mountHome,admHTML,admMount,admUnmount,fetchAdm,liveWarn,unmount,inAppHTML,
+  return {mineEv,srvNow:now,actOn,qrMatrix,evMode,sterileWL,preSterile,violHTML,viol,submitExam,code,urlQS,pubHTML,mountPub,guestHTML,mountGuest,enterGuest,homeSlot,mountHome,admHTML,admMount,admUnmount,fetchAdm,liveWarn,unmount,inAppHTML,misGo,misEv,
     get wantG(){ return wantG; }, set wantG(v){ wantG=!!v; }};
 })();
 function hdrIcons(){ return USER?`<span class="tbg" role="group" aria-label="Notifikasi dan pantauan">${NTF.btn()+MON.btn()+AUM.btn()}</span><i class="tbsep" aria-hidden="true"></i>`:""; }
