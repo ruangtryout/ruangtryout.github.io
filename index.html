@@ -3806,7 +3806,7 @@ function extract(text){
 const SB_URL="https://ktaxrnizpszrcokmlgjx.supabase.co";
 const SB_KEY="sb_publishable_SRhZ0WfvWdQ5ucbKJ3Ebgg_vS_k0bRB";
 const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY):null;
-let INTRO_ON=false, USER=null, PROF=null, AUTH_TAB="login", AUTH_MSG=null, CLOUD_BUSY=true, ACCESS_DENIED=false, DENIED_INFO=null;
+let INTRO_ON=false, USER=null, PROF=null, AUTH_TAB="login", AUTH_MSG=null, CLOUD_BUSY=true, ACCESS_DENIED=false, DENIED_INFO=null, ACCESS_UNKNOWN=false;
 const isAdminReal=()=>!!(PROF&&PROF.role==="admin");
 const admUserOn=()=>{ try{ return isAdminReal()&&localStorage.getItem("rtskd:admUser")==="1"; }catch(e){ return false; } };
 // Mode user: tampilan & alur seperti peserta biasa, kecuali di halaman Pantau
@@ -3824,8 +3824,12 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.3.0";
+const APP_VER="v1.3.1";
 const CHANGELOG=[
+  {v:"v1.3.1",d:"9 Des 2026",items:[
+    "Kehilangan fokus sekejap tidak lagi memadamkan lampu. Taskbar yang muncul, notifikasi, atau pergantian papan tik dulu bisa menjatuhkan satu lampu hanya karena layar ditinggalkan satu detik. Sekarang batasnya empat detik - tapi kalau kedipan pendek itu berulang lima kali, tetap dihitung satu lampu.",
+    "Kalau server sedang ramai dan pemeriksaan akses gagal, kamu tidak lagi dilempar ke beranda kosong. Sekarang muncul layar Akses belum bisa dipastikan dengan tombol Coba lagi, dan kalau kamu datang dari tautan event, ada tombol langsung kembali ke halaman event."
+  ]},
   {v:"v1.3.0",d:"9 Des 2026",items:[
     "Layar ujian sekarang jujur soal penyimpanan. Kalau jawabanmu gagal terkirim ke server, muncul penanda di bilah atas dan peringatan lebar di atas soal, lengkap dengan jam terakhir berhasil tersimpan. Sebelum ini kegagalan tidak pernah diberitahukan sama sekali.",
     "Kalau akun di peramban berganti atau keluar di tengah ujian, sekarang langsung ketahuan dan kamu diminta masuk lagi. Dulu ujian jalan terus sementara jawabannya diam-diam tidak tersimpan.",
@@ -4991,6 +4995,10 @@ const draftQKey=()=>USER?"draft_q:"+USER.id:null;
 const draftSKey=()=>USER?"draft_s:"+USER.id:null;
 const draftOldKey=()=>USER?"draft:"+USER.id:null;
 let _lastDraftSave=0, _examGuardArmed=false, _draftQSavedRef=null, _awayAt=0, _clockWarned=false;
+// v1.3.1: ambang kehilangan fokus di TO Serentak. Di bawah EV_AWAY_MIN detik dianggap
+// kecelakaan (taskbar, notifikasi, papan tik) dan tidak memadamkan lampu - tapi tetap dihitung,
+// dan tiap EV_AWAY_RUN kedipan pendek jatuh 1 lampu.
+const EV_AWAY_MIN=4, EV_AWAY_RUN=5;
 function draftSig(st){
   const raw=`${USER?USER.id:""}|${st.title}|${st.dur}|${st.ext}|${st.startAt}|${st.endAt}|${st.leftMs||0}|${st.savedAt}`;
   let h=2166136261; for(let i=0;i<raw.length;i++){ h=Math.imul(h^raw.charCodeAt(i),16777619); }
@@ -5116,7 +5124,20 @@ function onExamReturn(){
   if(S.screen==="exam")setExamBlur(false);
   if(!_awayAt||S.screen!=="exam"||!S.exam){ _awayAt=0; return; }
   const sec=Math.round((Date.now()-_awayAt)/1000); _awayAt=0;
-  if(S.exam.ev){ if(sec>=1)EV.viol(sec); return; }
+  if(S.exam.ev){
+    // v1.3.1 AMBANG PELANGGARAN. Dulu `sec>=1`: kehilangan fokus SEKEJAP pun memadamkan lampu.
+    // Keluhan nyata TO perdana: taskbar yang tidak auto-hide membuat jendela kehilangan fokus
+    // beberapa detik, lampu langsung padam. Itu bukan menyontek.
+    // Sekarang: di bawah EV_AWAY_MIN detik tidak dihukum, hanya diperingatkan. Tapi kedipan
+    // pendek TETAP DIHITUNG; tiap EV_AWAY_RUN kali jatuh 1 lampu, supaya tidak bisa diakali
+    // dengan mengintip 3 detik berulang-ulang.
+    if(sec>=EV_AWAY_MIN){ S.exam._awayShort=0; EV.viol(sec); return; }
+    S.exam._awayShort=(S.exam._awayShort||0)+1;
+    if(S.exam._awayShort>=EV_AWAY_RUN){ S.exam._awayShort=0; EV.viol(sec); return; }
+    const sisa=EV_AWAY_RUN-S.exam._awayShort;
+    toast(`Layar ujian sempat ditinggalkan ${sec} dtk. Terlalu singkat untuk memadamkan lampu, tapi ${sisa} kali lagi akan dihitung. Tetap di halaman ini ya.`);
+    return;
+  }
   if(isLooseExam())return;
   if(sec>=3){
     S.exam.awayCount=(S.exam.awayCount||0)+1;
@@ -5457,6 +5478,34 @@ function initAuth(){
     }
   };
 }
+// v1.3.1: pemeriksaan akses gagal. Lebih baik menahan sebentar daripada melempar peserta
+// ke ruangan yang salah tepat sebelum ujian.
+function unknownHTML(){
+  const evc=(typeof EV!=="undefined"&&EV)?EV.code():"";
+  return `<main class="auth-scr scr">${authBgHTML()}<div class="auth-card">
+    <div class="auth-head">${brand()}${themeBtn()}</div>
+    <span class="wl-badge wrong" style="margin-bottom:10px">Server sedang sibuk</span>
+    <h3 style="font-size:20px;margin:0 0 8px">Akses belum bisa dipastikan</h3>
+    <p class="muted" style="margin:0 0 10px;font-size:14.5px">Server tidak menjawab pemeriksaan akses, biasanya karena sedang ramai menjelang ujian. Ini <b style="color:var(--ink)">bukan</b> berarti akunmu ditolak.</p>
+    <p class="muted" style="margin:0 0 14px;font-size:14.5px">Tekan tombol di bawah beberapa detik lagi. Kalau kamu peserta TO, slot dan jawabanmu tetap aman di server.</p>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <button type="button" class="btn big" id="btnUnkRetry" style="justify-content:center">Coba lagi</button>
+      ${evc?`<button type="button" class="btn ghost" id="btnUnkEv" style="justify-content:center">Keluar &amp; buka halaman event ${esc(evc)}</button>`:""}
+      <button type="button" class="btn ghost" id="btnDeniedOut" style="justify-content:center;color:var(--bad)">Keluar dari akun</button>
+    </div>
+    <p class="auth-note" id="unkErr"></p>
+  </div></main>`;
+}
+function initUnknown(){
+  const r=$("#btnUnkRetry"), o=$("#btnDeniedOut"), e=$("#btnUnkEv"), m=$("#unkErr");
+  if(m&&DENIED_INFO&&DENIED_INFO.err)m.textContent="Pesan server: "+DENIED_INFO.err;
+  if(e)e.onclick=()=>{ e.disabled=true; EV.misGo(); };
+  if(o)o.onclick=async()=>{ o.disabled=true; try{ await sb.auth.signOut(); }catch(x){} location.reload(); };
+  if(r)r.onclick=async()=>{ r.disabled=true; r.textContent="Memeriksa...";
+    const acc=await verifyAccess();
+    if(acc.unknown){ r.disabled=false; r.textContent="Coba lagi"; if(m)m.textContent="Masih belum bisa dipastikan. Tunggu sebentar lalu coba lagi."; return; }
+    location.reload(); };
+}
 function deniedHTML(){
   const hasData=!!(DENIED_INFO&&DENIED_INFO.has_data);
   // v1.2.1(23) SALAH PINTU: peserta TO yang menekan "Masuk dengan Google" mendarat di sini, lalu membaca
@@ -5513,11 +5562,22 @@ async function downloadDeniedBackup(){
   toast(`Cadangan berhasil diunduh (${riw.length+statlog.length} riwayat, ${hard.length} soal tersulit).`);
 }
 async function verifyAccess(){
-  const res=await sb.rpc("check_and_cleanup_access");
-  if(!res.error&&res.data&&typeof res.data==="object")return res.data;
-  const fb=await sb.rpc("check_my_access");
-  if(!fb.error&&fb.data===false)return {allowed:false,has_data:false,purged:false};
-  return {allowed:true,has_data:false,purged:false};
+  // v1.3.1: JANGAN pernah memulangkan allowed:true saat pemeriksaan gagal.
+  // Bug lama: baris terakhir dulu berbunyi `return {allowed:true,...}` tanpa penanda `guest`,
+  // sehingga akun TAMU diperlakukan sebagai whitelist dan mendarat di beranda kosong.
+  // Terbukti terjadi di TO perdana sekitar T-30 menit, saat server padat oleh pendaftar terakhir.
+  // Sekarang: coba beberapa kali, lalu menyerah dengan JUJUR (unknown) - bukan menebak.
+  let last=null;
+  for(let i=0;i<3;i++){
+    const res=await sb.rpc("check_and_cleanup_access");
+    if(!res.error&&res.data&&typeof res.data==="object")return res.data;
+    last=res&&res.error;
+    const fb=await sb.rpc("check_my_access");
+    if(!fb.error&&fb.data===false)return {allowed:false,has_data:false,purged:false};
+    if(!fb.error&&fb.data===true)return {allowed:true,has_data:false,purged:false};
+    if(i<2)await new Promise(r=>setTimeout(r,900*(i+1)));
+  }
+  return {unknown:true,allowed:false,has_data:false,purged:false,err:(last&&last.message)||""};
 }
 function initDenied(){
   const b=$("#btnDeniedBackup"), r=$("#btnRetryAccess"), o=$("#btnDeniedOut");
@@ -5531,6 +5591,8 @@ function initDenied(){
     r.disabled=true; r.textContent="Memeriksa akses...";
     try{
       const acc=await verifyAccess();
+      if(acc.unknown){ r.disabled=false; r.textContent="Saya whitelist, periksa akses lagi";
+        toast("Server belum menjawab pemeriksaan akses. Tunggu sebentar lalu coba lagi."); return; }
       if(acc.allowed){
         const ic=bootIntro(); ic.say("Memuat paket & riwayat");
         ACCESS_DENIED=false; DENIED_INFO=null; CLOUD_BUSY=true; render();
@@ -5554,7 +5616,7 @@ function initDenied(){
   if(o)o.onclick=async()=>{
     o.disabled=true;
     try{ await sb.auth.signOut(); }catch(e){}
-    USER=null; PROF=null; ACCESS_DENIED=false; DENIED_INFO=null; PK=[]; RIW=[]; STATLOG=[]; HARD=[];
+    USER=null; PROF=null; ACCESS_DENIED=false; ACCESS_UNKNOWN=false; DENIED_INFO=null; PK=[]; RIW=[]; STATLOG=[]; HARD=[];
     AUTH_MSG=null; render();
   };
 }
@@ -5564,6 +5626,7 @@ function render(){ syncDocTitle(); const app=$("#app"); clearInterval(timerH); c
   if(!USER){ if(EV.code()&&!EV.wantG){ app.innerHTML=EV.pubHTML(); EV.mountPub(); } else { app.innerHTML=authHTML(); initAuth(); } return; }
   document.documentElement.classList.toggle("ev-rvm",S.screen==="result"&&!!(S.result&&S.result.evrv));
   if((GUEST||EV.sterileWL())&&S.screen!=="exam"&&!(S.screen==="result"&&S.result&&S.result.evrv)){ app.innerHTML=EV.guestHTML(); EV.mountGuest(); return; }
+  if(ACCESS_UNKNOWN){ app.innerHTML=unknownHTML(); initUnknown(); return; }
   if(ACCESS_DENIED){ app.innerHTML=deniedHTML(); initDenied(); return; }
   if(S.screen==="brief"&&S.exam)app.innerHTML=briefHTML();
   else if(S.screen==="exam"&&S.exam){ app.innerHTML=examHTML(); applyExamNetGlow(); const pc=S._pc; if(pc!==S.exam.cur){const c=app.querySelector(".qcard"); if(c)c.classList.add("qin"); S._pc=S.exam.cur; trace(app.querySelector(".side .ngrid"),"data-go",pc,S.exam.cur,b=>b.classList.contains("ans"));} tick(); timerH=setInterval(tick,250); }
@@ -8396,7 +8459,7 @@ var EV=(()=>{
     return `<details class="ev-rules"${guest?" open":""}><summary>Aturan pelaksanaan</summary><ul>
       <li>Masuk <b>Ruang Steril</b> mulai ${esc(hm(T(e.starts_at)-e.ster_open_min*MIN))} ${zone()}. Di sana kamu cek perangkat, membaca aturan, dan berdoa.</li>
       <li>Ujian dimulai <b>serentak ${esc(hm(e.starts_at))} ${zone()}</b> dan ditutup <b>${esc(hm(T(e.starts_at)+e.dur_min*MIN))} ${zone()}</b>.${e.late_min>0?` Telat paling lambat ${e.late_min} menit, waktunya terpotong.`:""}</li>
-      <li>Kamu punya <b>${e.viol_max} lampu fokus</b>. Pindah tab/aplikasi atau koneksi putus lebih dari 30 detik <b>memadamkan 1 lampu</b>. Bila semua lampu padam, kamu <b>tetap bisa melanjutkan sampai selesai</b>, tetapi nilaimu <b>keluar dari peringkat</b> (terdiskualifikasi) dan ditandai di klasemen.</li>
+      <li>Kamu punya <b>${e.viol_max} lampu fokus</b>. Meninggalkan layar ujian lebih dari 4 detik, atau koneksi putus lebih dari 30 detik, <b>memadamkan 1 lampu</b>. Bila semua lampu padam, kamu <b>tetap bisa melanjutkan sampai selesai</b>, tetapi nilaimu <b>keluar dari peringkat</b> (terdiskualifikasi) dan ditandai di klasemen.</li>
       <li>💻 <b>Sangat disarankan mengerjakan lewat PC, laptop, atau tablet</b>, karena ukuran layar smartphone terbatas.</li>
       <li>Klasemen live dibuka menit ke-${e.board_open_min} untuk peserta yang sudah selesai. Pembahasan per soal dibuka setelah ujian ditutup.</li>
       <li>Pakai satu perangkat, koneksi stabil, baterai cukup. Screenshot diblokir dan layar diberi tanda air.</li>
@@ -8509,7 +8572,7 @@ var EV=(()=>{
     try{ const {data,error}=await sb.rpc("event_home",{p_code:CODE||null}); if(!error&&data){ home=data; homeAt=Date.now(); off=T(data.now)-Date.now(); } }catch(e){}
     homeBusy=false; }
   async function enterGuest(tryReg){
-    GUEST=true; ACCESS_DENIED=false; CLOUD_BUSY=false; regMsg=null;
+    GUEST=true; ACCESS_DENIED=false; ACCESS_UNKNOWN=false; CLOUD_BUSY=false; regMsg=null;
     if(tryReg&&CODE){ try{ const {data,error}=await sb.rpc("event_register",{p_code:CODE}); if(error)regMsg={ok:false,t:error.message}; else if(data&&data.state==="full")regMsg={ok:false,t:"full"}; else if(data&&data.state==="slot"&&!data.again)regMsg={ok:true,t:`Berhasil! Kamu mendapat slot nomor ${data.slot_no}.`}; }catch(e){ regMsg={ok:false,t:"Gagal mendaftar: "+(e.message||e)}; } }
     await loadHome(true);
     const mine=home&&home.events.find(x=>x.me); if(mine&&mine.code!==CODE)setCode(mine.code);
@@ -8573,7 +8636,7 @@ var EV=(()=>{
   // keluar dari akun Google lalu kembali ke halaman event dengan kode yang sama
   async function misGo(){ const c=CODE; wantG=false;
     try{ await sb.auth.signOut(); }catch(e){}
-    USER=null; PROF=null; GUEST=false; ACCESS_DENIED=false; DENIED_INFO=null; home=null; pub=null; regMsg=null; tab="reg"; fp=null;
+    USER=null; PROF=null; GUEST=false; ACCESS_DENIED=false; ACCESS_UNKNOWN=false; DENIED_INFO=null; home=null; pub=null; regMsg=null; tab="reg"; fp=null;
     setCode(c); try{ history.replaceState(null,"",location.pathname+urlQS()); }catch(e){}
     render(); scrollTo(0,0); }
   function homeSlot(){ const L=evList(), m=misHTML(); return `<section id="evHome" class="ev-home ev-z"${(L.length||m)?"":" hidden"}>${m}${L.map(cardHTML).join("")}</section>`; }
@@ -8890,7 +8953,7 @@ var EV=(()=>{
         ${ckRow(smallScr()?"warn":"ok","🖥️","Ukuran layar",smallScr()?"Layar kecil terdeteksi. Sangat disarankan pakai PC, laptop, atau tablet.":"Nyaman untuk ujian")}
         ${ckRow(c.sh==="ok"?"ok":c.sh==="err"?"err":"…","📄","Lembar soal",esc(shL[c.sh]||"Menyiapkan..."))}
       </ul>${c.sh==="err"?`<button type="button" class="btn ghost sm" data-evretry>Coba unduh lagi</button>`:""}
-      <label class="ev-ackbox"><input type="checkbox" data-evack="${esc(e.id)}"${ack[e.id]?" checked":""}> Saya sudah membaca aturan pelaksanaan dan paham: setiap pindah tab/aplikasi atau koneksi putus lebih dari 30 detik memadamkan 1 lampu fokus, dan bila ${e.viol_max} lampu padam semua, ujianku otomatis dikumpulkan tanpa peringkat.</label></div>
+      <label class="ev-ackbox"><input type="checkbox" data-evack="${esc(e.id)}"${ack[e.id]?" checked":""}> Saya sudah membaca aturan pelaksanaan dan paham: meninggalkan layar ujian lebih dari 4 detik atau koneksi putus lebih dari 30 detik memadamkan 1 lampu fokus, dan bila ${e.viol_max} lampu padam semua, ujianku otomatis dikumpulkan tanpa peringkat.</label></div>
       <div>${calmHTML()}</div></div>
       <div class="ev-start"><button type="button" class="btn big ev-go" data-evgo="${esc(e.id)}"${open&&!late&&ok?"":" disabled"}>${open?"Mulai sekarang":"Mulai (aktif tepat pukul "+esc(hm(s))+")"}</button>
       <small>${!ack[e.id]?"Centang persetujuan aturan dulu.":c.sh!=="ok"?"Tunggu lembar soal selesai diunduh.":open?"":"Tombol menyala otomatis saat ujian dibuka."}</small></div></section>`;
@@ -8975,7 +9038,7 @@ var EV=(()=>{
     }
     if(sy)sy.busy=false;
   }
-  function violHTML(){ const x=S.exam; if(!x||!x.ev)return ""; const v=Math.min(x.ev.viol||0,x.ev.vmax||5), m=x.ev.vmax||5, left=m-v; return `<span class="ev-lf${left<=1?" hot":v?" dim":""}" id="evVm" role="img" aria-label="Lampu fokus tersisa ${left} dari ${m}" title="Lampu fokus: pindah tab/aplikasi atau koneksi putus lebih dari 30 detik memadamkan 1 lampu">${Array.from({length:m},(_,i)=>`<i class="${i<left?"on":"off"}"></i>`).join("")}<b class="lbl-lf">fokus</b>${x.ev.dqd?`<b class="lbl-dq" title="Semua lampu fokus padam: kamu tetap bisa menyelesaikan ujian, tapi nilaimu tidak diperingkat">tidak diperingkat</b>`:""}</span>`; }
+  function violHTML(){ const x=S.exam; if(!x||!x.ev)return ""; const v=Math.min(x.ev.viol||0,x.ev.vmax||5), m=x.ev.vmax||5, left=m-v; return `<span class="ev-lf${left<=1?" hot":v?" dim":""}" id="evVm" role="img" aria-label="Lampu fokus tersisa ${left} dari ${m}" title="Lampu fokus: meninggalkan layar ujian lebih dari 4 detik, atau koneksi putus lebih dari 30 detik, memadamkan 1 lampu. Kehilangan fokus sekejap tidak dihukum.">${Array.from({length:m},(_,i)=>`<i class="${i<left?"on":"off"}"></i>`).join("")}<b class="lbl-lf">fokus</b>${x.ev.dqd?`<b class="lbl-dq" title="Semua lampu fokus padam: kamu tetap bisa menyelesaikan ujian, tapi nilaimu tidak diperingkat">tidak diperingkat</b>`:""}</span>`; }
   function paintViol(){ const el=$("#evVm"); if(el)el.outerHTML=violHTML(); }
   // ---- v1.3.0 LAMPU TERSIMPAN ----
   // Dua tingkat: lencana kecil di bilah atas (muncul sejak 2 kali gagal) dan bilah lebar di atas
@@ -9809,6 +9872,9 @@ document.addEventListener("touchend",ev=>{ if(_lsX==null||!ev.changedTouches||!e
       USER=data.session.user; ic.say("Memeriksa akses akun");
       const acc=await verifyAccess();
       if(acc.guest){ ic.say("Menyiapkan halaman TO Serentak"); await EV.enterGuest(false); UPD.start(); return; }
+      // v1.3.1: pemeriksaan akses gagal -> TAHAN, jangan tebak. Dulu peserta tamu dilempar ke beranda kosong.
+      if(acc.unknown){ ACCESS_UNKNOWN=true; ACCESS_DENIED=false; DENIED_INFO=acc; CLOUD_BUSY=false;
+        try{ await ic.finish(); }catch(e){} render(); return; }
       if(!acc.allowed){
         if(acc.purged){
           const em=USER.email||"";
