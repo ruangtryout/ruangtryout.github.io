@@ -1764,6 +1764,21 @@ html[data-lite] .upd-bar,html[data-lite] .upd-dot{animation:none}
 .mon-act .act{white-space:normal}
 .mon-st small{line-height:1.25}
 .mon-dig,.mon-ins,.mon-flg{margin-top:14px}
+.qta-b{border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px;background:var(--surface)}
+.qta-b.low{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 10%,var(--surface))}
+.qta-cnt{font-size:12px;font-weight:800;color:#fff;background:var(--bad);border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+.qta-rl{font-size:12.5px;margin:4px 0 10px}
+.qta-u{padding:10px 12px;border-radius:12px;border:1px solid var(--line);border-left:4px solid var(--muted);background:var(--surface)}
+.qta-u.blk{border-left-color:var(--bad)}
+.qta-h{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.qta-r{margin:6px 0 0;padding-left:18px;font-size:13.5px}
+.qta-c{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.qta-ch{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.qta-ch.full{border-color:var(--bad);color:var(--bad);font-weight:700}
+.qta-ac{margin-top:10px}.qta-ac summary{cursor:pointer;font-size:13.5px;font-weight:700}
+.qta-tb{width:100%;border-collapse:collapse}.qta-tb th,.qta-tb td{padding:6px;text-align:left;border-bottom:1px solid var(--line)}
+.qta-in{width:84px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit}
+.qta-go{font-weight:700}
 .mon-fok{margin:6px 0 2px;font-size:14px;color:var(--good)}
 .flg-l{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
 .flg{padding:10px 12px;border-radius:12px;border:1px solid var(--line);border-left:4px solid var(--warn);background:var(--surface)}
@@ -3848,8 +3863,14 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.4.0(1)";
+const APP_VER="v1.4.1";
 const CHANGELOG=[
+  {v:"v1.4.1",d:"11 Des 2026",items:[
+    "Perbaikan: riwayat yang dikumpulkan terlalu cepat atau hampir kosong kini diberi label kunci ditahan dengan penjelasan yang benar. Sebelumnya tertulis sudah diringkas karena melewati kuota review, padahal kuota review masih kosong. Datanya tidak hilang: server memang sengaja menahan kunci dan pembahasan untuk pengerjaan kilat.",
+    "Sistem jatah baru menggantikan batas 250 soal per jam: setiap kali menekan Mulai memakai 1 jatah sesuai jenis paket. Bawaan: TO Full 4 per jam dan 10 per hari, Simulasi Mini 4 per jam dan 12 per hari, Custom 8 per jam dan 25 per hari. Jadi TO Full boleh keluar masuk cepat sampai 4 kali.",
+    "Peserta melihat sisa jatah di layar persiapan, mendapat peringatan setiap kali jatah berkurang beserta jam pulihnya, dan penjelasan jelas bila jatah habis.",
+    "Admin: halaman Pantau punya panel Jatah pengerjaan. Peserta yang sedang dibatasi muncul paling atas lengkap dengan jam batasannya selesai, dengan tombol Restui untuk langsung memulihkan jatahnya. Jatah peserta lain juga bisa dipulihkan di tengah jalan, dan angka jatah bisa diatur."
+  ]},
   {v:"v1.4.0(1)",d:"11 Des 2026",items:[
     "Menambah AI baru bernama Al-Faiz (warna merah tua) pada daftar AI pembuat soal, jadi soal buatan Al-Faiz bisa diberi label sendiri."
   ]},
@@ -4360,7 +4381,7 @@ async function loadCloudData(){
   const [pRes,pkRes,hRes,hdRes]=await Promise.all([
     sb.from("profiles").select("*").eq("id",USER.id).maybeSingle(),
     sb.rpc("get_packages_list"),
-    sb.from("histories").select("id,t,title,ext,dur,base,sc,total,max,used,an,has_review,pkg_id,attempt,pkg_gone").eq("user_id",USER.id).order("t",{ascending:false}),
+    sb.from("histories").select("id,t,title,ext,dur,base,sc,total,max,used,an,has_review,pkg_id,attempt,pkg_gone,gate").eq("user_id",USER.id).order("t",{ascending:false}),
     sb.from("hard_questions").select("k,t,title").eq("user_id",USER.id).order("t",{ascending:false})
   ]);
   if(pRes.data){ PROF=pRes.data; }
@@ -4379,7 +4400,7 @@ async function loadCloudData(){
   RIW=[]; STATLOG=[];
   (hRes.data||[]).forEach(r=>{
     const n=Math.round((r.max||0)/5);
-    const base={id:r.id,t:Number(r.t),title:r.title,ext:r.ext||0,dur:r.dur||0,base:r.base||0,sc:r.sc||{},total:r.total,max:r.max,used:r.used,n,an:r.an||null,pkg_id:r.pkg_id||null,attempt:Number(r.attempt)||1,pkg_gone:!!r.pkg_gone};
+    const base={id:r.id,t:Number(r.t),title:r.title,ext:r.ext||0,dur:r.dur||0,base:r.base||0,sc:r.sc||{},total:r.total,max:r.max,used:r.used,n,an:r.an||null,pkg_id:r.pkg_id||null,attempt:Number(r.attempt)||1,pkg_gone:!!r.pkg_gone,gate:r.gate||null};
     if(r.has_review!==false)RIW.push({...base,qs:null,ans:null,flag:null,tm:null});
     else STATLOG.push(base);
   });
@@ -4476,7 +4497,7 @@ async function syncPending(quiet){
       } else {
         sSynced++;
         if(data&&data.saved){
-          const rec={id:data.id,t:Number(data.t),title:data.title,ext:data.ext||0,dur:data.dur||0,base:data.base||0,sc:data.sc||{},total:data.total,max:data.max,used:data.used,n:Math.round((data.max||0)/5),an:data.an||null,qs:data.qs||null,ans:data.ans||null,flag:data.flag||null,tm:data.tm||null,pkg_id:data.pkg_id||null,attempt:Number(data.attempt)||1,pkg_gone:false};
+          const rec={id:data.id,t:Number(data.t),title:data.title,ext:data.ext||0,dur:data.dur||0,base:data.base||0,sc:data.sc||{},total:data.total,max:data.max,used:data.used,n:Math.round((data.max||0)/5),an:data.an||null,qs:data.qs||null,ans:data.ans||null,flag:data.flag||null,tm:data.tm||null,pkg_id:data.pkg_id||null,attempt:Number(data.attempt)||1,pkg_gone:false,gate:data.gate||(data.gated?"cepat":null)};
           if(data.gated||!Array.isArray(data.qs)){ delete rec.qs; delete rec.ans; delete rec.flag; delete rec.tm; if(!STATLOG.some(x=>x.id===rec.id))STATLOG.push(rec); }
           else if(!RIW.some(x=>x.id===rec.id))RIW.unshift(rec);
           RIW.sort((a,b)=>b.t-a.t); trimLocalHistory();
@@ -4929,7 +4950,7 @@ function historyHTML(){
  <div class="hbar"><div class="hq">${quota}</div><div class="hi">${warnBox()}
  <details class="info"><summary>ⓘ Aturan penyimpanan</summary><div>${Object.keys(LIMIT).map(c=>CAT_LBL[c]+": "+CAT_RANGE[c]).join(" · ")}.<br>Agar database cloud tetap ringan dan cepat, pembahasan lengkap (review) disimpan untuk <b>${RVL.full} TO Full, ${RVL.mini} Simulasi Mini, dan ${RVL.custom} Custom</b> terbaru. Riwayat yang lebih lama otomatis diringkas menjadi nilai dan statistik saja (tanpa soal) hingga <b>${LIMIT.full} TO Full, ${LIMIT.mini} Simulasi Mini, dan ${LIMIT.custom} Custom</b> per akun. Lewat batas itu riwayat tertua dihapus. Bila Admin menghapus sebuah paket, riwayatnya tetap ada tetapi review per soal ditutup permanen (nilai, statistik, dan insight tetap bisa dilihat lewat ringkasan) dan tidak lagi dihitung dalam kuota review. Bila paket hanya diarsipkan Admin, review tetap bisa dibuka seperti biasa.</div></details>${anBtn}</div></div>
  ${(()=>{const pn=RIW.filter(h=>h._pending).length+getPendSess().length; return pn?`<div class="pend-bar" role="alert"><div><b>⚠ ${pn} riwayat belum tersinkron ke server.</b><br>Koneksi terputus saat pengumpulan jawaban sehingga tersimpan sementara di penyimpanan lokal perangkatmu. Hubungkan segera ke internet agar dinilai &amp; disimpan resmi oleh server — jangan hapus cache browser sebelum tersinkron.</div><button type="button" class="btn sm" data-act="syncpend">Coba sinkronkan</button></div>`:"";})()}
- <div class="panel" style="margin-top:0;overflow-x:auto">${rows.length?`<table class="hist${PICKING?" picking":""}"><thead><tr><th><input type="checkbox" class="pk" data-pickall aria-label="Pilih semua">Waktu</th><th>Paket</th><th>Jenis</th><th>TWK</th><th>TIU</th><th>TKP</th><th>Total</th><th>Durasi</th></tr></thead><tbody>${pageRows.map(h=>`<tr class="k-${catOf(h.n)}${(h.attempt||1)>1?" att2":""}${h.pkg_gone?" gone":""}" ${h.full&&!h.slog?'data-open title="Klik baris untuk membuka review"':h.slog?'data-open title="Klik baris untuk melihat ringkasan nilai dan statistik"':""}><td style="white-space:nowrap">${h.legacy==null?`<input type="checkbox" class="pk" data-pick="${h.slog||h.id}" ${PICK.has(h.slog||h.id)?"checked":""} aria-label="Pilih riwayat ini">`:""}${tgl(h.t)}</td><td>${esc(h.title)}${h.ext?" "+extTag(h.ext):""}${PKX.histBadges(h)}${h._pending?` <span class="hnote warn" title="Belum terbackup ke server — tersimpan sementara di perangkat ini">⚠ Riwayat ini belum terbackup</span>`:next[h.id]?` <span class="hnote warn">review dihapus berikutnya</span>`:h.slog?(h.pkg_gone?` <span class="hnote bad" title="Paket soal ini dihapus Admin, jadi review per soal ditutup permanen. Nilai, statistik, dan insight tetap tersimpan.">paket dihapus</span>`:` <span class="hnote" title="Review sudah tidak tersedia, nilai dan statistiknya tetap disimpan">tanpa review</span>`):h.full?"":` <span class="hnote" title="Dikerjakan sebelum fitur review ada">ringkasan saja</span>`}</td><td><span class="ktag k-${catOf(h.n)}">${CAT_LBL[catOf(h.n)]}</span></td>${["TWK","TIU","TKP"].map(s=>`<td class="n">${h.sc[s]?h.sc[s].raw+"/"+h.sc[s].max:"-"}</td>`).join("")}<td class="n tot"><b>${h.total}</b>/${h.max}<i class="bar" style="--p:${h.max?Math.round(h.total/h.max*100):0}%"></i></td><td class="n dur"><span class="dtime">${fmtT(h.used)}</span><span class="dock">${h.full&&!h.slog?`<button class="ib go" data-review="${h.id}" title="Review" aria-label="Review">${ICO.play}</button>`:h.slog?`<button class="ib go sum" data-hsum="${h.slog}" title="Ringkasan nilai &amp; statistik" aria-label="Ringkasan nilai dan statistik">${XIC.stat}</button>`:""}<button class="ib del" ${h.slog?`data-sdel="${h.slog}"`:h.full?`data-hdel="${h.id}"`:`data-ldel="${h.legacy}"`} title="Hapus" aria-label="Hapus">${ICO.bin}</button></span></td></tr>`).join("")}</tbody></table>${PKX.histLegend(rows)}
+ <div class="panel" style="margin-top:0;overflow-x:auto">${rows.length?`<table class="hist${PICKING?" picking":""}"><thead><tr><th><input type="checkbox" class="pk" data-pickall aria-label="Pilih semua">Waktu</th><th>Paket</th><th>Jenis</th><th>TWK</th><th>TIU</th><th>TKP</th><th>Total</th><th>Durasi</th></tr></thead><tbody>${pageRows.map(h=>`<tr class="k-${catOf(h.n)}${(h.attempt||1)>1?" att2":""}${h.pkg_gone?" gone":""}" ${h.full&&!h.slog?'data-open title="Klik baris untuk membuka review"':h.slog?'data-open title="Klik baris untuk melihat ringkasan nilai dan statistik"':""}><td style="white-space:nowrap">${h.legacy==null?`<input type="checkbox" class="pk" data-pick="${h.slog||h.id}" ${PICK.has(h.slog||h.id)?"checked":""} aria-label="Pilih riwayat ini">`:""}${tgl(h.t)}</td><td>${esc(h.title)}${h.ext?" "+extTag(h.ext):""}${PKX.histBadges(h)}${h._pending?` <span class="hnote warn" title="Belum terbackup ke server — tersimpan sementara di perangkat ini">⚠ Riwayat ini belum terbackup</span>`:next[h.id]?` <span class="hnote warn">review dihapus berikutnya</span>`:h.slog?(h.pkg_gone?` <span class="hnote bad" title="Paket soal ini dihapus Admin, jadi review per soal ditutup permanen. Nilai, statistik, dan insight tetap tersimpan.">paket dihapus</span>`:h.gate?` <span class="hnote warn" title="Dikumpulkan terlalu cepat atau terlalu sedikit soal terjawab, jadi server menahan kunci dan pembahasan. Nilai dan statistiknya tetap tersimpan.">kunci ditahan</span>`:` <span class="hnote" title="Review sudah tidak tersedia, nilai dan statistiknya tetap disimpan">tanpa review</span>`):h.full?"":` <span class="hnote" title="Dikerjakan sebelum fitur review ada">ringkasan saja</span>`}</td><td><span class="ktag k-${catOf(h.n)}">${CAT_LBL[catOf(h.n)]}</span></td>${["TWK","TIU","TKP"].map(s=>`<td class="n">${h.sc[s]?h.sc[s].raw+"/"+h.sc[s].max:"-"}</td>`).join("")}<td class="n tot"><b>${h.total}</b>/${h.max}<i class="bar" style="--p:${h.max?Math.round(h.total/h.max*100):0}%"></i></td><td class="n dur"><span class="dtime">${fmtT(h.used)}</span><span class="dock">${h.full&&!h.slog?`<button class="ib go" data-review="${h.id}" title="Review" aria-label="Review">${ICO.play}</button>`:h.slog?`<button class="ib go sum" data-hsum="${h.slog}" title="Ringkasan nilai &amp; statistik" aria-label="Ringkasan nilai dan statistik">${XIC.stat}</button>`:""}<button class="ib del" ${h.slog?`data-sdel="${h.slog}"`:h.full?`data-hdel="${h.id}"`:`data-ldel="${h.legacy}"`} title="Hapus" aria-label="Hapus">${ICO.bin}</button></span></td></tr>`).join("")}</tbody></table>${PKX.histLegend(rows)}
  <div class="hpag"><div class="hpag-l"><span>Menampilkan <b class="mono">${startIdx+1}–${Math.min(rows.length,startIdx+pp)}</b> dari <b class="mono">${rows.length}</b> riwayat</span><div class="hpag-opt" tabindex="0" aria-label="Atur jumlah riwayat per halaman"><span class="hpag-ic" aria-hidden="true">${XIC.slid}</span><label class="hpag-sz"><span>Per halaman</span><input type="number" id="hPerPage" min="5" max="25" value="${pp}" aria-label="Jumlah riwayat per halaman (5 sampai 25)"></label></div></div>
  ${pages>1?`<div class="hpag-r"><button type="button" class="btn ghost sm" data-hpg="${curP-1}" ${curP<=1?"disabled":""} aria-label="Halaman sebelumnya">‹</button><span class="mono">Hal ${curP} / ${pages}</span><button type="button" class="btn ghost sm" data-hpg="${curP+1}" ${curP>=pages?"disabled":""} aria-label="Halaman berikutnya">›</button></div>`:""}</div>`:`<div class="empty">Belum ada riwayat.</div>`}</div>
  <div class="toolbar" style="align-items:center"><button class="btn ghost sm" data-act="backup">Unduh cadangan</button><label class="btn ghost sm">${isAdmin()?"Gabungkan cadangan (tryout atau simulasi)":"Impor ★ soal tersulit dari cadangan"}<input type="file" id="rf" accept=".json,application/json" hidden></label><button class="btn ghost sm" type="button" data-pickmode>Pilih untuk diunduh</button><button class="btn sm" type="button" data-pickdl hidden disabled></button></div>
@@ -6764,7 +6785,7 @@ const PKX=(()=>{
     reRender(); toast("Paket dihapus dari database. Review per soal pada riwayatnya ikut ditutup.");
   }
 
-  // ---- ringkasan riwayat tanpa review (paket dihapus atau melewati kuota) ----
+  // ---- ringkasan riwayat tanpa review (paket dihapus, kunci ditahan, atau melewati kuota) ----
   function summary(h){
     if(!h)return; const secs=["TWK","TIU","TKP"].filter(s=>h.sc&&h.sc[s]);
     const an=Array.isArray(h.an)?h.an.filter(r=>Array.isArray(r)&&r.length>=6):[];
@@ -6773,6 +6794,7 @@ const PKX=(()=>{
     const pct=r=>r.max?Math.round(r.raw/r.max*100):0, tone=p=>p>=75?"var(--good)":p>=55?"var(--warn)":"var(--bad)";
     const aw=h.sc&&h.sc._away;
     const note=h.pkg_gone?`<div class="pkx-warn" role="alert"><b>Review soal tidak bisa diakses lagi secara permanen</b><small>Admin sudah menghapus paket soal ini, jadi pembahasan per soal ikut ditutup. Nilai, statistik, insight, dan catatan waktu di bawah tetap tersimpan.</small></div>`
+      :h.gate?`<div class="pkx-warn soft"><b>Kunci jawaban dan pembahasan ditahan server</b><small>${h.gate==="sedikit"?"Terlalu sedikit soal yang terjawab (kurang dari 20%)":"Ujian ini dikumpulkan terlalu cepat (kurang dari 3 detik per soal)"}, jadi pembahasan per soal tidak dibuka. Ini bukan karena kuota review penuh. Nilai dan statistiknya tetap tersimpan, dan riwayat ini tidak memakai kuota review.</small></div>`
       :`<div class="pkx-warn soft"><small>Pembahasan per soal riwayat ini sudah diringkas karena melewati kuota review terbaru. Nilai dan statistiknya tetap tersimpan.</small></div>`;
     const html=`${note}<div class="pkx-sum-top"><span>${tgl(h.t)}</span>${(h.attempt||1)>1?`<span class="hnote att">↻ pengerjaan ke-${h.attempt}</span>`:""}<span class="ktag k-${catOf(h.n||Math.round((h.max||0)/5))}">${CAT_LBL[catOf(h.n||Math.round((h.max||0)/5))]}</span></div>
       <div class="pkx-sum-grid">${secs.map(s=>`<div><small style="color:var(--${s.toLowerCase()})">${s}</small><b class="mono">${h.sc[s].raw}<span class="muted">/${h.sc[s].max}</span></b></div>`).join("")}<div class="tot"><small>Total</small><b class="mono">${h.total}<span class="muted">/${h.max}</span></b></div><div><small>Durasi</small><b class="mono">${fmtT(h.used||0)}</b></div></div>
@@ -7466,9 +7488,46 @@ function briefHTML(){
     </section>
   </div>`:""}
   ${extPanel(e)}
+  ${qtaBriefHTML(e)}
   ${e.pkgId&&RIW.filter(h=>catOf(riwLen(h))===catOf(n)).length>=RVL[catOf(n)]?(()=>{const l=RIW.filter(h=>catOf(riwLen(h))===catOf(n)), o=l[l.length-1]; return `<div class="danger brise" role="alert" style="--d:11;margin-top:14px"><b>Batas review ${CAT_LBL[catOf(n)]} sudah penuh (${RVL[catOf(n)]}).</b> Setelah TO ini dikumpulkan, pembahasan tertua tidak bisa dibuka lagi: ${esc(o.title)}, ${tgl(o.t)}. Nilai dan statistiknya tetap ada. Review dulu atau unduh cadangan bila masih dibutuhkan.</div>`;})():""}
   <div class="bact stagger"><button class="btn big" data-act="begin" style="--d:11">${e.go||(e.go=GOTXT(e))}</button><button class="btn ghost" data-act="home" style="--d:12">Batal</button></div><div class="vdock">${viewBtns()}</div></main>`;
 }
+
+// ---- v1.4.1: jatah mulai ujian per kategori (server: my_quota, start_exam_session) ----
+const QTA={d:null,at:0,busy:false};
+const tzLbl=()=>{ const o=-new Date().getTimezoneOffset()/60; return o===7?"WIB":o===8?"WITA":o===9?"WIT":""; };
+const jam=ms=>{ const d=new Date(ms), now=new Date(); const hm=d.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}).replace(":","."); const z=tzLbl();
+  const day=d.toDateString()===now.toDateString()?"":(new Date(now.getTime()+864e5).toDateString()===d.toDateString()?"besok ":d.toLocaleDateString("id-ID",{day:"numeric",month:"short"})+" ");
+  return day+hm+(z?" "+z:""); };
+const sisaT=ms=>{ const m=Math.max(1,Math.ceil((ms-Date.now())/60000)); return m<60?m+" menit lagi":Math.floor(m/60)+" jam "+(m%60?m%60+" menit ":"")+"lagi"; };
+async function qtaFetch(force){
+  if(!sb||!USER||isAdminReal()||QTA.busy)return null; if(!force&&QTA.d&&Date.now()-QTA.at<20000)return QTA.d;
+  QTA.busy=true; let ok=false; try{ const {data,error}=await sb.rpc("my_quota"); if(!error&&data&&!data.admin){ QTA.d=data.q||null; ok=true; } }catch(err){} QTA.at=Date.now(); QTA.busy=false; return ok?QTA.d:null; }
+function qtaLine(c,cat){ // c: {h_used,h_lim,h_next,h_full,d_used,d_lim,d_next}
+  const hl=Math.max(0,c.h_lim-c.h_used), dl=Math.max(0,c.d_lim-c.d_used), lb=CAT_LBL[cat];
+  if(hl<=0||dl<=0){ const until=hl<=0?c.h_next:c.d_next, t=until?new Date(until).getTime():0;
+    return {block:true,html:`<b>Jatah ${lb} ${hl<=0?"per jam":"hari ini"} sudah habis (${hl<=0?c.h_used+"/"+c.h_lim:c.d_used+"/"+c.d_lim}).</b> ${t?`1 jatah pulih pukul <b>${jam(t)}</b> (${sisaT(t)}).`:""} Bila mendesak, minta Admin merestui agar jatahmu dipulihkan.`}; }
+  return {block:false,low:hl<=1,html:`Jatah <b>${lb}</b>: sisa <b>${hl} dari ${c.h_lim}</b> untuk 1 jam ini, ${dl} dari ${c.d_lim} untuk 24 jam.${c.h_full&&c.h_used>0?` Pulih penuh pukul ${jam(new Date(c.h_full).getTime())}.`:""} Setiap menekan Mulai memakai 1 jatah, walaupun langsung keluar.`}; }
+function qtaBriefHTML(e){
+  if(!e||!e.pkgId||isAdminReal())return "";
+  const cat=catOf(examLen(e)||0);
+  if(QTA.d&&Date.now()-QTA.at>20000)setTimeout(()=>qtaFetch(true).then(d=>{ if(d&&S.screen==="brief"&&S.exam===e){ const b=document.querySelector("[data-qta]"); if(b)b.outerHTML=qtaBriefHTML(e); } }),0);
+  if(!QTA.d||!QTA.d[cat]){ qtaFetch().then(d=>{ if(S.screen==="brief"&&S.exam===e){ const b=document.querySelector("[data-qta]"); if(b)b.outerHTML=d&&d[cat]?qtaBriefHTML(e):""; } }); return `<div data-qta class="qta-b muted" style="margin-top:14px">Memeriksa jatah pengerjaan...</div>`; }
+  const L=qtaLine(QTA.d[cat],cat);
+  return `<div data-qta class="${L.block?"danger":"qta-b"}${L.low&&!L.block?" low":""}" role="${L.block?"alert":"note"}" style="margin-top:14px">⏳ ${L.html}</div>`;
+}
+function qtaAfterStart(q){
+  if(!q||!q.s)return; const c=q.s, cat=q.cat; if(QTA.d){ QTA.d[cat]=c; QTA.at=Date.now(); }
+  const hl=Math.max(0,c.h_lim-c.h_used), dl=Math.max(0,c.d_lim-c.d_used);
+  const pul=c.h_full?" Pulih penuh pukul "+jam(new Date(c.h_full).getTime())+".":"";
+  if(hl===0||dl===0)toast(`⚠ Jatah ${CAT_LBL[cat]} berkurang: tinggal 0. ${hl===0&&c.h_next?"Jatah berikutnya pulih pukul "+jam(new Date(c.h_next).getTime())+".":"Jatah harian habis."} Kerjakan sesi ini sampai selesai.`);
+  else toast(`Jatah ${CAT_LBL[cat]} berkurang 1: sisa ${hl}/${c.h_lim} jam ini, ${dl}/${c.d_lim} hari ini.${pul}`);
+}
+function qtaErr(msg){ // pesan server berisi penanda [JATAH:cat:h|d:ms:lim]
+  const m=String(msg||"").match(/\[JATAH:(\w+):([hd]):(\d+):(\d+)\]/); if(!m)return false;
+  const cat=m[1], t=+m[3], lb=CAT_LBL[cat]||cat; QTA.at=0;
+  PKX.modalBox({title:`Jatah ${lb} ${m[2]==="h"?"per jam":"hari ini"} habis`,html:`<p style="margin:0 0 8px">Kamu sudah memakai <b>${m[4]} dari ${m[4]}</b> jatah ${lb} ${m[2]==="h"?"dalam 1 jam terakhir":"dalam 24 jam terakhir"}. Setiap menekan Mulai memakai 1 jatah, walaupun ujiannya langsung dikumpulkan.</p><p style="margin:0 0 8px">1 jatah pulih pukul <b>${jam(t)}</b> (${sisaT(t)}).</p><p class="muted" style="margin:0;font-size:13.5px">Bila mendesak, minta Admin merestui agar jatahmu langsung dipulihkan.</p>`,ok:"Mengerti",noCancel:true});
+  return true; }
 let _beginBusy=false;
 async function begin(){
   const e=S.exam; if(!e||_beginBusy)return;
@@ -7479,14 +7538,15 @@ async function begin(){
     try{
       const {data,error}=await sb.rpc("start_exam_session",{p_pkg_id:e.pkgId,p_ext:e.ext||0});
       if(error||!data||!Array.isArray(data.qs)||!data.qs.length){
-        toast("Gagal memulai sesi ujian: "+(error?error.message:"paket kosong"));
-        if(btn)btn.disabled=false; _beginBusy=false; return;
+        if(!(error&&qtaErr(error.message)))toast("Gagal memulai sesi ujian: "+(error?error.message:"paket kosong"));
+        if(btn)btn.disabled=false; _beginBusy=false; if(error&&/JATAH:/.test(error.message||"")){ qtaFetch(true).then(()=>{ const b=document.querySelector("[data-qta]"); if(b&&S.exam===e)b.outerHTML=qtaBriefHTML(e); }); } return;
       }
       const qs=data.qs.map(unpackQ).filter(Boolean);
       if(!qs.length){ toast("Soal tidak dapat dibaca."); if(btn)btn.disabled=false; _beginBusy=false; return; }
       e.sessionId=data.session_id; e.qs=qs; e.n=qs.length;
       e.ans=Array(qs.length).fill(null); e.flag=Array(qs.length).fill(false); e.hardMark=Array(qs.length).fill(false);
       e.dur=data.dur; e.base=data.base; e.ext=data.ext;
+      try{ qtaAfterStart(data.quota); }catch(err){}
     }catch(err){
       toast("Gagal terhubung ke server. Periksa internetmu.");
       if(btn)btn.disabled=false; _beginBusy=false; return;
@@ -7640,7 +7700,7 @@ async function submit(){
       }
       if(data.gated||!Array.isArray(data.qs)){
         // Server menahan kunci & pembahasan (pengerjaan terlalu singkat/terlalu sedikit terjawab): riwayat nilai tetap tersimpan tanpa isi soal
-        const rec={id:data.id,t:Number(data.t),title:data.title,ext:data.ext||0,dur:data.dur||0,base:data.base||0,sc:data.sc||{},total:data.total,max:data.max,used:data.used,n:e.qs.length,an:data.an||null,pkg_id:data.pkg_id||e.pkgId||null,attempt:Number(data.attempt)||1,pkg_gone:false};
+        const rec={id:data.id,t:Number(data.t),title:data.title,ext:data.ext||0,dur:data.dur||0,base:data.base||0,sc:data.sc||{},total:data.total,max:data.max,used:data.used,n:e.qs.length,an:data.an||null,pkg_id:data.pkg_id||e.pkgId||null,attempt:Number(data.attempt)||1,pkg_gone:false,gate:data.gate||"cepat"};
         if(!STATLOG.some(x=>x.id===rec.id))STATLOG.push(rec); trimLocalHistory();
         S.exam=null; S.result=null; S.screen="home"; S.filter="all"; S.rvCur=null; S._rvPrev=null;
         render(); scrollTo(0,0);
@@ -8153,7 +8213,7 @@ var MON=(()=>{
   // ringkasan aktivitas & insight (lazy)
   let dig=null, digR="7", digPrev=0, digTok=0, digErr="", digT=0, seenMarked=false;
   let ins=null, insPkg="", insOpen=false, insTok=0, insErr="", openU=null, attMap={};
-  let flg=null, flgErr="", flgH="24", flgTok=0; // sinyal aktivitas tidak wajar (v1.1.10(9))
+  let flg=null, flgErr="", flgH="24", flgTok=0; let qta=null, qtaErr2="", qtaTok=0; // sinyal aktivitas tidak wajar (v1.1.10(9))
   const LTR=["A","B","C","D","E"], SECC={TWK:"var(--twk)",TIU:"var(--tiu)",TKP:"var(--tkp)"};
   const pc=(a,b)=>b?Math.round(a/b*100):0;
   const nmOf=u=>u.nama||String(u.email||"").split("@")[0]||"(tanpa nama)";
@@ -8208,7 +8268,8 @@ var MON=(()=>{
     const exO=ex.filter(x=>!USER||x.u.id!==USER.id);
     const safe=exO.length?`<div class="mon-safe warn">⚠️ <b>${exO.length} peserta sedang ujian</b> — tunda rilis update sampai mereka selesai: ${exO.map(x=>esc(x.u.nama||String(x.u.email||"").split("@")[0])).join(", ")}.</div>`:EV.liveWarn()?"":`<div class="mon-safe ok">✅ <b>Aman merilis update</b> — tidak ada peserta yang sedang mengerjakan ujian.</div>`;
     const t=(v,l,c,f)=>`<button type="button" class="mon-t${flt===f?" on":""}" data-monf="${f}" style="--c:${c}"><b>${v}</b><small>${l}</small></button>`;
-    return EV.liveWarn()+safe+`<div class="mon-tiles">${t(on.length,"Online (login)","var(--good)","on")}${t(ex.length,"Sedang ujian","var(--tiu)","exam")}${t(nf.length,"Tidak fokus","var(--warn)","on")}${t(L.length-on.length,"Offline","var(--muted)","off")}${t(L.length,"Semua akun","var(--ink)","all")}</div>${old.length?`<p class="mon-old">🔄 ${old.length} peserta online masih memakai versi lama (${[...new Set(old.map(x=>x.u.ver))].map(esc).join(", ")}).</p>`:""}`;
+    const qb=qta&&qta.blocked&&qta.blocked.length?`<div class="mon-safe warn">⛔ <b>${qta.blocked.length} peserta dibatasi jatah:</b> ${qta.blocked.map(x=>esc(x.nama)+" (sampai "+jam(Math.max(...x.blk.map(b=>b.until?new Date(b.until).getTime():0)))+")").join(", ")}. <a href="#monQta" class="qta-go">Lihat panel jatah</a></div>`:"";
+    return EV.liveWarn()+safe+qb+`<div class="mon-tiles">${t(on.length,"Online (login)","var(--good)","on")}${t(ex.length,"Sedang ujian","var(--tiu)","exam")}${t(nf.length,"Tidak fokus","var(--warn)","on")}${t(L.length-on.length,"Offline","var(--muted)","off")}${t(L.length,"Semua akun","var(--ink)","all")}</div>${old.length?`<p class="mon-old">🔄 ${old.length} peserta online masih memakai versi lama (${[...new Set(old.map(x=>x.u.ver))].map(esc).join(", ")}).</p>`:""}`;
   }
   function denHTML(){
     const d=snap?snap.denied:[]; const seen=new Date(store.get(seenKey(),0)||0).getTime();
@@ -8261,6 +8322,27 @@ var MON=(()=>{
       <div class="mon-igrid"><div><h4>🎯 Soal paling mengecoh</h4>${hardL}${easyL?`<h4 style="margin-top:14px">✅ Soal paling mudah</h4>${easyL}`:""}</div>
       <div><h4>📉 Materi paling lemah</h4>${subs}<h4 style="margin-top:14px">👥 Nilai akhir peserta</h4>${us}</div></div>`;
   }
+  // ---- v1.4.1: panel jatah ----
+  function qtaHTML(){
+    const R=qta&&qta.rules, rl=R?["full","mini","custom"].map(c=>`${CAT_LBL[c]} ${R[c].h}/jam · ${R[c].d}/hari`).join(" &nbsp;|&nbsp; "):"";
+    const head=`<div class="mon-ph"><h3>⏳ Jatah pengerjaan${qta&&qta.blocked.length?` <span class="qta-cnt">${qta.blocked.length} dibatasi</span>`:""}</h3><button type="button" class="btn ghost sm" data-monqr>Atur jatah</button></div>${rl?`<p class="mu qta-rl">${rl}. Jendela bergulir: 1 jatah kembali tepat 1 jam (atau 24 jam) setelah sesi itu dimulai.</p>`:""}`;
+    if(qtaErr2)return head+`<p class="muted" style="margin:0">Jatah belum bisa dimuat: ${esc(qtaErr2)}</p>`;
+    if(!qta)return head+`<p class="muted" style="margin:0">Memuat jatah...</p>`;
+    const chip=(q,c)=>{ const v=q[c]; if(!v||(!v.h_used&&!v.d_used))return ""; return `<span class="qta-ch${v.h_used>=v.h_lim||v.d_used>=v.d_lim?" full":""}">${CAT_LBL[c]} ${v.h_used}/${v.h_lim} jam · ${v.d_used}/${v.d_lim} hari</span>`; };
+    const bl=qta.blocked.map(x=>`<li class="qta-u blk"><div class="qta-h"><b>${esc(x.nama)}</b><small class="mu">${esc(x.email||"")}</small></div>
+      <ul class="qta-r">${x.blk.map(b=>{ const t=b.until?new Date(b.until).getTime():0; return `<li>${CAT_LBL[b.cat]||b.cat} ${b.kind==="h"?"per jam":"per hari"} habis (${b.used}/${b.lim}) · dibatasi sampai <b>${t?jam(t):"-"}</b>${t?` <small class="mu">(${sisaT(t)})</small>`:""}</li>`; }).join("")}</ul>
+      <div class="qta-c">${["full","mini","custom"].map(c=>chip(x.q,c)).join("")}</div>
+      <div class="flg-act"><button type="button" class="btn sm" data-monqok="${esc(x.id)}" data-nm="${esc(x.nama)}">✓ Restui, pulihkan jatah</button></div></li>`).join("");
+    const ac=qta.active.map(x=>`<li class="qta-u"><div class="qta-h"><b>${esc(x.nama)}</b></div><div class="qta-c">${["full","mini","custom"].map(c=>chip(x.q,c)).join("")||'<span class="mu">belum memakai jatah sejak dipulihkan</span>'}</div><div class="flg-act"><button type="button" class="btn ghost sm" data-monqok="${esc(x.id)}" data-nm="${esc(x.nama)}">Pulihkan jatah</button></div></li>`).join("");
+    return head+(bl?`<div class="mon-safe warn qta-al" role="alert">⛔ <b>${qta.blocked.length} peserta sedang dibatasi</b> dan belum bisa memulai ujian jenis tersebut sampai jam yang tertera, kecuali kamu merestuinya.</div><ul class="flg-l">${bl}</ul>`:`<p class="mon-fok">✅ Tidak ada peserta yang sedang dibatasi jatah.</p>`)
+      +(ac?`<details class="qta-ac"><summary>Pemakaian jatah peserta lain dalam 24 jam (${qta.active.length})</summary><ul class="flg-l">${ac}</ul></details>`:"")
+      +`<p class="flg-note">Restui = jatah dihitung ulang mulai sekarang (jam pulih dihapus), jadi peserta langsung bisa mulai lagi dengan jatah penuh. Riwayat dan audit tidak berubah.</p>`;
+  }
+  async function fetchQta(){
+    if(!mounted||!sb)return; const tok=++qtaTok;
+    try{ const {data,error}=await sb.rpc("admin_quota_list"); if(tok!==qtaTok||!mounted)return; if(!error&&data){ qta=data; qtaErr2=""; } else if(error)qtaErr2=error.message; }catch(err){ if(tok!==qtaTok)return; qtaErr2="koneksi bermasalah"; }
+    const Q=$("#monQta"); if(Q&&!Q.matches(":focus-within"))Q.innerHTML=qtaHTML(); const Su=$("#monSum"); if(Su)Su.innerHTML=sumHTML();
+  }
   function flgHTML(){
     const R=[["24","24 jam"],["72","3 hari"],["168","7 hari"]], lb=(R.find(x=>x[0]===flgH)||R[0])[1];
     const head=`<div class="mon-ph"><h3>Sinyal aktivitas tidak wajar</h3><div class="mon-flt" role="group" aria-label="Rentang sinyal">${R.map(([k,l])=>`<button type="button" data-monfh="${k}" class="${flgH===k?"on":""}">${l}</button>`).join("")}</div></div>`;
@@ -8275,7 +8357,7 @@ var MON=(()=>{
       <ul class="flg-r">${(x.reasons||[]).map(r=>`<li>${esc(r)}</li>`).join("")}</ul>
       <div class="flg-rec">${(x.recent||[]).map(r=>`<span>${esc(r.title||"-")} · ${r.n_ans==null?"?":r.n_ans}/${r.n} terjawab · ${durT(r.secs)} · ${keyL(r)}</span>`).join("")}</div>
       <div class="flg-act"><button type="button" class="btn ghost sm" data-monfc="clear" data-monfu="${esc(x.id)}" data-monfn="${esc(x.nama)}">Bersihkan sinyal</button><button type="button" class="btn ghost sm" data-monfc="ignore" data-monfu="${esc(x.id)}" data-monfn="${esc(x.nama)}">Ini akun uji, abaikan</button></div></li>`).join("")}</ul>${igH}
-      <p class="flg-note">Ini hanya petunjuk, bukan tuduhan: peserta yang sekadar mencoba-coba juga bisa muncul. Server sudah menahan kunci jawaban pada pengerjaan kilat atau hampir kosong, dan membatasi jumlah sesi per jam dan per hari.</p>`;
+      <p class="flg-note">Ini hanya petunjuk, bukan tuduhan: peserta yang sekadar mencoba-coba juga bisa muncul. Server sudah menahan kunci jawaban pada pengerjaan kilat atau hampir kosong, dan membatasi mulai ujian lewat sistem jatah (lihat panel Jatah pengerjaan).</p>`;
   }
   async function fetchFlags(){
     if(!mounted||!sb)return; const tok=++flgTok;
@@ -8308,6 +8390,7 @@ var MON=(()=>{
  <div id="monSum"></div>
  <section class="panel mon-ev ev-z" id="monEv">${EV.admHTML()}</section>
  <section class="panel mon-tools ev-z" id="monTools">${TL12.toolsHTML()}</section>
+ <section class="panel mon-flg mon-qta" id="monQta">${qtaHTML()}</section>
  <section class="panel mon-flg" id="monFlg">${flgHTML()}</section>
  <section class="panel mon-dig" id="monDig">${digHTML()}</section>
  <section class="panel mon-ins" id="monInsBox">${insBoxHTML()}</section>
@@ -8350,8 +8433,8 @@ var MON=(()=>{
     } else { live(`Polling ${v} dtk`,true); rT=setInterval(()=>{ if(document.visibilityState==="visible")fetchSnap(); },v*1000); }
   }
   function mount(){
-    mounted=true; seenMarked=false; digPrev=Number(PREF.monSeen)||0; digR=digPrev?"last":"7"; dig=null; digErr=""; ins=null; insErr=""; insOpen=false; openU=null; attMap={}; flg=null; flgErr="";
-    fetchSnap(); fetchNotes(); fetchDig(); fetchFlags(); clearInterval(digT); digT=setInterval(()=>{ if(document.visibilityState==="visible"){ fetchDig(); fetchFlags(); EV.fetchAdm(); } },60000); arm(); EV.admMount(); clearInterval(tT); tT=setInterval(()=>{ if(snap&&document.visibilityState==="visible"){ const L=$("#monList"), Su=$("#monSum"); if(L&&!L.matches(":hover"))L.innerHTML=rows(); if(Su&&!Su.matches(":hover"))Su.innerHTML=sumHTML(); } },1000);
+    mounted=true; seenMarked=false; digPrev=Number(PREF.monSeen)||0; digR=digPrev?"last":"7"; dig=null; digErr=""; ins=null; insErr=""; insOpen=false; openU=null; attMap={}; flg=null; flgErr=""; qta=null; qtaErr2="";
+    fetchSnap(); fetchNotes(); fetchDig(); fetchFlags(); fetchQta(); clearInterval(digT); digT=setInterval(()=>{ if(document.visibilityState==="visible"){ fetchDig(); fetchFlags(); fetchQta(); EV.fetchAdm(); } },60000); arm(); EV.admMount(); clearInterval(tT); tT=setInterval(()=>{ if(snap&&document.visibilityState==="visible"){ const L=$("#monList"), Su=$("#monSum"); if(L&&!L.matches(":hover"))L.innerHTML=rows(); if(Su&&!Su.matches(":hover"))Su.innerHTML=sumHTML(); } },1000);
     const r=$("#monRf"); if(r){ r.oninput=()=>{ const v=RF[+r.value]; const l=$("#monRfL"); if(l)l.textContent=rfLbl(v); }; r.onchange=()=>{ PREF.monRf=RF[+r.value]; store.set("pref",PREF); syncProfile(); arm(); fetchSnap(); }; }
   }
   function unmount(){ if(!mounted)return; mounted=false; EV.admUnmount(); clearInterval(rT); clearInterval(tT); clearInterval(digT); clearTimeout(MON._rtT); if(ch){ try{ sb.removeChannel(ch); }catch(err){} ch=null; } }
@@ -8374,6 +8457,16 @@ var MON=(()=>{
       if(!T||!await confirmBox(T[0],T[1],T[2]))return;
       const {error}=await sb.rpc("admin_flag_set",{p_user:id,p_mode:m}); if(error){ toast("Gagal: "+error.message); return; }
       toast(m==="clear"?"Sinyal "+nm+" dibersihkan.":m==="ignore"?nm+" ditandai akun uji.":"Sinyal "+nm+" dipantau lagi."); fetchFlags(); return; }
+    const qo=t.closest("[data-monqok]"); if(qo){ const id=qo.dataset.monqok, nm=qo.dataset.nm||"peserta";
+      if(!await confirmBox("Restui "+nm+"?","Jatah "+nm+" dipulihkan penuh mulai sekarang untuk semua jenis paket, dan jam pulihnya dihapus. Riwayat dan catatan audit tetap tersimpan.","Restui"))return;
+      qo.disabled=true; const {error}=await sb.rpc("admin_quota_reset",{p_user:id}); if(error){ qo.disabled=false; toast("Gagal: "+error.message); return; }
+      toast("Jatah "+nm+" sudah dipulihkan. Ia bisa langsung memulai ujian lagi."); fetchQta(); return; }
+    if(t.closest("[data-monqr]")){ const R=(qta&&qta.rules)||{full:{h:4,d:10},mini:{h:4,d:12},custom:{h:8,d:25}};
+      const row=c=>`<tr><td>${CAT_LBL[c]}</td><td><input type="number" min="1" max="50" value="${R[c].h}" data-qh="${c}" class="qta-in"></td><td><input type="number" min="1" max="200" value="${R[c].d}" data-qd="${c}" class="qta-in"></td></tr>`;
+      const box=document.createElement("div");
+      const ok=await PKX.modalBox({title:"Atur jatah pengerjaan",html:`<p style="margin:0 0 10px">Satu jatah terpakai setiap peserta menekan Mulai (termasuk bila langsung keluar). Admin tidak dibatasi.</p><table class="qta-tb"><thead><tr><th>Jenis</th><th>Per 1 jam</th><th>Per 24 jam</th></tr></thead><tbody>${["full","mini","custom"].map(row).join("")}</tbody></table><p class="muted" style="margin:8px 0 0;font-size:13px">Per jam 1 sampai 50, per 24 jam 1 sampai 200. Bila nilai harian lebih kecil dari nilai per jam, server menyamakannya.</p>`,ok:"Simpan"});
+      void box; if(!ok)return; const p={}; ["full","mini","custom"].forEach(c=>{ const h=document.querySelector(`[data-qh="${c}"]`), d=document.querySelector(`[data-qd="${c}"]`); p[c]={h:+(h?h.value:R[c].h)||R[c].h,d:+(d?d.value:R[c].d)||R[c].d}; });
+      const {error}=await sb.rpc("admin_quota_rules_set",{p}); if(error){ toast("Gagal menyimpan: "+error.message); return; } toast("Aturan jatah disimpan."); fetchQta(); return; }
     const fh=t.closest("[data-monfh]"); if(fh){ flgH=fh.dataset.monfh; flg=null; const F=$("#monFlg"); if(F)F.innerHTML=flgHTML(); fetchFlags(); return; }
     const dr=t.closest("[data-mondr]"); if(dr){ digR=dr.dataset.mondr; dig=null; const D=$("#monDig"); if(D)D.innerHTML=digHTML(); fetchDig(); return; }
     if(t.closest("[data-moninsT]")){ insOpen=!insOpen; const B=$("#monInsBox"); if(B)B.innerHTML=insBoxHTML(); if(insOpen&&!ins)fetchIns(); return; }
