@@ -199,6 +199,16 @@ footer.note{font-size:13px;color:var(--muted);padding:30px 0 50px}
 .qmeta .num{font-family:var(--f-mono);font-weight:700;font-size:14px;margin-right:auto}
 .qtext{font-size:17.5px;line-height:1.65;max-width:72ch;white-space:normal}
 .ln{display:block}
+/* v1.4.0: gambar raster di soal, opsi, dan pembahasan */
+.rimgs{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:12px 0 4px}
+img.rimg{display:block;max-width:100%;width:auto;height:auto;background:#fff;border:1px solid var(--line);border-radius:8px;-webkit-user-drag:none;user-select:none}
+.opt .rtx{display:block;margin-bottom:4px}
+.opts.figs .opt img.rimg.ropt{max-height:150px;width:auto}
+.rv .opt img.rimg.ropt,.opts:not(.figs) .opt img.rimg.ropt{max-height:130px;width:auto}
+.concept img.rimg{margin-top:8px;max-width:560px}
+html[data-oled] img.rimg{filter:brightness(.82)}
+.pdfdoc img.rimg{max-width:100%;max-height:130pt;border:.6pt solid #c9d0d8;border-radius:3pt}
+.pdfdoc .pd-o img.rimg{max-height:70pt;width:auto}
 .figrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 4px;color:var(--ink)}
 .figrow svg{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px;width:84px;height:84px}
 .figrow.figmat{display:grid;grid-template-columns:repeat(3,max-content);gap:5px}
@@ -3739,7 +3749,7 @@ function aiChip(q){ const b=byOf(q), A=AIS[b.a], sys=b.a==="mesin"||b.a==="bawaa
 
 const tblHTML=tb=>tb?`<div class="qtbl"><table>${tb.h?`<thead><tr>${tb.h.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead>`:""}<tbody>${tb.r.map(r=>`<tr>${r.map(c=>`<td class="${c==="?"?"miss":""}">${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:"";
 // ---------- penyeragaman nama field dari AI mana pun (sama dengan artefak) ----------
-const ALIAS={q:["pertanyaan","soal","question","teks","stem"],o:["opsi","pilihan","options","choices","jawaban_opsi"],a:["kunci","jawaban","answer","key","jawaban_benar","correct"],oe:["alasan","penjelasan_opsi","pembahasan_opsi","explanations","alasan_opsi"],ex:["pembahasan","penjelasan","konsep","explanation"],s:["skor","scores","nilai","score"],sec:["bagian","section","tes"],sub:["sub_materi","submateri","materi","topik","subtes"],qfig:["qf"]};
+const ALIAS={q:["pertanyaan","soal","question","teks","stem"],o:["opsi","pilihan","options","choices","jawaban_opsi"],a:["kunci","jawaban","answer","key","jawaban_benar","correct"],oe:["alasan","penjelasan_opsi","pembahasan_opsi","explanations","alasan_opsi"],ex:["pembahasan","penjelasan","konsep","explanation"],s:["skor","scores","nilai","score"],sec:["bagian","section","tes"],sub:["sub_materi","submateri","materi","topik","subtes"],qfig:["qf"],fixed:["tetap"]};
 function normRaw(x0){
   const x=Object.assign({},x0);
   for(const [k,al] of Object.entries(ALIAS))if(x[k]==null)for(const a of al)if(x[a]!=null){x[k]=x[a];break;}
@@ -3770,7 +3780,15 @@ function whyBad(x0){
   else { const a=Number(x.a); if(!(Number.isInteger(a)&&a>=0&&a<5))r.push("kunci jawaban tidak valid"); }
   return r.join("; ")||"format tidak sesuai";
 }
-function unpackQ(x0){ if(x0&&typeof x0==="object")x0=TBL.fix(x0).x;
+// v1.4.0: gambar raster (WebP/PNG/JPEG) disisipkan sebagai token di dalam teks q, o, dan ex.
+// Token ikut diacak server bersama opsinya, ikut kunci hash soal, dan tidak bocor sebelum ujian selesai.
+const IMG_RE=/\u27e6img:(data:image\/(?:webp|png|jpeg);base64,[A-Za-z0-9+\/=]+)\u27e7/g;
+const hasImgTok=v=>typeof v==="string"&&v.indexOf("\u27e6img:")>=0;
+function splitImg(v){ v=String(v==null?"":v); const imgs=[]; const t=v.replace(IMG_RE,(m,u)=>{imgs.push(u);return "";}); return {t:imgs.length?t.replace(/[ \t]+\n/g,"\n").trim():t,imgs}; }
+const imgHTML=(u,c)=>`<img class="rimg${c?" "+c:""}" src="${u}" alt="Gambar pada soal" draggable="false" decoding="async">`;
+const imgBox=a=>a.length?`<div class="rimgs">${a.map(u=>imgHTML(u)).join("")}</div>`:"";
+const rasterIn=x=>!!x&&(hasImgTok(x.q)||hasImgTok(x.ex)||(Array.isArray(x.o)&&x.o.some(hasImgTok)));
+function unpackQ(x0){ if(x0&&typeof x0==="object"&&!rasterIn(x0))x0=TBL.fix(x0).x;
   try{ if(!x0||typeof x0!=="object")return null; const x=normRaw(x0); const st=!!x._stripped;
     if(!x||!["TWK","TIU","TKP"].includes(String(x.sec).toUpperCase())||typeof x.q!=="string")return null;
     if(!st&&(!Array.isArray(x.oe)||x.oe.length!==5))return null;
@@ -3784,12 +3802,18 @@ function unpackQ(x0){ if(x0&&typeof x0==="object")x0=TBL.fix(x0).x;
       if(sec==="TKP"){ if(!Array.isArray(x.s)||x.s.map(Number).slice().sort().join()!=="1,2,3,4,5")return null; q.s=x.s.map(Number); }
       else { const a=Number(x.a); if(!(Number.isInteger(a)&&a>=0&&a<5))return null; q.a=a; }
     }
+    if(!q.of){ const rq=splitImg(x.q), re=st?{t:"",imgs:[]}:splitImg(x.ex), ro=q.o.map(splitImg);
+      if(rq.imgs.length||re.imgs.length||ro.some(v=>v.imgs.length)){
+        q.rs=true; q.q0=String(x.q); q.o0=x.o.slice(); if(!st)q.ex0=String(x.ex||"");
+        q.q=rq.t; if(rq.imgs.length)q.qh=(q.qh||"")+imgBox(rq.imgs);
+        if(ro.some(v=>v.imgs.length)){ q.oh=true; q.o=ro.map(v=>(v.t?`<span class="rtx">${escM(v.t)}</span>`:"")+v.imgs.map(u=>imgHTML(u,"ropt")).join("")); }
+        if(!st){ q.ex=re.t; if(re.imgs.length)q.eh=imgBox(re.imgs); } } }
     const tb=cleanTb(x.tb); if(tb)q.tb=tb; if(x.p26)q.p26=true; if(typeof x.tp==="string")q.tp=x.tp.slice(0,30); toPK(q); if(x.fixed)q.fixed=true; if(x.ai)q.ai=true; const b=cleanBy(x.by); if(b)q.by=b; return q;
   }catch(e){return null;}
 }
-function packQ(q){const o={sec:q.sec,sub:q.sub,q:q.q}; if(q._stripped){o._stripped=true;} else {o.oe=q.oe; o.ex=q.ex||""; if(q.sec==="TKP")o.s=q.s; else o.a=q.a;} if(q.of){o.of=q.of; if(q.qf)o.qf=q.qf;} else o.o=q.o; if(q.tb)o.tb=q.tb; if(q.p26)o.p26=true; if(q.tp)o.tp=q.tp; if(q.fixed)o.fixed=true; if(q.ai)o.ai=true; const b=cleanBy(q.by); if(b)o.by=b; return o;}
+function packQ(q){const o={sec:q.sec,sub:q.sub,q:q.rs&&q.q0!=null?q.q0:q.q}; if(q._stripped){o._stripped=true;} else {o.oe=q.oe; o.ex=q.rs&&q.ex0!=null?q.ex0:(q.ex||""); if(q.sec==="TKP")o.s=q.s; else o.a=q.a;} if(q.of){o.of=q.of; if(q.qf)o.qf=q.qf;} else o.o=q.rs&&q.o0?q.o0:q.o; if(q.tb)o.tb=q.tb; if(q.p26)o.p26=true; if(q.tp)o.tp=q.tp; if(q.fixed)o.fixed=true; if(q.ai)o.ai=true; const b=cleanBy(q.by); if(b)o.by=b; return o;}
 function shuffleOpts(q){ if(q.fixed||isXY(q)||q.sub==="Kecukupan Data")return Object.assign({},q);
-  const idx=SH([0,1,2,3,4]); const n=Object.assign({},q); n.o=idx.map(i=>q.o[i]); n.oe=idx.map(i=>q.oe[i]); if(q.of)n.of=idx.map(i=>q.of[i]); if(q.s)n.s=idx.map(i=>q.s[i]); else n.a=idx.indexOf(q.a); return n; }
+  const idx=SH([0,1,2,3,4]); const n=Object.assign({},q); n.o=idx.map(i=>q.o[i]); n.oe=idx.map(i=>q.oe[i]); if(q.of)n.of=idx.map(i=>q.of[i]); if(q.o0)n.o0=idx.map(i=>q.o0[i]); if(q.s)n.s=idx.map(i=>q.s[i]); else n.a=idx.indexOf(q.a); return n; }
 function extract(text){
   const out=[]; let meta={}; const s=String(text);
   const tryP=t=>{try{return JSON.parse(t);}catch(e){return undefined;}};
@@ -3824,8 +3848,13 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.3.1";
+const APP_VER="v1.4.0";
 const CHANGELOG=[
+  {v:"v1.4.0",d:"11 Des 2026",items:[
+    "Soal sekarang bisa memuat gambar biasa (foto atau tangkapan layar), bukan hanya gambar bentukan mesin. Gambar bisa ada di soal, di tiap opsi, dan di pembahasan. Opsi bergambar ikut diacak dan dinilai seperti opsi teks, dan gambar pembahasan tidak terkirim ke peserta sebelum ujian selesai.",
+    "Paket bergambar tampil di ujian, pembahasan, daftar soal tersulit, dan PDF. Mode OLED meredupkan gambar supaya tidak menyilaukan.",
+    "Batas ukuran file impor paket naik dari 8 MB menjadi 24 MB, karena paket bergambar lebih besar. Soal tanpa gambar tidak berubah sama sekali."
+  ]},
   {v:"v1.3.1",d:"9 Des 2026",items:[
     "Kehilangan fokus sekejap tidak lagi memadamkan lampu. Taskbar yang muncul, notifikasi, atau pergantian papan tik dulu bisa menjatuhkan satu lampu hanya karena layar ditinggalkan satu detik. Sekarang batasnya empat detik - tapi kalau kedipan pendek itu berulang lima kali, tetap dihitung satu lampu.",
     "Kalau server sedang ramai dan pemeriksaan akses gagal, kamu tidak lagi dilempar ke beranda kosong. Sekarang muncul layar Akses belum bisa dipastikan dengan tombol Coba lagi, dan kalau kamu datang dari tautan event, ada tombol langsung kembali ke halaman event."
@@ -4788,7 +4817,7 @@ async function addHistory(rec){
   toast("Hasil tryout dan pembahasan tersimpan aman di akun Anda.");
 }
 const tgl=t=>new Date(t).toLocaleString("id-ID",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
-function hardKey(q){ const s=JSON.stringify([q.sec,String(q.q).trim(),q.tb||0,q.qf||0,(q.of?q.of.map(f=>JSON.stringify(f)):q.o.slice()).sort()]); let a=2166136261,b=5381; for(let i=0;i<s.length;i++){const c=s.charCodeAt(i); a=Math.imul(a^c,16777619); b=Math.imul(b,33)^c;} return "h"+(a>>>0).toString(36)+(b>>>0).toString(36)+s.length.toString(36); }
+function hardKey(q){ const s=JSON.stringify([q.sec,String(q.q).trim(),q.tb||0,q.qf||0,(q.of?q.of.map(f=>JSON.stringify(f)):q.o.slice()).sort()].concat(q.rs?[q.q0]:[])); let a=2166136261,b=5381; for(let i=0;i<s.length;i++){const c=s.charCodeAt(i); a=Math.imul(a^c,16777619); b=Math.imul(b,33)^c;} return "h"+(a>>>0).toString(36)+(b>>>0).toString(36)+s.length.toString(36); }
 const HARD_MAX=150, HARD_WARN=140;
 const isHard=q=>{const k=hardKey(q); return HARD.some(h=>h.k===k);};
 function hardLimitModal(full){
@@ -4909,7 +4938,7 @@ function hardHTML(){
   return `<header class="top"><div class="wrap">${brand()}<div class="tbar"><button class="btn ghost sm" data-act="home">Kembali ke beranda</button><i class="tbsep" aria-hidden="true"></i>${viewBtns()}</div></div></header>
 <main class="wrap scr"><h2 class="sec">★ Soal tersulit (${items.length}/${HARD_MAX})</h2><p class="muted" style="font-size:14.5px">Klik soal untuk membuka kunci dan pembahasannya.</p>${HLK.note()}
  ${items.length?items.map(({h,q})=>`<details class="rv hd"><summary><span class="chip ${q.sec}">${q.sec}</span> <span class="chip">${esc(q.sub)}</span> ${p26chip(q)} ${rsChip(q)} ${esc(q.q.replace(/\s+/g," ").slice(0,120))}${q.q.length>120?"...":""}<small class="muted" style="display:block">${esc(h.title)} · ditandai ${tgl(h.t)}</small></summary>
-  <div class="qtext" style="margin-top:12px">${txt(q.q)}</div>${q.qh||""}${tblHTML(q.tb)}<div class="opts">${q.o.map((o,j)=>{const key=q.sec==="TKP"?q.s[j]===5:j===q.a; return `<div class="opt ${key?"right":h.ans===j?(q.sec==="TKP"&&q.s[j]===4?"sc4":q.sec==="TKP"&&q.s[j]===3?"sc3":"wrong"):""}"><span class="L">${LET[j]}</span><span style="flex:1">${q.oh?o:escM(o)}</span>${h.ans===j?`<span class="tag you">Jawaban ${NM()}</span>`:""}${q.sec==="TKP"?`<span class="tag sc s${q.s[j]>=3?q.s[j]:"12"}">skor ${q.s[j]}</span>`:key?`<span class="tag key">Kunci</span>`:""}<div class="why">${escM(q.oe[j])}</div></div>`;}).join("")}</div>${q.ex?`<div class="concept"><b>Konsep kunci</b>${txt(q.ex)}</div>`:""}
+  <div class="qtext" style="margin-top:12px">${txt(q.q)}</div>${q.qh||""}${tblHTML(q.tb)}<div class="opts">${q.o.map((o,j)=>{const key=q.sec==="TKP"?q.s[j]===5:j===q.a; return `<div class="opt ${key?"right":h.ans===j?(q.sec==="TKP"&&q.s[j]===4?"sc4":q.sec==="TKP"&&q.s[j]===3?"sc3":"wrong"):""}"><span class="L">${LET[j]}</span><span style="flex:1">${q.oh?o:escM(o)}</span>${h.ans===j?`<span class="tag you">Jawaban ${NM()}</span>`:""}${q.sec==="TKP"?`<span class="tag sc s${q.s[j]>=3?q.s[j]:"12"}">skor ${q.s[j]}</span>`:key?`<span class="tag key">Kunci</span>`:""}<div class="why">${escM(q.oe[j])}</div></div>`;}).join("")}</div>${q.ex||q.eh?`<div class="concept"><b>Konsep kunci</b>${txt(q.ex||"")}${q.eh||""}</div>`:""}
   <div style="margin-top:12px"><button class="btn ghost sm" data-hrem="${h.k}" style="color:var(--bad)">Hapus dari soal tersulit</button></div></details>`).join(""):`<div class="empty panel">Belum ada soal tersulit.</div>`}<div style="height:40px"></div></main>`;
 }
 async function backup(){
@@ -7315,12 +7344,12 @@ ${(isAdmin()&&!PREF.materiHide)?` <section class="learn-entry" data-act="learn" 
 </main>`;
 }
 // impor hanya satu file JSON setiap kali; lebih dari satu langsung ditolak agar peramban tidak macet
-const IMP_MAX=8*1024*1024;
+const IMP_MAX=24*1024*1024;
 function takeDrop(dt,load){ const fs=[...((dt&&dt.files)||[])];
   const no=msg=>{ const p=$("#prep"); if(p)p.innerHTML=`<b style="color:var(--bad)">Ditolak.</b> ${msg}`; toast(msg); };
   if(!fs.length)return; if(fs.length>1)return no(`${fs.length} file ditarik sekaligus. Impor satu file JSON setiap kali, lalu ulangi untuk file berikutnya.`);
   const f=fs[0]; if(!/\.(json|txt)$/i.test(f.name))return no(`"${f.name}" bukan file .json.`);
-  if(f.size>IMP_MAX)return no(`"${f.name}" terlalu besar (${(f.size/1048576).toFixed(1)} MB). Paket soal biasanya jauh di bawah 8 MB.`);
+  if(f.size>IMP_MAX)return no(`"${f.name}" terlalu besar (${(f.size/1048576).toFixed(1)} MB). Paket soal bergambar sebaiknya dipecah supaya tiap file di bawah 24 MB.`);
   load(f); }
 // file yang dijatuhkan di luar kotak impor jangan sampai membuat peramban membuka file itu dan meninggalkan halaman
 document.addEventListener("dragover",e=>{ if(e.dataTransfer&&[...e.dataTransfer.types].includes("Files"))e.preventDefault(); });
@@ -7669,7 +7698,7 @@ function resultHTML(){
     const opts=q.o.map((o,j)=>{let c="opt"; if(q.sec==="TKP"){if(q.s[j]===5)c+=" right"; else if(a===j)c+=q.s[j]===4?" sc4":q.s[j]===3?" sc3":" wrong";} else {if(j===q.a)c+=" right"; else if(a===j)c+=" wrong";}
       return `<div class="${c}"><span class="L">${LET[j]}</span><span style="flex:1">${q.oh?o:escM(o)}</span>${a===j?`<span class="tag you">Jawaban ${NM()}</span>`:""}${q.sec==="TKP"?`<span class="tag sc s${q.s[j]>=3?q.s[j]:"12"}">skor ${q.s[j]}</span>`:j===q.a?`<span class="tag key">Kunci</span>`:""}<div class="why">${escM(q.oe[j])}</div></div>`;}).join("");
     const head=q.sec==="TKP"?(a==null?"Tidak dijawab (0)":`Skor ${q.s[a]} dari 5`):(a==null?"Tidak dijawab (0)":ok?"Benar (+5)":"Salah (0)");
-    return `<article class="rv ${q.sec==="TKP"?"tkp":a==null?"skip":ok?"ok":"no"}" id="rv${i}"><div class="qmeta"><span class="num">No. ${i+1}</span><span class="chip ${q.sec}">${q.sec}</span><span class="chip">${esc(q.sub)}</span>${p26chip(q)}${rsChip(q)}${aiChip(q)}${e.flag[i]?`<span class="chip">Ragu-ragu</span>`:""}<b style="font-size:14px">${head}</b><button class="btn ghost sm hard ${isHard(q)?"on":""}" data-hard="${i}" style="margin-left:auto">${isHard(q)?"★ Tersulit ✓":"☆ Tandai tersulit"}</button></div><div class="qtext">${txt(q.q)}</div>${q.qh||""}${tblHTML(q.tb)}<div class="opts">${opts}</div>${e.dist?distHTML(q,a,e.dist[i],e.distN):""}${q.ex?`<div class="concept"><b>Konsep kunci</b>${txt(q.ex)}</div>`:""}</article>`;};
+    return `<article class="rv ${q.sec==="TKP"?"tkp":a==null?"skip":ok?"ok":"no"}" id="rv${i}"><div class="qmeta"><span class="num">No. ${i+1}</span><span class="chip ${q.sec}">${q.sec}</span><span class="chip">${esc(q.sub)}</span>${p26chip(q)}${rsChip(q)}${aiChip(q)}${e.flag[i]?`<span class="chip">Ragu-ragu</span>`:""}<b style="font-size:14px">${head}</b><button class="btn ghost sm hard ${isHard(q)?"on":""}" data-hard="${i}" style="margin-left:auto">${isHard(q)?"★ Tersulit ✓":"☆ Tandai tersulit"}</button></div><div class="qtext">${txt(q.q)}</div>${q.qh||""}${tblHTML(q.tb)}<div class="opts">${opts}</div>${e.dist?distHTML(q,a,e.dist[i],e.distN):""}${q.ex||q.eh?`<div class="concept"><b>Konsep kunci</b>${txt(q.ex||"")}${q.eh||""}</div>`:""}</article>`;};
   const cntF=k=>e.qs.filter((q,i)=>{const a=e.ans[i]; if(k==="all")return true; if(["TWK","TIU","TKP"].includes(k))return q.sec===k; if(k==="blank")return a==null; if(k==="flag")return e.flag[i]; if(k==="hard")return isHard(q); return k==="ok"?isOk(q,a):(!isOk(q,a)&&a!=null);}).length;
   // v1.3.0: tombol cetak hanya muncul di pembahasan TO Serentak yang Admin-nya mengizinkan (pdf_ok)
   const pdfOn=!!(S.result&&S.result.evrv&&S.result.pdf&&S.result.pdf.ok);
@@ -8980,7 +9009,7 @@ var EV=(()=>{
     const r=rngOf(seed); let L=raw.map((x,qi)=>{ const q=unpackQ(x); if(!q)return null; q._qi=qi; return q; }).filter(Boolean);
     L=["TWK","TIU","TKP"].flatMap(s=>shuf(L.filter(q=>q.sec===s),r));
     return L.map(q=>{ const keep=q.fixed||isXY(q)||q.sub==="Kecukupan Data", om=keep?[0,1,2,3,4]:shuf([0,1,2,3,4],r), n=Object.assign({},q);
-      n.o=om.map(i=>q.o[i]); n.oe=om.map(i=>q.oe[i]); if(q.of)n.of=om.map(i=>q.of[i]); n._om=om; return n; });
+      n.o=om.map(i=>q.o[i]); n.oe=om.map(i=>q.oe[i]); if(q.of)n.of=om.map(i=>q.of[i]); if(q.o0)n.o0=om.map(i=>q.o0[i]); n._om=om; return n; });
   }
   const origMap=x=>{ const m={}; x.qs.forEach((q,i)=>{ const a=x.ans[i]; m[q._qi]=a==null?null:q._om[a]; }); return m; };
   let _startBusy=false;
@@ -9082,7 +9111,7 @@ var EV=(()=>{
       +`<div class="pd-tx">${txt(q.q)}</div>`
       +(q.qh?`<div class="pd-fig">${q.qh}</div>`:"")+(q.tb?tblHTML(q.tb):"")
       +`<div class="pd-os">${os}</div>`
-      +(q.ex?`<div class="pd-ex"><b>Konsep kunci</b>${escM(String(q.ex))}</div>`:"")
+      +(q.ex||q.eh?`<div class="pd-ex"><b>Konsep kunci</b>${escM(String(q.ex||""))}${q.eh||""}</div>`:"")
       +`</div>`;
   }
   function pdfHTML(){
