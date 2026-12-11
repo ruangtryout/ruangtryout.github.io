@@ -3736,9 +3736,9 @@ function cleanTb(t){ try{ if(!t||typeof t!=="object")return null; const rows=t.r
   const cell=v=>typeof v==="number"?String(v):typeof v==="string"?v.slice(0,40):null; const r=rows.map(row=>Array.isArray(row)&&row.length<=8?row.map(cell):null); if(r.some(x=>!x||x.some(c=>c==null)))return null;
   const hd=t.h||t.kepala; const h=Array.isArray(hd)?hd.map(cell).filter(c=>c!=null):null; return {h:h&&h.length?h:null,r}; }catch(e){return null;} }
 // ---------- sumber soal: AI pembuat, model, dan status pemeriksaan ----------
-const AIS={claude:{n:"Claude",c:"#D97757"},gemini:{n:"Gemini",g:"#4285F4,#9B72CB,#D96570"},chatgpt:{n:"ChatGPT",c:"#10A37F"},copilot:{n:"Copilot",g:"#0078D4,#2EC2B5,#8661F5"},deepseek:{n:"DeepSeek",c:"#4D6BFE"},grok:{n:"Grok",c:"currentColor"},meta:{n:"Meta AI",g:"#0064E0,#A033FF"},qwen:{n:"Qwen",c:"#615CED"},mistral:{n:"Mistral",g:"#FFD800,#FA520F,#E10500"},perplexity:{n:"Perplexity",c:"#20808D"},kimi:{n:"Kimi",c:"#5B5B5B"},lain:{n:"AI lain",c:"#8A94A3"},mesin:{n:"Mesin artefak",c:"#64748B"},bawaan:{n:"Bank bawaan",c:"#94A3B8"}};
-const AI_PICK=["gemini","chatgpt","claude","copilot","deepseek","grok","meta","qwen","mistral","perplexity","kimi","lain"];
-const AI_MODELS={gemini:["2.5 Pro","2.5 Flash","3 Pro","3 Flash"],chatgpt:["GPT-5","GPT-5 Thinking","GPT-5 mini","GPT-4o","o3"],claude:["Opus","Sonnet","Haiku"],copilot:["Smart (GPT-5)","Think Deeper"],deepseek:["V3","R1"],grok:["4","4 Fast","3"],meta:["Llama 4"],qwen:["3 Max","3"],mistral:["Large","Medium","Le Chat"],perplexity:["Sonar","Pro Search"],kimi:["K2"],lain:[]};
+const AIS={claude:{n:"Claude",c:"#D97757"},gemini:{n:"Gemini",g:"#4285F4,#9B72CB,#D96570"},chatgpt:{n:"ChatGPT",c:"#10A37F"},copilot:{n:"Copilot",g:"#0078D4,#2EC2B5,#8661F5"},deepseek:{n:"DeepSeek",c:"#4D6BFE"},grok:{n:"Grok",c:"currentColor"},meta:{n:"Meta AI",g:"#0064E0,#A033FF"},qwen:{n:"Qwen",c:"#615CED"},mistral:{n:"Mistral",g:"#FFD800,#FA520F,#E10500"},perplexity:{n:"Perplexity",c:"#20808D"},kimi:{n:"Kimi",c:"#5B5B5B"},alf:{n:"Al-Faiz",c:"#930012"},lain:{n:"AI lain",c:"#8A94A3"},mesin:{n:"Mesin artefak",c:"#64748B"},bawaan:{n:"Bank bawaan",c:"#94A3B8"}};
+const AI_PICK=["gemini","chatgpt","claude","copilot","deepseek","grok","meta","qwen","mistral","perplexity","kimi","alf","lain"];
+const AI_MODELS={gemini:["2.5 Pro","2.5 Flash","3 Pro","3 Flash"],chatgpt:["GPT-5","GPT-5 Thinking","GPT-5 mini","GPT-4o","o3"],claude:["Opus","Sonnet","Haiku"],copilot:["Smart (GPT-5)","Think Deeper"],deepseek:["V3","R1"],grok:["4","4 Fast","3"],meta:["Llama 4"],qwen:["3 Max","3"],mistral:["Large","Medium","Le Chat"],perplexity:["Sonar","Pro Search"],kimi:["K2"],alf:[],lain:[]};
 const ST_LBL=["dibuat langsung","lolos langsung","disempurnakan Claude","tanpa pemeriksaan","belum tersertifikasi"];
 const ST_COL=["var(--muted)","var(--good)","var(--tiu)","var(--warn)","var(--bad)"];
 const aiBg=k=>{const A=AIS[k]||AIS.lain; return A.g?`linear-gradient(90deg,${A.g})`:`linear-gradient(${A.c},${A.c})`;};
@@ -3848,8 +3848,11 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.4.0";
+const APP_VER="v1.4.0(1)";
 const CHANGELOG=[
+  {v:"v1.4.0(1)",d:"11 Des 2026",items:[
+    "Menambah AI baru bernama Al-Faiz (warna merah tua) pada daftar AI pembuat soal, jadi soal buatan Al-Faiz bisa diberi label sendiri."
+  ]},
   {v:"v1.4.0",d:"11 Des 2026",items:[
     "Soal sekarang bisa memuat gambar biasa (foto atau tangkapan layar), bukan hanya gambar bentukan mesin. Gambar bisa ada di soal, di tiap opsi, dan di pembahasan. Opsi bergambar ikut diacak dan dinilai seperti opsi teks, dan gambar pembahasan tidak terkirim ke peserta sebelum ujian selesai.",
     "Paket bergambar tampil di ujian, pembahasan, daftar soal tersulit, dan PDF. Mode OLED meredupkan gambar supaya tidak menyilaukan.",
