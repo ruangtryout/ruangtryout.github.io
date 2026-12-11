@@ -3864,8 +3864,12 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.4.1";
+const APP_VER="v1.4.1(1)";
 const CHANGELOG=[
+  {v:"v1.4.1(1)",d:"11 Des 2026",items:[
+    "Pembahasan pengerjaan yang terdeteksi tidak wajar (dikumpulkan terlalu cepat atau hampir kosong) kini dikunci dan baru terbuka setelah verifikasi 2 kali. Peserta diingatkan bahwa membuka pembahasan sebelum mengerjakan paket itu dengan sungguh-sungguh akan tercatat permanen. Bila batal, nilai tetap tersimpan dan pembahasan bisa dibuka kapan saja lewat tabel Riwayat dengan verifikasi yang sama.",
+    "Admin: tanda kunci dan pembahasan terlihat di laporan Pernah melihat soal lebih dulu kini baru dipasang saat peserta benar-benar membuka pembahasannya, bukan saat menyimpan riwayat."
+  ]},
   {v:"v1.4.1",d:"11 Des 2026",items:[
     "Review dibuka penuh: walaupun ujian dikumpulkan sangat cepat atau hampir kosong, bila peserta memilih menyimpan ke riwayat, kunci jawaban dan pembahasan lengkap langsung tampil. Riwayat lama yang dulu kunci dan pembahasannya ditahan server kini berlabel kunci ditahan dengan penjelasan yang benar (sebelumnya keliru tertulis melewati kuota review).",
     "Admin: deteksi pengerjaan kilat tetap berjalan. Server mencatat secara permanen siapa yang pernah membuka paket secara kilat, dan bila orang itu kemudian mengerjakan paket yang sama dengan serius, halaman Pantau melaporkannya lengkap dengan nilai, durasi, dan kapan ia pertama melihat soal. Catatan ini tidak terhapus oleh Bersihkan sinyal, Restui jatah, maupun saat peserta menghapus riwayatnya.",
@@ -4383,7 +4387,7 @@ async function loadCloudData(){
   const [pRes,pkRes,hRes,hdRes]=await Promise.all([
     sb.from("profiles").select("*").eq("id",USER.id).maybeSingle(),
     sb.rpc("get_packages_list"),
-    sb.from("histories").select("id,t,title,ext,dur,base,sc,total,max,used,an,has_review,pkg_id,attempt,pkg_gone,gate").eq("user_id",USER.id).order("t",{ascending:false}),
+    sb.from("histories").select("id,t,title,ext,dur,base,sc,total,max,used,an,has_review,pkg_id,attempt,pkg_gone,gate,peek_open").eq("user_id",USER.id).order("t",{ascending:false}),
     sb.from("hard_questions").select("k,t,title").eq("user_id",USER.id).order("t",{ascending:false})
   ]);
   if(pRes.data){ PROF=pRes.data; }
@@ -4402,7 +4406,7 @@ async function loadCloudData(){
   RIW=[]; STATLOG=[];
   (hRes.data||[]).forEach(r=>{
     const n=Math.round((r.max||0)/5);
-    const base={id:r.id,t:Number(r.t),title:r.title,ext:r.ext||0,dur:r.dur||0,base:r.base||0,sc:r.sc||{},total:r.total,max:r.max,used:r.used,n,an:r.an||null,pkg_id:r.pkg_id||null,attempt:Number(r.attempt)||1,pkg_gone:!!r.pkg_gone,gate:r.gate||null};
+    const base={id:r.id,t:Number(r.t),title:r.title,ext:r.ext||0,dur:r.dur||0,base:r.base||0,sc:r.sc||{},total:r.total,max:r.max,used:r.used,n,an:r.an||null,pkg_id:r.pkg_id||null,attempt:Number(r.attempt)||1,pkg_gone:!!r.pkg_gone,gate:r.gate||null,peek_open:r.peek_open||null};
     if(r.has_review!==false)RIW.push({...base,qs:null,ans:null,flag:null,tm:null});
     else STATLOG.push(base);
   });
@@ -4499,7 +4503,7 @@ async function syncPending(quiet){
       } else {
         sSynced++;
         if(data&&data.saved){
-          const rec={id:data.id,t:Number(data.t),title:data.title,ext:data.ext||0,dur:data.dur||0,base:data.base||0,sc:data.sc||{},total:data.total,max:data.max,used:data.used,n:Math.round((data.max||0)/5),an:data.an||null,qs:data.qs||null,ans:data.ans||null,flag:data.flag||null,tm:data.tm||null,pkg_id:data.pkg_id||null,attempt:Number(data.attempt)||1,pkg_gone:false,gate:data.gate||(data.gated?"cepat":null)};
+          const rec={id:data.id,t:Number(data.t),title:data.title,ext:data.ext||0,dur:data.dur||0,base:data.base||0,sc:data.sc||{},total:data.total,max:data.max,used:data.used,n:Math.round((data.max||0)/5),an:data.an||null,qs:data.qs||null,ans:data.ans||null,flag:data.flag||null,tm:data.tm||null,pkg_id:data.pkg_id||null,attempt:Number(data.attempt)||1,pkg_gone:false,gate:data.gate||(data.gated?"cepat":null),peek_open:data.gate?null:undefined};
           if(data.gated||!Array.isArray(data.qs)){ delete rec.qs; delete rec.ans; delete rec.flag; delete rec.tm; if(!STATLOG.some(x=>x.id===rec.id))STATLOG.push(rec); }
           else if(!RIW.some(x=>x.id===rec.id))RIW.unshift(rec);
           RIW.sort((a,b)=>b.t-a.t); trimLocalHistory();
@@ -4882,8 +4886,21 @@ async function toggleHard(q,title,ans){
   }
 }
 const reRender=()=>{const y=scrollY; render(); scrollTo(0,y);};
+// v1.4.1(1): verifikasi 2x sebelum membuka pembahasan pengerjaan tidak wajar; tanda permanen dipasang server (peek_open)
+async function peekGuard(h){
+  if(!h||!h.gate||h.peek_open||isAdminReal())return true;
+  const why=h.gate==="sedikit"?"terlalu sedikit soal yang terjawab (kurang dari 20%)":"dikumpulkan terlalu cepat (kurang dari 3 detik per soal)";
+  const a=await PKX.modalBox({title:"⚠ Pengerjaan terdeteksi tidak wajar",html:`<span class="wl-badge" style="margin-bottom:8px">Verifikasi 1 dari 2</span><p style="margin:0 0 8px">Pengerjaan <b>${esc(h.title||"")}</b> ${why}. Nilainya sudah tersimpan di riwayat.</p><p style="margin:0">Pembahasan lengkap tersedia, tetapi kamu perlu verifikasi 2 kali sebelum membukanya.</p>`,ok:"Lanjut verifikasi",cancel:"Jangan buka",amber:true});
+  if(!a)return false;
+  const b=await PKX.modalBox({title:"Yakin membuka pembahasan?",html:`<span class="wl-badge" style="margin-bottom:8px">Verifikasi 2 dari 2</span><div class="danger" style="margin:0 0 10px">Jika kamu membuka pembahasan ini <b>sebelum mengerjakan paket ini dengan sungguh-sungguh</b>, kamu akan <b>selamanya tercatat</b> pernah mengintip pembahasan soal sebelum mengerjakan ujian dengan sungguh-sungguh.</div><p class="muted" style="margin:0;font-size:13.5px">Catatan ini permanen dan dilaporkan ke Admin, termasuk bila riwayat ini kamu hapus nanti. Nilai pengerjaan seriusmu pada paket ini kelak akan ditandai tidak murni. Pilih Batal bila ingin mengerjakannya dengan sungguh-sungguh dulu.</p>`,ok:"Ya, saya yakin, buka",cancel:"Batal",danger:true});
+  if(!b)return false;
+  try{ const {data,error}=await sb.rpc("peek_open",{p_id:h.id}); if(error)throw error; h.peek_open=(data&&data.peek_open)||new Date().toISOString(); }
+  catch(err){ toast("Gagal verifikasi ke server: "+((err&&err.message)||"koneksi bermasalah")+". Pembahasan belum dibuka."); return false; }
+  return true;
+}
 async function openHistory(id){
   const h=RIW.find(x=>x.id===id); if(!h){ const s0=STATLOG.find(x=>x.id===id); if(s0)PKX.summary(s0); return; }
+  if(h.gate&&!h.peek_open&&!isAdminReal()){ if(!await peekGuard(h))return; reRender(); }
   if(!Array.isArray(h.qs)||!h.qs.length){
     if(!sb||!USER){toast("Riwayat ini tidak bisa dibaca.");return;}
     toast("Memuat pembahasan soal...");
@@ -4952,7 +4969,7 @@ function historyHTML(){
  <div class="hbar"><div class="hq">${quota}</div><div class="hi">${warnBox()}
  <details class="info"><summary>ⓘ Aturan penyimpanan</summary><div>${Object.keys(LIMIT).map(c=>CAT_LBL[c]+": "+CAT_RANGE[c]).join(" · ")}.<br>Agar database cloud tetap ringan dan cepat, pembahasan lengkap (review) disimpan untuk <b>${RVL.full} TO Full, ${RVL.mini} Simulasi Mini, dan ${RVL.custom} Custom</b> terbaru. Riwayat yang lebih lama otomatis diringkas menjadi nilai dan statistik saja (tanpa soal) hingga <b>${LIMIT.full} TO Full, ${LIMIT.mini} Simulasi Mini, dan ${LIMIT.custom} Custom</b> per akun. Lewat batas itu riwayat tertua dihapus. Bila Admin menghapus sebuah paket, riwayatnya tetap ada tetapi review per soal ditutup permanen (nilai, statistik, dan insight tetap bisa dilihat lewat ringkasan) dan tidak lagi dihitung dalam kuota review. Bila paket hanya diarsipkan Admin, review tetap bisa dibuka seperti biasa.</div></details>${anBtn}</div></div>
  ${(()=>{const pn=RIW.filter(h=>h._pending).length+getPendSess().length; return pn?`<div class="pend-bar" role="alert"><div><b>⚠ ${pn} riwayat belum tersinkron ke server.</b><br>Koneksi terputus saat pengumpulan jawaban sehingga tersimpan sementara di penyimpanan lokal perangkatmu. Hubungkan segera ke internet agar dinilai &amp; disimpan resmi oleh server — jangan hapus cache browser sebelum tersinkron.</div><button type="button" class="btn sm" data-act="syncpend">Coba sinkronkan</button></div>`:"";})()}
- <div class="panel" style="margin-top:0;overflow-x:auto">${rows.length?`<table class="hist${PICKING?" picking":""}"><thead><tr><th><input type="checkbox" class="pk" data-pickall aria-label="Pilih semua">Waktu</th><th>Paket</th><th>Jenis</th><th>TWK</th><th>TIU</th><th>TKP</th><th>Total</th><th>Durasi</th></tr></thead><tbody>${pageRows.map(h=>`<tr class="k-${catOf(h.n)}${(h.attempt||1)>1?" att2":""}${h.pkg_gone?" gone":""}" ${h.full&&!h.slog?'data-open title="Klik baris untuk membuka review"':h.slog?'data-open title="Klik baris untuk melihat ringkasan nilai dan statistik"':""}><td style="white-space:nowrap">${h.legacy==null?`<input type="checkbox" class="pk" data-pick="${h.slog||h.id}" ${PICK.has(h.slog||h.id)?"checked":""} aria-label="Pilih riwayat ini">`:""}${tgl(h.t)}</td><td>${esc(h.title)}${h.ext?" "+extTag(h.ext):""}${PKX.histBadges(h)}${h._pending?` <span class="hnote warn" title="Belum terbackup ke server — tersimpan sementara di perangkat ini">⚠ Riwayat ini belum terbackup</span>`:next[h.id]?` <span class="hnote warn">review dihapus berikutnya</span>`:h.slog?(h.pkg_gone?` <span class="hnote bad" title="Paket soal ini dihapus Admin, jadi review per soal ditutup permanen. Nilai, statistik, dan insight tetap tersimpan.">paket dihapus</span>`:h.gate?` <span class="hnote warn" title="Dikumpulkan terlalu cepat atau terlalu sedikit soal terjawab sebelum v1.4.1, saat server masih menahan kunci dan pembahasan. Nilai dan statistiknya tetap tersimpan.">kunci ditahan</span>`:` <span class="hnote" title="Review sudah tidak tersedia, nilai dan statistiknya tetap disimpan">tanpa review</span>`):h.full?"":` <span class="hnote" title="Dikerjakan sebelum fitur review ada">ringkasan saja</span>`}</td><td><span class="ktag k-${catOf(h.n)}">${CAT_LBL[catOf(h.n)]}</span></td>${["TWK","TIU","TKP"].map(s=>`<td class="n">${h.sc[s]?h.sc[s].raw+"/"+h.sc[s].max:"-"}</td>`).join("")}<td class="n tot"><b>${h.total}</b>/${h.max}<i class="bar" style="--p:${h.max?Math.round(h.total/h.max*100):0}%"></i></td><td class="n dur"><span class="dtime">${fmtT(h.used)}</span><span class="dock">${h.full&&!h.slog?`<button class="ib go" data-review="${h.id}" title="Review" aria-label="Review">${ICO.play}</button>`:h.slog?`<button class="ib go sum" data-hsum="${h.slog}" title="Ringkasan nilai &amp; statistik" aria-label="Ringkasan nilai dan statistik">${XIC.stat}</button>`:""}<button class="ib del" ${h.slog?`data-sdel="${h.slog}"`:h.full?`data-hdel="${h.id}"`:`data-ldel="${h.legacy}"`} title="Hapus" aria-label="Hapus">${ICO.bin}</button></span></td></tr>`).join("")}</tbody></table>${PKX.histLegend(rows)}
+ <div class="panel" style="margin-top:0;overflow-x:auto">${rows.length?`<table class="hist${PICKING?" picking":""}"><thead><tr><th><input type="checkbox" class="pk" data-pickall aria-label="Pilih semua">Waktu</th><th>Paket</th><th>Jenis</th><th>TWK</th><th>TIU</th><th>TKP</th><th>Total</th><th>Durasi</th></tr></thead><tbody>${pageRows.map(h=>`<tr class="k-${catOf(h.n)}${(h.attempt||1)>1?" att2":""}${h.pkg_gone?" gone":""}" ${h.full&&!h.slog?'data-open title="Klik baris untuk membuka review"':h.slog?'data-open title="Klik baris untuk melihat ringkasan nilai dan statistik"':""}><td style="white-space:nowrap">${h.legacy==null?`<input type="checkbox" class="pk" data-pick="${h.slog||h.id}" ${PICK.has(h.slog||h.id)?"checked":""} aria-label="Pilih riwayat ini">`:""}${tgl(h.t)}</td><td>${esc(h.title)}${h.ext?" "+extTag(h.ext):""}${PKX.histBadges(h)}${h.gate&&!h.slog?(h.peek_open?` <span class="hnote warn" title="Pembahasan pengerjaan tidak wajar ini sudah dibuka. Tercatat permanen.">pembahasan diintip</span>`:` <span class="hnote warn" title="Pengerjaan terdeteksi tidak wajar. Pembahasan dibuka setelah verifikasi 2 kali.">🔒 pembahasan dikunci</span>`):""}${h._pending?` <span class="hnote warn" title="Belum terbackup ke server — tersimpan sementara di perangkat ini">⚠ Riwayat ini belum terbackup</span>`:next[h.id]?` <span class="hnote warn">review dihapus berikutnya</span>`:h.slog?(h.pkg_gone?` <span class="hnote bad" title="Paket soal ini dihapus Admin, jadi review per soal ditutup permanen. Nilai, statistik, dan insight tetap tersimpan.">paket dihapus</span>`:h.gate?` <span class="hnote warn" title="Dikumpulkan terlalu cepat atau terlalu sedikit soal terjawab sebelum v1.4.1, saat server masih menahan kunci dan pembahasan. Nilai dan statistiknya tetap tersimpan.">kunci ditahan</span>`:` <span class="hnote" title="Review sudah tidak tersedia, nilai dan statistiknya tetap disimpan">tanpa review</span>`):h.full?"":` <span class="hnote" title="Dikerjakan sebelum fitur review ada">ringkasan saja</span>`}</td><td><span class="ktag k-${catOf(h.n)}">${CAT_LBL[catOf(h.n)]}</span></td>${["TWK","TIU","TKP"].map(s=>`<td class="n">${h.sc[s]?h.sc[s].raw+"/"+h.sc[s].max:"-"}</td>`).join("")}<td class="n tot"><b>${h.total}</b>/${h.max}<i class="bar" style="--p:${h.max?Math.round(h.total/h.max*100):0}%"></i></td><td class="n dur"><span class="dtime">${fmtT(h.used)}</span><span class="dock">${h.full&&!h.slog?`<button class="ib go" data-review="${h.id}" title="Review" aria-label="Review">${ICO.play}</button>`:h.slog?`<button class="ib go sum" data-hsum="${h.slog}" title="Ringkasan nilai &amp; statistik" aria-label="Ringkasan nilai dan statistik">${XIC.stat}</button>`:""}<button class="ib del" ${h.slog?`data-sdel="${h.slog}"`:h.full?`data-hdel="${h.id}"`:`data-ldel="${h.legacy}"`} title="Hapus" aria-label="Hapus">${ICO.bin}</button></span></td></tr>`).join("")}</tbody></table>${PKX.histLegend(rows)}
  <div class="hpag"><div class="hpag-l"><span>Menampilkan <b class="mono">${startIdx+1}–${Math.min(rows.length,startIdx+pp)}</b> dari <b class="mono">${rows.length}</b> riwayat</span><div class="hpag-opt" tabindex="0" aria-label="Atur jumlah riwayat per halaman"><span class="hpag-ic" aria-hidden="true">${XIC.slid}</span><label class="hpag-sz"><span>Per halaman</span><input type="number" id="hPerPage" min="5" max="25" value="${pp}" aria-label="Jumlah riwayat per halaman (5 sampai 25)"></label></div></div>
  ${pages>1?`<div class="hpag-r"><button type="button" class="btn ghost sm" data-hpg="${curP-1}" ${curP<=1?"disabled":""} aria-label="Halaman sebelumnya">‹</button><span class="mono">Hal ${curP} / ${pages}</span><button type="button" class="btn ghost sm" data-hpg="${curP+1}" ${curP>=pages?"disabled":""} aria-label="Halaman berikutnya">›</button></div>`:""}</div>`:`<div class="empty">Belum ada riwayat.</div>`}</div>
  <div class="toolbar" style="align-items:center"><button class="btn ghost sm" data-act="backup">Unduh cadangan</button><label class="btn ghost sm">${isAdmin()?"Gabungkan cadangan (tryout atau simulasi)":"Impor ★ soal tersulit dari cadangan"}<input type="file" id="rf" accept=".json,application/json" hidden></label><button class="btn ghost sm" type="button" data-pickmode>Pilih untuk diunduh</button><button class="btn sm" type="button" data-pickdl hidden disabled></button></div>
@@ -7652,11 +7669,12 @@ function showFinalScoreOnly(e,r,used,opt){
   const pct=r.max?Math.round(r.total/r.max*100):0;
   const answered=e.ans.filter(x=>x!=null).length;
   const m=document.createElement("div"); m.className="modal";
-  const note=opt.gatedSaved?"Kunci jawaban &amp; pembahasan untuk pengerjaan ini tidak tersedia. Nilainya tetap tersimpan di riwayat."
+  const note=opt.locked?"Nilai sudah tersimpan di riwayat. Pembahasan dikunci dan bisa dibuka kapan saja lewat tabel Riwayat dengan verifikasi 2 kali. Saran: kerjakan dulu paket ini dengan sungguh-sungguh sebelum membuka pembahasannya."
+    :opt.gatedSaved?"Kunci jawaban &amp; pembahasan untuk pengerjaan ini tidak tersedia. Nilainya tetap tersimpan di riwayat."
     :opt.gated?"Riwayat tidak disimpan agar statistik &amp; grafik belajarmu tetap bersih, jadi pembahasan tidak tersedia. Pilih simpan ke riwayat bila ingin membuka kunci jawaban &amp; pembahasan lengkap."
     :"Riwayat tidak disimpan agar statistik &amp; grafik belajarmu tetap bersih.";
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true" style="text-align:center">
-    <span class="chip" style="margin-bottom:6px">${opt.gatedSaved?"Nilai Akhir · Tanpa Pembahasan":"Nilai Akhir · Tidak Disimpan"}</span>
+    <span class="chip" style="margin-bottom:6px">${opt.locked?"Nilai Akhir · Pembahasan Dikunci":opt.gatedSaved?"Nilai Akhir · Tanpa Pembahasan":"Nilai Akhir · Tidak Disimpan"}</span>
     <h3 style="margin-bottom:4px">${esc(e.title)}</h3>
     <p class="muted" style="margin:0;font-size:13.5px">${answered}/${e.qs.length} terjawab · ${fmtT(used)} terpakai</p>
     <div class="fscore-big">${r.total}<small> / ${r.max}</small></div>
@@ -7712,13 +7730,18 @@ async function submit(){
       const fullQs=(data.qs||[]).map(unpackQ).filter(Boolean);
       const fullExam={title:data.title,qs:fullQs,ans:data.ans||e.ans.slice(),flag:data.flag||e.flag.slice(),tm:data.tm||tmArr,ext:data.ext||0,dur:data.dur||e.dur,base:data.base||e.base,awayCount:e.awayCount||0,awaySec:e.awaySec||0};
       const r=score(fullExam);
-      const rec={id:data.id,t:Number(data.t),title:data.title,ext:data.ext||0,dur:data.dur||0,base:data.base||0,sc:data.sc||{},total:data.total,max:data.max,used:data.used,n:fullQs.length,an:data.an||null,qs:data.qs,ans:fullExam.ans,flag:fullExam.flag,tm:fullExam.tm,pkg_id:data.pkg_id||e.pkgId||null,attempt:Number(data.attempt)||1,pkg_gone:false};
+      const rec={id:data.id,t:Number(data.t),title:data.title,ext:data.ext||0,dur:data.dur||0,base:data.base||0,sc:data.sc||{},total:data.total,max:data.max,used:data.used,n:fullQs.length,an:data.an||null,qs:data.qs,ans:fullExam.ans,flag:fullExam.flag,tm:fullExam.tm,pkg_id:data.pkg_id||e.pkgId||null,attempt:Number(data.attempt)||1,pkg_gone:false,gate:data.gate||null,peek_open:null};
       RIW.unshift(rec); RIW.sort((a,b)=>b.t-a.t); trimLocalHistory();
       // Simpan soal tersulit yang ditandai selama ujian
       if(Array.isArray(e.hardMark)){
         for(let i=0;i<e.hardMark.length;i++){
           if(e.hardMark[i]&&fullQs[i]&&!isHard(fullQs[i])){ await toggleHard(fullQs[i],data.title,fullExam.ans[i]); }
         }
+      }
+      if(rec.gate&&!isAdminReal()){
+        // v1.4.1(1): pengerjaan tidak wajar -> pembahasan dikunci sampai verifikasi 2x
+        S.exam=null; S.result=null; S.screen="home"; S.filter="all"; S.rvCur=null; S._rvPrev=null; render(); scrollTo(0,0);
+        if(!await peekGuard(rec)){ showFinalScoreOnly(e,{total:data.total,max:data.max,sec:data.sc||{}},data.used,{locked:true}); reRender(); return; }
       }
       S.result={exam:fullExam,score:r,used:data.used,t:rec.t,unsaved:false,attempt:rec.attempt};
       S.exam=null; S.screen="result"; S.filter="all"; S.rvCur=null; S._rvPrev=null;
