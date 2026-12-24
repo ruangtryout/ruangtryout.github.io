@@ -2595,24 +2595,21 @@ button.lnav-next:hover{filter:brightness(1.06)}
 .an-goal i,.an-goal s{position:absolute;top:0;bottom:0;width:0;transition:width 1s cubic-bezier(.2,1,.3,1) calc(var(--i,0)*90ms)}
 .an-goal i{left:0;background:var(--muted)}.an-goal s{left:var(--a);background:repeating-linear-gradient(115deg,var(--good) 0 5px,color-mix(in srgb,var(--good) 55%,transparent) 5px 9px);transition-delay:.75s}
 :is(.an.on,.an>.on) .an-goal i,:is(.an.on,.an>.on) .an-goal s{width:var(--w)}
-/* waktu per bagian */
-.an-tm{position:relative;display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:clamp(10px,4vw,46px);margin:16px 0 4px;padding:0 clamp(0px,3vw,34px)}
-.an-tmax{position:absolute;left:0;right:0;top:34px;height:190px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}.an-tmax span{border-top:1px solid color-mix(in srgb,var(--line) 75%,transparent)}
-.an-tmc{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;--h:var(--ht);--m:var(--mt)}
-.an-tm.pc .an-tmc{--h:var(--hp);--m:var(--mp)}
-.an-tmp{position:relative;width:min(100%,104px);height:190px;margin-top:34px;border-radius:12px 12px 4px 4px;transition:background .5s}
-.an-tm.pc .an-tmp{background:color-mix(in srgb,var(--tc) 9%,transparent)}
-.an-tmp i{position:absolute;left:0;right:0;bottom:0;height:0;border-radius:12px 12px 4px 4px;overflow:hidden;background:linear-gradient(180deg,var(--tc),color-mix(in srgb,var(--tc) 72%,var(--surface)));transition:height .95s cubic-bezier(.3,1.25,.4,1) calc(var(--i)*90ms)}
-:is(.an.on,.an>.on) .an-tmp i{height:max(3px,calc(var(--h)*1%))}
-.an-tmp i::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);transform:translateX(-110%)}
-:is(.an.on,.an>.on) .an-tm[data-auto] .an-tmp i::after{animation:anSheen 7.2s ease-in-out calc(var(--i)*.25s + 1s) infinite}
+/* waktu per bagian: satu baris batang ramping */
+.an-tl{--up:0;--dn:0;position:relative;display:flex;gap:5px;margin:14px 0 2px;padding:calc(46px + var(--up)*42px) 0 calc(28px + var(--dn)*22px)}
+.tl-s{position:relative;flex:1 1 0;min-width:7px}
+.tl-s i{display:block;height:20px;border-radius:99px;background:var(--tc);clip-path:inset(0 100% 0 0 round 99px);transition:clip-path .75s cubic-bezier(.3,.9,.3,1) calc(var(--i)*.28s);position:relative;overflow:hidden}
+:is(.an.on,.an>.on) .tl-s i{clip-path:inset(0 0 0 0 round 99px)}
+.tl-s.w i{background:repeating-linear-gradient(115deg,color-mix(in srgb,var(--tc) 62%,transparent) 0 4px,color-mix(in srgb,var(--tc) 20%,transparent) 4px 9px)}
+.tl-s i::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.3) 50%,transparent 70%);transform:translateX(-110%)}
+:is(.an.on,.an>.on) .tl-s:not(.w) i::after{animation:anSheen 7.2s ease-in-out calc(var(--i)*.35s + 1.4s) infinite}
 @keyframes anSheen{0%,55%{transform:translateX(-110%)}80%,100%{transform:translateX(110%)}}
-.an-tmp u{position:absolute;left:-9px;right:-9px;bottom:calc(var(--m)*1%);border-top:2px dashed var(--ink);opacity:.55;transition:bottom .95s cubic-bezier(.3,1.1,.4,1) calc(var(--i)*90ms)}
-.an-tmv{position:absolute;left:-24px;right:-24px;bottom:calc(var(--h)*1% + 7px);height:26px;transition:bottom .95s cubic-bezier(.3,1.25,.4,1) calc(var(--i)*90ms);perspective:300px}
-.an-tmv b{position:absolute;inset:0;text-align:center;font-family:var(--f-mono);font-size:clamp(13px,2.3vw,18px);letter-spacing:-.04em;white-space:nowrap;line-height:26px;backface-visibility:hidden;transition:transform .55s cubic-bezier(.3,1.3,.4,1) calc(var(--i)*90ms),opacity .3s ease calc(var(--i)*90ms);text-shadow:0 0 4px var(--surface),0 0 4px var(--surface),0 0 4px var(--surface)}
-.an-tmv .vp,.an-tm.pc .an-tmv .vt{transform:rotateX(90deg);opacity:0}.an-tm.pc .an-tmv .vp{transform:none;opacity:1}.an-tm.pc .an-tmv .vt{transform:rotateX(-90deg)}
-.an-tml{display:grid;justify-items:center;text-align:center;margin-top:9px;width:100%}.an-tml b{font-size:15px;line-height:1.25;overflow-wrap:anywhere}.an-tml small{grid-row:2;grid-column:1;font-size:12.5px;color:var(--muted);transition:opacity .4s;line-height:1.35}
-.an-tml .vp,.an-tm.pc .an-tml .vt{opacity:0}.an-tm.pc .an-tml .vp{opacity:1}
+.tl-v,.tl-n{--l:0;position:absolute;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap;background:var(--surface);border-radius:6px;opacity:0;transition:opacity .5s ease calc(var(--i)*.28s + .3s)}
+:is(.an.on,.an>.on) :is(.tl-v,.tl-n){opacity:1}
+.tl-v{bottom:calc(100% + 7px + var(--l)*42px);line-height:1.2}.tl-v b{display:block;font-family:var(--f-mono);font-size:14.5px;letter-spacing:-.04em}.tl-v>span{font-size:13px;color:var(--muted)}.tl-v .sm{display:none}
+.tl-n{top:calc(100% + 6px + var(--l)*22px);font-size:14px;font-weight:800;line-height:1.3}.tl-s.w .tl-n{color:var(--muted);font-weight:700}
+.tl-v.far::after{content:"";position:absolute;left:50%;top:calc(100% + 2px);height:calc(var(--l)*42px + 2px);border-left:1.5px solid var(--line)}
+.tl-n.far::before{content:"";position:absolute;left:50%;bottom:100%;height:calc(var(--l)*22px + 3px);border-left:1.5px solid var(--line)}
 .an-tmn{margin:12px 0 0;font-size:14.5px;line-height:1.6;padding-top:11px;border-top:1px solid var(--line)}
 .an-quad{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .an-qd{padding:13px 15px;border-radius:12px;background:color-mix(in srgb,var(--qc) 8%,var(--surface));border:1px solid color-mix(in srgb,var(--qc) 30%,var(--line))}
@@ -2623,8 +2620,8 @@ button.lnav-next:hover{filter:brightness(1.06)}
 .an-cnt{font-family:var(--f-mono);font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--soft)}.an-cnt.ok{color:var(--good)}.an-cnt.no{color:var(--bad)}
 .an-prof{display:grid;gap:9px}.an-prof>div{display:grid;grid-template-columns:58px minmax(0,1fr) 26px 38px;gap:9px;align-items:center;font-size:13.5px}.an-prof .an-bar{width:auto;margin:0;height:11px}.an-prof b{text-align:right}.an-prof small{color:var(--muted);text-align:right}
 .an-rep td:first-child{white-space:nowrap}.an-rep .ok{color:var(--good)}.an-rep .no{color:var(--bad)}
-@media (max-width:560px){.an-exec{padding:18px 16px}.an-kpis{grid-template-columns:1fr 1fr}.an-tm{gap:8px;padding:0}.an-tmp{width:min(100%,76px);height:160px}.an-tmax{height:160px}.an-qd{padding:11px 12px}.an-rank li .an-bar{flex-basis:44px!important}.an-rank li>small{min-width:0}.an-time{gap:1px}.an-tiles{grid-template-columns:1fr 1fr}}
-html[data-calm] .an-find,html[data-lite] .an-find{transition:none;opacity:1;transform:none}html[data-calm] .an-tmp i,html[data-calm] .an-tmp u,html[data-calm] .an-tmv,html[data-calm] .an-tmv b,html[data-calm] .an-goal i,html[data-calm] .an-goal s{transition:none}html[data-calm] .an-tmp i::after,html[data-lite] .an-tmp i::after{animation:none!important}
+@media (max-width:560px){.an-exec{padding:18px 16px}.an-kpis{grid-template-columns:1fr 1fr}.tl-v b{font-size:13px}.tl-v .lg{display:none}.tl-v .sm{display:inline}.tl-s i{height:17px}.an-qd{padding:11px 12px}.an-rank li .an-bar{flex-basis:44px!important}.an-rank li>small{min-width:0}.an-time{gap:1px}.an-tiles{grid-template-columns:1fr 1fr}}
+html[data-calm] .an-find,html[data-lite] .an-find{transition:none;opacity:1;transform:none}html[data-calm] .tl-s i,html[data-calm] .tl-v,html[data-calm] .tl-n,html[data-calm] .an-goal i,html[data-calm] .an-goal s{transition:none}html[data-calm] .tl-s i::after,html[data-lite] .tl-s i::after{animation:none!important}
 /* kartu nilai per bagian */
 .secbars{gap:0}.secbars .sb{padding:14px 0}.secbars .sb:first-child{padding-top:0}.secbars .sb:last-child{padding-bottom:0}.secbars .sb+.sb{border-top:1px solid var(--line)}
 .sb .top b small{font-size:14px;color:var(--muted);font-weight:500}.sb-t{display:flex;gap:8px;align-items:center;min-width:0}.sb-nm{font-size:14px;color:var(--muted)}
@@ -3522,23 +3519,24 @@ const AN=(()=>{
   const METAC=new WeakMap();
   function meta(e){ let m=METAC.get(e); if(m)return m; const rs=rows(e), g=new Map(group(rs).map(x=>[x.sec+"|"+x.sub,x])); m={rows:rs,sub:g,ideal:idealOf(e)}; METAC.set(e,m); return m; }
 
-  // ---------- v1.4.2: waktu per bagian, bergantian jumlah waktu dan persentase ----------
-  function timeHTML(items,o){ o=o||{}; items=items.filter(x=>x.t>0); if(!items.length)return ""; const T=sum(items,x=>x.t), N=sum(items,x=>x.n), ideal=o.ideal||IDEAL;
-    const L=items.map(x=>({...x,q:x.n*ideal,p:x.t/T*100,pn:x.n/N*100})), tm=Math.max(...L.map(x=>Math.max(x.t,x.q))), multi=L.length>1;
-    const far=L.slice().sort((a,b)=>(b.p-b.pn)-(a.p-a.pn))[0], slow=L.slice().sort((a,b)=>b.t/b.n-a.t/a.n)[0];
-    const note=multi&&far.p-far.pn>=5?`<b>${h(far.l)}</b> memakai <b>${Math.round(far.p)}%</b> waktu, padahal porsinya hanya ${Math.round(far.pn)}% soal. Di sinilah waktu paling banyak bisa dihemat.`:multi?`Pembagian waktumu sudah sebanding dengan porsi soal. Yang paling lama per soal adalah <b>${h(slow.l)}</b> (${dur(slow.t/slow.n)}).`:"";
-    const both=calm();
-    return `<div class="an-card an-tmcard"><div class="an-head"><div><h3>${o.title||"Waktu pengerjaan per bagian"}</h3><p class="muted an-note" style="margin:3px 0 0">Total <b>${hms(T)}</b>${o.free?"":` dari jatah ${hms(N*ideal)}`}${o.sub?" · "+o.sub:""}</p></div>
-     <div class="an-seg" role="group" aria-label="Tampilan angka">${both?"":`<button type="button" data-tmm="auto" class="on" aria-pressed="true">Bergantian</button>`}<button type="button" data-tmm="t" ${both?'class="on"':""} aria-pressed="${both}">Waktu</button><button type="button" data-tmm="p" aria-pressed="false">Persen</button></div></div>
-     <div class="an-tm" data-tmbox${both?"":" data-auto"} style="--c:${L.length}"><div class="an-tmax" aria-hidden="true"><span></span><span></span><span></span></div>${L.map((x,i)=>`<div class="an-tmc" style="--tc:${x.c};--ht:${(x.t/tm*100).toFixed(1)};--hp:${x.p.toFixed(1)};--mt:${(x.q/tm*100).toFixed(1)};--mp:${x.pn.toFixed(1)};--i:${i}" title="${h(x.l)}: ${hms(x.t)} (${Math.round(x.p)}%), ${x.n} soal, ${dur(x.t/x.n)} per soal"><div class="an-tmp"><i></i>${multi||!o.free?"<u></u>":""}<div class="an-tmv"><b class="vt">${hms(x.t)}</b><b class="vp">${Math.round(x.p)}%</b></div></div><div class="an-tml"><b>${h(x.l)}</b><small class="vt">${x.n} soal · ${dur(x.t/x.n)} per soal</small><small class="vp">porsi soal ${Math.round(x.pn)}%</small></div></div>`).join("")}</div>
-     <div class="an-key"><span><i class="dash"></i><span class="an-tmk">Garis putus = jatah waktu menurut jumlah soal</span></span></div>${note?`<p class="an-tmn">${note}</p>`:""}</div>`; }
-  let tmTick=0;
-  function tmSet(box,m){ if(!box)return; const pc=m==="p"; box.classList.toggle("pc",pc); const k=box.parentElement.querySelector(".an-tmk"); if(k)k.textContent=pc?"Garis putus = porsi soal bagian itu":"Garis putus = jatah waktu menurut jumlah soal"; }
-  setInterval(()=>{ if(document.hidden)return; tmTick++; document.querySelectorAll("[data-tmbox][data-auto]").forEach(b=>{ if(!b.closest(".an.on,.an>.on")||b.matches(":hover"))return; tmSet(b,b.classList.contains("pc")?"t":"p"); }); },3600);
-  document.addEventListener("click",ev=>{ const b=ev.target.closest&&ev.target.closest("[data-tmm]"); if(!b)return; const card=b.closest(".an-tmcard"), box=card.querySelector("[data-tmbox]"), m=b.dataset.tmm; card.querySelectorAll("[data-tmm]").forEach(x=>{const on=x===b; x.classList.toggle("on",on); x.setAttribute("aria-pressed",on);}); if(m==="auto"){box.setAttribute("data-auto",""); tmSet(box,box.classList.contains("pc")?"t":"p");} else {box.removeAttribute("data-auto"); tmSet(box,m);} });
-  // satu bagian saja: persentase 100% tidak berguna, jadi dirinci per sub-materi
-  function timeItems(G){ const by=SECS.map(s=>{const x=G.filter(g=>g.sec===s&&g.tn); return x.length?{l:s,c:`var(--${s.toLowerCase()})`,t:sum(x,g=>g.t),n:sum(x,g=>g.tn)}:null;}).filter(Boolean);
-    if(by.length!==1)return by; const s=G.filter(g=>g.tn).sort((a,b)=>b.t-a.t); return s.length<2?by:s.slice(0,6).map(g=>({l:g.sub,c:by[0].c,t:g.t,n:g.tn})); }
+  // ---------- waktu per bagian: satu baris batang, panjang = porsi waktu; batang terakhir = waktu yang tidak dipakai ----------
+  const leftOf=(durS,used,ext)=>durS>0&&!(ext<0)&&durS-used>=15?durS-used:0;
+  function shares(a){ const T=sum(a,x=>x)||1, f=a.map(x=>x/T*100), r=f.map(Math.floor); let k=100-sum(r,x=>x); f.map((x,i)=>[x-r[i],i]).sort((x,y)=>y[0]-x[0]).forEach(([,i])=>{if(k>0){r[i]++;k--;}}); return r; } // jumlahnya selalu 100
+  const hmin=x=>x>=600?hms(Math.round(x/60)*60):hms(x);
+  function timeHTML(items,o){ o=o||{}; items=items.filter(x=>x.t>0); if(!items.length)return ""; const T=sum(items,x=>x.t), N=sum(items,x=>x.n), left=o.left||0, L=items.map(x=>({...x})); if(left)L.push({l:"Terbuang",w:1,t:left,c:"var(--muted)"});
+    const P=shares(L.map(x=>x.t)), pt=(x,i)=>P[i]?P[i]+"%":"<1%", work=items.map(x=>({...x,p:x.t/T*100,pn:x.n/N*100})), far=work.slice().sort((a,b)=>(b.p-b.pn)-(a.p-a.pn))[0], avg=T/N, k=Math.min(N,Math.floor(left/avg)), note=[];
+    if(left&&k>=1)note.push(o.many?`Rata-rata <b>${hms(left/o.many)}</b> tersisa tiap kali mengumpulkan lebih awal.`:`Kamu mengumpulkan <b>${hms(left)}</b> lebih awal. Dengan tempomu, itu cukup untuk memeriksa ulang ${k>=N?"semua soal":`sekitar <b>${k} soal</b>`}.`);
+    if(work.length>1&&far.p-far.pn>=5)note.push(`<b>${h(far.l)}</b> memakai ${Math.round(far.p)}% dari waktu kerjamu, padahal porsinya ${Math.round(far.pn)}% soal.`);
+    return `<div class="an-card an-tmcard"><h3>${o.title||"Waktu pengerjaan per bagian"}</h3><p class="muted an-note" style="margin:3px 0 0">Terpakai <b>${hms(T)}</b>${left?` dari ${hms(T+left)}`:""}${o.sub?" · "+o.sub:""}</p>
+     <div class="an-tl" data-tl role="img" aria-label="${L.map((x,i)=>`${h(x.l)} ${hms(x.t)}, ${pt(x,i)}`).join("; ").replace(/</g,"kurang dari ")}">${L.map((x,i)=>`<div class="tl-s${x.w?" w":""}" style="--tc:${x.c};--i:${i};flex-grow:${(x.t/(T+left)*1000).toFixed(2)}" title="${h(x.l)}: ${hms(x.t)} (${pt(x,i).replace("<","&lt;")})${x.w?", waktu ujian yang tidak dipakai":`, ${x.n} soal, ${dur(x.t/x.n)} per soal`}"><div class="tl-v"><b><span class="lg">${hms(x.t)}</span><span class="sm">${hmin(x.t)}</span></b><span>(${pt(x,i).replace("<","&lt;")})</span></div><i></i><div class="tl-n">${h(x.l)}</div></div>`).join("")}</div>${note.length?`<p class="an-tmn">${note.join(" ")}</p>`:""}</div>`; }
+  // teks selalu tepat di tengah batangnya; bila dua teks bertabrakan, yang satu naik (atau turun) satu tingkat
+  function tlFit(el){ const S=[...el.children]; if(!S.length||!el.offsetWidth)return; el.style.paddingLeft=el.style.paddingRight="0px";
+    const half=x=>Math.max(...[...x.querySelectorAll(".tl-v,.tl-n")].map(t=>t.offsetWidth))/2; let pl=0,pr=0; for(let k=0;k<4;k++){ const W=el.offsetWidth; let a=0,b=0; S.forEach(x=>{ const c=x.offsetLeft+x.offsetWidth/2, w=half(x); a=Math.max(a,w-c); b=Math.max(b,c+w-W); }); if(a<.5&&b<.5)break; pl+=Math.ceil(a); pr+=Math.ceil(b); el.style.paddingLeft=pl+"px"; el.style.paddingRight=pr+"px"; }
+    [[".tl-v","--up"],[".tl-n","--dn"]].forEach(([q,v])=>{ const end=[]; let top=0; S.forEach(x=>{ const t=x.querySelector(q), w=t.offsetWidth/2, c=x.offsetLeft+x.offsetWidth/2; let l=0; while(end[l]!=null&&c-w<end[l]+8)l++; end[l]=c+w; top=Math.max(top,l); t.style.setProperty("--l",l); t.style.zIndex=9-l; t.classList.toggle("far",l>0); }); el.style.setProperty(v,top); }); }
+  const tlRO=typeof ResizeObserver==="function"?new ResizeObserver(es=>es.forEach(x=>tlFit(x.target))):null;
+  const tlScan=()=>document.querySelectorAll("[data-tl]:not([data-w])").forEach(x=>{ x.dataset.w="1"; tlFit(x); if(tlRO)tlRO.observe(x); });
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>document.querySelectorAll("[data-tl]").forEach(tlFit));
+  const timeItems=G=>SECS.map(s=>{const x=G.filter(g=>g.sec===s&&g.tn); return x.length?{l:s,c:`var(--${s.toLowerCase()})`,t:sum(x,g=>g.t),n:sum(x,g=>g.tn)}:null;}).filter(Boolean);
 
   // ---------- daftar kuat dan lemah: semua sub-materi, bukan tiga teratas ----------
   function rankList(a,empty,lost){ if(!a.length)return `<p class="muted" style="margin:0">${empty}</p>`; const li=(g,i)=>{const p=pct(g.raw,g.max); return `<li>${chip(g.sec)}<span class="rk-n">${h(g.sub)}${g.n<3?` <small class="an-fr" title="Kurang dari 3 soal, anggap indikasi awal">data tipis</small>`:""}</span><span class="an-bar"><i style="--w:${p}%;--i:${i};background:${tone(p)}"></i></span><b class="mono">${p}%</b><small>${lost?(g.max-g.raw?`−${g.max-g.raw} poin`:"0"):g.sec==="TKP"?g.raw+"/"+g.max:g.ok+"/"+g.n}</small></li>`;};
@@ -3597,7 +3595,7 @@ const AN=(()=>{
   <div class="an-finds">${F.slice(0,6).map((f,i)=>`<div class="an-find t-${f.c}" style="--i:${i}"><i aria-hidden="true">${f.ic}</i><div><b>${f.t}</b><p>${f.d}</p></div></div>`).join("")}</div></div>
  ${plan.length?`<div class="an-card an-plan"><div class="an-head"><div><h3>Jalur tercepat menaikkan nilai</h3><p class="muted an-note" style="margin:3px 0 0">Bila sub-materi ini naik ke 80%, nilaimu menjadi <b>${total+gain} dari ${max}</b>.</p></div><span class="an-gain">+${gain} poin</span></div>
   ${plan.map((g,i)=>{const p=pct(g.raw,g.max); return `<div class="an-step" style="--i:${i}"><em>${i+1}</em><div><div class="an-step-t">${chip(g.sec)} <b>${h(g.sub)}</b></div><div class="an-goal"><i style="--w:${p}%"></i><s style="--a:${p}%;--w:${Math.max(0,pct(g.raw+g.gain,g.max)-p)}%"></s></div><small class="muted">Sekarang ${g.raw} dari ${g.max} poin (${p}%)</small></div><b class="mono">+${g.gain}</b></div>`;}).join("")}</div>`:""}
- ${timed?H("Waktu","Ke mana waktumu pergi, dan apa hasilnya")+timeHTML(timeItems(G),{ideal,free,sub:free?"tanpa batas waktu":""}):""}
+ ${timed?H("Waktu","Ke mana waktumu pergi, dan apa hasilnya")+timeHTML(timeItems(G),{left:leftOf(e.dur,used,e.ext),sub:free?"tanpa batas waktu":""}):""}
  ${timed?`<div class="an-card"><h3>Kecepatan dan ketepatan</h3><p class="muted an-note">Lambat berarti lebih dari ${dur(ideal*1.25)} per soal. Di TKP, tepat berarti skor 5.</p><div class="an-quad">${quad(["fo"],"Tepat dan efisien","Kekuatanmu. Pertahankan.","var(--good)")}${quad(["so"],"Tepat, tetapi lambat","Paham konsepnya, butuh cara cepat.","var(--warn)")}${quad(["mx","fx"],"Meleset, tanpa menyita waktu","Perkuat konsep dan ketelitian membaca.","var(--bad)")}${quad(["sx"],"Meleset dan lambat","Kebocoran terbesar. Belajar melewati soal.","var(--bad)")}</div></div>`:""}
  ${timed?(()=>{
    const peakR=slowBad[0]||tr.slice().sort((a,b)=>b.t-a.t)[0], peakNo=peakR?peakR.no:-1;
@@ -3728,7 +3726,7 @@ const AN=(()=>{
     const head=rap.length<3?`Data baru mencakup ${rap.map(x=>x.s).join(" dan ")}`:miss.length?`${miss.map(x=>x.s).join(" dan ")} perlu dikejar lebih dulu`:"Ketiga bagian berada di atas ambang";
     const leadS=rap.length<3?"Selesaikan satu tryout yang memuat TWK, TIU, dan TKP agar kesiapan keseluruhan bisa dinilai.":`Dari tiga pengerjaan terakhir tiap bagian, perkiraan nilaimu di TO Full adalah <b>${est} dari 550</b>. ${miss.length?`Kekurangannya: ${miss.map(x=>`<b>${x.s} ${x.g-x.est} poin</b>`).join(", ")}.`:"Tugas berikutnya adalah menaikkan nilai total untuk peringkat."}`;
     const kpi=(l,v,s,c)=>`<div class="an-kpi"${c?` style="--kc:${c}"`:""}><span>${l}</span><b>${v}</b><small>${s||""}</small></div>`;
-    const tItems=SECS.filter(s=>tsec[s]).map(s=>({l:s,c:`var(--${s.toLowerCase()})`,t:tsec[s].t,n:tsec[s].n})), tSes=withSub.filter(r=>unpack(r.an).some(g=>g.tn)).length;
+    const tItems=SECS.filter(s=>tsec[s]).map(s=>({l:s,c:`var(--${s.toLowerCase()})`,t:tsec[s].t,n:tsec[s].n})), timedR=withSub.filter(r=>unpack(r.an).some(g=>g.tn)), tSes=timedR.length, early=timedR.filter(r=>leftOf(r.dur,r.used,r.ext)>0);
     const rkS=(a,empty)=>{ if(!a.length)return `<p class="muted" style="margin:0">${empty}</p>`; const li=(x,i)=>`<li>${chip(x.sec)}<span class="rk-n">${h(x.sub)}</span><span class="an-bar"><i style="--w:${x.p}%;--i:${i};background:${tone(x.p)}"></i></span><b class="mono">${x.p}%</b><small>${x.d?`<span style="color:${x.d>0?"var(--good)":"var(--bad)"}">${x.d>0?"▲":"▼"}${Math.abs(x.d)}</span> · `:""}${x.q} soal</small></li>`;
       return `<ul class="an-list an-rank">${a.slice(0,6).map(li).join("")}</ul>${a.length>6?`<details class="an-more"><summary>Tampilkan ${a.length-6} sub-materi lagi</summary><ul class="an-list an-rank">${a.slice(6).map(li).join("")}</ul></details>`:""}`; };
     return `${seg}
@@ -3740,7 +3738,7 @@ const AN=(()=>{
   <div class="an-card"><h3>Tren per bagian (%)</h3>${line(SECS.map(s=>({name:s,c:`var(--${s.toLowerCase()})`,v:secP(s)})),labels,{max:100,unit:"%",aria:"Tren capaian per bagian",ref:SECS.map(s=>({v:PG[s]*100,c:`var(--${s.toLowerCase()})`}))})}${key(SECS.map(s=>[`var(--${s.toLowerCase()})`,s]).concat([["var(--line)","putus-putus = ambang"]]))}</div>
   <div class="an-card"><h3>Nilai total per pengerjaan (%)</h3><div class="an-cols">${bars.map((r,i)=>{const p=pct(r.total,r.max); return `<div title="${h(r.title)} · ${DATE(r.t)}: ${r.total}/${r.max}${r.ext?" · bukan mode ujian ("+extTxt(r.ext)+")":""}"${r.ext?' style="opacity:.6"':""}><b class="mono">${p}</b><i style="--h:${p}%;--i:${i};background:${tone(p)}"></i><small>${DATE(r.t)}</small></div>`;}).join("")}</div>${bars.some(r=>r.ext)?`<p class="muted an-note" style="margin:8px 0 0">Batang redup dikerjakan dengan tambahan waktu atau tanpa batas waktu.</p>`:""}</div>
  </div>
- ${tItems.length?timeHTML(tItems,{title:"Ke mana waktu latihanmu pergi",sub:`gabungan ${tSes} pengerjaan`}):""}
+ ${tItems.length?timeHTML(tItems,{title:"Ke mana waktu latihanmu pergi",sub:`gabungan ${tSes} pengerjaan`,left:sum(early,r=>leftOf(r.dur,r.used,r.ext)),many:early.length}):""}
  ${S2.length?`<div class="an-two">
   <div class="an-card"><div class="an-head"><h3>Kekuatanmu</h3><span class="an-cnt ok">${firm.length} sub-materi</span></div><p class="muted an-note" style="margin-top:4px">70% ke atas, dari 5 pengerjaan terakhir tiap sub-materi.</p>${rkS(firm,"Belum ada sub-materi yang stabil di 70%.")}</div>
   <div class="an-card"><div class="an-head"><h3>Paling rentan</h3><span class="an-cnt no">${weak.length} sub-materi</span></div><p class="muted an-note" style="margin-top:4px">Di bawah 70%, dari yang paling rendah.</p>${rkS(weak,"Tidak ada sub-materi di bawah 70%.")}${thin.length?`<p class="muted an-note" style="margin:10px 0 0">Belum dinilai karena soalnya kurang dari 5: ${thin.map(x=>h(x.sub)).join(", ")}.</p>`:""}</div>
@@ -3781,10 +3779,10 @@ const AN=(()=>{
     const cover=document.querySelector(".rvl"), ready=()=>inReveal?cover.classList.contains("s3"):!document.querySelector(".rvl");
     if(ready())start(); else { const wait=new MutationObserver(()=>{ if(!el.isConnected){wait.disconnect(); return;} if(ready()){wait.disconnect(); start();} }); wait.observe(inReveal?cover:document.body,inReveal?{attributes:true,attributeFilter:["class"]}:{childList:true}); } }
   const validAn=a=>Array.isArray(a)&&a.every(y=>Array.isArray(y)&&/^(TWK|TIU|TKP)\|/.test(y[0])&&y.slice(1).every(Number.isFinite));
-  function init(){ new MutationObserver(()=>document.querySelectorAll(".an[data-an]:not([data-on])").forEach(mount)).observe(document.body,{childList:true,subtree:true});
+  function init(){ new MutationObserver(tlScan).observe(document.body,{childList:true,subtree:true}); new MutationObserver(()=>document.querySelectorAll(".an[data-an]:not([data-on])").forEach(mount)).observe(document.body,{childList:true,subtree:true});
     document.addEventListener("click",ev=>{ if(ev.target.closest("[data-anstats]"))openStats(); }); }
   if(document.body)init(); else document.addEventListener("DOMContentLoaded",init);
-  return {tick,times,pack,report,openStats,validAn,gate,secCard,meta,speed,halves,rows,timeHTML,timeItems,p1,id1,hms,dur,set source(f){source=f;},get source(){return source;}};
+  return {tick,times,pack,report,openStats,validAn,gate,secCard,meta,speed,halves,rows,timeHTML,timeItems,leftOf,p1,id1,hms,dur,set source(f){source=f;},get source(){return source;}};
 })();
 const anBtn=`<button type="button" class="btn sm an-open" data-anstats>📊 Statistik pengerjaan</button>`;
 
@@ -4051,8 +4049,12 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.4.2";
+const APP_VER="v1.4.2(1)";
 const CHANGELOG=[
+  {v:"v1.4.2(1)",d:"24 Des 2026",items:[
+    "Waktu pengerjaan per bagian kini berupa satu baris batang ramping: panjang batang mengikuti porsi waktu, dengan lama waktu dan persentase di atasnya dan nama bagian tepat di tengah bawahnya.",
+    "Batang baru Terbuang menunjukkan sisa waktu bila ujian dikumpulkan sebelum waktunya habis, beserta perkiraan berapa soal yang sebenarnya masih bisa diperiksa ulang."
+  ]},
   {v:"v1.4.2",d:"24 Des 2026",items:[
     "Laporan hasil dirombak total: dibuka dengan kesimpulan utama, angka kunci, dan temuan terpenting, lalu jalur tercepat menaikkan nilai (sub-materi mana yang memberi poin terbanyak).",
     "Grafik baru Waktu pengerjaan per bagian: batang TWK, TIU, dan TKP yang bergantian menampilkan lama waktu dan persentase, lengkap dengan garis jatah waktu. Muncul di pengumuman nilai, halaman hasil, ringkasan riwayat, dan Statistik.",
@@ -4973,9 +4975,9 @@ function overflow(){ return []; }
 const riwLen=h=>(Array.isArray(h.qs)&&h.qs.length)?h.qs.length:(h.n||Math.round((h.max||0)/5));
 const pkLink=h=>({pkg_id:h.pkg_id||null,attempt:Number(h.attempt)||1,pkg_gone:!!h.pkg_gone});
 const recStat=h=>{
-  if(!Array.isArray(h.qs)||!h.qs.length)return Object.assign({id:h.id,t:h.t,title:h.title,n:riwLen(h),total:h.total,max:h.max,used:h.used,ext:h.ext||0,sc:h.sc||{},an:h.an||null},pkLink(h));
+  if(!Array.isArray(h.qs)||!h.qs.length)return Object.assign({id:h.id,t:h.t,title:h.title,n:riwLen(h),total:h.total,max:h.max,used:h.used,dur:h.dur||0,ext:h.ext||0,sc:h.sc||{},an:h.an||null},pkLink(h));
   const rows=h.qs.map((x,i)=>({q:unpackQ(x),i})).filter(r=>r.q); const e={qs:rows.map(r=>r.q),ans:rows.map(r=>h.ans[r.i]),flag:rows.map(r=>h.flag[r.i]),tm:h.tm?rows.map(r=>h.tm[r.i]):null};
-  const sc=score(e).sec; return Object.assign({id:h.id,t:h.t,title:h.title,n:h.qs.length,total:h.total,max:h.max,used:h.used,ext:h.ext||0,sc,an:AN.pack(e)},pkLink(h)); };
+  const sc=score(e).sec; return Object.assign({id:h.id,t:h.t,title:h.title,n:h.qs.length,total:h.total,max:h.max,used:h.used,dur:h.dur||0,ext:h.ext||0,sc,an:AN.pack(e)},pkLink(h)); };
 async function hydrateRiw(list){
   const miss=list.filter(h=>!Array.isArray(h.qs)||!h.qs.length).map(h=>h.id);
   if(!miss.length||!sb||!USER)return;
@@ -7033,7 +7035,7 @@ const PKX=(()=>{
     const html=`${note}<div class="pkx-sum-top"><span>${tgl(h.t)}</span>${(h.attempt||1)>1?`<span class="hnote att">↻ pengerjaan ke-${h.attempt}</span>`:""}<span class="ktag k-${catOf(h.n||Math.round((h.max||0)/5))}">${CAT_LBL[catOf(h.n||Math.round((h.max||0)/5))]}</span></div>
       <div class="pkx-sum-grid">${secs.map(s=>`<div><small style="color:var(--${s.toLowerCase()})">${s}</small><b class="mono">${h.sc[s].raw}<span class="muted">/${h.sc[s].max}</span></b></div>`).join("")}<div class="tot"><small>Total</small><b class="mono">${h.total}<span class="muted">/${h.max}</span></b></div><div><small>Durasi</small><b class="mono">${fmtT(h.used||0)}</b></div></div>
       ${aw&&Number(aw.c)>0?`<p class="muted" style="font-size:13px;margin:8px 0 0">⚠ Audit Fokus: ${Number(aw.c)}× meninggalkan layar (total ${fmtT(Number(aw.s)||0)}).</p>`:""}
-      ${rows.some(r=>r.t>0)?`<div class="an on" style="margin-top:12px">${AN.timeHTML(AN.timeItems(rows.map(r=>({...r,tn:r.t>=0?r.n:0,t:Math.max(0,r.t)}))),{free:h.ext<0,ideal:h.base>0&&h.max?h.base/(h.max/5):0})}</div>`:""}
+      ${rows.some(r=>r.t>0)?`<div class="an on" style="margin-top:12px">${AN.timeHTML(AN.timeItems(rows.map(r=>({...r,tn:r.t>=0?r.n:0,t:Math.max(0,r.t)}))),{left:AN.leftOf(h.dur,h.used,h.ext)})}</div>`:""}
       ${rows.length?`<div class="pkx-sum-tbl"><table><thead><tr><th>Sub-materi</th><th>Soal</th><th>Benar / skor 5</th><th>Kosong</th><th>Capaian</th><th>Rata-rata waktu</th></tr></thead><tbody>${rows.map(r=>`<tr><td><span class="chip ${r.sec}">${r.sec}</span> ${esc(r.sub)}</td><td class="mono">${r.n}</td><td class="mono">${r.ok}</td><td class="mono">${r.bl}</td><td class="mono" style="color:${tone(pct(r))};font-weight:800">${pct(r)}%</td><td class="mono">${r.t>=0&&r.n?Math.round(r.t/r.n)+" dtk":"-"}</td></tr>`).join("")}</tbody></table></div>`:`<p class="muted">Rincian per sub-materi tidak tersedia untuk catatan ini.</p>`}`;
     modalBox({title:h.title||"Ringkasan riwayat",html,ok:"Tutup",noCancel:true,wide:true});
   }
