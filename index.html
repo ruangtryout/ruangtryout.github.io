@@ -4063,8 +4063,11 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.4.2(2)";
+const APP_VER="v1.4.2(3)";
 const CHANGELOG=[
+  {v:"v1.4.2(3)",d:"24 Des 2026",items:[
+    "Saat mengimpor paket (Admin), nama paket otomatis diambil dari nama di dalam file JSON, bukan nama filenya. Namanya tetap bebas diubah sebelum disimpan."
+  ]},
   {v:"v1.4.2(2)",d:"24 Des 2026",items:[
     "Waktu pengerjaan per bagian kini menampilkan rata-rata waktu per soal di bawah nama tiap bagian, beserta selisihnya dari jatah.",
     "Kotak ringkas diganti Sorotan: jarak aman dari ambang, sub-materi yang menyita waktu, waktu saat benar dan salah, soal yang terlalu lama atau terlalu cepat, akurasi rasa ragu, tempo paruh awal dan akhir, serta rentetan tepat terpanjang. Tiap kotak disertai artinya."
@@ -7625,6 +7628,12 @@ ${(isAdmin()&&!PREF.materiHide)?` <section class="learn-entry" data-act="learn" 
 }
 // impor hanya satu file JSON setiap kali; lebih dari satu langsung ditolak agar peramban tidak macet
 const IMP_MAX=24*1024*1024;
+// nama paket diambil dari "nama" di dalam JSON; nama file hanya cadangan. Nama yang diketik sendiri tidak pernah ditimpa,
+// sedangkan nama yang terisi otomatis ikut berganti saat file lain dipilih.
+function fillPkgName(el,text,fname){ if(!el||(el.value.trim()&&el.value!==el.dataset.auto))return; let n=""; try{ const v=extract(text).meta.nama; if(v!=null&&typeof v!=="object")n=String(v).replace(/\s+/g," ").trim(); }catch(e){}
+  n=(n||String(fname||"").replace(/\.(skd27\.)?(json|txt)$/i,"")).slice(0,80); if(!n)return; el.value=n; el.dataset.auto=n; }
+document.addEventListener("change",async e=>{ const t=e.target; if(t&&t.id==="evfF"&&t.files&&t.files[0]&&t.files[0].size<=IMP_MAX){ const f=t.files[0]; fillPkgName($("#evfFn"),await f.text(),f.name); } });
+let pnT=0; document.addEventListener("input",e=>{ if(e.target&&e.target.id==="pt"){ clearTimeout(pnT); pnT=setTimeout(()=>{ const ta=$("#pt"); if(ta&&ta.value.trim())fillPkgName($("#pn"),ta.value,""); },350); } });
 function takeDrop(dt,load){ const fs=[...((dt&&dt.files)||[])];
   const no=msg=>{ const p=$("#prep"); if(p)p.innerHTML=`<b style="color:var(--bad)">Ditolak.</b> ${msg}`; toast(msg); };
   if(!fs.length)return; if(fs.length>1)return no(`${fs.length} file ditarik sekaligus. Impor satu file JSON setiap kali, lalu ulangi untuk file berikutnya.`);
@@ -7635,7 +7644,7 @@ function takeDrop(dt,load){ const fs=[...((dt&&dt.files)||[])];
 document.addEventListener("dragover",e=>{ if(e.dataTransfer&&[...e.dataTransfer.types].includes("Files"))e.preventDefault(); });
 document.addEventListener("drop",e=>{ if(!e.dataTransfer||![...e.dataTransfer.types].includes("Files"))return; e.preventDefault();
   if(S.screen!=="home"){ toast("Impor paket hanya bisa di beranda."); return; } const d=$("#drop"); if(!d)return; d.open=true; d.scrollIntoView({behavior:"smooth",block:"center"});
-  takeDrop(e.dataTransfer,async file=>{ { const tx=await file.text(), ta=$("#pt"); ta.value=tx; ta._raw={t:tx,v:ta.value}; } if(!$("#pn").value)$("#pn").value=file.name.replace(/\.(skd27\.)?(json|txt)$/i,""); toast(`"${file.name}" siap diimpor. Tekan Simpan paket.`); }); });
+  takeDrop(e.dataTransfer,async file=>{ const tx=await file.text(), ta=$("#pt"); ta.value=tx; ta._raw={t:tx,v:ta.value}; fillPkgName($("#pn"),tx,file.name); toast(`"${file.name}" siap diimpor. Tekan Simpan paket.`); }); });
 /* Bilah dek: saat label tombol melebar karena hover, tata letak dikunci agar bilah tidak pindah baris (penyebab layar berkedip). Kotak Cari menyusut sebesar pelebaran label. */
 (function(){
   const SEL=".dkf [role=button],.dkcf [role=button],.dkbtn,.dksort-btn,.dkarch-btn,.dkfilt-btn";
@@ -7654,7 +7663,7 @@ document.addEventListener("drop",e=>{ if(!e.dataTransfer||![...e.dataTransfer.ty
 document.addEventListener("toggle",e=>{ const d=e.target; if(d&&d.id==="drop"){ const c=document.querySelector('.qj[data-jump="drop"]'); if(c)c.classList.toggle("on",d.open); } },true);
 function initHome(){
   const f=$("#pf"), d=$("#drop");
-  const load=async file=>{ if(!file)return; { const tx=await file.text(), ta=$("#pt"); ta.value=tx; ta._raw={t:tx,v:ta.value}; } if(!$("#pn").value)$("#pn").value=file.name.replace(/\.(skd27\.)?(json|txt)$/i,""); };
+  const load=async file=>{ if(!file)return; const tx=await file.text(), ta=$("#pt"); ta.value=tx; ta._raw={t:tx,v:ta.value}; fillPkgName($("#pn"),tx,file.name); };
   if(f)f.onchange=()=>{ takeDrop({files:f.files},load); f.value=""; };
   if(d){ d.ondragover=e=>{e.preventDefault(); if(!d.classList.contains("on"))d.classList.add("on"); if(!d.open)d.open=true;}; d.ondragleave=()=>d.classList.remove("on"); d.ondrop=e=>{e.preventDefault(); e.stopPropagation(); d.classList.remove("on"); takeDrop(e.dataTransfer,load);}; }
   const rf=$("#rf"); if(rf)rf.onchange=()=>restore(rf.files&&rf.files[0]);
