@@ -647,14 +647,14 @@ footer.copy{border-top:1px solid var(--line);margin-top:10px;padding:20px 0 34px
 .an-tile span{font-size:12px;color:var(--muted);font-weight:700}.an-tile b{font-size:18px;line-height:1.25}.an-tile b small{font-size:12px}.an-tile>small{font-size:12px;color:var(--muted)}
 .an-time{display:flex;align-items:flex-end;gap:2px;height:110px}.an-time i{flex:1;min-width:1px;height:var(--h);border-radius:3px 3px 0 0;transform-origin:bottom;transform:scaleY(0);transition:transform .8s cubic-bezier(.2,1.5,.4,1) calc(var(--i)*8ms)}
 .an-time i.o{background:var(--good)}.an-time i.m{background:var(--warn)}.an-time i.x{background:var(--bad)}.an-time i.b{background:var(--line)}
-.an.on .an-time i{transform:none}
+:is(.an.on,.an>.on) .an-time i{transform:none}
 .an-q{display:flex;gap:8px;align-items:baseline;font-size:13.5px;padding:3px 0}.an-q em{font-style:normal;color:var(--muted);font-size:12.5px}
 .an-scroll{overflow-x:auto}
 .an-tb,.an-heat{width:100%;border-collapse:collapse;font-size:13.5px}.an-tb th,.an-heat th{text-align:left;font-size:12px;color:var(--muted);padding:6px 8px;white-space:nowrap}.an-tb td,.an-heat td{padding:6px 8px;border-top:1px solid var(--line);white-space:nowrap}
 .an-heat td+td,.an-heat th+th{text-align:center;font-family:var(--f-mono)}
 .an-bar{display:inline-block;width:90px;height:8px;border-radius:9px;background:var(--soft);overflow:hidden;margin-right:8px;vertical-align:1px}
 .an-bar i{display:block;height:100%;border-radius:9px;width:0;background:var(--tiu);transition:width 1s cubic-bezier(.2,1.2,.3,1) calc(var(--i)*40ms)}
-.an.on .an-bar i{width:var(--w)}.an.still i{transition:none!important}
+:is(.an.on,.an>.on) .an-bar i{width:var(--w)}.an.still i,.an.still .an-find{transition:none!important}
 .an-hr{display:grid;grid-template-columns:minmax(0,1fr) 98px 44px;gap:8px;align-items:center;font-size:13.5px;padding:2px 0}
 .an-fr{font-size:10.5px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:0 5px;margin-left:4px;white-space:nowrap}
 .an-heat td.na{background:repeating-linear-gradient(135deg,transparent 0 5px,var(--line) 5px 6px)}
@@ -2341,7 +2341,7 @@ html:not([data-hswipe]) .exam .opt[data-opt].holding{transform:none;animation:lq
 .an-zone b{position:absolute;left:8px;top:5px;display:inline-flex;align-items:baseline;gap:5px;font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--zc);white-space:nowrap;max-width:calc(100% - 12px);overflow:hidden}
 .an-zone b small{font-family:var(--f-mono);font-size:10px;font-weight:600;opacity:.75;letter-spacing:0}
 .an-zone.z-TWK{--zc:var(--twk)}.an-zone.z-TIU{--zc:var(--tiu)}.an-zone.z-TKP{--zc:var(--tkp)}
-.an.on .an-zone{opacity:1;transform:none}
+:is(.an.on,.an>.on) .an-zone{opacity:1;transform:none}
 @media (max-width:520px){.an-zone b small{display:none}.an-zone b{left:5px;font-size:10px}}
 html[data-calm] .an-zone{transition:none;opacity:1;transform:none}
 
@@ -2570,6 +2570,86 @@ button.lnav-next:hover{filter:brightness(1.06)}
   .lgrid{grid-template-columns:1fr}
   .lp,.llist{font-size:16px}
 }
+/* ===== v1.4.2: laporan gaya analis, waktu per bagian, kartu nilai, tata letak soal ===== */
+.an-hd{margin:14px 2px 0}.an-hd h2{font-size:21px;font-weight:800;margin:0;letter-spacing:-.01em}.an-hd p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.an-exec{padding:22px 24px;border-color:color-mix(in srgb,var(--tiu) 34%,var(--line))}
+.an-eb{font-size:13px;font-weight:700;color:var(--muted)}
+.an .an-exec h3{font-size:clamp(22px,3.2vw,30px);line-height:1.2;letter-spacing:-.02em;margin:4px 0 8px;text-wrap:balance}
+.an-lead{margin:0;font-size:16px;line-height:1.65;max-width:68ch}
+.an-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:20px 0 4px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.an-kpi{padding:14px 14px 13px 0;display:flex;flex-direction:column;gap:2px;min-width:0}
+.an-kpi>span{font-size:12.5px;font-weight:700;color:var(--muted)}
+.an-kpi b{font-family:var(--f-mono);font-size:25px;line-height:1.2;letter-spacing:-.03em;color:var(--kc,var(--ink))}.an-kpi b small{font-size:14px;color:var(--muted)}
+.an-kpi>small{font-size:12.5px;color:var(--muted);line-height:1.4}
+.an-finds{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:4px 26px;margin-top:12px}
+.an-find{--fc:var(--tiu);display:flex;gap:12px;padding:11px 0;opacity:0;transform:translateY(10px);transition:opacity .5s ease calc(var(--i)*90ms),transform .5s cubic-bezier(.2,.9,.3,1) calc(var(--i)*90ms)}
+:is(.an.on,.an>.on) .an-find{opacity:1;transform:none}
+.an-find.t-good{--fc:var(--good)}.an-find.t-warn{--fc:var(--warn)}.an-find.t-bad{--fc:var(--bad)}
+.an-find>i{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:800;color:var(--fc);background:color-mix(in srgb,var(--fc) 14%,transparent)}
+.an-find b{font-size:15px;line-height:1.35}.an-find p{margin:3px 0 0;font-size:14px;line-height:1.55;color:var(--muted)}
+.an-gain{font-family:var(--f-mono);font-size:22px;font-weight:700;color:var(--good)}
+.an-step{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0}.an-step+.an-step{border-top:1px solid var(--line)}
+.an-step em{font-style:normal;font-family:var(--f-mono);font-weight:700;color:var(--muted);font-size:17px}.an-step>b{font-size:18px;color:var(--good)}
+.an-step-t{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:15px}
+.an-goal{position:relative;height:9px;border-radius:9px;background:var(--soft);margin:8px 0 5px;overflow:hidden}
+.an-goal i,.an-goal s{position:absolute;top:0;bottom:0;width:0;transition:width 1s cubic-bezier(.2,1,.3,1) calc(var(--i,0)*90ms)}
+.an-goal i{left:0;background:var(--muted)}.an-goal s{left:var(--a);background:repeating-linear-gradient(115deg,var(--good) 0 5px,color-mix(in srgb,var(--good) 55%,transparent) 5px 9px);transition-delay:.75s}
+:is(.an.on,.an>.on) .an-goal i,:is(.an.on,.an>.on) .an-goal s{width:var(--w)}
+/* waktu per bagian */
+.an-tm{position:relative;display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:clamp(10px,4vw,46px);margin:16px 0 4px;padding:0 clamp(0px,3vw,34px)}
+.an-tmax{position:absolute;left:0;right:0;top:34px;height:190px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}.an-tmax span{border-top:1px solid color-mix(in srgb,var(--line) 75%,transparent)}
+.an-tmc{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;--h:var(--ht);--m:var(--mt)}
+.an-tm.pc .an-tmc{--h:var(--hp);--m:var(--mp)}
+.an-tmp{position:relative;width:min(100%,104px);height:190px;margin-top:34px;border-radius:12px 12px 4px 4px;transition:background .5s}
+.an-tm.pc .an-tmp{background:color-mix(in srgb,var(--tc) 9%,transparent)}
+.an-tmp i{position:absolute;left:0;right:0;bottom:0;height:0;border-radius:12px 12px 4px 4px;overflow:hidden;background:linear-gradient(180deg,var(--tc),color-mix(in srgb,var(--tc) 72%,var(--surface)));transition:height .95s cubic-bezier(.3,1.25,.4,1) calc(var(--i)*90ms)}
+:is(.an.on,.an>.on) .an-tmp i{height:max(3px,calc(var(--h)*1%))}
+.an-tmp i::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);transform:translateX(-110%)}
+:is(.an.on,.an>.on) .an-tm[data-auto] .an-tmp i::after{animation:anSheen 7.2s ease-in-out calc(var(--i)*.25s + 1s) infinite}
+@keyframes anSheen{0%,55%{transform:translateX(-110%)}80%,100%{transform:translateX(110%)}}
+.an-tmp u{position:absolute;left:-9px;right:-9px;bottom:calc(var(--m)*1%);border-top:2px dashed var(--ink);opacity:.55;transition:bottom .95s cubic-bezier(.3,1.1,.4,1) calc(var(--i)*90ms)}
+.an-tmv{position:absolute;left:-24px;right:-24px;bottom:calc(var(--h)*1% + 7px);height:26px;transition:bottom .95s cubic-bezier(.3,1.25,.4,1) calc(var(--i)*90ms);perspective:300px}
+.an-tmv b{position:absolute;inset:0;text-align:center;font-family:var(--f-mono);font-size:clamp(13px,2.3vw,18px);letter-spacing:-.04em;white-space:nowrap;line-height:26px;backface-visibility:hidden;transition:transform .55s cubic-bezier(.3,1.3,.4,1) calc(var(--i)*90ms),opacity .3s ease calc(var(--i)*90ms);text-shadow:0 0 4px var(--surface),0 0 4px var(--surface),0 0 4px var(--surface)}
+.an-tmv .vp,.an-tm.pc .an-tmv .vt{transform:rotateX(90deg);opacity:0}.an-tm.pc .an-tmv .vp{transform:none;opacity:1}.an-tm.pc .an-tmv .vt{transform:rotateX(-90deg)}
+.an-tml{display:grid;justify-items:center;text-align:center;margin-top:9px;width:100%}.an-tml b{font-size:15px;line-height:1.25;overflow-wrap:anywhere}.an-tml small{grid-row:2;grid-column:1;font-size:12.5px;color:var(--muted);transition:opacity .4s;line-height:1.35}
+.an-tml .vp,.an-tm.pc .an-tml .vt{opacity:0}.an-tm.pc .an-tml .vp{opacity:1}
+.an-tmn{margin:12px 0 0;font-size:14.5px;line-height:1.6;padding-top:11px;border-top:1px solid var(--line)}
+.an-quad{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.an-qd{padding:13px 15px;border-radius:12px;background:color-mix(in srgb,var(--qc) 8%,var(--surface));border:1px solid color-mix(in srgb,var(--qc) 30%,var(--line))}
+.an-qd span{font-size:13.5px;font-weight:700}.an-qd b{display:block;font-family:var(--f-mono);font-size:27px;line-height:1.25;letter-spacing:-.03em}.an-qd b small{font-size:13px;color:var(--muted);letter-spacing:0}.an-qd>small{font-size:12.5px;color:var(--muted)}.an-qd p{margin:6px 0 0;font-size:13.5px;line-height:1.45}
+.an-time{position:relative}.an-ideal{position:absolute;left:0;right:0;bottom:var(--h);border-top:1.5px dashed var(--ink);opacity:.45;pointer-events:none;z-index:2}
+.an-list.an-rank{gap:11px}.an-rank li .rk-n{flex:1 1 0!important;min-width:0;line-height:1.35}.an-rank li .an-bar{flex:0 0 74px!important;margin:0}.an-rank li>b{min-width:42px;text-align:right}.an-rank li>small{min-width:58px;white-space:nowrap}
+.an-more{margin-top:11px}.an-more summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--tiu);padding:4px 0}.an-more[open] summary{margin-bottom:8px}
+.an-cnt{font-family:var(--f-mono);font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--soft)}.an-cnt.ok{color:var(--good)}.an-cnt.no{color:var(--bad)}
+.an-prof{display:grid;gap:9px}.an-prof>div{display:grid;grid-template-columns:58px minmax(0,1fr) 26px 38px;gap:9px;align-items:center;font-size:13.5px}.an-prof .an-bar{width:auto;margin:0;height:11px}.an-prof b{text-align:right}.an-prof small{color:var(--muted);text-align:right}
+.an-rep td:first-child{white-space:nowrap}.an-rep .ok{color:var(--good)}.an-rep .no{color:var(--bad)}
+@media (max-width:560px){.an-exec{padding:18px 16px}.an-kpis{grid-template-columns:1fr 1fr}.an-tm{gap:8px;padding:0}.an-tmp{width:min(100%,76px);height:160px}.an-tmax{height:160px}.an-qd{padding:11px 12px}.an-rank li .an-bar{flex-basis:44px!important}.an-rank li>small{min-width:0}.an-time{gap:1px}.an-tiles{grid-template-columns:1fr 1fr}}
+html[data-calm] .an-find,html[data-lite] .an-find{transition:none;opacity:1;transform:none}html[data-calm] .an-tmp i,html[data-calm] .an-tmp u,html[data-calm] .an-tmv,html[data-calm] .an-tmv b,html[data-calm] .an-goal i,html[data-calm] .an-goal s{transition:none}html[data-calm] .an-tmp i::after,html[data-lite] .an-tmp i::after{animation:none!important}
+/* kartu nilai per bagian */
+.secbars{gap:0}.secbars .sb{padding:14px 0}.secbars .sb:first-child{padding-top:0}.secbars .sb:last-child{padding-bottom:0}.secbars .sb+.sb{border-top:1px solid var(--line)}
+.sb .top b small{font-size:14px;color:var(--muted);font-weight:500}.sb-t{display:flex;gap:8px;align-items:center;min-width:0}.sb-nm{font-size:14px;color:var(--muted)}
+.sb-f{display:flex;justify-content:space-between;gap:3px 12px;flex-wrap:wrap;font-size:13.5px;margin-top:7px}.sb-g{font-weight:800}.sb-g.ok{color:var(--good)}.sb-g.no{color:var(--bad)}
+.sb-f+.sb-f{margin-top:3px}.sb-e{margin-top:8px;font-size:13.5px;line-height:1.5;padding:8px 11px;border-radius:9px;background:var(--soft)}
+.res-head .total.hasring .ring{top:24px;margin-top:0}.res-head .total.hasring{min-height:212px;display:flex;flex-direction:column;align-items:flex-start}
+.res-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 22px;margin:0 -178px 0 0;width:calc(100% + 178px);flex:1;align-content:space-evenly}.res-facts>div{border-top:1px solid var(--line);padding-top:10px}.res-facts span{display:block;font-size:13px;font-weight:700;color:var(--muted)}.res-facts b{font-family:var(--f-mono);font-size:19px;letter-spacing:-.02em}.res-facts small{display:block;font-size:13px;color:var(--muted);line-height:1.4}
+@media (min-width:561px){.res-head .total.hasring .verdict{margin-bottom:26px}}@media (max-width:560px){.res-facts{margin:16px 0 0;width:100%;grid-template-columns:1fr 1fr}.res-head .total.hasring .ring{margin:14px auto 0}}
+.rvl-card .sb .top b{font-size:28px}.rvl-card .bar i{width:0!important;transition:width 1.4s cubic-bezier(.22,1,.36,1) calc(var(--i)*.15s + .1s)}.rvl.s3 .rvl-card .bar i{width:var(--w)!important}
+/* pembahasan per soal */
+.rv-h{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}.rv-h .hard{margin-left:auto}
+.rv-v{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;margin:14px 0 16px;padding:13px 16px;border-radius:12px;background:color-mix(in srgb,var(--vc) 9%,var(--surface));border:1px solid color-mix(in srgb,var(--vc) 32%,var(--line))}
+.rv-v>b{grid-row:span 2;font-family:var(--f-mono);font-size:27px;letter-spacing:-.04em;color:var(--vc)}.rv-v>b small{font-size:14px;color:var(--muted)}
+.rv-v strong{font-size:15.5px;line-height:1.35}.rv-v span{font-size:14px;color:var(--muted);line-height:1.5}
+.rv-m{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 18px;margin:0 0 18px}
+.rv-m>div{min-width:0}.rv-m span{display:block;font-size:12.5px;font-weight:700;color:var(--muted)}.rv-m b{font-size:15.5px}.rv-m small{display:block;font-size:12.5px;color:var(--muted);line-height:1.4}
+.rv-tb{position:relative;height:6px;border-radius:6px;background:var(--soft);margin:6px 0 4px}.rv-tb i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--vc);width:var(--w)}.rv-tb u{position:absolute;top:-3px;bottom:-3px;left:var(--m);width:2px;background:var(--ink)}
+@media (prefers-reduced-motion:no-preference){html:not([data-calm]):not([data-lite]) .rv-tb i{animation:rvTb .8s cubic-bezier(.2,1,.3,1) both}}@keyframes rvTb{from{width:0}}
+.rv-l{font-size:13px;font-weight:800;color:var(--muted);margin:18px 0 6px}
+.rv .concept{border-left:4px solid var(--tiu)}
+.rvsum{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;color:var(--muted);margin:-4px 0 12px}.rvsum b{color:var(--ink);font-family:var(--f-mono)}
+/* tata letak soal bebas: teks, gambar, dan tabel boleh berselang-seling */
+.qtext+.qtext,.rimgs+.qtext,.qtbl+.qtext{margin-top:12px}.qtext+.rimgs{margin-top:12px}.concept .qtbl table{font-size:13.5px}.concept .qtbl{margin:10px 0}.concept .rimgs{margin:10px 0}.concept .qtbl th,.concept .qtbl td{background:var(--surface);padding:5px 12px}
+.pdfdoc .qtbl{margin:6pt 0}
+.hlbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin:8px 0 12px}
 </style>
 </head>
 <body>
@@ -3422,68 +3502,136 @@ const AN=(()=>{
     });
   }
 
+  // ---------- v1.4.2: ukuran baku yang dipakai semua layar ----------
+  const FULL={TWK:[30,150,65],TIU:[35,175,80],TKP:[45,225,166]};
+  const id1=x=>String(Math.round(x*10)/10).replace(".",",");
+  const p1=(a,b)=>b?id1(a/b*100):"0";
+  const hms=s=>{ s=Math.max(0,Math.round(s)); const j=Math.floor(s/3600), m=Math.floor(s%3600/60), d=s%60; return j?`${j} jam${m?" "+m+" mnt":""}`:m?`${m} mnt${d?" "+d+" dtk":""}`:`${d} dtk`; };
+  // ambang bagian menurut jumlah soal yang benar-benar dikerjakan; est = perkiraan bila 110 soal (dibulatkan ke bawah supaya tidak pernah tampak lolos padahal belum)
+  function gate(s,x){ const [N,M,pg]=FULL[s], need=Math.ceil(pg*x.max/M-1e-9), est=Math.floor(x.raw*M/x.max+1e-9); return {std:x.max===M,N,M,pg,need,est,pass:x.raw>=need,gap:x.raw-need}; }
+  const idealOf=e=>e&&e.base>0&&e.qs&&e.qs.length?e.base/e.qs.length:IDEAL;
+  // paruh awal lawan akhir DI DALAM bagian yang sama (urutan ujian selalu TWK, TIU, TKP, jadi membelah seluruh ujian hanya membandingkan dua materi berbeda)
+  function halves(rs){ let a=0,am=0,b=0,bm=0; SECS.forEach(s=>{ const x=rs.filter(r=>r.sec===s); if(x.length<8)return; const h=Math.floor(x.length/2); x.slice(0,h).forEach(r=>{a+=r.v;am+=5;}); x.slice(-h).forEach(r=>{b+=r.v;bm+=5;}); }); return am?{a:pct(a,am),b:pct(b,bm)}:null; }
+  // posisi satu soal: cepat/lambat dan tepat/meleset
+  function speed(r,ideal){ if(r.blank)return {k:"bl",l:"Dikosongkan",c:"var(--muted)",d:r.sec==="TKP"?"Di TKP setiap pilihan bernilai minimal 1 poin, jadi kosong selalu merugi.":"Tidak ada nilai minus. Menebak masih berpeluang 1 dari 5, kosong pasti 0."};
+    const part=r.sec==="TKP"&&r.v>=3&&r.v<5, slow=r.t!=null&&r.t>ideal*1.25, fast=r.t!=null&&r.t<Math.min(20,ideal*.4);
+    if(r.ok)return slow?{k:"so",l:"Tepat, tetapi menyita waktu",c:"var(--warn)",d:"Konsepnya sudah dikuasai. Latih jalan pintasnya supaya waktunya bisa dipakai di soal lain."}:{k:"fo",l:r.t==null?"Tepat":"Tepat dan efisien",c:"var(--good)",d:"Pertahankan cara ini."};
+    if(slow)return {k:"sx",l:part?"Lama dan belum maksimal":"Lama dan meleset",c:"var(--bad)",d:"Bila buntu lewat 60 detik, tandai ragu-ragu lalu lanjut. Kembali lagi di akhir."};
+    if(fast)return {k:"fx",l:"Terlalu cepat",c:"var(--bad)",d:"Dijawab sangat singkat. Baca ulang kata penentu di soal sebelum memilih."};
+    return {k:"mx",l:part?"Hampir maksimal":"Meleset",c:part?"var(--warn)":"var(--bad)",d:part?"Bandingkan pilihanmu dengan opsi skor 5 di bawah.":"Baca konsep kunci, lalu cari letak pengecohnya."}; }
+  const METAC=new WeakMap();
+  function meta(e){ let m=METAC.get(e); if(m)return m; const rs=rows(e), g=new Map(group(rs).map(x=>[x.sec+"|"+x.sub,x])); m={rows:rs,sub:g,ideal:idealOf(e)}; METAC.set(e,m); return m; }
+
+  // ---------- v1.4.2: waktu per bagian, bergantian jumlah waktu dan persentase ----------
+  function timeHTML(items,o){ o=o||{}; items=items.filter(x=>x.t>0); if(!items.length)return ""; const T=sum(items,x=>x.t), N=sum(items,x=>x.n), ideal=o.ideal||IDEAL;
+    const L=items.map(x=>({...x,q:x.n*ideal,p:x.t/T*100,pn:x.n/N*100})), tm=Math.max(...L.map(x=>Math.max(x.t,x.q))), multi=L.length>1;
+    const far=L.slice().sort((a,b)=>(b.p-b.pn)-(a.p-a.pn))[0], slow=L.slice().sort((a,b)=>b.t/b.n-a.t/a.n)[0];
+    const note=multi&&far.p-far.pn>=5?`<b>${h(far.l)}</b> memakai <b>${Math.round(far.p)}%</b> waktu, padahal porsinya hanya ${Math.round(far.pn)}% soal. Di sinilah waktu paling banyak bisa dihemat.`:multi?`Pembagian waktumu sudah sebanding dengan porsi soal. Yang paling lama per soal adalah <b>${h(slow.l)}</b> (${dur(slow.t/slow.n)}).`:"";
+    const both=calm();
+    return `<div class="an-card an-tmcard"><div class="an-head"><div><h3>${o.title||"Waktu pengerjaan per bagian"}</h3><p class="muted an-note" style="margin:3px 0 0">Total <b>${hms(T)}</b>${o.free?"":` dari jatah ${hms(N*ideal)}`}${o.sub?" · "+o.sub:""}</p></div>
+     <div class="an-seg" role="group" aria-label="Tampilan angka">${both?"":`<button type="button" data-tmm="auto" class="on" aria-pressed="true">Bergantian</button>`}<button type="button" data-tmm="t" ${both?'class="on"':""} aria-pressed="${both}">Waktu</button><button type="button" data-tmm="p" aria-pressed="false">Persen</button></div></div>
+     <div class="an-tm" data-tmbox${both?"":" data-auto"} style="--c:${L.length}"><div class="an-tmax" aria-hidden="true"><span></span><span></span><span></span></div>${L.map((x,i)=>`<div class="an-tmc" style="--tc:${x.c};--ht:${(x.t/tm*100).toFixed(1)};--hp:${x.p.toFixed(1)};--mt:${(x.q/tm*100).toFixed(1)};--mp:${x.pn.toFixed(1)};--i:${i}" title="${h(x.l)}: ${hms(x.t)} (${Math.round(x.p)}%), ${x.n} soal, ${dur(x.t/x.n)} per soal"><div class="an-tmp"><i></i>${multi||!o.free?"<u></u>":""}<div class="an-tmv"><b class="vt">${hms(x.t)}</b><b class="vp">${Math.round(x.p)}%</b></div></div><div class="an-tml"><b>${h(x.l)}</b><small class="vt">${x.n} soal · ${dur(x.t/x.n)} per soal</small><small class="vp">porsi soal ${Math.round(x.pn)}%</small></div></div>`).join("")}</div>
+     <div class="an-key"><span><i class="dash"></i><span class="an-tmk">Garis putus = jatah waktu menurut jumlah soal</span></span></div>${note?`<p class="an-tmn">${note}</p>`:""}</div>`; }
+  let tmTick=0;
+  function tmSet(box,m){ if(!box)return; const pc=m==="p"; box.classList.toggle("pc",pc); const k=box.parentElement.querySelector(".an-tmk"); if(k)k.textContent=pc?"Garis putus = porsi soal bagian itu":"Garis putus = jatah waktu menurut jumlah soal"; }
+  setInterval(()=>{ if(document.hidden)return; tmTick++; document.querySelectorAll("[data-tmbox][data-auto]").forEach(b=>{ if(!b.closest(".an.on,.an>.on")||b.matches(":hover"))return; tmSet(b,b.classList.contains("pc")?"t":"p"); }); },3600);
+  document.addEventListener("click",ev=>{ const b=ev.target.closest&&ev.target.closest("[data-tmm]"); if(!b)return; const card=b.closest(".an-tmcard"), box=card.querySelector("[data-tmbox]"), m=b.dataset.tmm; card.querySelectorAll("[data-tmm]").forEach(x=>{const on=x===b; x.classList.toggle("on",on); x.setAttribute("aria-pressed",on);}); if(m==="auto"){box.setAttribute("data-auto",""); tmSet(box,box.classList.contains("pc")?"t":"p");} else {box.removeAttribute("data-auto"); tmSet(box,m);} });
+  // satu bagian saja: persentase 100% tidak berguna, jadi dirinci per sub-materi
+  function timeItems(G){ const by=SECS.map(s=>{const x=G.filter(g=>g.sec===s&&g.tn); return x.length?{l:s,c:`var(--${s.toLowerCase()})`,t:sum(x,g=>g.t),n:sum(x,g=>g.tn)}:null;}).filter(Boolean);
+    if(by.length!==1)return by; const s=G.filter(g=>g.tn).sort((a,b)=>b.t-a.t); return s.length<2?by:s.slice(0,6).map(g=>({l:g.sub,c:by[0].c,t:g.t,n:g.tn})); }
+
+  // ---------- daftar kuat dan lemah: semua sub-materi, bukan tiga teratas ----------
+  function rankList(a,empty,lost){ if(!a.length)return `<p class="muted" style="margin:0">${empty}</p>`; const li=(g,i)=>{const p=pct(g.raw,g.max); return `<li>${chip(g.sec)}<span class="rk-n">${h(g.sub)}${g.n<3?` <small class="an-fr" title="Kurang dari 3 soal, anggap indikasi awal">data tipis</small>`:""}</span><span class="an-bar"><i style="--w:${p}%;--i:${i};background:${tone(p)}"></i></span><b class="mono">${p}%</b><small>${lost?(g.max-g.raw?`−${g.max-g.raw} poin`:"0"):g.sec==="TKP"?g.raw+"/"+g.max:g.ok+"/"+g.n}</small></li>`;};
+    return `<ul class="an-list an-rank">${a.slice(0,6).map(li).join("")}</ul>${a.length>6?`<details class="an-more"><summary>Tampilkan ${a.length-6} sub-materi lagi</summary><ul class="an-list an-rank">${a.slice(6).map((g,i)=>li(g,i)).join("")}</ul></details>`:""}`; }
+
+  // ---------- kartu nilai per bagian (halaman hasil dan pengumuman nilai) ----------
+  function secCard(s,x,name){ const g=gate(s,x), few=x.n<10;
+    return `<div class="sb"><div class="top"><span class="sb-t"><span class="chip ${s}">${s}</span><span class="sb-nm">${name}</span></span><b>${x.raw}<small>/${x.max}</small></b></div>
+     <div class="bar"><i style="width:${x.raw/x.max*100}%;background:var(--${s.toLowerCase()})"></i><u style="left:${g.need/x.max*100}%"></u></div>
+     <div class="sb-f"><span class="sb-g ${g.pass?"ok":"no"}">${g.pass?(g.gap?`✓ Lolos ambang, lebih ${g.gap} poin`:"✓ Pas di ambang"):`✗ Kurang ${-g.gap} poin dari ambang`}</span><span class="muted">Ambang ${x.n} soal ini: <b>${g.need}</b></span></div>
+     <div class="sb-f muted"><span>${s==="TKP"?`${x.ok} dari ${x.n} soal skor 5 · rata-rata ${id1(x.raw/x.n)} dari 5`:`${x.ok} dari ${x.n} benar`}${x.blank?` · ${x.blank} kosong`:""}</span></div>
+     ${g.std?"":`<div class="sb-e">Bila dikerjakan ${g.N} soal seperti ujian asli, nilainya kira-kira <b>${g.est} dari ${g.M}</b>, dan ambang resminya <b>${g.pg}</b>.${few?" Soalnya masih sedikit, jadi anggap gambaran kasar.":""}</div>`}</div>`; }
+
   // ---------- laporan satu percobaan ----------
   function radarData(G){ const tabs=[];
     SECS.forEach(s=>{const it=G.filter(g=>g.sec===s).map(g=>({sec:s,name:g.sub,p:pct(g.raw,g.max)})); if(it.length>=3)tabs.push({k:s,items:it});});
     const all=G.map(g=>({sec:g.sec,name:g.sub,p:pct(g.raw,g.max)})); if(all.length>=3&&(tabs.length!==1))tabs.push({k:"Semua",items:all});
     return tabs; }
-  function report(e,used,canJump){ const rs=rows(e), G=group(rs), timed=rs.some(r=>r.t!=null), id="an"+(++uid); reg.set(id,{e,tabs:radarData(G),canJump:!!canJump}); if(reg.size>8)reg.delete(reg.keys().next().value);
+  const H=(t,s)=>`<div class="an-hd"><h2>${t}</h2>${s?`<p>${s}</p>`:""}</div>`;
+  function report(e,used,canJump){ const rs=rows(e), G=group(rs), timed=rs.some(r=>r.t!=null), id="an"+(++uid), ideal=idealOf(e), free=e.ext<0; reg.set(id,{e,tabs:radarData(G),canJump:!!canJump}); if(reg.size>8)reg.delete(reg.keys().next().value);
     const D=reg.get(id), cur=Math.max(0,D.tabs.findIndex(t=>t.k===(tabOf.get(e)||"TIU")));
     const rank=G.slice().sort((a,b)=>b.raw/b.max-a.raw/a.max||b.n-a.n);
-    const strong=rank.filter(g=>g.raw/g.max>=.7).slice(0,3), weak=rank.slice().reverse().filter(g=>g.raw/g.max<.7).sort((a,b)=>a.raw/a.max-b.raw/b.max||(b.max-b.raw)-(a.max-a.raw)).slice(0,3);
-    const lost=G.slice().sort((a,b)=>(b.max-b.raw)-(a.max-a.raw))[0], wrongN=g=>g.n-g.ok-g.blank;
+    const strong=rank.filter(g=>g.raw/g.max>=.7), weak=rank.filter(g=>g.raw/g.max<.7).sort((a,b)=>a.raw/a.max-b.raw/b.max||(b.max-b.raw)-(a.max-a.raw));
+    const lostL=G.filter(g=>g.max>g.raw).sort((a,b)=>(b.max-b.raw)-(a.max-a.raw)), wrongN=g=>g.n-g.ok-g.blank;
     const mostWrong=G.filter(g=>g.sec!=="TKP").sort((a,b)=>wrongN(b)-wrongN(a)||a.raw/a.max-b.raw/b.max)[0];
     const T=G.filter(g=>g.tn).map(g=>({...g,avg:g.t/g.tn})).sort((a,b)=>b.avg-a.avg);
-    const tr=rs.filter(r=>r.t!=null), avgAll=tr.length?sum(tr,r=>r.t)/tr.length:null;
-    const bySec=SECS.map(s=>{const x=tr.filter(r=>r.sec===s); return x.length?{s,avg:sum(x,r=>r.t)/x.length,tot:sum(x,r=>r.t)}:null;}).filter(Boolean);
-    const slowOk=tr.filter(r=>r.ok&&!r.blank).sort((a,b)=>b.t-a.t).slice(0,3), slowBad=tr.filter(r=>!r.ok&&!r.blank&&r.sec!=="TKP").sort((a,b)=>b.t-a.t).slice(0,3);
-    const rush=avgAll?tr.filter(r=>!r.ok&&!r.blank&&r.sec!=="TKP"&&r.t<Math.min(20,avgAll*.5)):[];
-    const slowOkSub=(()=>{const m=group(tr.filter(r=>r.ok)).filter(g=>g.tn).sort((a,b)=>b.t/b.tn-a.t/a.tn)[0]; return m?{...m,avg:m.t/m.tn}:null;})();
-    const total=sum(rs,r=>r.v), max=rs.length*5, blank=rs.filter(r=>r.blank).length, flg=rs.filter(r=>r.flag);
-    const half=Math.floor(rs.length/2), acc=x=>pct(sum(x,r=>r.v),x.length*5), h1=acc(rs.slice(0,half)), h2=acc(rs.slice(half));
-    const names=a=>a.map(g=>`<b>${h(g.sub)}</b> (${pct(g.raw,g.max)}%)`).join(", ");
-    const say=[];
-    say.push(`${typeof getName==="function"&&getName()?h(getName())+", kamu":"Kamu"} meraih <b>${total} dari ${max}</b> (${pct(total,max)}%) dengan ${blank?blank+" soal kosong":"semua soal terisi"}.`);
-    if(strong.length)say.push(`Kekuatanmu ada di ${names(strong)}.`);
-    if(weak.length)say.push(`Yang masih rapuh: ${names(weak)}.`);
-    if(lost&&lost.max>lost.raw)say.push(`Prioritas latihan berikutnya <b>${h(lost.sub)}</b>, karena di sana poin paling banyak hilang (${lost.max-lost.raw} poin).`);
-    if(avgAll!=null)say.push(avgAll>IDEAL*1.1?`Rata-rata ${dur(avgAll)} per soal, lebih lambat dari jatah ${dur(IDEAL)}. Lewati dulu soal yang macet.`:`Rata-rata ${dur(avgAll)} per soal, masih dalam jatah ${dur(IDEAL)}.${rush.length>=3?` Hati-hati, ${rush.length} soal dijawab sangat cepat dan salah.`:""}`);
-    if(rs.length>=20&&h1-h2>=12)say.push(`Capaian turun dari ${h1}% di paruh pertama menjadi ${h2}% di paruh kedua, jaga stamina di akhir.`);
-    const list=(a,empty)=>a.length?a.map(g=>`<li>${chip(g.sec)}<span>${h(g.sub)}</span><b class="mono" style="color:${tone(pct(g.raw,g.max))}">${pct(g.raw,g.max)}%</b><small>${g.sec==="TKP"?g.raw+"/"+g.max:g.ok+"/"+g.n}</small></li>`).join(""):`<li class="muted">${empty}</li>`;
+    const tr=rs.filter(r=>r.t!=null), avgAll=tr.length?sum(tr,r=>r.t)/tr.length:null, tAll=sum(tr,r=>r.t);
+    const slowOk=tr.filter(r=>r.ok&&!r.blank).sort((a,b)=>b.t-a.t).slice(0,5), slowBad=tr.filter(r=>!r.ok&&!r.blank&&r.sec!=="TKP").sort((a,b)=>b.t-a.t).slice(0,5);
+    const total=sum(rs,r=>r.v), max=rs.length*5, lost=max-total, blank=rs.filter(r=>r.blank).length, flg=rs.filter(r=>r.flag&&!r.blank);
+    const hv=halves(rs), sp=rs.map(r=>({r,s:speed(r,ideal)})), rush=sp.filter(x=>x.s.k==="fx"), waste=sp.filter(x=>x.s.k==="sx"), wasteT=sum(waste,x=>x.r.t);
+    const pg=rs.filter(r=>r.sec!=="TKP"), pgA=pg.filter(r=>!r.blank), tkp=rs.filter(r=>r.sec==="TKP"), sc={}; SECS.forEach(s=>{const x=rs.filter(r=>r.sec===s); if(x.length)sc[s]={raw:sum(x,r=>r.v),max:x.length*5,n:x.length};});
+    const secs=Object.keys(sc), gates=secs.map(s=>({s,...gate(s,sc[s])})), fail=gates.filter(g=>!g.pass).sort((a,b)=>a.gap-b.gap), all3=secs.length===3;
+    // jalur tercepat: tiga sub-materi dengan poin hilang terbanyak, dinaikkan ke 80%
+    const plan=lostL.map(g=>({...g,gain:Math.max(0,Math.floor(g.max*.8/5+1e-9)*5-g.raw)})).filter(g=>g.gain>0).sort((a,b)=>b.gain-a.gain).slice(0,3), gain=sum(plan,g=>g.gain);
+    const nm=typeof getName==="function"&&getName()?h(getName()):"";
+    const headline=all3?(fail.length?`${fail.map(g=>g.s).join(" dan ")} masih menahan kelulusanmu`:"Ketiga bagian sudah melewati ambang batas"):`Capaian ${pct(total,max)}% pada latihan ${secs.join(" dan ")}`;
+    const lead=all3?(fail.length?`Nilai totalmu ${total} dari ${max}, tetapi SKD mensyaratkan semua bagian lolos. Yang perlu dikejar: ${fail.map(g=>`<b>${g.s} kurang ${-g.gap} poin</b>`).join(", ")}.`:`Nilai totalmu <b>${total} dari ${max}</b>. Jarak aman paling tipis ada di <b>${gates.slice().sort((a,b)=>a.gap-b.gap)[0].s}</b>. Setelah lolos ambang, yang menentukan adalah peringkat nilai total.`):`Nilaimu <b>${total} dari ${max}</b>. Kelulusan ambang dinilai penuh bila ketiga bagian dikerjakan dalam satu tryout.`;
+    const F=[]; const add=(c,ic,t,d)=>F.push({c,ic,t,d});
+    if(lostL.length){ const a=lostL[0], k=lostL.slice(0,3), s3=sum(k,g=>g.max-g.raw); add("bad","▼",`${h(a.sub)} paling banyak menghilangkan poin`,`${a.max-a.raw} dari ${lost} poin yang hilang ada di sini.${k.length===3&&lostL.length>3?` Bersama ${h(k[1].sub)} dan ${h(k[2].sub)}, ketiganya menyumbang ${pct(s3,lost)}% kehilangan.`:""}`); }
+    if(waste.length>=2)add("warn","⏱",`${hms(wasteT)} habis di ${waste.length} soal yang meleset`,`Itu ${pct(wasteT,tAll)}% dari seluruh waktumu tanpa hasil penuh. Lewati soal yang buntu lebih dari 60 detik, lalu kembali di akhir.`);
+    if(rush.length>=2)add("warn","⚡",`${rush.length} soal dijawab terlalu cepat dan meleset`,`Rata-rata hanya ${dur(sum(rush,x=>x.r.t)/rush.length)}. Tambahan 10 detik untuk membaca ulang biasanya cukup menyelamatkan poin seperti ini.`);
+    if(blank)add("bad","○",`${blank} soal dibiarkan kosong`,`Tidak ada nilai minus. ${tkp.some(r=>r.blank)?"Di TKP jawaban apa pun bernilai minimal 1, sedangkan":"Menebak masih memberi peluang, sedangkan"} kosong pasti 0.`);
+    if(hv&&hv.a-hv.b>=12)add("warn","↘",`Fokus menurun di akhir tiap bagian`,`Capaian ${hv.a}% di paruh awal menjadi ${hv.b}% di paruh akhir pada bagian yang sama. Ambil jeda napas sebelum memasuki separuh kedua.`);
+    else if(hv&&hv.b-hv.a>=10)add("good","↗","Makin tajam di akhir tiap bagian",`Capaian naik dari ${hv.a}% di paruh awal menjadi ${hv.b}% di paruh akhir. Pemanasan singkat sebelum mulai bisa mengangkat paruh awalnya.`);
+    if(flg.length>=3){ const ok=flg.filter(r=>r.ok).length, p=pct(ok,flg.length); add(p>=60?"good":"info","?",p>=60?"Instingmu saat ragu bisa dipercaya":"Keraguanmu biasanya beralasan",`${ok} dari ${flg.length} soal ragu-ragu ternyata tepat (${p}%). ${p>=60?"Jangan terlalu mudah mengganti jawaban pertama.":"Pakai sisa waktu untuk memeriksa ulang soal yang ditandai."}`); }
+    if(strong.length)add("good","▲",`${h(strong[0].sub)} jadi andalanmu`,`Capaian ${pct(strong[0].raw,strong[0].max)}%${strong[1]?`, disusul ${h(strong[1].sub)} (${pct(strong[1].raw,strong[1].max)}%)`:""}. Kerjakan bagian ini lebih dulu saat waktu mepet.`);
+    const kpi=(l,v,s,c)=>`<div class="an-kpi"${c?` style="--kc:${c}"`:""}><span>${l}</span><b>${v}</b><small>${s||""}</small></div>`;
     const tile=(label,val,sub)=>`<div class="an-tile"><span>${label}</span><b>${val}</b><small>${sub||""}</small></div>`;
-    const qs=a=>a.length?a.map(r=>`<span class="an-q${canJump?" jump":""}" ${canJump?`data-jumpq="${r.no-1}" role="button" tabindex="0"`:""} title="${h(r.sub)}${canJump?" — klik untuk meninjau soal":""}"><b>No. ${r.no}</b> ${mmss(r.t)} <em>${h(r.sub)}</em></span>`).join(""):`<span class="muted">Tidak ada.</span>`;
+    const qs=a=>a.length?a.map(r=>`<span class="an-q${canJump?" jump":""}" ${canJump?`data-jumpq="${r.no-1}" role="button" tabindex="0"`:""} title="${h(r.sub)}${canJump?", klik untuk meninjau soal":""}"><b>No. ${r.no}</b> ${mmss(r.t)} <em>${h(r.sub)}</em></span>`).join(""):`<span class="muted">Tidak ada.</span>`;
     const tmax=Math.max(1,...T.map(g=>g.avg)), qmax=Math.max(1,...tr.map(r=>r.t));
+    const quad=(k,l,d,c)=>{ const a=sp.filter(x=>k.includes(x.s.k)), t=sum(a,x=>x.r.t||0); return `<div class="an-qd" style="--qc:${c}"><span>${l}</span><b>${a.length}<small> soal</small></b><small>${a.length?`${hms(t)}, ${pct(t,tAll)}% waktu`:"tidak ada"}</small><p>${d}</p></div>`; };
+    const slowOkSub=(()=>{const m=group(tr.filter(r=>r.ok)).filter(g=>g.tn).sort((a,b)=>b.t/b.tn-a.t/a.tn)[0]; return m?{...m,avg:m.t/m.tn}:null;})();
     return `<section class="an" data-an="${id}">
- <div class="an-card an-say"><h3>Kesimpulan</h3><p>${say.join(" ")}</p></div>
- <div class="an-grid">
-  <div class="an-card an-wide"><div class="an-head"><h3>Peta kemampuan</h3>${D.tabs.length>1?`<div class="an-seg">${D.tabs.map((t,i)=>`<button type="button" data-ant="${i}" class="${i===cur?"on":""}">${t.k}</button>`).join("")}</div>`:""}</div>
-   ${D.tabs.length?`<div class="an-rbox">${radarSVG(D.tabs[cur].items)}</div><div class="an-key"><span><i></i>Capaianmu</span><span><i class="dash"></i>Garis ambang bagian</span></div>`:`<p class="muted">Radar butuh minimal tiga sub-materi. Lihat tabel di bawah.</p>`}</div>
-  <div class="an-card"><h3>Kamu kuat di</h3><ul class="an-list">${list(strong,"Belum ada sub-materi yang mencapai 70%.")}</ul></div>
-  <div class="an-card"><h3>Kamu lemah di</h3><ul class="an-list">${list(weak,"Semua sub-materi sudah 70% ke atas.")}</ul></div>
- </div>
- <div class="an-tiles">
-  ${bySec.map(x=>tile(`Rata-rata ${x.s} per soal`,dur(x.avg),`total ${dur(x.tot)}`)).join("")}
-  ${T.length>1?tile("Sub-materi paling lama",h(T[0].sub),dur(T[0].avg)+" per soal")+tile("Sub-materi paling cepat",h(T[T.length-1].sub),dur(T[T.length-1].avg)+" per soal"):""}
-  ${mostWrong&&wrongN(mostWrong)?tile("Paling sering salah",h(mostWrong.sub),`${wrongN(mostWrong)} dari ${mostWrong.n} soal`):""}
-  ${slowOkSub?tile("Lama tapi sering benar",h(slowOkSub.sub),dur(slowOkSub.avg)+" tiap jawaban benar"):""}
-  ${flg.length?tile("Ragu-ragu",flg.length+" soal",`${flg.filter(r=>r.ok).length} ternyata tepat`):""}
-  ${rs.length>=20?tile("Paruh awal vs akhir",h1+"% → "+h2+"%",h2>=h1?"stamina terjaga":"menurun di akhir"):""}
- </div>
+ <div class="an-card an-exec"><span class="an-eb">Ringkasan ${nm?"untuk "+nm:"eksekutif"}</span><h3>${headline}</h3><p class="an-lead">${lead}</p>
+  <div class="an-kpis">${kpi("Nilai",`${p1(total,max)}%`,`${total} dari ${max} poin`,tone(pct(total,max)))}${pg.length?kpi("Ketepatan TWK dan TIU",pgA.length?pct(pgA.filter(r=>r.ok).length,pgA.length)+"%":"-",`${pgA.filter(r=>r.ok).length} benar dari ${pgA.length} yang dijawab`):""}${tkp.length?kpi("Rata-rata skor TKP",id1(sum(tkp,r=>r.v)/tkp.length)+"<small>/5</small>",`${tkp.filter(r=>r.ok).length} dari ${tkp.length} soal skor 5`):""}${avgAll!=null?kpi("Tempo",dur(avgAll),`per soal, jatah ${dur(ideal)}`,!free&&avgAll>ideal*1.1?"var(--warn)":null)+kpi("Hasil per menit",tAll>0?id1(total/(tAll/60)):"-","poin tiap menit bekerja"):""}</div>
+  <div class="an-finds">${F.slice(0,6).map((f,i)=>`<div class="an-find t-${f.c}" style="--i:${i}"><i aria-hidden="true">${f.ic}</i><div><b>${f.t}</b><p>${f.d}</p></div></div>`).join("")}</div></div>
+ ${plan.length?`<div class="an-card an-plan"><div class="an-head"><div><h3>Jalur tercepat menaikkan nilai</h3><p class="muted an-note" style="margin:3px 0 0">Bila sub-materi ini naik ke 80%, nilaimu menjadi <b>${total+gain} dari ${max}</b>.</p></div><span class="an-gain">+${gain} poin</span></div>
+  ${plan.map((g,i)=>{const p=pct(g.raw,g.max); return `<div class="an-step" style="--i:${i}"><em>${i+1}</em><div><div class="an-step-t">${chip(g.sec)} <b>${h(g.sub)}</b></div><div class="an-goal"><i style="--w:${p}%"></i><s style="--a:${p}%;--w:${Math.max(0,pct(g.raw+g.gain,g.max)-p)}%"></s></div><small class="muted">Sekarang ${g.raw} dari ${g.max} poin (${p}%)</small></div><b class="mono">+${g.gain}</b></div>`;}).join("")}</div>`:""}
+ ${timed?H("Waktu","Ke mana waktumu pergi, dan apa hasilnya")+timeHTML(timeItems(G),{ideal,free,sub:free?"tanpa batas waktu":""}):""}
+ ${timed?`<div class="an-card"><h3>Kecepatan dan ketepatan</h3><p class="muted an-note">Lambat berarti lebih dari ${dur(ideal*1.25)} per soal. Di TKP, tepat berarti skor 5.</p><div class="an-quad">${quad(["fo"],"Tepat dan efisien","Kekuatanmu. Pertahankan.","var(--good)")}${quad(["so"],"Tepat, tetapi lambat","Paham konsepnya, butuh cara cepat.","var(--warn)")}${quad(["mx","fx"],"Meleset, tanpa menyita waktu","Perkuat konsep dan ketelitian membaca.","var(--bad)")}${quad(["sx"],"Meleset dan lambat","Kebocoran terbesar. Belajar melewati soal.","var(--bad)")}</div></div>`:""}
  ${timed?(()=>{
    const peakR=slowBad[0]||tr.slice().sort((a,b)=>b.t-a.t)[0], peakNo=peakR?peakR.no:-1;
    const zoneRuns=[]; rs.forEach(r=>{ const L=zoneRuns[zoneRuns.length-1]; if(L&&L.sec===r.sec){ L.n++; L.b=r.no; } else zoneRuns.push({sec:r.sec,n:1,a:r.no,b:r.no}); });
-   return `<div class="an-card"><div class="an-head"><h3>Waktu tiap soal</h3>${canJump?`<span class="an-jbadge"><i></i>Klik batang untuk tinjau soal</span>`:""}</div><div class="an-time-wrap${zoneRuns.length>1?" zoned":""}">${canJump?`<div class="an-tt" aria-hidden="true"></div>`:""}${zoneRuns.length>1?`<div class="an-zones" aria-hidden="true">${zoneRuns.map((z,k)=>`<span class="an-zone z-${z.sec}" style="--n:${z.n};--k:${k}"><b>${z.sec}<small>${z.a}–${z.b}</small></b></span>`).join("")}</div>`:""}<div class="an-time${canJump?" is-rv":""}">${rs.map((r,i)=>{const st=r.blank?"kosong":r.sec==="TKP"?"skor "+r.v:r.ok?"benar":"salah"; return `<i class="${r.blank?"b":r.ok?"o":r.sec==="TKP"?(r.v===4?"m4":r.v===3?"m":"x"):"x"}${canJump&&r.no===peakNo?" peak":""}" ${canJump?`data-jumpq="${i}" data-jtip="No. ${r.no} · ${mmss(r.t)} · ${st} · klik tinjau ↘" role="button" tabindex="0" aria-label="Soal ${r.no}, ${mmss(r.t)}, ${st}"`:""} style="--h:${Math.max(3,r.t/qmax*100)}%;--i:${i}" title="No. ${r.no} · ${h(r.sub)} · ${mmss(r.t)} · ${st}${canJump?" (klik untuk meninjau)":""}"></i>`;}).join("")}</div></div>
-   <div class="an-key"><span><i style="background:var(--good)"></i>Benar / skor 5</span>${rs.some(r=>r.sec==="TKP")?`<span><i style="background:var(--sc4);box-shadow:inset 0 0 0 1px var(--good)"></i>Skor 4</span><span><i style="background:var(--warn)"></i>Skor 3</span>`:""}<span><i style="background:var(--bad)"></i>Salah${rs.some(r=>r.sec==="TKP")?" / skor 1-2":""}</span><span><i style="background:var(--line)"></i>Kosong</span><span>Tinggi batang = lama dikerjakan${canJump?" · titik merah = terlama":""}</span></div>
-   <div class="an-two"><div><h4>Paling lama tapi benar</h4>${qs(slowOk)}</div><div><h4>Paling lama dan salah</h4>${qs(slowBad)}</div></div></div>`;
+   return `<div class="an-card"><div class="an-head"><h3>Waktu tiap soal</h3>${canJump?`<span class="an-jbadge"><i></i>Klik batang untuk tinjau soal</span>`:""}</div><div class="an-time-wrap${zoneRuns.length>1?" zoned":""}">${canJump?`<div class="an-tt" aria-hidden="true"></div>`:""}${zoneRuns.length>1?`<div class="an-zones" aria-hidden="true">${zoneRuns.map((z,k)=>`<span class="an-zone z-${z.sec}" style="--n:${z.n};--k:${k}"><b>${z.sec}<small>${z.a}–${z.b}</small></b></span>`).join("")}</div>`:""}<div class="an-time${canJump?" is-rv":""}">${rs.map((r,i)=>{const st=r.blank?"kosong":r.sec==="TKP"?"skor "+r.v:r.ok?"benar":"salah"; return `<i class="${r.blank?"b":r.ok?"o":r.sec==="TKP"?(r.v===4?"m4":r.v===3?"m":"x"):"x"}${canJump&&r.no===peakNo?" peak":""}" ${canJump?`data-jumpq="${i}" data-jtip="No. ${r.no} · ${mmss(r.t)} · ${st} · klik tinjau ↘" role="button" tabindex="0" aria-label="Soal ${r.no}, ${mmss(r.t)}, ${st}"`:""} style="--h:${Math.max(3,r.t/qmax*100)}%;--i:${i}" title="No. ${r.no} · ${h(r.sub)} · ${mmss(r.t)} · ${st}${canJump?" (klik untuk meninjau)":""}"></i>`;}).join("")}${qmax>ideal?`<s class="an-ideal" style="--h:${ideal/qmax*100}%" title="Jatah ${dur(ideal)} per soal"></s>`:""}</div></div>
+   <div class="an-key"><span><i style="background:var(--good)"></i>Benar / skor 5</span>${tkp.length?`<span><i style="background:var(--sc4);box-shadow:inset 0 0 0 1px var(--good)"></i>Skor 4</span><span><i style="background:var(--warn)"></i>Skor 3</span>`:""}<span><i style="background:var(--bad)"></i>Salah${tkp.length?" / skor 1-2":""}</span><span><i style="background:var(--line)"></i>Kosong</span><span>${qmax>ideal?`Garis putus = jatah ${dur(ideal)}`:"Tinggi batang = lama dikerjakan"}${canJump?" · titik merah = paling menyita waktu":""}</span></div>
+   <div class="an-two"><div><h4>Paling lama tapi benar</h4>${qs(slowOk)}</div><div><h4>Paling lama dan salah (TWK, TIU)</h4>${qs(slowBad)}</div></div></div>`;
  })():`<div class="an-card muted">Waktu per soal belum direkam untuk pengerjaan ini. Mulai pengerjaan berikutnya, kecepatan tiap soal ikut dianalisis.</div>`}
- <div class="an-card"><div class="an-head"><h3>Distribusi jawaban percobaan ini</h3><span class="muted" style="font-size:12px">Sorot atau klik irisan untuk detail</span></div>${donutHTML([
-   {l:"Benar / Skor 5",v:rs.filter(r=>r.ok).length,c:"var(--good)"},
-   {l:"TKP Skor 4",v:rs.filter(r=>!r.blank&&!r.ok&&r.sec==="TKP"&&r.v===4).length,c:"var(--sc4)"},
-   {l:"TKP Skor 3",v:rs.filter(r=>!r.blank&&!r.ok&&r.sec==="TKP"&&r.v===3).length,c:"var(--warn)"},
-   {l:"Salah / TKP Skor 1–2",v:rs.filter(r=>!r.blank&&!r.ok&&(r.sec!=="TKP"||r.v<=2)).length,c:"var(--bad)"},
+ ${H("Kemampuan","Semua sub-materi yang diujikan, diurutkan dari datanya")}
+ <div class="an-card"><div class="an-head"><h3>Peta kemampuan</h3>${D.tabs.length>1?`<div class="an-seg">${D.tabs.map((t,i)=>`<button type="button" data-ant="${i}" class="${i===cur?"on":""}">${t.k}</button>`).join("")}</div>`:""}</div>
+   ${D.tabs.length?`<div class="an-rbox">${radarSVG(D.tabs[cur].items)}</div><div class="an-key"><span><i></i>Capaianmu</span><span><i class="dash"></i>Garis ambang bagian</span></div>`:`<p class="muted">Radar butuh minimal tiga sub-materi. Lihat tabel di bawah.</p>`}</div>
+ <div class="an-two">
+  <div class="an-card"><div class="an-head"><h3>Kamu kuat di</h3><span class="an-cnt ok">${strong.length} dari ${G.length}</span></div><p class="muted an-note" style="margin-top:4px">Capaian 70% ke atas, dari yang tertinggi.</p>${rankList(strong,"Belum ada sub-materi yang mencapai 70%.")}</div>
+  <div class="an-card"><div class="an-head"><h3>Kamu lemah di</h3><span class="an-cnt no">${weak.length} dari ${G.length}</span></div><p class="muted an-note" style="margin-top:4px">Di bawah 70%, dari yang paling rendah, beserta poin yang hilang.</p>${rankList(weak,"Semua sub-materi sudah 70% ke atas.",true)}</div>
+ </div>
+ <div class="an-two">
+ <div class="an-card"><div class="an-head"><h3>Hasil jawaban</h3></div>${donutHTML([
+   {l:tkp.length?(pg.length?"Benar / skor 5":"Skor 5"):"Benar",v:rs.filter(r=>r.ok).length,c:"var(--good)"},
+   {l:"TKP skor 4",v:tkp.filter(r=>r.v===4).length,c:"var(--sc4)"},
+   {l:"TKP skor 3",v:tkp.filter(r=>r.v===3).length,c:"var(--warn)"},
+   {l:pg.length&&tkp.length?"Salah / TKP skor 1-2":tkp.length?"Skor 1-2":"Salah",v:rs.filter(r=>!r.blank&&!r.ok&&(r.sec!=="TKP"||r.v<=2)).length,c:"var(--bad)"},
    {l:"Kosong",v:blank,c:"var(--muted)"}
- ],pct(total,max)+"%","Capaian total","soal")}</div>
- <div class="an-card"><h3>Rincian per sub-materi</h3><div class="an-scroll"><table class="an-tb"><thead><tr><th>Sub-materi</th><th>Benar</th><th>Salah</th><th>Kosong</th><th>Capaian</th><th>Rata-rata waktu</th></tr></thead><tbody>${G.map((g,i)=>{const p=pct(g.raw,g.max); return `<tr><td>${chip(g.sec)} ${h(g.sub)}${g.fr?` <small class="an-fr">${g.fr===g.n?"FR":g.fr+" soal FR"}</small>`:""}</td><td class="mono">${g.sec==="TKP"?g.raw+"/"+g.max:g.ok}</td><td class="mono">${g.sec==="TKP"?"-":wrongN(g)}</td><td class="mono">${g.blank}</td><td><span class="an-bar"><i style="--w:${p}%;--i:${i};background:${tone(p)}"></i></span><b class="mono">${p}%</b></td><td>${g.tn?`<span class="an-bar t"><i style="--w:${g.t/g.tn/tmax*100}%;--i:${i}"></i></span><span class="mono">${mmss(g.t/g.tn)}</span>`:"-"}</td></tr>`;}).join("")}</tbody></table></div></div>
+ ],rs.filter(r=>r.ok).length+"/"+rs.length,tkp.length?(pg.length?"benar / skor 5":"skor 5"):"benar","soal")}</div>
+ ${tkp.length>=3?`<div class="an-card"><h3>Profil skor TKP</h3><p class="muted an-note">Tidak ada jawaban salah di TKP. Yang dikejar adalah menggeser skor 3 dan 4 menjadi 5.</p><div class="an-prof">${[5,4,3,2,1,0].map((s,i)=>{const n=tkp.filter(r=>r.blank?s===0:r.v===s).length; return s||n?`<div><span>${s?"Skor "+s:"Kosong"}</span><span class="an-bar"><i style="--w:${n/tkp.length*100}%;--i:${i};background:${["var(--muted)","var(--bad)","var(--bad)","var(--warn)","var(--sc4)","var(--good)"][s]}"></i></span><b class="mono">${n}</b><small>${pct(n,tkp.length)}%</small></div>`:"";}).join("")}</div>${tkp.some(r=>r.v===4)?`<p class="an-tmn">Mengubah semua skor 4 menjadi 5 menambah <b>${tkp.filter(r=>r.v===4).length} poin</b>.</p>`:""}</div>`:""}
+ </div>
+ <div class="an-tiles">
+  ${T.length>1?tile("Sub-materi paling lama",h(T[0].sub),dur(T[0].avg)+" per soal")+tile("Sub-materi paling cepat",h(T[T.length-1].sub),dur(T[T.length-1].avg)+" per soal"):""}
+  ${mostWrong&&wrongN(mostWrong)?tile("Paling sering salah",h(mostWrong.sub),`${wrongN(mostWrong)} dari ${mostWrong.n} soal`):""}
+  ${slowOkSub?tile("Lama tetapi benar",h(slowOkSub.sub),dur(slowOkSub.avg)+" tiap jawaban benar"):""}
+  ${flg.length?tile("Ragu-ragu",flg.length+" soal",`${flg.filter(r=>r.ok).length} ternyata tepat`):""}
+  ${hv?tile("Paruh awal dan akhir tiap bagian",hv.a+"% → "+hv.b+"%",Math.abs(hv.a-hv.b)<8?"fokus stabil":hv.b>hv.a?"makin tajam":"menurun di akhir"):""}
+ </div>
+ ${H("Rincian per sub-materi")}
+ <div class="an-card"><div class="an-scroll"><table class="an-tb"><thead><tr><th>Sub-materi</th><th>Benar</th><th>Salah</th><th>Kosong</th><th>Capaian</th><th>Poin hilang</th><th>Rata-rata waktu</th></tr></thead><tbody>${G.map((g,i)=>{const p=pct(g.raw,g.max); return `<tr><td>${chip(g.sec)} ${h(g.sub)}${g.fr?` <small class="an-fr">${g.fr===g.n?"FR":g.fr+" soal FR"}</small>`:""}</td><td class="mono">${g.sec==="TKP"?g.raw+"/"+g.max:g.ok}</td><td class="mono">${g.sec==="TKP"?"-":wrongN(g)}</td><td class="mono">${g.blank}</td><td><span class="an-bar"><i style="--w:${p}%;--i:${i};background:${tone(p)}"></i></span><b class="mono">${p}%</b></td><td class="mono">${g.max-g.raw||"-"}</td><td>${g.tn?`<span class="an-bar t"><i style="--w:${g.t/g.tn/tmax*100}%;--i:${i}"></i></span><span class="mono">${mmss(g.t/g.tn)}</span>`:"-"}</td></tr>`;}).join("")}</tbody></table></div></div>
 </section>`; }
 
   // ---------- statistik riwayat ----------
@@ -3500,7 +3648,10 @@ const AN=(()=>{
     const seg=`<div class="an-seg">${[["all","Semua"],["full","TO Full"],["mini","Mini"],["custom","Custom"]].map(([k,l])=>`<button type="button" data-anf="${k}" class="${filt===k?"on":""}">${l} <span class="mono">${k==="all"?all.length:all.filter(r=>catOf(r.n)===k).length}</span></button>`).join("")}</div>${hasFR.length?`<div class="an-seg">${[[0,"Dengan soal FR"],[1,"Materi resmi saja"]].map(([k,l])=>`<button type="button" data-anfr="${k}" class="${+noFR===k?"on":""}">${l}</button>`).join("")}</div>`:""}`;
     if(!R.length)return seg+`<div class="an-card muted">Belum ada pengerjaan untuk jenis ini. Selesaikan satu TO, lalu kembali ke sini.</div>`;
     const P=R.map(r=>pct(r.total,r.max)), dup=new Set(R.map(r=>DATE(r.t))).size<R.length, when=r=>dup?new Date(r.t).toLocaleString("id-ID",{day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"}).replace(",",""):DATE(r.t), labels=R.map(when), avg=a=>a.length?Math.round(sum(a,x=>x)/a.length):null;
-    const last=R[R.length-1], delta=R.length>1?P[P.length-1]-P[P.length-2]:null, k=Math.max(1,Math.min(3,Math.floor(R.length/2))), trend=R.length>1?avg(P.slice(-k))-avg(P.slice(0,k)):null;
+    const three=R.filter(r=>SECS.every(s=>r.sc[s])), RC=three.length>=2?three:R; // tren hanya dari tryout yang isinya sebanding
+    const sd=a=>{const m=sum(a,x=>x)/a.length; return Math.sqrt(sum(a,x=>(x-m)*(x-m))/Math.max(1,a.length-1));};
+    const slope=RC.length>=4?(()=>{const Q=RC.map(r=>r.total/r.max*100),n=Q.length,mx=(n-1)/2,my=sum(Q,x=>x)/n; let a=0,b=0; Q.forEach((y,x)=>{a+=(x-mx)*(y-my);b+=(x-mx)*(x-mx);}); return a/b;})():null;
+    const kindOf=r=>catOf(r.n)+SECS.filter(s=>r.sc[s]).join(), last=R[R.length-1], prevS=R.slice(0,-1).reverse().find(r=>kindOf(r)===kindOf(last)), delta=prevS?pct(last.total,last.max)-pct(prevS.total,prevS.max):null, PC=RC.map(r=>pct(r.total,r.max)), k=Math.max(1,Math.min(3,Math.floor(RC.length/2))), trend=RC.length>1?avg(PC.slice(-k))-avg(PC.slice(0,k)):null;
     const judged=R.filter(r=>SECS.every(s=>r.sc[s])&&r.n>=55), passed=judged.filter(r=>SECS.every(s=>r.sc[s].raw/r.sc[s].max>=PG[s]-1e-9));
     const sg=v=>v==null?"-":(v>0?"▲ +":v<0?"▼ ":"● ")+v;
     const secP=s=>R.map(r=>r.sc[s]&&r.sc[s].max?pct(r.sc[s].raw,r.sc[s].max):null);
@@ -3508,9 +3659,9 @@ const AN=(()=>{
     const withSub=R.filter(r=>r.an&&r.an.length), recent=withSub.slice(-10), subs=new Map();
     withSub.forEach(r=>unpack(r.an).forEach(g=>{const key=g.sec+"|"+g.sub; if(!subs.has(key))subs.set(key,{sec:g.sec,sub:g.sub,h:[]}); subs.get(key).h.push({r,p:pct(g.raw,g.max),raw:g.raw,max:g.max,t:g.t,tn:g.tn,n:g.n,fr:g.fr});}));
     const S2=[...subs.values()].map(x=>{const l=x.h.slice(-5), p=pct(sum(l,y=>y.raw),sum(l,y=>y.max)), m=Math.floor(x.h.length/2), d=m&&sum(x.h,y=>y.n)>=6?avg(x.h.slice(-Math.min(3,m)).map(y=>y.p))-avg(x.h.slice(0,Math.min(3,m)).map(y=>y.p)):null, tn=sum(l,y=>y.tn); const q=sum(l,y=>y.n), fr=sum(x.h,y=>y.fr), tot=sum(x.h,y=>y.n); return {...x,p,d,avgT:tn?sum(l,y=>y.t)/tn:null,q,low:q<5,tag:!fr?"":fr===tot?"FR":"sebagian FR"};});
-    const thin=S2.filter(x=>x.low), weak=S2.filter(x=>!x.low).sort((a,b)=>a.p-b.p||b.q-a.q).slice(0,5), up=S2.filter(x=>x.d>=5).sort((a,b)=>b.d-a.d)[0], down=S2.filter(x=>x.d<=-5).sort((a,b)=>a.d-b.d)[0];
+    const thin=S2.filter(x=>x.low), weak=S2.filter(x=>!x.low).sort((a,b)=>a.p-b.p||b.q-a.q).filter(x=>x.p<70), firm=S2.filter(x=>!x.low&&x.p>=70).sort((a,b)=>b.p-a.p||b.q-a.q), up=S2.filter(x=>x.d>=5).sort((a,b)=>b.d-a.d)[0], down=S2.filter(x=>x.d<=-5).sort((a,b)=>a.d-b.d)[0];
     const pace=R.map(r=>{const g=unpack(r.an), tn=sum(g,x=>x.tn); return tn?Math.round(sum(g,x=>x.t)/tn):null;});
-    const slow=S2.filter(x=>x.avgT!=null).sort((a,b)=>b.avgT-a.avgT).slice(0,6), smax=slow.length?slow[0].avgT:1;
+    const slow=S2.filter(x=>x.avgT!=null).sort((a,b)=>b.avgT-a.avgT).slice(0,8), smax=slow.length?slow[0].avgT:1;
     const evals=[];
     const addE=(tag,ic,toneC,grp,body)=>evals.push({tag,ic,toneC,grp,body});
     if(R.length<2)addE("Tren Nilai","📈","info","info",`Baru ada satu pengerjaan. Selesaikan minimal 2–3 tryout agar tren dan konsistensi mulai terbaca jelas.`);
@@ -3520,18 +3671,18 @@ const AN=(()=>{
     else if(tight.length)addE("Ambang Batas","⚠️","warn","prio",`Semua bagian sudah melewati ambang, namun ${tight.map(x=>`<b>${x.s}</b> (+${x.gap} poin persen)`).join(", ")} masih cukup tipis — perlebar jarak aman minimal +8 poin persen agar tenang saat hari-H.`);
     else if(secInfo.length)addE("Ambang Batas","✅","good","pos",`Semua bagian yang dikerjakan sudah aman di atas garis ambang. Sekarang fokus naikkan nilai total untuk perankingan.`);
     if(R.length>=3){
-      const spanP=Math.max(...P)-Math.min(...P);
-      addE("Konsistensi","🧭",spanP<=10?"good":spanP>=20?"warn":"info",spanP<=10?"pos":spanP>=20?"prio":"info",spanP<=10?`Konsistensi nilaimu sangat baik (rentang tertinggi–terendah hanya <b>${spanP} poin persen</b>, ${Math.min(...P)}%–${Math.max(...P)}%).`:spanP>=20?`Performamu masih cukup fluktuatif (rentang <b>${spanP} poin persen</b>, antara ${Math.min(...P)}%–${Math.max(...P)}%). Evaluasi apakah penurunan terjadi saat lelah atau di paket tertentu.`:`Fluktuasi skor tergolong wajar (rentang <b>${spanP} poin persen</b>, ${Math.min(...P)}%–${Math.max(...P)}%).`);
+      const v=Math.round(sd(PC.slice(-10))*10)/10;
+      addE("Konsistensi","🧭",v<=5?"good":v>=10?"warn":"info",v<=5?"pos":v>=10?"prio":"info",v<=5?`Nilaimu stabil: biasanya hanya bergeser sekitar <b>${id1(v)} poin persen</b> dari rata-rata.`:v>=10?`Nilaimu masih naik turun, rata-rata bergeser <b>${id1(v)} poin persen</b> dari rata-rata (${Math.min(...P)}% sampai ${Math.max(...P)}%). Periksa apakah penurunan terjadi saat lelah atau di jenis paket tertentu.`:`Naik turunnya nilai tergolong wajar, sekitar <b>${id1(v)} poin persen</b> dari rata-rata.`);
     }
-    if(weak.length&&weak[0].p<75){
-      const topW=weak.filter(x=>x.p<75).slice(0,3);
+    if(weak.length){
+      const topW=weak.slice(0,3);
       addE("Quick Wins","⚡","warn","prio",`Bidang paling rentan: ${topW.map(x=>`<b>${h(x.sub)}</b> (${x.p}%)`).join(", ")}. Saran: sisipkan 1–2 paket Custom khusus <b>${h(topW[0].sub)}</b> sebelum TO Full berikutnya untuk mendongkrak skor paling cepat.`);
     }
     const paceVal=pace.filter(x=>x!=null);
     if(paceVal.length){
       const pAvg=avg(paceVal), pLast=paceVal[paceVal.length-1];
       const isSlow=pLast>IDEAL*1.1, isRush=pLast<35&&avg(P)<70;
-      addE("Manajemen Tempo","⏱️",isSlow||isRush?"warn":"good",isSlow||isRush?"prio":"pos",isSlow?`Kecepatan terakhirmu <b>${pLast} dtk/soal</b> (rata-rata ${pAvg} dtk), sedikit lebih lambat dari jatah ideal 55 dtk/soal. Latih teknik skip cepat untuk soal hitungan/figural yang buntu >60 detik.`:isRush?`Kecepatan terakhirmu sangat cepat (<b>${pLast} dtk/soal</b>), tapi akurasi rata-rata masih ${avg(P)}%. Perlambat sedikit tempo untuk membaca detail kalimat pengecoh.`:`Manajemen tempo tergolong ideal (<b>${pLast} dtk/soal</b>, jatah 55 dtk/soal).`);
+      addE("Manajemen Tempo","⏱️",isSlow||isRush?"warn":"good",isSlow||isRush?"prio":"pos",isSlow?`Kecepatan terakhirmu <b>${pLast} dtk/soal</b> (rata-rata ${pAvg} dtk), lebih lambat dari jatah sekitar 55 dtk/soal. Latih teknik skip cepat untuk soal hitungan/figural yang buntu >60 detik.`:isRush?`Kecepatan terakhirmu sangat cepat (<b>${pLast} dtk/soal</b>), tapi akurasi rata-rata masih ${avg(P)}%. Perlambat sedikit tempo untuk membaca detail kalimat pengecoh.`:`Manajemen tempo tergolong ideal (<b>${pLast} dtk/soal</b>, jatah 55 dtk/soal).`);
     }
     if(up||down){
       const mv=[]; if(up)mv.push(`kemajuan terbesar di <b>${h(up.sub)}</b> (<span style="color:var(--good)">+${up.d}</span>)`); if(down)mv.push(`penurunan terbesar di <b>${h(down.sub)}</b> (<span style="color:var(--bad)">${down.d}</span>)`);
@@ -3553,6 +3704,9 @@ const AN=(()=>{
     const wk7=R.filter(r=>Date.now()-r.t<=7*864e5).length;
     if(wk7>=3)addE("Ritme Latihan","🔥","good","pos",`Ritme latihanmu mantap: <b>${wk7} pengerjaan dalam 7 hari terakhir</b>. Pertahankan konsistensi ini sambil rutin meninjau ★ Soal tersulit.`);
     else if(R.length>=2&&Date.now()-last.t>5*864e5)addE("Ritme Latihan","⏰","warn","prio",`Sudah ${Math.floor((Date.now()-last.t)/864e5)} hari sejak latihan terakhir. Lakukan pemanasan Mini TO atau Custom agar ketajaman soal tetap terjaga.`);
+    const kinds=new Set(R.map(r=>catOf(r.n))).size, redo=R.filter(r=>(r.attempt||1)>1).length;
+    if(filt==="all"&&kinds>1)addE("Perbandingan","⚖️","info","info",`Daftar ini mencampur beberapa jenis tryout. Paket Custom sering hanya berisi satu bagian, jadi tren paling adil dibaca per jenis lewat pilihan TO Full, Mini, atau Custom di atas.`);
+    if(redo)addE("Pengerjaan Ulang","↻","info","info",`<b>${redo} dari ${R.length} pengerjaan</b> adalah ulangan paket yang sama. Nilainya cenderung lebih tinggi karena soalnya pernah dilihat, jadi ukur kesiapan dari paket baru.`);
     if(!noFR&&hasFR.length&&hasFR.length<picked.length)addE("Catatan FR","📌","info","info",`Isi TO tidak seragam (soal FR ada di ${hasFR.length} dari ${picked.length} pengerjaan). Untuk membandingkan secara setara, pilih 'Materi resmi saja'.`);
     if(noFR&&unknown)addE("Data Lama","🗂️","info","info",`${unknown} catatan lama tidak punya rincian soal, jadi FR di dalamnya tidak bisa dipisahkan.`);
     const xt=R.filter(r=>r.ext).length; if(xt)addE("Mode Timer","⚠️","warn","info",`<b style="color:var(--warn)">${xt} dari ${R.length} pengerjaan memakai tambahan waktu atau tanpa batas waktu</b> (bukan mode ujian), jadi nilainya tidak sepenuhnya setara dengan mode ujian.`);
@@ -3565,22 +3719,35 @@ const AN=(()=>{
     const curD=dTabs.find(x=>x.k===dtab)||dTabs[0];
     const prioN=evals.filter(x=>x.grp==="prio").length, posN=evals.filter(x=>x.grp==="pos").length;
     const evalBox=`<div class="an-card an-eval-card" data-evalbox><div class="an-head"><div><h3>Kesimpulan &amp; Rekomendasi Evaluasi</h3><p class="muted an-note" style="margin:3px 0 0">Rangkuman otomatis pola belajarmu — pilih filter untuk fokus ke prioritas perbaikan atau pencapaian positif.</p></div><div class="an-seg"><button type="button" data-evf="all" class="on">Semua <span class="mono">${evals.length}</span></button>${prioN?`<button type="button" data-evf="prio">Prioritas <span class="mono">${prioN}</span></button>`:""}${posN?`<button type="button" data-evf="pos">Positif <span class="mono">${posN}</span></button>`:""}</div></div><div class="an-eval-grid">${evals.map((x,i)=>`<div class="an-ecard t-${x.toneC}" data-evg="${x.grp}" style="--ei:${i}"><div class="an-ecard-h"><span class="an-ecard-ic" aria-hidden="true">${x.ic}</span><span>${x.tag}</span></div><div class="an-ecard-b">${x.body}</div></div>`).join("")}</div></div>`;
-    const tile=(l,v,s,c)=>`<div class="an-tile"><span>${l}</span><b${c?` style="color:${c}"`:""}>${v}</b><small>${s||""}</small></div>`;
-    const bars=R.slice(-15), key=a=>`<div class="an-key">${a.map(([c,l])=>`<span><i style="background:${c}"></i>${l}</span>`).join("")}</div>`;
+        const bars=R.slice(-15), key=a=>`<div class="an-key">${a.map(([c,l])=>`<span><i style="background:${c}"></i>${l}</span>`).join("")}</div>`;
+    // rapor per bagian + perkiraan nilai TO Full dari rata-rata tiga pengerjaan terakhir
+    const nowOf=s=>{const v=R.map(r=>r.sc[s]&&r.sc[s].max?r.sc[s].raw/r.sc[s].max*100:null).filter(x=>x!=null); return v.length?{all:v,now:sum(v.slice(-3),x=>x)/Math.min(3,v.length),best:Math.max(...v)}:null;};
+    const tsec={}; withSub.forEach(r=>unpack(r.an).forEach(g=>{ if(!g.tn)return; const o=tsec[g.sec]=tsec[g.sec]||{t:0,n:0}; o.t+=g.t; o.n+=g.tn; }));
+    const rap=SECS.map(s=>{const v=nowOf(s); if(!v)return null; const [N,M,g]=FULL[s], est=Math.floor(v.now*M/100+1e-9), i=secInfo.find(x=>x.s===s); return {s,N,M,g,est,n:v.all.length,best:Math.round(v.best),now:Math.round(v.now),d:i?i.d:null,spd:tsec[s]?tsec[s].t/tsec[s].n:null};}).filter(Boolean);
+    const est=rap.length===3?sum(rap,x=>x.est):null, miss=rap.filter(x=>x.est<x.g);
+    const head=rap.length<3?`Data baru mencakup ${rap.map(x=>x.s).join(" dan ")}`:miss.length?`${miss.map(x=>x.s).join(" dan ")} perlu dikejar lebih dulu`:"Ketiga bagian berada di atas ambang";
+    const leadS=rap.length<3?"Selesaikan satu tryout yang memuat TWK, TIU, dan TKP agar kesiapan keseluruhan bisa dinilai.":`Dari tiga pengerjaan terakhir tiap bagian, perkiraan nilaimu di TO Full adalah <b>${est} dari 550</b>. ${miss.length?`Kekurangannya: ${miss.map(x=>`<b>${x.s} ${x.g-x.est} poin</b>`).join(", ")}.`:"Tugas berikutnya adalah menaikkan nilai total untuk peringkat."}`;
+    const kpi=(l,v,s,c)=>`<div class="an-kpi"${c?` style="--kc:${c}"`:""}><span>${l}</span><b>${v}</b><small>${s||""}</small></div>`;
+    const tItems=SECS.filter(s=>tsec[s]).map(s=>({l:s,c:`var(--${s.toLowerCase()})`,t:tsec[s].t,n:tsec[s].n})), tSes=withSub.filter(r=>unpack(r.an).some(g=>g.tn)).length;
+    const rkS=(a,empty)=>{ if(!a.length)return `<p class="muted" style="margin:0">${empty}</p>`; const li=(x,i)=>`<li>${chip(x.sec)}<span class="rk-n">${h(x.sub)}</span><span class="an-bar"><i style="--w:${x.p}%;--i:${i};background:${tone(x.p)}"></i></span><b class="mono">${x.p}%</b><small>${x.d?`<span style="color:${x.d>0?"var(--good)":"var(--bad)"}">${x.d>0?"▲":"▼"}${Math.abs(x.d)}</span> · `:""}${x.q} soal</small></li>`;
+      return `<ul class="an-list an-rank">${a.slice(0,6).map(li).join("")}</ul>${a.length>6?`<details class="an-more"><summary>Tampilkan ${a.length-6} sub-materi lagi</summary><ul class="an-list an-rank">${a.slice(6).map(li).join("")}</ul></details>`:""}`; };
     return `${seg}
- <div class="an-tiles">${tile("Pengerjaan",R.length,R.length>=30?"30 terbaru":"tercatat")}${tile("Nilai terakhir",last.total+"<small>/"+last.max+"</small>",delta==null?"":sg(delta)+" poin persen",delta>0?"var(--good)":delta<0?"var(--bad)":null)}${tile("Rata-rata",avg(P)+"%","terbaik "+Math.max(...P)+"%")}${tile("Lulus ambang",judged.length?passed.length+"/"+judged.length:"-","TO tiga bagian, 55 soal ke atas")}
-   ${secInfo.map(x=>tile(x.s+" (3 terakhir)",x.now+"%",`${x.d==null?"":sg(x.d)+" · "}${x.gap>=0?"di atas":"di bawah"} ambang`,x.gap>=0?"var(--good)":"var(--bad)")).join("")}</div>
+ <div class="an-card an-exec"><span class="an-eb">Posisi saat ini, dari ${R.length} pengerjaan${R.length>=30?" terbaru":""}</span><h3>${head}</h3><p class="an-lead">${leadS}</p>
+  <div class="an-kpis">${est!=null?kpi("Perkiraan TO Full",est+"<small>/550</small>","rata-rata 3 terakhir tiap bagian",miss.length?"var(--bad)":"var(--good)"):""}${kpi("Nilai terakhir",last.total+"<small>/"+last.max+"</small>",delta==null?DATE(last.t):sg(delta)+" poin persen dari tryout sejenis",delta>0?"var(--good)":delta<0?"var(--bad)":null)}${kpi("Rata-rata capaian",avg(P)+"%","terbaik "+Math.max(...P)+"%")}${kpi("Lolos ketiga ambang",judged.length?passed.length+"<small>/"+judged.length+"</small>":"-","dari TO tiga bagian, 55 soal ke atas")}${slope!=null?kpi("Laju kemajuan",(slope>0?"+":slope<0?"−":"")+id1(Math.abs(slope)),RC===three?"poin persen tiap TO tiga bagian":"poin persen tiap pengerjaan",slope>=.3?"var(--good)":slope<=-.3?"var(--bad)":null):""}</div>
+  <div class="an-scroll"><table class="an-tb an-rep"><thead><tr><th>Bagian</th><th>Perkiraan TO Full</th><th>Ambang</th><th>Selisih</th><th>3 terakhir</th><th>Terbaik</th><th>Tren</th><th>Per soal</th></tr></thead><tbody>${rap.map(x=>`<tr><td>${chip(x.s)}</td><td class="mono"><b>${x.est}</b>/${x.M}</td><td class="mono">${x.g}</td><td class="mono ${x.est>=x.g?"ok":"no"}"><b>${x.est>=x.g?"+":"−"}${Math.abs(x.est-x.g)}</b></td><td class="mono">${x.now}%</td><td class="mono">${x.best}%</td><td class="mono ${x.d>0?"ok":x.d<0?"no":""}">${sg(x.d)}</td><td class="mono">${x.spd!=null?mmss(x.spd):"-"}</td></tr>`).join("")}</tbody></table></div></div>
+ ${evalBox}
  <div class="an-two">
   <div class="an-card"><h3>Tren per bagian (%)</h3>${line(SECS.map(s=>({name:s,c:`var(--${s.toLowerCase()})`,v:secP(s)})),labels,{max:100,unit:"%",aria:"Tren capaian per bagian",ref:SECS.map(s=>({v:PG[s]*100,c:`var(--${s.toLowerCase()})`}))})}${key(SECS.map(s=>[`var(--${s.toLowerCase()})`,s]).concat([["var(--line)","putus-putus = ambang"]]))}</div>
-  <div class="an-card"><h3>Nilai total per pengerjaan (%)</h3><div class="an-cols">${bars.map((r,i)=>{const p=pct(r.total,r.max); return `<div title="${h(r.title)} · ${DATE(r.t)}: ${r.total}/${r.max}${r.ext?" · bukan mode ujian ("+extTxt(r.ext)+")":""}"${r.ext?' style="opacity:.6"':""}><b class="mono">${p}</b><i style="--h:${p}%;--i:${i};background:${tone(p)}"></i><small>${DATE(r.t)}</small></div>`;}).join("")}</div></div>
+  <div class="an-card"><h3>Nilai total per pengerjaan (%)</h3><div class="an-cols">${bars.map((r,i)=>{const p=pct(r.total,r.max); return `<div title="${h(r.title)} · ${DATE(r.t)}: ${r.total}/${r.max}${r.ext?" · bukan mode ujian ("+extTxt(r.ext)+")":""}"${r.ext?' style="opacity:.6"':""}><b class="mono">${p}</b><i style="--h:${p}%;--i:${i};background:${tone(p)}"></i><small>${DATE(r.t)}</small></div>`;}).join("")}</div>${bars.some(r=>r.ext)?`<p class="muted an-note" style="margin:8px 0 0">Batang redup dikerjakan dengan tambahan waktu atau tanpa batas waktu.</p>`:""}</div>
  </div>
- ${curD?`<div class="an-card"><div class="an-head"><h3>Diagram Distribusi Interaktif</h3><div class="an-seg">${dTabs.map(x=>`<button type="button" data-andtab="${x.k}" class="${x.k===curD.k?"on":""}">${x.l}</button>`).join("")}</div></div><p class="muted an-note" style="margin:4px 0 0">Sorot atau klik irisan lingkaran maupun label untuk mengunci detail angka.</p>${curD.html()}</div>`:""}
- ${evalBox}
+ ${tItems.length?timeHTML(tItems,{title:"Ke mana waktu latihanmu pergi",sub:`gabungan ${tSes} pengerjaan`}):""}
+ ${S2.length?`<div class="an-two">
+  <div class="an-card"><div class="an-head"><h3>Kekuatanmu</h3><span class="an-cnt ok">${firm.length} sub-materi</span></div><p class="muted an-note" style="margin-top:4px">70% ke atas, dari 5 pengerjaan terakhir tiap sub-materi.</p>${rkS(firm,"Belum ada sub-materi yang stabil di 70%.")}</div>
+  <div class="an-card"><div class="an-head"><h3>Paling rentan</h3><span class="an-cnt no">${weak.length} sub-materi</span></div><p class="muted an-note" style="margin-top:4px">Di bawah 70%, dari yang paling rendah.</p>${rkS(weak,"Tidak ada sub-materi di bawah 70%.")}${thin.length?`<p class="muted an-note" style="margin:10px 0 0">Belum dinilai karena soalnya kurang dari 5: ${thin.map(x=>h(x.sub)).join(", ")}.</p>`:""}</div>
+ </div>`:""}
+ ${curD?`<div class="an-card"><div class="an-head"><h3>Sebaran</h3><div class="an-seg">${dTabs.map(x=>`<button type="button" data-andtab="${x.k}" class="${x.k===curD.k?"on":""}">${x.l}</button>`).join("")}</div></div><p class="muted an-note" style="margin:4px 0 0">Sorot atau klik irisan untuk melihat angkanya.</p>${curD.html()}</div>`:""}
  ${S2.length?`<div class="an-card"><h3>Peta rentan per sub-materi</h3><p class="muted an-note">Angka = capaian (%). Kotak bergaris = sub-materi tidak diujikan di TO itu (bukan nilai 0). Titik = memuat soal FR. Tren hanya dihitung bila muncul minimal 2 kali dengan 6 soal.</p><div class="an-scroll"><table class="an-heat"><thead><tr><th>Sub-materi</th>${recent.map(r=>`<th>${when(r)}</th>`).join("")}<th>Muncul</th><th>Tren</th></tr></thead><tbody>${S2.slice().sort((a,b)=>SECS.indexOf(a.sec)-SECS.indexOf(b.sec)||a.p-b.p).map(x=>`<tr><td>${chip(x.sec)} ${h(x.sub)}${x.tag?` <small class="an-fr">${x.tag}</small>`:""}</td>${recent.map(r=>{const c=x.h.find(y=>y.r===r); return c?`<td class="${c.fr?"hasfr":""}" title="${c.n} soal${c.fr?", "+c.fr+" FR":""}" style="background:color-mix(in srgb,${tone(c.p)} 26%,transparent)">${c.p}</td>`:`<td class="na" title="Tidak diujikan"></td>`;}).join("")}<td class="mono muted">${recent.filter(r=>x.h.some(y=>y.r===r)).length}/${recent.length}</td><td class="mono" style="color:${x.d>0?"var(--good)":x.d<0?"var(--bad)":"var(--muted)"}">${sg(x.d)}</td></tr>`).join("")}</tbody></table></div></div>
- <div class="an-two">
-  <div class="an-card"><h3>Lima bidang paling rentan</h3><p class="muted an-note">Dari 5 pengerjaan terakhir tiap sub-materi.</p><ul class="an-list">${weak.map(x=>`<li>${chip(x.sec)}<span>${h(x.sub)}</span><b class="mono" style="color:${tone(x.p)}">${x.p}%</b><small>${x.q} soal</small></li>`).join("")||`<li class="muted">Belum ada sub-materi dengan minimal 5 soal.</li>`}</ul>${thin.length?`<p class="muted an-note" style="margin:10px 0 0">Belum dinilai karena soalnya kurang dari 5: ${thin.map(x=>h(x.sub)).join(", ")}.</p>`:""}</div>
-  <div class="an-card"><h3>Kecepatan (detik per soal)</h3>${pace.some(x=>x!=null)?`${line([{name:"Rata-rata",c:"var(--tiu)",v:pace}],labels,{max:Math.max(90,...pace.filter(x=>x!=null)),unit:" dtk",aria:"Tren kecepatan",ref:[{v:IDEAL,c:"var(--muted)"}]})}${key([["var(--tiu)","rata-rata"],["var(--muted)","jatah 55 dtk"]])}<h4>Sub-materi paling menyita waktu</h4>${slow.map((x,i)=>`<div class="an-hr"><span>${h(x.sub)}</span><span class="an-bar t"><i style="--w:${x.avgT/smax*100}%;--i:${i}"></i></span><b class="mono">${mmss(x.avgT)}</b></div>`).join("")}`:`<p class="muted">Data waktu mulai terkumpul dari pengerjaan setelah pembaruan ini.</p>`}</div>
- </div>`:`<div class="an-card muted">Rincian per sub-materi belum tersedia untuk catatan lama ini.</div>`}`; }
+  <div class="an-card"><h3>Kecepatan (detik per soal)</h3>${pace.some(x=>x!=null)?`<div class="an-two" style="margin:0"><div>${line([{name:"Rata-rata",c:"var(--tiu)",v:pace}],labels,{max:Math.max(90,...pace.filter(x=>x!=null)),unit:" dtk",aria:"Tren kecepatan",ref:[{v:IDEAL,c:"var(--muted)"}]})}${key([["var(--tiu)","rata-rata"],["var(--muted)","jatah 55 dtk"]])}</div><div><h4 style="margin-top:0">Sub-materi paling menyita waktu</h4>${slow.map((x,i)=>`<div class="an-hr"><span>${h(x.sub)}</span><span class="an-bar t"><i style="--w:${x.avgT/smax*100}%;--i:${i}"></i></span><b class="mono">${mmss(x.avgT)}</b></div>`).join("")}</div></div>`:`<p class="muted">Data waktu mulai terkumpul dari pengerjaan setelah pembaruan ini.</p>`}</div>`:`<div class="an-card muted">Rincian per sub-materi belum tersedia untuk catatan lama ini.</div>`}`; }
   async function openStats(){ if(document.querySelector(".an-ov"))return; const ov=document.createElement("div"); ov.className="an-ov"; ov.setAttribute("role","dialog"); ov.setAttribute("aria-label","Statistik pengerjaan");
     ov.innerHTML=`<div class="an-ovin"><div class="an-head an-ovtop"><h2>Statistik pengerjaan${typeof getName==="function"&&getName()?" "+h(getName()):""}</h2><button type="button" class="btn sm" data-anx>Tutup</button></div><div class="an an-body on"><p class="muted">Memuat riwayat...</p></div></div>`;
     document.body.appendChild(ov); const prev=document.documentElement.style.overflow; document.documentElement.style.overflow="hidden";
@@ -3604,19 +3771,20 @@ const AN=(()=>{
       el.addEventListener("click",ev=>{ const b=ev.target.closest("[data-jumpq]"); if(b)goQ(b); });
       el.addEventListener("keydown",ev=>{ if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches&&ev.target.matches("[data-jumpq]")){ ev.preventDefault(); goQ(ev.target); } });
     }
-    const show=()=>{ el.classList.add("on"); const svg=el.querySelector(".an-radar"); if(svg){const i=+(el.querySelector("[data-ant].on")||{dataset:{ant:0}}).dataset.ant; animateRadar(svg,D.tabs[i].items,false);} };
+    const showR=()=>{ const svg=el.querySelector(".an-radar"); if(svg){const i=+(el.querySelector("[data-ant].on")||{dataset:{ant:0}}).dataset.ant; animateRadar(svg,D.tabs[i].items,false);} };
     el.addEventListener("click",ev=>{const b=ev.target.closest("[data-ant]"); if(!b)return; const t=D.tabs[+b.dataset.ant]; tabOf.set(D.e,t.k); el.querySelectorAll("[data-ant]").forEach(x=>x.classList.toggle("on",x===b)); const box=el.querySelector(".an-rbox"); box.innerHTML=radarSVG(t.items); animateRadar(box.firstElementChild,t.items,false);});
     const inReveal=!!el.closest(".rvl");
     if(!inReveal&&was){ el.classList.add("on","still"); const svg=el.querySelector(".an-radar"); if(svg)animateRadar(svg,D.tabs[+el.querySelector("[data-ant].on")?.dataset.ant||0].items,true); return; }
-    const target=el.querySelector(".an-rbox")||el;
-    const io=new IntersectionObserver(es=>{ if(!es.some(x=>x.isIntersecting))return; const cover=document.querySelector(".rvl"); if(cover&&!inReveal)return; io.disconnect(); if(!inReveal)seen.add(D.e); show(); },{threshold:.3});
-    io.observe(target);
-    if(!inReveal){ const wait=new MutationObserver(()=>{ if(!document.querySelector(".rvl")){wait.disconnect(); io.unobserve(target); io.observe(target);} }); if(document.querySelector(".rvl"))wait.observe(document.body,{childList:true}); } }
+    const kids=[...el.children], rbox=el.querySelector(".an-rbox");
+    const io=new IntersectionObserver(es=>{ es.forEach(x=>{ if(!x.isIntersecting)return; io.unobserve(x.target); x.target.classList.add("on"); if(rbox&&x.target.contains(rbox))showR(); }); },{threshold:.12,rootMargin:"0px 0px -4% 0px"});
+    const start=()=>{ if(!inReveal)seen.add(D.e); kids.forEach(k=>io.observe(k)); };
+    const cover=document.querySelector(".rvl"), ready=()=>inReveal?cover.classList.contains("s3"):!document.querySelector(".rvl");
+    if(ready())start(); else { const wait=new MutationObserver(()=>{ if(!el.isConnected){wait.disconnect(); return;} if(ready()){wait.disconnect(); start();} }); wait.observe(inReveal?cover:document.body,inReveal?{attributes:true,attributeFilter:["class"]}:{childList:true}); } }
   const validAn=a=>Array.isArray(a)&&a.every(y=>Array.isArray(y)&&/^(TWK|TIU|TKP)\|/.test(y[0])&&y.slice(1).every(Number.isFinite));
   function init(){ new MutationObserver(()=>document.querySelectorAll(".an[data-an]:not([data-on])").forEach(mount)).observe(document.body,{childList:true,subtree:true});
     document.addEventListener("click",ev=>{ if(ev.target.closest("[data-anstats]"))openStats(); }); }
   if(document.body)init(); else document.addEventListener("DOMContentLoaded",init);
-  return {tick,times,pack,report,openStats,validAn,set source(f){source=f;},get source(){return source;}};
+  return {tick,times,pack,report,openStats,validAn,gate,secCard,meta,speed,halves,rows,timeHTML,timeItems,p1,id1,hms,dur,set source(f){source=f;},get source(){return source;}};
 })();
 const anBtn=`<button type="button" class="btn sm an-open" data-anstats>📊 Statistik pengerjaan</button>`;
 
@@ -3692,7 +3860,11 @@ const TBL=(()=>{
     return {match:m[0],tb:rows.length?shape(head,rows.map(r=>r.c)):null}; }
   const broken=s=>typeof s==="string"&&(/<table|<tr[\s>]|\\begin\{(tabular|array|table)/i.test(s)||findTables(s).tables.length>0);
   // merapikan satu objek soal (bentuk simpanan atau tampil). Mengembalikan {x, changes, left}
-  function fix(x0){
+  const TK=/\u27e6[^\u27e6\u27e7]*\u27e7/g;
+  function fix(x0){ if(!x0||![x0.q,x0.ex].some(v=>typeof v==="string"&&v.indexOf("\u27e6")>=0))return fix0(x0);
+    const keep=[], hide=v=>typeof v==="string"?v.replace(TK,m=>{keep.push(m); return "\u27e6k"+(keep.length-1)+"\u27e7";}):v, show=v=>typeof v==="string"?v.replace(/\u27e6k(\d+)\u27e7/g,(m,i)=>keep[+i]):v;
+    const r=fix0(Object.assign({},x0,{q:hide(x0.q),ex:hide(x0.ex)})); r.x.q=show(r.x.q); r.x.ex=show(r.x.ex); return r; }
+  function fix0(x0){
     const x=Object.assign({},x0), changes=new Set(), left=[];
     let q=typeof x.q==="string"?x.q:"", tb=x.tb&&typeof x.tb==="object"?x.tb:null;
     if(tb){ const rows=tb.r||tb.baris, head=tb.h||tb.kepala||null;
@@ -3803,6 +3975,20 @@ const hasImgTok=v=>typeof v==="string"&&v.indexOf("\u27e6img:")>=0;
 function splitImg(v){ v=String(v==null?"":v); const imgs=[]; const t=v.replace(IMG_RE,(m,u)=>{imgs.push(u);return "";}); return {t:imgs.length?t.replace(/[ \t]+\n/g,"\n").trim():t,imgs}; }
 const imgHTML=(u,c)=>`<img class="rimg${c?" "+c:""}" src="${u}" alt="Gambar pada soal" draggable="false" decoding="async">`;
 const imgBox=a=>a.length?`<div class="rimgs">${a.map(u=>imgHTML(u)).join("")}</div>`:"";
+// v1.4.2: teks, gambar, dan tabel boleh berselang-seling di "q" dan "ex".
+//   \u27e6img:...\u27e7 = gambar, \u27e6tabel\u27e7 = letak tabel utama (field tb), \u27e6tb:{"h":[...],"r":[...]}\u27e7 = tabel tambahan.
+// Tanpa penanda, tampilannya sama seperti dulu: tabel di bawah teks.
+const LAY_RE=/\u27e6(?:img:(data:image\/(?:webp|png|jpeg);base64,[A-Za-z0-9+\/=]+)|(tabel)|tb:([^\u27e6\u27e7]*))\u27e7/g;
+const hasLay=v=>typeof v==="string"&&(v.indexOf("\u27e6tabel\u27e7")>=0||v.indexOf("\u27e6tb:")>=0);
+const plainLay=v=>{ v=String(v==null?"":v); return v.indexOf("\u27e6")<0?v:v.replace(LAY_RE,"\n").replace(/[ \t]+\n/g,"\n").replace(/\n{2,}/g,"\n").trim(); };
+const tbTok=j=>{ try{ return cleanTb(JSON.parse(j)); }catch(e){ return null; } };
+function layHTML(src,tb,wrapT){ src=String(src==null?"":src); let out="", last=0, imgs=[], used=false; const flush=()=>{ if(imgs.length){out+=imgBox(imgs); imgs=[];} };
+  const text=t=>{ t=t.replace(/^\s*\n|\n\s*$/g,""); if(!t.trim())return; flush(); out+=wrapT(t); };
+  src.replace(LAY_RE,(m,u,mk,j,i)=>{ text(src.slice(last,i)); last=i+m.length; if(u)imgs.push(u); else { flush(); if(mk){ if(tb&&!used){used=true; out+=tblHTML(tb);} } else out+=tblHTML(tbTok(j)); } return m; });
+  text(src.slice(last)); flush(); return {html:out,used}; }
+const qBody=(q,cls)=>{ const w=t=>`<div class="${cls||"qtext"}">${txt(t)}</div>`, src=q.rs?q.q0:q.q; if(!q.rs)return w(q.q)+(q.qh||"")+tblHTML(q.tb); const r=layHTML(src,q.tb,w); return r.html+(q.qh||"")+(r.used?"":tblHTML(q.tb)); };
+const exBody=q=>q.rs&&q.ex0!=null?layHTML(q.ex0,q.tb,txt).html:txt(q.ex||"");
+const hasEx=q=>!!(q.ex||(q.rs&&q.ex0));
 const rasterIn=x=>!!x&&(hasImgTok(x.q)||hasImgTok(x.ex)||(Array.isArray(x.o)&&x.o.some(hasImgTok)));
 function unpackQ(x0){ if(x0&&typeof x0==="object"&&!rasterIn(x0))x0=TBL.fix(x0).x;
   try{ if(!x0||typeof x0!=="object")return null; const x=normRaw(x0); const st=!!x._stripped;
@@ -3818,12 +4004,13 @@ function unpackQ(x0){ if(x0&&typeof x0==="object"&&!rasterIn(x0))x0=TBL.fix(x0).
       if(sec==="TKP"){ if(!Array.isArray(x.s)||x.s.map(Number).slice().sort().join()!=="1,2,3,4,5")return null; q.s=x.s.map(Number); }
       else { const a=Number(x.a); if(!(Number.isInteger(a)&&a>=0&&a<5))return null; q.a=a; }
     }
-    if(!q.of){ const rq=splitImg(x.q), re=st?{t:"",imgs:[]}:splitImg(x.ex), ro=q.o.map(splitImg);
-      if(rq.imgs.length||re.imgs.length||ro.some(v=>v.imgs.length)){
+    if(q.of){ if(hasLay(x.q)||hasImgTok(x.q)||hasLay(x.ex)||hasImgTok(x.ex)){ q.rs=true; q.q0=String(x.q); q.q=plainLay(x.q); if(!st){q.ex0=String(x.ex||""); q.ex=plainLay(x.ex);} } }
+    else { const rq=splitImg(x.q), re=st?{t:"",imgs:[]}:splitImg(x.ex), ro=q.o.map(splitImg);
+      if(rq.imgs.length||re.imgs.length||ro.some(v=>v.imgs.length)||hasLay(x.q)||hasLay(x.ex)){
         q.rs=true; q.q0=String(x.q); q.o0=x.o.slice(); if(!st)q.ex0=String(x.ex||"");
-        q.q=rq.t; if(rq.imgs.length)q.qh=(q.qh||"")+imgBox(rq.imgs);
+        q.q=plainLay(rq.t);
         if(ro.some(v=>v.imgs.length)){ q.oh=true; q.o=ro.map(v=>(v.t?`<span class="rtx">${escM(v.t)}</span>`:"")+v.imgs.map(u=>imgHTML(u,"ropt")).join("")); }
-        if(!st){ q.ex=re.t; if(re.imgs.length)q.eh=imgBox(re.imgs); } } }
+        if(!st)q.ex=plainLay(re.t); } }
     const tb=cleanTb(x.tb); if(tb)q.tb=tb; if(x.p26)q.p26=true; if(typeof x.tp==="string")q.tp=x.tp.slice(0,30); toPK(q); if(x.fixed)q.fixed=true; if(x.ai)q.ai=true; const b=cleanBy(x.by); if(b)q.by=b; return q;
   }catch(e){return null;}
 }
@@ -3864,8 +4051,21 @@ function confirmBox(title,msg,ok){return new Promise(res=>{const m=document.crea
   m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:0">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-m="no">Batal</button><button class="btn" data-m="ok">${esc(ok||"Ya")}</button></div></div>`;
   document.body.appendChild(m); m.querySelector('[data-m="ok"]').focus();
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(e.target===m||b&&b.dataset.m==="no"){m.remove();res(false);}else if(b){m.remove();res(true);}};});}
-const APP_VER="v1.4.1(5)";
+const APP_VER="v1.4.2";
 const CHANGELOG=[
+  {v:"v1.4.2",d:"24 Des 2026",items:[
+    "Laporan hasil dirombak total: dibuka dengan kesimpulan utama, angka kunci, dan temuan terpenting, lalu jalur tercepat menaikkan nilai (sub-materi mana yang memberi poin terbanyak).",
+    "Grafik baru Waktu pengerjaan per bagian: batang TWK, TIU, dan TKP yang bergantian menampilkan lama waktu dan persentase, lengkap dengan garis jatah waktu. Muncul di pengumuman nilai, halaman hasil, ringkasan riwayat, dan Statistik.",
+    "Kamu kuat di dan Kamu lemah di kini memuat semua sub-materi, bukan hanya tiga, beserta poin yang hilang.",
+    "Persentase di cincin nilai kini nilai yang didapat dibagi nilai maksimum, bukan jumlah soal benar.",
+    "Angka proyeksi yang membingungkan diganti kalimat jelas: ambang untuk jumlah soal yang dikerjakan, selisih poinnya, dan perkiraan nilai bila dikerjakan penuh 110 soal.",
+    "Pembahasan per soal menampilkan hasil, pilihanmu dan kuncinya, waktu dibanding jatah, serta capaianmu di sub-materi itu. Ada saringan baru Menyita waktu.",
+    "Statistik pengerjaan dirombak: perkiraan nilai TO Full, rapor per bagian, laju kemajuan, semua kekuatan dan titik rentan, serta ke mana waktu latihan terpakai.",
+    "Perbaikan hitungan: stamina kini dibandingkan di dalam bagian yang sama (dulu tercampur antara TWK dan TKP), kelulusan ambang tidak lagi terbantu pembulatan, jatah waktu mengikuti durasi paketnya, dan konsistensi memakai simpangan baku.",
+    "Pembahasan per soal kini disimpan untuk semua riwayat (50 TO Full, 80 Simulasi Mini, 100 Custom), tidak lagi dihapus lebih dulu. Review hanya tertutup bila paketnya dihapus dari database.",
+    "★ Soal tersulit bisa menampung 500 soal, dengan halaman, saringan per bagian, dan pilihan jumlah soal saat latihan ulang. Soal bergambar besar yang dulu gagal ditandai kini bisa disimpan.",
+    "Soal dan konsep kunci bisa menampilkan teks, gambar, dan tabel berselang-seling sesuai urutan yang diatur di artefak pembuat soal."
+  ]},
   {v:"v1.4.1(5)",d:"14 Des 2026",items:[
     "Warna label PortalASN kini gradasi halus dari kuning ke biru tua."
   ]},
@@ -4376,7 +4576,7 @@ async function importPkg(text,nameIn,archFirst,rawSrc){
 }
 
 // ---------- riwayat lengkap & soal tersulit (tersimpan di database Supabase per akun) ----------
-const LIMIT={full:50,mini:80,custom:100}, RVL={full:10,mini:15,custom:20};
+const LIMIT={full:50,mini:80,custom:100}, RVL=LIMIT; // v1.4.2: pembahasan disimpan sebanyak riwayatnya
 const CAT_LBL={full:"TO Full",mini:"Simulasi Mini",custom:"Custom"};
 const CAT_RANGE={full:"100 soal ke atas",mini:"55 sampai 99 soal",custom:"di bawah 55 soal"};
 const catOf=n=>n>=100?"full":n>=55?"mini":"custom";
@@ -4443,9 +4643,11 @@ async function hydrateHard(){
   const miss=HARD.filter(h=>!h.q).map(h=>h.k);
   if(!miss.length||!sb||!USER)return;
   toast("Memuat daftar soal tersulit...");
-  const {data,error}=await sb.from("hard_questions").select("k,ans,q").eq("user_id",USER.id).in("k",miss);
-  if(error){ toast("Gagal memuat soal tersulit: "+error.message); return; }
-  (data||[]).forEach(r=>{ const h=HARD.find(x=>x.k===r.k); if(h){ h.ans=r.ans; h.q=r.q; } });
+  // dimuat bertahap supaya 500 soal tidak melewati batas panjang alamat permintaan
+  const parts=[]; for(let i=0;i<miss.length;i+=40)parts.push(miss.slice(i,i+40)); const data=[];
+  for(let i=0;i<parts.length;i+=4){ const rs=await Promise.all(parts.slice(i,i+4).map(p=>sb.from("hard_questions").select("k,ans,q").eq("user_id",USER.id).in("k",p)));
+    const bad=rs.find(r=>r.error); rs.forEach(r=>data.push(...(r.data||[]))); if(bad){ toast("Sebagian soal tersulit gagal dimuat: "+bad.error.message); break; } }
+  data.forEach(r=>{ const h=HARD.find(x=>x.k===r.k); if(h){ h.ans=r.ans; h.q=r.q; } });
 }
 const pendKey=()=>USER?"pend:"+USER.id:null;
 function getPending(){ const k=pendKey(); if(!k)return []; const a=store.get(k,[]); return Array.isArray(a)?a:[]; }
@@ -4778,8 +4980,8 @@ async function hydrateRiw(list){
   const miss=list.filter(h=>!Array.isArray(h.qs)||!h.qs.length).map(h=>h.id);
   if(!miss.length||!sb||!USER)return;
   toast("Menyiapkan data pembahasan lengkap...");
-  const {data}=await sb.from("histories").select("id,qs,ans,flag,tm").eq("user_id",USER.id).in("id",miss);
-  (data||[]).forEach(r=>{ const h=RIW.find(x=>x.id===r.id); if(h){h.qs=r.qs||[]; h.ans=r.ans||[]; h.flag=r.flag||[]; h.tm=r.tm||null;} });
+  const data=[]; for(let i=0;i<miss.length;i+=8){ const {data:d,error}=await sb.from("histories").select("id,qs,ans,flag,tm").eq("user_id",USER.id).in("id",miss.slice(i,i+8)); if(error){ toast("Sebagian pembahasan gagal dimuat: "+error.message); break; } data.push(...(d||[])); }
+  data.forEach(r=>{ const h=RIW.find(x=>x.id===r.id); if(h){h.qs=r.qs||[]; h.ans=r.ans||[]; h.flag=r.flag||[]; h.tm=r.tm||null;} });
 }
 function keepStat(list){ if(!list.length)return; list.forEach(h=>{ if(!STATLOG.some(x=>x.id===h.id))STATLOG.push(recStat(h)); }); }
 function trimStat(){}
@@ -4860,14 +5062,14 @@ async function addHistory(rec){
 }
 const tgl=t=>new Date(t).toLocaleString("id-ID",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
 function hardKey(q){ const s=JSON.stringify([q.sec,String(q.q).trim(),q.tb||0,q.qf||0,(q.of?q.of.map(f=>JSON.stringify(f)):q.o.slice()).sort()].concat(q.rs?[q.q0]:[])); let a=2166136261,b=5381; for(let i=0;i<s.length;i++){const c=s.charCodeAt(i); a=Math.imul(a^c,16777619); b=Math.imul(b,33)^c;} return "h"+(a>>>0).toString(36)+(b>>>0).toString(36)+s.length.toString(36); }
-const HARD_MAX=150, HARD_WARN=140;
+const HARD_MAX=500, HARD_WARN=480;
 const isHard=q=>{const k=hardKey(q); return HARD.some(h=>h.k===k);};
 function hardLimitModal(full){
   if(document.querySelector(".hlmodal"))return;
   const m=document.createElement("div"); m.className="modal hlmodal";
   const canOpen=S.screen!=="exam";
   m.innerHTML=`<div class="card" role="alertdialog" aria-modal="true" style="text-align:left">
-    <span class="wl-badge" style="margin-bottom:8px">${full?"Batas penuh (150/150)":"Pengingat kapasitas ("+HARD.length+"/"+HARD_MAX+")"}</span>
+    <span class="wl-badge" style="margin-bottom:8px">${full?"Batas penuh ("+HARD_MAX+"/"+HARD_MAX+")":"Pengingat kapasitas ("+HARD.length+"/"+HARD_MAX+")"}</span>
     <h3>${full?"Daftar ★ Soal tersulit sudah penuh!":"Slot ★ Soal tersulit hampir penuh"}</h3>
     <p class="muted" style="margin:0 0 12px;font-size:14.5px">${full?`Batas maksimal penyimpanan soal tersulit adalah <b>${HARD_MAX} soal</b>. Hapus dulu beberapa soal yang kini sudah terasa mudah agar kamu bisa menandai soal baru.`:`Kamu sudah menyimpan <b>${HARD.length} dari ${HARD_MAX} soal</b>. Sisa slot tinggal <b>${Math.max(0,HARD_MAX-HARD.length)} soal</b> — segera tinjau dan hapus soal yang sudah mulai kamu kuasai supaya daftar tetap fokus.`}</p>
     <div class="hmeter" style="max-width:none"><i style="width:${Math.min(100,Math.round(HARD.length/HARD_MAX*100))}%;background:${full?"var(--bad)":"var(--warn)"}"></i></div>
@@ -4894,7 +5096,7 @@ async function toggleHard(q,title,ans){
     const ok=navigator.onLine!==false && await dbSave("hard",[h],[]);
     if(!ok){ queuePendHard({act:"put",k,item:h}); toast(`Ditandai tersulit (${HARD.length}/${HARD_MAX}, offline) — akan disinkronkan saat internet kembali.`); }
     else toast(`Disimpan ke soal tersulit (${HARD.length}/${HARD_MAX}).`);
-    if(HARD.length>=HARD_WARN)hardLimitModal(false);
+    if(HARD.length===HARD_WARN||HARD.length>=HARD_MAX-5)hardLimitModal(false);
   }
 }
 const reRender=()=>{const y=scrollY; render(); scrollTo(0,y);};
@@ -4961,10 +5163,10 @@ document.addEventListener("click",ev=>{ if(ev.target.closest("input,button,a,lab
 function historyHTML(){
   setTimeout(pickSync,0);
   const n={full:0,mini:0,custom:0}; RIW.forEach(h=>n[catOf(riwLen(h))]++);
-  const next={}; Object.keys(LIMIT).forEach(c=>{ if(n[c]>=RVL[c]){ const l=RIW.filter(h=>catOf(riwLen(h))===c); next[l[l.length-1].id]=true; } });
   const rows=RIW.map(h=>({...h,n:riwLen(h),full:true})).concat(HI.map((h,i)=>({...h,n:h.max/5,legacy:i})),STATLOG.filter(x=>!RIW.some(r=>r.id===x.id)).map(x=>({...x,slog:x.id}))).sort((a,b)=>b.t-a.t);
   const all={full:0,mini:0,custom:0}; rows.forEach(h=>{ if(h.legacy==null)all[catOf(h.n)]++; });
-  const quota=Object.keys(LIMIT).map(c=>`<span class="chip qk k-${c}${n[c]>=RVL[c]?" new":""}" title="${CAT_RANGE[c]}"><i></i>${CAT_LBL[c]}: riwayat ${all[c]}/${LIMIT[c]} · review ${n[c]}/${RVL[c]}</span>`).join("");
+  const next={}; Object.keys(LIMIT).forEach(c=>{ if(all[c]>=LIMIT[c]){ const l=rows.filter(h=>h.legacy==null&&catOf(h.n)===c); next[l[l.length-1].id]=true; } });
+  const quota=Object.keys(LIMIT).map(c=>`<span class="chip qk k-${c}${all[c]>=LIMIT[c]?" new":""}" title="${CAT_RANGE[c]}, ${n[c]} dengan pembahasan lengkap"><i></i>${CAT_LBL[c]}: ${all[c]}/${LIMIT[c]} riwayat</span>`).join("");
   const pp=Math.max(5,Math.min(25,Math.round(Number(PREF.hPage)||10)));
   const pages=Math.max(1,Math.ceil(rows.length/pp));
   const curP=Math.max(1,Math.min(pages,S.hPage||1)); S.hPage=curP;
@@ -4973,15 +5175,15 @@ function historyHTML(){
   const hCol=hn>=HARD_MAX?"var(--bad)":hn>=HARD_WARN?"var(--warn)":"var(--tiu)";
   const hMsg=hn===0?`Masih <b>0/${HARD_MAX}</b> — belum ada soal tersulit, kamu butuh tantangan lagi!`
     :hn<30?`Masih <b>${hn}/${HARD_MAX}</b> — kamu butuh tantangan lagi!`
-    :hn<100?`<b>${hn}/${HARD_MAX}</b> soal tersimpan — koleksi latihan yang mantap.`
+    :hn<250?`<b>${hn}/${HARD_MAX}</b> soal tersimpan — koleksi latihan yang mantap.`
     :hn<HARD_WARN?`<b>${hn}/${HARD_MAX}</b> soal tersimpan — sisihkan waktu untuk menghapus yang sudah dikuasai.`
     :hn<HARD_MAX?`<b style="color:var(--warn)">⚠ ${hn}/${HARD_MAX} (hampir penuh!)</b> — segera hapus soal yang sudah terasa gampang.`
     :`<b style="color:var(--bad)">⚠ ${HARD_MAX}/${HARD_MAX} (penuh!)</b> — hapus soal yang sudah dikuasai agar bisa menambah yang baru.`;
   return `<div class="an-histhead"><h2 class="sec" id="riw">Riwayat pengerjaan ${NM()}</h2></div>
  <div class="hbar"><div class="hq">${quota}</div><div class="hi">${warnBox()}
- <details class="info"><summary>ⓘ Aturan penyimpanan</summary><div>${Object.keys(LIMIT).map(c=>CAT_LBL[c]+": "+CAT_RANGE[c]).join(" · ")}.<br>Agar database cloud tetap ringan dan cepat, pembahasan lengkap (review) disimpan untuk <b>${RVL.full} TO Full, ${RVL.mini} Simulasi Mini, dan ${RVL.custom} Custom</b> terbaru. Riwayat yang lebih lama otomatis diringkas menjadi nilai dan statistik saja (tanpa soal) hingga <b>${LIMIT.full} TO Full, ${LIMIT.mini} Simulasi Mini, dan ${LIMIT.custom} Custom</b> per akun. Lewat batas itu riwayat tertua dihapus. Bila Admin menghapus sebuah paket, riwayatnya tetap ada tetapi review per soal ditutup permanen (nilai, statistik, dan insight tetap bisa dilihat lewat ringkasan) dan tidak lagi dihitung dalam kuota review. Bila paket hanya diarsipkan Admin, review tetap bisa dibuka seperti biasa.</div></details>${anBtn}</div></div>
+ <details class="info"><summary>ⓘ Aturan penyimpanan</summary><div>${Object.keys(LIMIT).map(c=>CAT_LBL[c]+": "+CAT_RANGE[c]).join(" · ")}.<br>Setiap akun menyimpan sampai <b>${LIMIT.full} TO Full, ${LIMIT.mini} Simulasi Mini, dan ${LIMIT.custom} Custom</b>, <b>semuanya lengkap dengan pembahasan per soal</b>. Lewat batas itu riwayat tertua dihapus. Bila Admin menghapus sebuah paket, riwayatnya tetap ada tetapi review per soal ditutup permanen (nilai, statistik, dan insight tetap bisa dilihat lewat ringkasan), karena soalnya sudah tidak ada di database. Bila paket hanya diarsipkan Admin, review tetap bisa dibuka seperti biasa.</div></details>${anBtn}</div></div>
  ${(()=>{const pn=RIW.filter(h=>h._pending).length+getPendSess().length; return pn?`<div class="pend-bar" role="alert"><div><b>⚠ ${pn} riwayat belum tersinkron ke server.</b><br>Koneksi terputus saat pengumpulan jawaban sehingga tersimpan sementara di penyimpanan lokal perangkatmu. Hubungkan segera ke internet agar dinilai &amp; disimpan resmi oleh server — jangan hapus cache browser sebelum tersinkron.</div><button type="button" class="btn sm" data-act="syncpend">Coba sinkronkan</button></div>`:"";})()}
- <div class="panel" style="margin-top:0;overflow-x:auto">${rows.length?`<table class="hist${PICKING?" picking":""}"><thead><tr><th><input type="checkbox" class="pk" data-pickall aria-label="Pilih semua">Waktu</th><th>Paket</th><th>Jenis</th><th>TWK</th><th>TIU</th><th>TKP</th><th>Total</th><th>Durasi</th></tr></thead><tbody>${pageRows.map(h=>`<tr class="k-${catOf(h.n)}${(h.attempt||1)>1?" att2":""}${h.pkg_gone?" gone":""}" ${h.full&&!h.slog?'data-open title="Klik baris untuk membuka review"':h.slog?'data-open title="Klik baris untuk melihat ringkasan nilai dan statistik"':""}><td style="white-space:nowrap">${h.legacy==null?`<input type="checkbox" class="pk" data-pick="${h.slog||h.id}" ${PICK.has(h.slog||h.id)?"checked":""} aria-label="Pilih riwayat ini">`:""}${tgl(h.t)}</td><td>${esc(h.title)}${h.ext?" "+extTag(h.ext):""}${PKX.histBadges(h)}${h.gate&&!h.slog?(h.peek_open?` <span class="hnote warn" title="Pembahasan pengerjaan tidak wajar ini sudah dibuka. Tercatat permanen.">pembahasan diintip</span>`:` <span class="hnote warn" title="Pengerjaan terdeteksi tidak wajar. Pembahasan dibuka setelah verifikasi 2 kali.">🔒 pembahasan dikunci</span>`):""}${h._pending?` <span class="hnote warn" title="Belum terbackup ke server — tersimpan sementara di perangkat ini">⚠ Riwayat ini belum terbackup</span>`:next[h.id]?` <span class="hnote warn">review dihapus berikutnya</span>`:h.slog?(h.pkg_gone?` <span class="hnote bad" title="Paket soal ini dihapus Admin, jadi review per soal ditutup permanen. Nilai, statistik, dan insight tetap tersimpan.">paket dihapus</span>`:h.gate?` <span class="hnote warn" title="Dikumpulkan terlalu cepat atau terlalu sedikit soal terjawab sebelum v1.4.1, saat server masih menahan kunci dan pembahasan. Nilai dan statistiknya tetap tersimpan.">kunci ditahan</span>`:` <span class="hnote" title="Review sudah tidak tersedia, nilai dan statistiknya tetap disimpan">tanpa review</span>`):h.full?"":` <span class="hnote" title="Dikerjakan sebelum fitur review ada">ringkasan saja</span>`}</td><td><span class="ktag k-${catOf(h.n)}">${CAT_LBL[catOf(h.n)]}</span></td>${["TWK","TIU","TKP"].map(s=>`<td class="n">${h.sc[s]?h.sc[s].raw+"/"+h.sc[s].max:"-"}</td>`).join("")}<td class="n tot"><b>${h.total}</b>/${h.max}<i class="bar" style="--p:${h.max?Math.round(h.total/h.max*100):0}%"></i></td><td class="n dur"><span class="dtime">${fmtT(h.used)}</span><span class="dock">${h.full&&!h.slog?`<button class="ib go" data-review="${h.id}" title="Review" aria-label="Review">${ICO.play}</button>`:h.slog?`<button class="ib go sum" data-hsum="${h.slog}" title="Ringkasan nilai &amp; statistik" aria-label="Ringkasan nilai dan statistik">${XIC.stat}</button>`:""}<button class="ib del" ${h.slog?`data-sdel="${h.slog}"`:h.full?`data-hdel="${h.id}"`:`data-ldel="${h.legacy}"`} title="Hapus" aria-label="Hapus">${ICO.bin}</button></span></td></tr>`).join("")}</tbody></table>${PKX.histLegend(rows)}
+ <div class="panel" style="margin-top:0;overflow-x:auto">${rows.length?`<table class="hist${PICKING?" picking":""}"><thead><tr><th><input type="checkbox" class="pk" data-pickall aria-label="Pilih semua">Waktu</th><th>Paket</th><th>Jenis</th><th>TWK</th><th>TIU</th><th>TKP</th><th>Total</th><th>Durasi</th></tr></thead><tbody>${pageRows.map(h=>`<tr class="k-${catOf(h.n)}${(h.attempt||1)>1?" att2":""}${h.pkg_gone?" gone":""}" ${h.full&&!h.slog?'data-open title="Klik baris untuk membuka review"':h.slog?'data-open title="Klik baris untuk melihat ringkasan nilai dan statistik"':""}><td style="white-space:nowrap">${h.legacy==null?`<input type="checkbox" class="pk" data-pick="${h.slog||h.id}" ${PICK.has(h.slog||h.id)?"checked":""} aria-label="Pilih riwayat ini">`:""}${tgl(h.t)}</td><td>${esc(h.title)}${h.ext?" "+extTag(h.ext):""}${PKX.histBadges(h)}${h.gate&&!h.slog?(h.peek_open?` <span class="hnote warn" title="Pembahasan pengerjaan tidak wajar ini sudah dibuka. Tercatat permanen.">pembahasan diintip</span>`:` <span class="hnote warn" title="Pengerjaan terdeteksi tidak wajar. Pembahasan dibuka setelah verifikasi 2 kali.">🔒 pembahasan dikunci</span>`):""}${h._pending?` <span class="hnote warn" title="Belum terbackup ke server — tersimpan sementara di perangkat ini">⚠ Riwayat ini belum terbackup</span>`:next[h.id]?` <span class="hnote warn">riwayat terhapus berikutnya</span>`:h.slog?(h.pkg_gone?` <span class="hnote bad" title="Paket soal ini dihapus Admin, jadi review per soal ditutup permanen. Nilai, statistik, dan insight tetap tersimpan.">paket dihapus</span>`:h.gate?` <span class="hnote warn" title="Dikumpulkan terlalu cepat atau terlalu sedikit soal terjawab sebelum v1.4.1, saat server masih menahan kunci dan pembahasan. Nilai dan statistiknya tetap tersimpan.">kunci ditahan</span>`:` <span class="hnote" title="Review sudah tidak tersedia, nilai dan statistiknya tetap disimpan">tanpa review</span>`):h.full?"":` <span class="hnote" title="Dikerjakan sebelum fitur review ada">ringkasan saja</span>`}</td><td><span class="ktag k-${catOf(h.n)}">${CAT_LBL[catOf(h.n)]}</span></td>${["TWK","TIU","TKP"].map(s=>`<td class="n">${h.sc[s]?h.sc[s].raw+"/"+h.sc[s].max:"-"}</td>`).join("")}<td class="n tot"><b>${h.total}</b>/${h.max}<i class="bar" style="--p:${h.max?Math.round(h.total/h.max*100):0}%"></i></td><td class="n dur"><span class="dtime">${fmtT(h.used)}</span><span class="dock">${h.full&&!h.slog?`<button class="ib go" data-review="${h.id}" title="Review" aria-label="Review">${ICO.play}</button>`:h.slog?`<button class="ib go sum" data-hsum="${h.slog}" title="Ringkasan nilai &amp; statistik" aria-label="Ringkasan nilai dan statistik">${XIC.stat}</button>`:""}<button class="ib del" ${h.slog?`data-sdel="${h.slog}"`:h.full?`data-hdel="${h.id}"`:`data-ldel="${h.legacy}"`} title="Hapus" aria-label="Hapus">${ICO.bin}</button></span></td></tr>`).join("")}</tbody></table>${PKX.histLegend(rows)}
  <div class="hpag"><div class="hpag-l"><span>Menampilkan <b class="mono">${startIdx+1}–${Math.min(rows.length,startIdx+pp)}</b> dari <b class="mono">${rows.length}</b> riwayat</span><div class="hpag-opt" tabindex="0" aria-label="Atur jumlah riwayat per halaman"><span class="hpag-ic" aria-hidden="true">${XIC.slid}</span><label class="hpag-sz"><span>Per halaman</span><input type="number" id="hPerPage" min="5" max="25" value="${pp}" aria-label="Jumlah riwayat per halaman (5 sampai 25)"></label></div></div>
  ${pages>1?`<div class="hpag-r"><button type="button" class="btn ghost sm" data-hpg="${curP-1}" ${curP<=1?"disabled":""} aria-label="Halaman sebelumnya">‹</button><span class="mono">Hal ${curP} / ${pages}</span><button type="button" class="btn ghost sm" data-hpg="${curP+1}" ${curP>=pages?"disabled":""} aria-label="Halaman berikutnya">›</button></div>`:""}</div>`:`<div class="empty">Belum ada riwayat.</div>`}</div>
  <div class="toolbar" style="align-items:center"><button class="btn ghost sm" data-act="backup">Unduh cadangan</button><label class="btn ghost sm">${isAdmin()?"Gabungkan cadangan (tryout atau simulasi)":"Impor ★ soal tersulit dari cadangan"}<input type="file" id="rf" accept=".json,application/json" hidden></label><button class="btn ghost sm" type="button" data-pickmode>Pilih untuk diunduh</button><button class="btn sm" type="button" data-pickdl hidden disabled></button></div>
@@ -4989,12 +5191,14 @@ function historyHTML(){
  <div class="panel" style="margin-top:0;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><div class="muted" style="font-size:14.5px;max-width:70ch"><div>${hMsg}</div><div class="hmeter" aria-hidden="true"><i style="width:${hPct}%;background:${hCol}"></i></div>${HLK.note()}<details class="info"><summary>ⓘ Tentang daftar ini</summary><div>Tekan tombol ★ saat mengerjakan atau membaca pembahasan. Maksimal <b>${HARD_MAX} soal</b> per akun (pengingat muncul mulai soal ke-${HARD_WARN}). Daftar ini tidak terhapus otomatis dan tetap ada walau paket atau riwayatnya dihapus.</div></details></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost sm" data-act="hardlist" ${HARD.length?"":"disabled"}>Buka daftar</button><button class="btn sm" data-act="hardrun" ${HARD.length?"":"disabled"}>Latihan ulang</button></div></div>`;
 }
 function hardHTML(){
-  const items=HARD.map(h=>({h,q:unpackQ(h.q)})).filter(x=>x.q);
+  const allI=HARD.map(h=>({h,q:unpackQ(h.q)})).filter(x=>x.q), fl=S.hlF||"", secN=s=>allI.filter(x=>x.q.sec===s).length;
+  const pick=fl?allI.filter(x=>x.q.sec===fl):allI, PP=20, pages=Math.max(1,Math.ceil(pick.length/PP)), pg=Math.max(1,Math.min(pages,S.hlP||1)), items=pick.slice((pg-1)*PP,pg*PP); S.hlP=pg;
+  const nav=pages>1?`<div class="hpag-r"><button type="button" class="btn ghost sm" data-hlp="${pg-1}" ${pg<=1?"disabled":""} aria-label="Halaman sebelumnya">‹</button><span class="mono">Hal ${pg} / ${pages}</span><button type="button" class="btn ghost sm" data-hlp="${pg+1}" ${pg>=pages?"disabled":""} aria-label="Halaman berikutnya">›</button></div>`:"";
   return `<header class="top"><div class="wrap">${brand()}<div class="tbar"><button class="btn ghost sm" data-act="home">Kembali ke beranda</button><i class="tbsep" aria-hidden="true"></i>${viewBtns()}</div></div></header>
-<main class="wrap scr"><h2 class="sec">★ Soal tersulit (${items.length}/${HARD_MAX})</h2><p class="muted" style="font-size:14.5px">Klik soal untuk membuka kunci dan pembahasannya.</p>${HLK.note()}
+<main class="wrap scr"><h2 class="sec">★ Soal tersulit (${allI.length}/${HARD_MAX})</h2><p class="muted" style="font-size:14.5px">Klik soal untuk membuka kunci dan pembahasannya.</p>${HLK.note()}${allI.length?`<div class="hlbar"><div class="an-seg">${[["","Semua",allI.length],...["TWK","TIU","TKP"].map(s=>[s,s,secN(s)])].filter(x=>x[2]||!x[0]).map(([k,l,n])=>`<button type="button" data-hlf="${k}" class="${fl===k?"on":""}">${l} <span class="mono">${n}</span></button>`).join("")}</div>${nav}</div>`:""}
  ${items.length?items.map(({h,q})=>`<details class="rv hd"><summary><span class="chip ${q.sec}">${q.sec}</span> <span class="chip">${esc(q.sub)}</span> ${p26chip(q)} ${rsChip(q)} ${esc(q.q.replace(/\s+/g," ").slice(0,120))}${q.q.length>120?"...":""}<small class="muted" style="display:block">${esc(h.title)} · ditandai ${tgl(h.t)}</small></summary>
-  <div class="qtext" style="margin-top:12px">${txt(q.q)}</div>${q.qh||""}${tblHTML(q.tb)}<div class="opts">${q.o.map((o,j)=>{const key=q.sec==="TKP"?q.s[j]===5:j===q.a; return `<div class="opt ${key?"right":h.ans===j?(q.sec==="TKP"&&q.s[j]===4?"sc4":q.sec==="TKP"&&q.s[j]===3?"sc3":"wrong"):""}"><span class="L">${LET[j]}</span><span style="flex:1">${q.oh?o:escM(o)}</span>${h.ans===j?`<span class="tag you">Jawaban ${NM()}</span>`:""}${q.sec==="TKP"?`<span class="tag sc s${q.s[j]>=3?q.s[j]:"12"}">skor ${q.s[j]}</span>`:key?`<span class="tag key">Kunci</span>`:""}<div class="why">${escM(q.oe[j])}</div></div>`;}).join("")}</div>${q.ex||q.eh?`<div class="concept"><b>Konsep kunci</b>${txt(q.ex||"")}${q.eh||""}</div>`:""}
-  <div style="margin-top:12px"><button class="btn ghost sm" data-hrem="${h.k}" style="color:var(--bad)">Hapus dari soal tersulit</button></div></details>`).join(""):`<div class="empty panel">Belum ada soal tersulit.</div>`}<div style="height:40px"></div></main>`;
+  <div style="margin-top:12px">${qBody(q)}</div><div class="opts">${q.o.map((o,j)=>{const key=q.sec==="TKP"?q.s[j]===5:j===q.a; return `<div class="opt ${key?"right":h.ans===j?(q.sec==="TKP"&&q.s[j]===4?"sc4":q.sec==="TKP"&&q.s[j]===3?"sc3":"wrong"):""}"><span class="L">${LET[j]}</span><span style="flex:1">${q.oh?o:escM(o)}</span>${h.ans===j?`<span class="tag you">Jawaban ${NM()}</span>`:""}${q.sec==="TKP"?`<span class="tag sc s${q.s[j]>=3?q.s[j]:"12"}">skor ${q.s[j]}</span>`:key?`<span class="tag key">Kunci</span>`:""}<div class="why">${escM(q.oe[j])}</div></div>`;}).join("")}</div>${hasEx(q)?`<div class="concept"><b>Konsep kunci</b>${exBody(q)}</div>`:""}
+  <div style="margin-top:12px"><button class="btn ghost sm" data-hrem="${h.k}" style="color:var(--bad)">Hapus dari soal tersulit</button></div></details>`).join(""):`<div class="empty panel">Belum ada soal tersulit.</div>`}${nav?`<div class="hlbar" style="justify-content:center">${nav}</div>`:""}<div style="height:40px"></div></main>`;
 }
 async function backup(){
   await dbReady;
@@ -5349,7 +5553,9 @@ function rvSection(e,idxs,art,filtersHTML){
   const body=!idxs.length?`<div class="empty panel">Tidak ada soal pada filter ini.</div>`:mode==="one"
     ?`<div class="rvnav"><button class="btn ghost sm" data-rvnav="-1" ${pos<=0?"disabled":""}>‹ Sebelumnya</button><span class="mono muted">${pos+1} / ${idxs.length}${idxs.length<e.qs.length?" (tersaring)":""}</span><button class="btn ghost sm" data-rvnav="1" ${pos>=idxs.length-1?"disabled":""}>Berikutnya ›</button></div>${art(cur)}<div class="rvnav"><button class="btn ghost sm" data-rvnav="-1" ${pos<=0?"disabled":""}>‹ Sebelumnya</button><span></span><button class="btn sm" data-rvnav="1" ${pos>=idxs.length-1?"disabled":""}>Berikutnya ›</button></div>`
     :"";
+  const rs=AN.meta(e).rows, no=rs.filter(r=>!r.ok&&!r.blank&&r.sec!=="TKP"), t4=rs.filter(r=>!r.ok&&!r.blank&&r.sec==="TKP"), bl=rs.filter(r=>r.blank);
   return `<h2 class="sec" id="rvbox">Pembahasan setiap soal</h2>
+ <div class="rvsum">${no.length?`<span><b>${no.length}</b> salah, <b>${no.length*5}</b> poin hilang</span>`:""}${t4.length?`<span><b>${t4.length}</b> TKP belum skor 5, <b>${t4.reduce((a,r)=>a+5-r.v,0)}</b> poin hilang</span>`:""}${bl.length?`<span><b>${bl.length}</b> kosong, <b>${bl.length*5}</b> poin hilang</span>`:""}${!no.length&&!t4.length&&!bl.length?"<span>Semua soal bernilai penuh.</span>":""}</div>
  <div class="rvbar"><div class="filters" style="margin:0">${filtersHTML}</div></div>
  <div class="exam rvlay"><div class="rvmain">${body}</div>
  <aside class="side rvside"><div class="box"><h4>Peta soal</h4><div class="ngrid">${g}</div>
@@ -5412,7 +5618,7 @@ document.addEventListener("click",ev=>{ const v=ev.target.closest("[data-view]")
 function showReveal(r,title,usedSec,exam){
   const reduce=RM();
   const secs=["TWK","TIU","TKP"].filter(s=>r.sec[s]), all=secs.length===3;
-  const proj=s=>Math.round(r.sec[s].raw*STD[s].n/r.sec[s].n), pass=all&&secs.every(s=>proj(s)>=STD[s].pg);
+  const okS=s=>AN.gate(s,r.sec[s]).pass, pass=all&&secs.every(okS);
   const pct=r.max?r.total/r.max:0, C=2*Math.PI*88;
   const subs=Object.values(r.subs).sort((a,b)=>secs.indexOf(a.sec)-secs.indexOf(b.sec)||a.raw/a.max-b.raw/b.max);
   const col=p=>p>=.8?"var(--good)":p>=.6?"var(--warn)":"var(--bad)";
@@ -5421,10 +5627,10 @@ function showReveal(r,title,usedSec,exam){
    <div class="rvl-top"><div class="rvl-t">${esc(title)}</div><div class="rvl-sub">${r.max/5} soal · ${fmtT(usedSec||0)} terpakai${exam&&exam.ext?` · bukan mode ujian (${extTxt(exam.ext)})`:""}</div></div>
    <div class="rvl-hero"><svg viewBox="0 0 200 200" class="rvl-ring"><circle cx="100" cy="100" r="88" class="bgc"/><circle cx="100" cy="100" r="88" class="fgc" style="stroke-dasharray:${C};stroke-dashoffset:${C}"/></svg>
     <div class="rvl-num"><b id="rvlN">0</b><small>dari ${r.max}</small></div></div>
-   <div class="rvl-msg" id="rvlMsg"><p>${NM()}, nilaimu <b>${r.total}</b> dari <b>${r.max}</b> (${Math.round(pct*100)}%). Kalau semua soal dijawab dengan benar, nilainya <b>${r.max}</b>${r.max-r.total>0?`, jadi masih ada <b>${r.max-r.total}</b> poin yang bisa dikejar`:", sempurna"}.</p>
-    ${all?`<span class="verdict ${pass?"pass":"fail"}">${pass?"Memenuhi seluruh ambang batas":"Belum memenuhi ambang batas: "+secs.filter(s=>proj(s)<STD[s].pg).join(", ")}</span>`:`<span class="verdict info">Latihan per bagian</span>`}</div>
+   <div class="rvl-msg" id="rvlMsg"><p>${NM()}, nilaimu <b>${r.total}</b> dari <b>${r.max}</b>, atau <b>${AN.p1(r.total,r.max)}%</b> dari nilai maksimum.${r.max-r.total>0?` Masih ada <b>${r.max-r.total} poin</b> yang bisa dikejar.`:" Sempurna!"}</p>
+    ${all?`<span class="verdict ${pass?"pass":"fail"}">${pass?"Memenuhi seluruh ambang batas":"Belum memenuhi ambang batas: "+secs.filter(s=>!okS(s)).join(", ")}</span>`:`<span class="verdict info">Latihan per bagian</span>`}</div>
    <div class="rvl-dash" id="rvlDash">
-    <div class="rvl-secs">${secs.map((s,i)=>{const x=r.sec[s], p=x.raw/x.max; return `<div class="rvl-card" style="--i:${i}"><div class="rvl-ch"><span class="chip ${s}">${s}</span><b class="mono" data-to="${x.raw}">0</b><small>/${x.max}</small></div><div class="rvl-bar"><i style="--w:${p*100}%;background:var(--${s.toLowerCase()})"></i>${x.n===STD[s].n?`<u style="left:${STD[s].pg/STD[s].max*100}%" title="Ambang ${STD[s].pg}"></u>`:""}</div><div class="rvl-cm">${s==="TKP"?`Skor 5: ${x.ok}`:`Benar ${x.ok} dari ${x.n}`}${x.n===STD[s].n?` · ambang ${STD[s].pg}`:` · proyeksi ${proj(s)} (ambang ${STD[s].pg})`}</div></div>`;}).join("")}</div>
+    <div class="rvl-secs">${secs.map((s,i)=>{const x=r.sec[s]; return `<div class="rvl-card" style="--i:${i};--w:${x.raw/x.max*100}%">${AN.secCard(s,x,"").replace(`<b>${x.raw}<small>`,`<b><span data-to="${x.raw}">0</span><small>`)}</div>`;}).join("")}</div>
     ${exam?AN.report(exam,usedSec):""}
    </div>
    <div class="rvl-act"><button class="btn big" id="rvlGo">Lihat pembahasan</button><span class="muted" id="rvlHint">Klik di mana saja untuk mempercepat</span></div>
@@ -5762,7 +5968,7 @@ const BTI=(()=>{
     if(d.run!=null&&b.classList.contains("redo"))return I.redo; if(a==="begin"||d.run!=null)return I.play; if(a==="home")return /^batal/i.test(t)?I.x:I.home; if(d.del!=null)return I.trash; if(d.arch!=null)return /keluar/i.test(t)?I.unarch:I.arch; if(b.hasAttribute("data-archmgr"))return I.slid;
     if(a==="prev")return I.left; if(a==="next")return I.right; if(a==="flag")return I.flag; if(a==="hard"||d.hard!=null)return I.star; if(a==="ask")return I.done;
     if(a==="backup")return I.down; if(a==="imp")return I.save; if(d.rvnav!=null)return +d.rvnav<0?I.left:I.right; if(d.rvmode)return d.rvmode==="one"?I.one:I.list;
-    if(d.filter)return {all:I.grid,no:I.x,ok:I.check,blank:I.empty,flag:I.ask,hard:I.star}[d.filter]||null;
+    if(d.filter)return {all:I.grid,no:I.x,ok:I.check,blank:I.empty,flag:I.ask,hard:I.star,slow:I.bolt}[d.filter]||null;
     if(b.hasAttribute("data-pickmode"))return /batal/i.test(t)?I.x:I.square; if(b.hasAttribute("data-pickdl"))return I.down; if(b.hasAttribute("data-pickall"))return I.check;
     if(b.id==="rvlGo")return I.eye; if(b.hasAttribute("data-anx"))return I.x; if(b.tagName==="LABEL"&&/gabung|impor/i.test(t))return I.merge; return null; };
   function one(b){ if(b.closest(".modal,.pkmenu-pop,.pkhist-pop,.ntf-pop,.mon,.upd-bar,.ev-z,.learn-scr")||b.classList.contains("pk-mini")||b.classList.contains("pk-sug")||[...b.children].some(c=>c.classList.contains("ic")))return;
@@ -5786,11 +5992,10 @@ function FX(){
   if(typeof S==="undefined")return; if(S.screen!=="result"){ fxKey=null; return; }
   const big=document.querySelector(".res-head .total .big:not([data-fx])"); if(!big||document.querySelector(".rvl"))return; big.dataset.fx=1;
   const num=big.firstChild, val=parseInt(num.nodeValue,10)||0;
-  const cnt=k=>{ const c=document.querySelector(`[data-filter="${k}"] .cnt`); return c?+c.textContent:0; };
-  const ok=cnt("ok"), tot=cnt("all"), part=tot?Math.min(1,ok/tot):0, C=2*Math.PI*56;
-  big.parentElement.classList.add("hasring"); big.parentElement.insertAdjacentHTML("beforeend",`<div class="ring" role="img" aria-label="${Math.round(part*100)}% soal dijawab benar, ${ok} dari ${tot}"><svg viewBox="0 0 140 140" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="1" x2="1" y2="0"><stop offset="0"/><stop offset="1"/></linearGradient></defs><circle class="tr" cx="70" cy="70" r="56"/><circle class="pr" cx="70" cy="70" r="56" transform="rotate(-90 70 70)" stroke="url(#rg)" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><div><b>0%</b><span>benar ${ok}/${tot}</span></div></div>`);
+  const sc=S.result&&S.result.score||{total:0,max:0}, part=sc.max?Math.min(1,sc.total/sc.max):0, C=2*Math.PI*56;
+  big.parentElement.classList.add("hasring"); big.parentElement.insertAdjacentHTML("beforeend",`<div class="ring" role="img" aria-label="${AN.p1(sc.total,sc.max)}% dari nilai maksimum, ${sc.total} dari ${sc.max} poin"><svg viewBox="0 0 140 140" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="1" x2="1" y2="0"><stop offset="0"/><stop offset="1"/></linearGradient></defs><circle class="tr" cx="70" cy="70" r="56"/><circle class="pr" cx="70" cy="70" r="56" transform="rotate(-90 70 70)" stroke="url(#rg)" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><div><b>0%</b><span>dari maksimum</span></div></div>`);
   const ring=big.parentElement.lastElementChild, pr=ring.querySelector(".pr"), st=ring.querySelectorAll("stop"), tx=ring.querySelector("b");
-  const draw=k=>{ const v=part*k, hue=Math.round(135*Math.pow(v,1.3)); pr.style.strokeDashoffset=C*(1-v); pr.style.opacity=v?1:0; st[0].style.stopColor=`hsl(${Math.max(0,hue-28)} 78% 50%)`; st[1].style.stopColor=`hsl(${hue+12} 72% 44%)`; tx.textContent=Math.round(v*100)+"%"; };
+  const draw=k=>{ const v=part*k, hue=Math.round(135*Math.pow(v,1.3)); pr.style.strokeDashoffset=C*(1-v); pr.style.opacity=v?1:0; st[0].style.stopColor=`hsl(${Math.max(0,hue-28)} 78% 50%)`; st[1].style.stopColor=`hsl(${hue+12} 72% 44%)`; tx.textContent=(k>=1?AN.p1(sc.total,sc.max):Math.round(v*100))+"%"; };
   const fresh=fxKey!==S.result; fxKey=S.result; if(!fresh||still){ draw(1); return; }
   countUp(1700,150,draw); slot(big,num,val);
   document.querySelectorAll(".secbars .sb").forEach((sb,i)=>{ const bar=sb.querySelector(".bar i"), mark=sb.querySelector(".bar u"); if(!bar)return; bar.style.transformOrigin="0 50%";
@@ -6048,14 +6253,14 @@ const extTag=x=>x?`<span class="chip xchip${x<0?" sul":""}" title="${x<0?"Dikerj
 function insights(e,r){
   const n=getName()||"kamu", N=`<b>${esc(n)}</b>`, nn=esc(n), out=[]; const pct=r.max?Math.round(r.total/r.max*100):0;
   const pick=a=>a[Math.floor(Math.random()*a.length)];
-  const secs=["TWK","TIU","TKP"].filter(s=>r.sec[s]), all=secs.length===3; const proj=s=>Math.round(r.sec[s].raw*STD[s].n/r.sec[s].n);
-  const projTot=all?secs.reduce((a,s)=>a+proj(s),0):null;
+  const secs=["TWK","TIU","TKP"].filter(s=>r.sec[s]), all=secs.length===3; const G=s=>AN.gate(s,r.sec[s]);
+  const projTot=all?secs.reduce((a,s)=>a+G(s).est,0):null;
   const openMsg=pct>=85?pick([`Luar biasa, ${N}! Capaian <b>${pct}%</b> (${r.total}/${r.max}) menunjukkan penguasaan materi yang sangat matang.`,`Tajam sekali, ${N}! <b>${pct}%</b> poin berhasil diamankan — tinggal jaga ketenangan agar performa ini stabil di hari-H.`])
     :pct>=75?pick([`Mantap, ${N}! <b>${pct}%</b> poin berhasil kamu kumpulkan. Performa yang solid dan siap bersaing.`,`Keren, ${N}! Capaian <b>${pct}%</b> sudah berada di jalur kompetitif, sedikit polesan lagi bisa menembus 85%.`])
     :pct>=65?pick([`Bagus, ${N}. Capaianmu <b>${pct}%</b>. Fondasinya sudah kuat, tinggal menambal beberapa sub-materi yang masih bocor.`,`Cukup solid, ${N} (<b>${pct}%</b>). Kamu sudah paham sebagian besar pola soal, sekarang fokus ke soal bernilai tinggi.`])
     :pct>=45?pick([`${N}, capaianmu <b>${pct}%</b>. Masih ada ruang besar untuk melesat, dan rincian di bawah bisa jadi peta belajar yang tepat sasaran.`,`Langkah yang bagus untuk evaluasi, ${N} (<b>${pct}%</b>). Dari sini kita bisa lihat persis materi mana yang paling cepat mendongkrak nilaimu.`])
     :pick([`Tidak apa-apa, ${N}. Capaian <b>${pct}%</b> hari ini justru alarm berharga untuk tahu materi mana yang perlu dibedah dari dasar.`,`Tetap tenang, ${N} (<b>${pct}%</b>). Semua peserta hebat juga pernah mulai dari skor pemanasan seperti ini.`]);
-  out.push(openMsg+(projTot!=null&&e.qs.length<110?` Jika diproyeksikan ke skala TO Full 110 soal, nilaimu setara <b>${projTot}/550</b>.`:""));
+  out.push(openMsg+(projTot!=null&&e.qs.length<110?` Dengan kemampuan yang sama di TO Full 110 soal, perkiraan nilaimu sekitar <b>${projTot} dari 550</b>.`:""));
   const tNow=S.result&&S.result.t;
   const others=RIW.concat(STATLOG).filter(h=>h.t!==tNow&&(!tNow||h.t<tNow));
   const prev=others.filter(h=>h.title===e.title&&h.max===r.max).sort((a,b)=>b.t-a.t)[0];
@@ -6066,10 +6271,10 @@ function insights(e,r){
     if(Math.abs(diffCat)>=4)out.push(diffCat>0?`Dibanding rata-rata ${sameCat.length} sesi <b>${CAT_LBL[catOf(e.qs.length)]}</b> sebelumnya (${avgCat}%), kali ini kamu <b>unggul +${diffCat} poin persen</b>!`:`Capaian kali ini berada <b>${-diffCat} poin persen di bawah</b> rata-rata sesi ${CAT_LBL[catOf(e.qs.length)]} kamu (${avgCat}%). Cek apakah faktor waktu atau materi tertentu yang memengaruhi.`);
   }
   if(all){
-    const miss=secs.filter(s=>proj(s)<STD[s].pg);
-    if(miss.length)out.push(`Yang masih di bawah ambang: ${miss.map(s=>`<b>${s}</b> (proyeksi ${proj(s)}, butuh ${STD[s].pg} — kurang ${STD[s].pg-proj(s)} poin)`).join(", ")}. Fokuskan latihan minggu ini ke sana, ${nn}.`);
+    const miss=secs.filter(s=>!G(s).pass);
+    if(miss.length)out.push(`Yang masih di bawah ambang: ${miss.map(s=>`<b>${s}</b> (${r.sec[s].raw} poin, ambang untuk ${r.sec[s].n} soal ini ${G(s).need}, kurang ${-G(s).gap})`).join(", ")}. Fokuskan latihan minggu ini ke sana, ${nn}.`);
     else {
-      const margins=secs.map(s=>({s,m:proj(s)-STD[s].pg})).sort((a,b)=>a.m-b.m);
+      const margins=secs.map(s=>({s,m:G(s).gap})).sort((a,b)=>a.m-b.m);
       out.push(`Ketiga bagian melewati ambang batas! Margin paling aman di <b>${margins[margins.length-1].s}</b> (+${margins[margins.length-1].m} poin), sedangkan yang paling tipis di <b>${margins[0].s}</b> (+${margins[0].m} poin di atas ambang).`);
     }
   }
@@ -6090,12 +6295,10 @@ function insights(e,r){
     else if(rush.length>=3)out.push(`Ada <b>${rush.length} soal</b> dijawab kurang dari 15 detik dan salah (rata-rata keseluruhan ${avgT} dtk/soal). Kurangi terburu-buru agar tidak terjebak kata negatif seperti "kecuali" atau "bukan".`);
     else out.push(`Tempo pengerjaanmu cukup rapi dengan rata-rata <b>${avgT} detik per soal</b>${avgT>60?" — coba sedikit percepat agar tetap punya sisa waktu koreksi di akhir.":" (dalam batas ideal 55 detik/soal)."}`);
   }
-  if(e.qs.length>=20){
-    const half=Math.floor(e.qs.length/2);
-    const accRange=(a,b)=>{ let raw=0,max=0; for(let i=a;i<b;i++){ const q=e.qs[i], ans=e.ans[i]; raw+=ans==null?0:q.sec==="TKP"?q.s[ans]:(ans===q.a?5:0); max+=5; } return Math.round(raw/max*100); };
-    const h1=accRange(0,half), h2=accRange(half,e.qs.length);
-    if(h1-h2>=12)out.push(`Stamina perlu dijaga: akurasimu turun dari <b>${h1}%</b> di paruh awal menjadi <b>${h2}%</b> di paruh akhir. Biasakan mengambil jeda napas 10 detik tiap 30 soal.`);
-    else if(h2-h1>=10)out.push(`<i>Strong finish!</i> Akurasimu justru meningkat dari <b>${h1}%</b> di paruh awal menjadi <b>${h2}%</b> di paruh akhir — daya fokusmu makin panas menjelang selesai.`);
+  const hv=e.qs.length>=20?AN.halves(AN.meta(e).rows):null; // dibandingkan di dalam bagian yang sama
+  if(hv){
+    if(hv.a-hv.b>=12)out.push(`Stamina perlu dijaga: di bagian yang sama, capaianmu turun dari <b>${hv.a}%</b> di paruh awal menjadi <b>${hv.b}%</b> di paruh akhir. Biasakan mengambil jeda napas 10 detik tiap 30 soal.`);
+    else if(hv.b-hv.a>=10)out.push(`<i>Strong finish!</i> Di bagian yang sama, capaianmu naik dari <b>${hv.a}%</b> di paruh awal menjadi <b>${hv.b}%</b> di paruh akhir. Fokusmu makin panas menjelang selesai.`);
   }
   const blank=e.ans.filter(x=>x==null).length;
   if(blank)out.push(`Ada <b>${blank} soal kosong</b>, ${nn}. Di SKD tidak ada pengurangan nilai, jadi menebak tetap punya peluang, sedangkan kosong pasti nol.`);
@@ -6825,11 +7028,12 @@ const PKX=(()=>{
     const pct=r=>r.max?Math.round(r.raw/r.max*100):0, tone=p=>p>=75?"var(--good)":p>=55?"var(--warn)":"var(--bad)";
     const aw=h.sc&&h.sc._away;
     const note=h.pkg_gone?`<div class="pkx-warn" role="alert"><b>Review soal tidak bisa diakses lagi secara permanen</b><small>Admin sudah menghapus paket soal ini, jadi pembahasan per soal ikut ditutup. Nilai, statistik, insight, dan catatan waktu di bawah tetap tersimpan.</small></div>`
-      :h.gate?`<div class="pkx-warn soft"><b>Kunci jawaban dan pembahasan ditahan server</b><small>${h.gate==="sedikit"?"Terlalu sedikit soal yang terjawab (kurang dari 20%)":"Ujian ini dikumpulkan terlalu cepat (kurang dari 3 detik per soal)"}, dan riwayat ini dibuat sebelum aturan review dibuka penuh (v1.4.1), jadi pembahasan per soalnya tidak tersimpan. Ini bukan karena kuota review penuh. Nilai dan statistiknya tetap tersimpan, dan riwayat ini tidak memakai kuota review. Pengerjaan baru yang disimpan selalu mendapat pembahasan lengkap.</small></div>`
-      :`<div class="pkx-warn soft"><small>Pembahasan per soal riwayat ini sudah diringkas karena melewati kuota review terbaru. Nilai dan statistiknya tetap tersimpan.</small></div>`;
+      :h.gate?`<div class="pkx-warn soft"><b>Kunci jawaban dan pembahasan ditahan server</b><small>${h.gate==="sedikit"?"Terlalu sedikit soal yang terjawab (kurang dari 20%)":"Ujian ini dikumpulkan terlalu cepat (kurang dari 3 detik per soal)"}, dan riwayat ini dibuat sebelum aturan review dibuka penuh (v1.4.1), jadi pembahasan per soalnya tidak tersimpan. Nilai dan statistiknya tetap tersimpan. Pengerjaan baru yang disimpan selalu mendapat pembahasan lengkap.</small></div>`
+      :`<div class="pkx-warn soft"><small>Pembahasan per soal riwayat ini sudah diringkas sebelum v1.4.2, saat kuota review masih terbatas. Nilai dan statistiknya tetap tersimpan.</small></div>`;
     const html=`${note}<div class="pkx-sum-top"><span>${tgl(h.t)}</span>${(h.attempt||1)>1?`<span class="hnote att">↻ pengerjaan ke-${h.attempt}</span>`:""}<span class="ktag k-${catOf(h.n||Math.round((h.max||0)/5))}">${CAT_LBL[catOf(h.n||Math.round((h.max||0)/5))]}</span></div>
       <div class="pkx-sum-grid">${secs.map(s=>`<div><small style="color:var(--${s.toLowerCase()})">${s}</small><b class="mono">${h.sc[s].raw}<span class="muted">/${h.sc[s].max}</span></b></div>`).join("")}<div class="tot"><small>Total</small><b class="mono">${h.total}<span class="muted">/${h.max}</span></b></div><div><small>Durasi</small><b class="mono">${fmtT(h.used||0)}</b></div></div>
       ${aw&&Number(aw.c)>0?`<p class="muted" style="font-size:13px;margin:8px 0 0">⚠ Audit Fokus: ${Number(aw.c)}× meninggalkan layar (total ${fmtT(Number(aw.s)||0)}).</p>`:""}
+      ${rows.some(r=>r.t>0)?`<div class="an on" style="margin-top:12px">${AN.timeHTML(AN.timeItems(rows.map(r=>({...r,tn:r.t>=0?r.n:0,t:Math.max(0,r.t)}))),{free:h.ext<0,ideal:h.base>0&&h.max?h.base/(h.max/5):0})}</div>`:""}
       ${rows.length?`<div class="pkx-sum-tbl"><table><thead><tr><th>Sub-materi</th><th>Soal</th><th>Benar / skor 5</th><th>Kosong</th><th>Capaian</th><th>Rata-rata waktu</th></tr></thead><tbody>${rows.map(r=>`<tr><td><span class="chip ${r.sec}">${r.sec}</span> ${esc(r.sub)}</td><td class="mono">${r.n}</td><td class="mono">${r.ok}</td><td class="mono">${r.bl}</td><td class="mono" style="color:${tone(pct(r))};font-weight:800">${pct(r)}%</td><td class="mono">${r.t>=0&&r.n?Math.round(r.t/r.n)+" dtk":"-"}</td></tr>`).join("")}</tbody></table></div>`:`<p class="muted">Rincian per sub-materi tidak tersedia untuk catatan ini.</p>`}`;
     modalBox({title:h.title||"Ringkasan riwayat",html,ok:"Tutup",noCancel:true,wide:true});
   }
@@ -6839,7 +7043,7 @@ const PKX=(()=>{
     const fresh=STATLOG.filter(h=>h.pkg_gone&&!seen.includes(h.id)); if(!fresh.length)return;
     store.set(k,seen.concat(fresh.map(h=>h.id)).slice(-300));
     const titles=[...new Set(fresh.map(h=>h.title))];
-    modalBox({title:"Paket soal dihapus Admin",html:`<p style="margin:0 0 8px">Review per soal untuk riwayat berikut <b>sudah tidak bisa diakses lagi secara permanen</b> karena Admin menghapus paket soalnya:</p><ul class="pkx-list">${titles.slice(0,8).map(t=>`<li>${esc(t)}</li>`).join("")}${titles.length>8?`<li>+${titles.length-8} paket lainnya</li>`:""}</ul><p class="muted" style="margin:8px 0 0;font-size:13.5px">Nilai, statistik, insight, dan catatan waktu pengerjaannya tetap tersimpan dan bisa dibuka lewat ringkasan di tabel Riwayat. Riwayat ini juga tidak lagi dihitung kuota review.</p>`,ok:"Mengerti",noCancel:true});
+    modalBox({title:"Paket soal dihapus Admin",html:`<p style="margin:0 0 8px">Review per soal untuk riwayat berikut <b>sudah tidak bisa diakses lagi secara permanen</b> karena Admin menghapus paket soalnya:</p><ul class="pkx-list">${titles.slice(0,8).map(t=>`<li>${esc(t)}</li>`).join("")}${titles.length>8?`<li>+${titles.length-8} paket lainnya</li>`:""}</ul><p class="muted" style="margin:8px 0 0;font-size:13.5px">Nilai, statistik, insight, dan catatan waktu pengerjaannya tetap tersimpan dan bisa dibuka lewat ringkasan di tabel Riwayat.</p>`,ok:"Mengerti",noCancel:true});
   }
 
   // ---- pintasan riwayat sebelumnya dari kartu paket ----
@@ -7520,7 +7724,7 @@ function briefHTML(){
   </div>`:""}
   ${extPanel(e)}
   ${qtaBriefHTML(e)}
-  ${e.pkgId&&RIW.filter(h=>catOf(riwLen(h))===catOf(n)).length>=RVL[catOf(n)]?(()=>{const l=RIW.filter(h=>catOf(riwLen(h))===catOf(n)), o=l[l.length-1]; return `<div class="danger brise" role="alert" style="--d:11;margin-top:14px"><b>Batas review ${CAT_LBL[catOf(n)]} sudah penuh (${RVL[catOf(n)]}).</b> Setelah TO ini dikumpulkan, pembahasan tertua tidak bisa dibuka lagi: ${esc(o.title)}, ${tgl(o.t)}. Nilai dan statistiknya tetap ada. Review dulu atau unduh cadangan bila masih dibutuhkan.</div>`;})():""}
+  ${e.pkgId?(()=>{const l=RIW.concat(STATLOG.filter(x=>!RIW.some(r=>r.id===x.id))).filter(h=>catOf(riwLen(h))===catOf(n)).sort((a,b)=>b.t-a.t); if(l.length<LIMIT[catOf(n)])return ""; const o=l[l.length-1]; return `<div class="danger brise" role="alert" style="--d:11;margin-top:14px"><b>Riwayat ${CAT_LBL[catOf(n)]} sudah penuh (${LIMIT[catOf(n)]}).</b> Setelah TO ini dikumpulkan, riwayat tertua akan terhapus: ${esc(o.title)}, ${tgl(o.t)}. Unduh cadangan dulu bila masih dibutuhkan.</div>`;})():""}
   <div class="bact stagger"><button class="btn big" data-act="begin" style="--d:11">${e.go||(e.go=GOTXT(e))}</button><button class="btn ghost" data-act="home" style="--d:12">Batal</button></div><div class="vdock">${viewBtns()}</div></main>`;
 }
 
@@ -7602,7 +7806,7 @@ function examHTML(){
   const ans=e.ans.filter(x=>x!=null).length;
   return `<div class="ebar"><div class="wrap">${brand(true)}<div class="ttl">${esc(e.title)} ${extTag(e.ext)}</div><div class="net-bar-slot" id="netBarSlot"></div>${netBadgeHTML()}<div class="timer${e.ext<0?" free":""}" id="timer" role="timer"${e.ext<0?' title="Mode Sultan: tanpa batas waktu. Jam ini hanya mencatat lama pengerjaan."':""}>--:--</div>${EV.violHTML()}${EV.saveBadgeHTML()}${viewBtns()}<button class="btn sm" data-act="ask">Selesai</button></div></div>
 <main class="wrap">${EV.saveBarHTML()}<div class="exam"><div><div class="qcard">${isSecActive()?`<div class="sec-wm-layer" style="${examWmStyle()}" aria-hidden="true"></div><div class="sec-blur-veil" role="alert"><div class="sec-blur-card"><b>🔒 Layar Soal Dikaburkan</b><small>Keamanan aktif saat layar kehilangan fokus atau terdeteksi tangkapan layar. Klik di sini untuk kembali mengerjakan.</small></div></div>`:""}<div class="qmeta"><span class="num">Soal ${i+1} dari ${n}</span>${real?"":`<span class="chip ${q.sec}">${q.sec}</span><span class="chip">${esc(q.sub)}</span>${aiChip(q)}${p26chip(q)}`}</div>
- <div class="qtext">${txt(q.q)}</div>${q.qh||""}${tblHTML(q.tb)}<div class="opts ${isFig?"figs":""}">${opts}</div>
+ ${qBody(q)}<div class="opts ${isFig?"figs":""}">${opts}</div>
  <div class="gest"><span><b>● Tahan</b> simpan &amp; lanjut</span><span><b>➜ Geser kanan</b> ragu-ragu &amp; lanjut</span></div>
  <div class="qnav"><button class="btn ghost" data-act="prev" ${i===0?"disabled":""}>Sebelumnya</button><button class="btn ghost flag ${e.flag[i]?"on":""}" data-act="flag">${e.flag[i]?"Ragu-ragu ✓":"Tandai ragu-ragu"}</button><button class="btn ghost hard ${isMk(q,i)?"on":""}" data-act="hard" aria-pressed="${isMk(q,i)}">${isMk(q,i)?"★ Soal tersulit ✓":"☆ Tandai tersulit"}</button><span class="sp"></span>${(()=>{const t=nextTarget(e); return i<n-1||t!=null?`<button class="btn" data-act="next">${t!=null&&t!==i+1?`Berikutnya: no. ${t+1}`:"Berikutnya"}</button>`:`<button class="btn" data-act="ask">Selesai dan lihat hasil</button>`;})()}</div></div></div>
  <aside class="side"><div class="box"><h4>Progres</h4><div style="display:flex;justify-content:space-between;font-size:14px"><span>${ans} dari ${n} terjawab</span><span class="mono">${Math.round(ans/n*100)}%</span></div><div class="prog"><i style="width:${ans/n*100}%"></i></div></div>
@@ -7784,36 +7988,52 @@ async function submit(){
   render(); scrollTo(0,0);
   if(shouldSave||!anomalies.length)showReveal(r,e.title,used,e);
 }
+// v1.4.2: angka pendamping nilai, termasuk pembanding dari riwayat sendiri
+function resFacts(e,r,used,all){
+  const F=[], add=(l,v,s)=>F.push(`<div><span>${l}</span><b>${v}</b><small>${s}</small></div>`), secs=Object.keys(r.sec), t0=S.result.t||Date.now();
+  add("Waktu terpakai",fmtT(used),e.ext<0?"tanpa batas waktu":e.dur>0?`dari ${fmtT(e.dur)}${used<e.dur-30?`, sisa ${fmtT(e.dur-used)}`:""}`:"");
+  if(all&&r.max<550)add("Perkiraan TO Full",secs.reduce((a,s)=>a+AN.gate(s,r.sec[s]).est,0)+" / 550","bila mengerjakan 110 soal");
+  add("Poin yang belum diraih",r.max-r.total,`dari ${r.max} poin`);
+  const old=RIW.concat(STATLOG).filter(h=>h.t<t0&&h.max>0), prev=old.filter(h=>h.title===e.title&&h.max===r.max).sort((a,b)=>b.t-a.t)[0];
+  const sg=d=>d>0?`<span style="display:inline;color:var(--good);font-size:inherit">+${d}</span>`:d<0?`<span style="display:inline;color:var(--bad);font-size:inherit">−${-d}</span>`:"sama";
+  if(prev)add("Dibanding pengerjaan lalu",sg(r.total-prev.total),`dulu ${prev.total}, ${tgl(prev.t)}`);
+  else { const c=catOf(e.qs.length), k=old.filter(h=>catOf(riwLen(h))===c); if(k.length>=2){ const a=Math.round(k.reduce((x,h)=>x+h.total/h.max*100,0)/k.length), d=Math.round(r.total/r.max*100)-a; add(`Dibanding rata-rata ${CAT_LBL[c]}`,sg(d),`poin persen, rata-ratamu ${a}% dari ${k.length} pengerjaan`); } }
+  return `<div class="res-facts">${F.join("")}</div>`; }
 function resultHTML(){
   const {exam:e,score:r,used}=S.result, secs=["TWK","TIU","TKP"].filter(s=>r.sec[s]), all=secs.length===3;
-  const proj=s=>Math.round(r.sec[s].raw*STD[s].n/r.sec[s].n), pass=all&&secs.every(s=>proj(s)>=STD[s].pg);
-  const verdict=all?(pass?`<span class="verdict pass">Memenuhi seluruh ambang batas</span>`:`<span class="verdict fail">Belum memenuhi ambang batas: ${secs.filter(s=>proj(s)<STD[s].pg).join(", ")}</span>`):`<span class="verdict info">Latihan per bagian, kelulusan tidak dinilai</span>`;
-  const bars=secs.map(s=>{const x=r.sec[s]; return `<div class="sb"><div class="top"><span><span class="chip ${s}">${s}</span><span class="sname">${STD[s].name}</span></span><b>${x.raw}<span class="muted" style="font-size:14px">/${x.max}</span></b></div><div class="bar"><i style="width:${x.raw/x.max*100}%;background:var(--${s.toLowerCase()})"></i><u style="left:${STD[s].pg/STD[s].max*100}%"></u></div><div class="meta"><span class="mis">${s==="TKP"?BTI.mi("star",x.ok,"soal skor 5"):BTI.mi("check",x.ok+"/"+x.n,"benar")}${BTI.mi("empty",x.blank,"kosong")}</span><span class="mis">${x.n===STD[s].n?"":BTI.mi("trend",proj(s),"proyeksi")}${BTI.mi("target",STD[s].pg,"ambang batas")}</span></div></div>`;}).join("");
+  const okS=s=>AN.gate(s,r.sec[s]).pass, pass=all&&secs.every(okS), M=AN.meta(e);
+  const verdict=all?(pass?`<span class="verdict pass">Memenuhi seluruh ambang batas</span>`:`<span class="verdict fail">Belum memenuhi ambang batas: ${secs.filter(s=>!okS(s)).join(", ")}</span>`):`<span class="verdict info">Latihan per bagian, kelulusan tidak dinilai</span>`;
+  const bars=secs.map(s=>AN.secCard(s,r.sec[s],STD[s].name)).join("");
   const subs=Object.values(r.subs).sort((a,b)=>a.sec.localeCompare(b.sec)||a.raw/a.max-b.raw/b.max);
   const F=S.filter, isOk=(q,a)=>q.sec==="TKP"?(a!=null&&q.s[a]===5):a===q.a;
-  const keep=(q,i)=>{const a=e.ans[i]; if(F==="all")return true; if(["TWK","TIU","TKP"].includes(F))return q.sec===F; if(F==="blank")return a==null; if(F==="flag")return e.flag[i]; if(F==="hard")return isHard(q); return F==="ok"?isOk(q,a):(!isOk(q,a)&&a!=null);};
+  const keep=(q,i)=>{const a=e.ans[i]; if(F==="all")return true; if(["TWK","TIU","TKP"].includes(F))return q.sec===F; if(F==="blank")return a==null; if(F==="flag")return e.flag[i]; if(F==="hard")return isHard(q); if(F==="slow")return ["so","sx"].includes(AN.speed(M.rows[i],M.ideal).k); return F==="ok"?isOk(q,a):(!isOk(q,a)&&a!=null);};
   const fbtn=(k,l)=>`<button class="${F===k?"on":""}" data-filter="${k}">${l} <span class="mono">${e.qs.filter(keep.bind(null)).length&&k===F?e.qs.filter((q,i)=>keep(q,i)).length:""}</span></button>`;
   const idxs=e.qs.map((q,i)=>i).filter(i=>keep(e.qs[i],i));
   const art=i=>{const q=e.qs[i], a=e.ans[i], ok=isOk(q,a);
     const opts=q.o.map((o,j)=>{let c="opt"; if(q.sec==="TKP"){if(q.s[j]===5)c+=" right"; else if(a===j)c+=q.s[j]===4?" sc4":q.s[j]===3?" sc3":" wrong";} else {if(j===q.a)c+=" right"; else if(a===j)c+=" wrong";}
       return `<div class="${c}"><span class="L">${LET[j]}</span><span style="flex:1">${q.oh?o:escM(o)}</span>${a===j?`<span class="tag you">Jawaban ${NM()}</span>`:""}${q.sec==="TKP"?`<span class="tag sc s${q.s[j]>=3?q.s[j]:"12"}">skor ${q.s[j]}</span>`:j===q.a?`<span class="tag key">Kunci</span>`:""}<div class="why">${escM(q.oe[j])}</div></div>`;}).join("");
-    const head=q.sec==="TKP"?(a==null?"Tidak dijawab (0)":`Skor ${q.s[a]} dari 5`):(a==null?"Tidak dijawab (0)":ok?"Benar (+5)":"Salah (0)");
-    return `<article class="rv ${q.sec==="TKP"?"tkp":a==null?"skip":ok?"ok":"no"}" id="rv${i}"><div class="qmeta"><span class="num">No. ${i+1}</span><span class="chip ${q.sec}">${q.sec}</span><span class="chip">${esc(q.sub)}</span>${p26chip(q)}${rsChip(q)}${aiChip(q)}${e.flag[i]?`<span class="chip">Ragu-ragu</span>`:""}<b style="font-size:14px">${head}</b><button class="btn ghost sm hard ${isHard(q)?"on":""}" data-hard="${i}" style="margin-left:auto">${isHard(q)?"★ Tersulit ✓":"☆ Tandai tersulit"}</button></div><div class="qtext">${txt(q.q)}</div>${q.qh||""}${tblHTML(q.tb)}<div class="opts">${opts}</div>${e.dist?distHTML(q,a,e.dist[i],e.distN):""}${q.ex||q.eh?`<div class="concept"><b>Konsep kunci</b>${txt(q.ex||"")}${q.eh||""}</div>`:""}</article>`;};
-  const cntF=k=>e.qs.filter((q,i)=>{const a=e.ans[i]; if(k==="all")return true; if(["TWK","TIU","TKP"].includes(k))return q.sec===k; if(k==="blank")return a==null; if(k==="flag")return e.flag[i]; if(k==="hard")return isHard(q); return k==="ok"?isOk(q,a):(!isOk(q,a)&&a!=null);}).length;
+    const m=M.rows[i], sp=AN.speed(m,M.ideal), g=M.sub.get(q.sec+"|"+q.sub), best=q.sec==="TKP"?q.s.indexOf(5):q.a, avgT=g&&g.tn?g.t/g.tn:null, tm=Math.max(m.t||0,M.ideal,avgT||0)*1.05;
+    const pick=a==null?`Tidak kamu jawab. ${q.sec==="TKP"?"Skor 5":"Kuncinya"} ada di opsi <b>${LET[best]}</b>.`:a===best?`Kamu memilih <b>${LET[a]}</b>, ${q.sec==="TKP"?"opsi dengan skor tertinggi":"sesuai kunci"}.`:`Kamu memilih <b>${LET[a]}</b>${q.sec==="TKP"?` (skor ${q.s[a]}), skor 5 ada di <b>${LET[best]}</b>`:`, kuncinya <b>${LET[best]}</b>`}.`;
+    return `<article class="rv ${q.sec==="TKP"?"tkp":a==null?"skip":ok?"ok":"no"}" id="rv${i}" style="--vc:${sp.c}"><div class="qmeta rv-h"><span class="num">No. ${i+1}</span><span class="chip ${q.sec}">${q.sec}</span><span class="chip">${esc(q.sub)}</span>${p26chip(q)}${rsChip(q)}${aiChip(q)}${e.flag[i]?`<span class="chip">Ragu-ragu</span>`:""}<button class="btn ghost sm hard ${isHard(q)?"on":""}" data-hard="${i}">${isHard(q)?"★ Tersulit ✓":"☆ Tandai tersulit"}</button></div>
+ <div class="rv-v"><b>${m.v}<small>/5</small></b><strong>${sp.l}</strong><span>${pick} ${sp.d}</span></div>
+ ${m.t!=null||g?`<div class="rv-m">${m.t!=null?`<div><span>Waktumu</span><b class="mono">${fmtT(m.t)}</b><div class="rv-tb" style="--w:${m.t/tm*100}%;--m:${M.ideal/tm*100}%"><i></i><u title="Jatah per soal"></u></div><small>jatah ${fmtT(M.ideal)}${avgT!=null&&g.n>1?`, rata-ratamu di sub ini ${fmtT(avgT)}`:""}</small></div>`:""}${g?`<div><span>Sub-materi ini</span><b class="mono">${q.sec==="TKP"?`${g.raw}/${g.max} poin`:`${g.ok} dari ${g.n} benar`}</b><small>${Math.round(g.raw/g.max*100)}% capaian di ${g.n} soal ${esc(q.sub)}</small></div>`:""}</div>`:""}
+ ${qBody(q)}<div class="rv-l">${q.sec==="TKP"?"Skor tiap pilihan":"Pilihan jawaban"}</div><div class="opts">${opts}</div>${e.dist?distHTML(q,a,e.dist[i],e.distN):""}${hasEx(q)?`<div class="concept"><b>Konsep kunci</b>${exBody(q)}</div>`:""}</article>`;};
+  const cntF=k=>e.qs.filter((q,i)=>{const a=e.ans[i]; if(k==="all")return true; if(["TWK","TIU","TKP"].includes(k))return q.sec===k; if(k==="blank")return a==null; if(k==="flag")return e.flag[i]; if(k==="hard")return isHard(q); if(k==="slow")return ["so","sx"].includes(AN.speed(M.rows[i],M.ideal).k); return k==="ok"?isOk(q,a):(!isOk(q,a)&&a!=null);}).length;
   // v1.3.0: tombol cetak hanya muncul di pembahasan TO Serentak yang Admin-nya mengizinkan (pdf_ok)
   const pdfOn=!!(S.result&&S.result.evrv&&S.result.pdf&&S.result.pdf.ok);
   return `<header class="top"><div class="wrap">${brand()}<div class="tbar"><button class="btn ghost sm" data-act="home">Kembali ke beranda</button>${pdfOn?`<button class="btn ghost sm" data-evpdf title="Membuka kotak cetak peramban. Pilih tujuan Simpan sebagai PDF.">Simpan PDF soal &amp; pembahasan</button>`:""}<i class="tbsep" aria-hidden="true"></i>${viewBtns()}</div></div></header>
-<main class="wrap scr">${(S.result.attempt||1)>1?`<div class="status att-note" style="max-width:none">↻ <b>Pengerjaan ulang ke-${S.result.attempt}</b> untuk paket ini. Baris riwayatnya ditandai warna emas agar mudah dibandingkan dengan pengerjaan sebelumnya.</div>`:""}${S.result.practice?`<div class="status" style="max-width:none">Mode <b>Latihan Ulang ★ Soal Tersulit</b> — hasil dan pembahasan ditampilkan lengkap untuk evaluasi mandiri (tidak mengubah statistik tryout resmi).</div>`:S.result.unsaved?`<div class="status" style="max-width:none">Pengerjaan ini <b>tidak disimpan ke riwayat &amp; statistik</b> atas pilihanmu (terdeteksi anomali). Pembahasan tetap bisa kamu pelajari di bawah.</div>`:""}${S.result.pending?`<div class="pend-bar" role="alert" style="margin-top:14px"><div><b>⚠ Riwayat ini belum terbackup ke server.</b><br>Server tak bisa menyimpan riwayatmu sekarang, dan akan tersimpan di penyimpanan lokal perangkatmu. Hubungkan segera ke internet agar riwayatmu ditambahkan, jangan hapus cache/data browsermu sebelum terhubung ke internet.</div><button type="button" class="btn sm" data-act="syncpend">Coba sinkronkan</button></div>`:""}${S.result.when?`<div class="status" style="max-width:none">${NM()} sedang meninjau riwayat pengerjaan ${tgl(S.result.when)}.</div>`:""}<div class="res-head"><div class="total"><div class="muted" style="font-weight:700">Hasil ${NM()} · ${esc(e.title)} · ${e.qs.length} soal · ${fmtT(used)} terpakai</div>${e.ext?`<div style="margin-top:6px">${extTag(e.ext)}</div>`:""}<div class="big" style="margin-top:10px">${r.total}<small> / ${r.max}</small></div>${verdict}</div><div class="total"><div class="secbars">${bars}</div></div></div>
+<main class="wrap scr">${(S.result.attempt||1)>1?`<div class="status att-note" style="max-width:none">↻ <b>Pengerjaan ulang ke-${S.result.attempt}</b> untuk paket ini. Baris riwayatnya ditandai warna emas agar mudah dibandingkan dengan pengerjaan sebelumnya.</div>`:""}${S.result.practice?`<div class="status" style="max-width:none">Mode <b>Latihan Ulang ★ Soal Tersulit</b> — hasil dan pembahasan ditampilkan lengkap untuk evaluasi mandiri (tidak mengubah statistik tryout resmi).</div>`:S.result.unsaved?`<div class="status" style="max-width:none">Pengerjaan ini <b>tidak disimpan ke riwayat &amp; statistik</b> atas pilihanmu (terdeteksi anomali). Pembahasan tetap bisa kamu pelajari di bawah.</div>`:""}${S.result.pending?`<div class="pend-bar" role="alert" style="margin-top:14px"><div><b>⚠ Riwayat ini belum terbackup ke server.</b><br>Server tak bisa menyimpan riwayatmu sekarang, dan akan tersimpan di penyimpanan lokal perangkatmu. Hubungkan segera ke internet agar riwayatmu ditambahkan, jangan hapus cache/data browsermu sebelum terhubung ke internet.</div><button type="button" class="btn sm" data-act="syncpend">Coba sinkronkan</button></div>`:""}${S.result.when?`<div class="status" style="max-width:none">${NM()} sedang meninjau riwayat pengerjaan ${tgl(S.result.when)}.</div>`:""}<div class="res-head"><div class="total"><div class="muted" style="font-weight:700">Hasil ${NM()} · ${esc(e.title)} · ${e.qs.length} soal · ${fmtT(used)} terpakai</div>${e.ext?`<div style="margin-top:6px">${extTag(e.ext)}</div>`:""}<div class="big" style="margin-top:10px">${r.total}<small> / ${r.max}</small></div>${verdict}${resFacts(e,r,used,all)}</div><div class="total"><div class="secbars">${bars}</div></div></div>
  ${e.ext?`<div class="panel xbanner"><b>Tes ini tidak dikerjakan dalam mode ujian.</b> <span class="muted">${NM()} memakai ${e.ext<0?`Mode Sultan, tanpa batas waktu (jam hanya mencatat lama pengerjaan${e.base?`, standarnya ${Math.round(e.base/60)} menit`:""})`:`tambahan waktu ${e.ext} detik per soal${e.dur&&e.base?` (total ${Math.round(e.dur/60)} menit, standarnya ${Math.round(e.base/60)} menit)`:""}`}. Nilai, statistik, dan riwayat ini ditandai supaya tidak dibandingkan langsung dengan hasil mode ujian.</span></div>`:""}
  ${e.awayCount&&catOf(e.qs.length)!=="custom"?`<div class="panel away-bar" role="status"><b>⚠ Audit Fokus: tercatat ${e.awayCount}× meninggalkan layar ujian (total ${fmtT(e.awaySec||0)}).</b> <span class="muted">Pada Simulasi Mini dan TO Full, berpindah tab/jendela ≥ 3 detik dicatat permanen pada riwayat ini. Biasakan tetap di layar ujian agar ritme CAT sungguhan terjaga.</span></div>`:""}
- ${insightHTML(e,r)}
  ${AN.report(e,used,true)}
- ${rvSection(e,idxs,art,[["all","Semua"],["no","Salah"],["ok","Benar / skor 5"],["blank","Kosong"],["flag","Ragu-ragu"],["hard","★ Tersulit"]].concat(secs.map(s=>[s,s])).map(([k,l])=>`<button class="${F===k?"on":""}" data-filter="${k}">${l} <span class="mono">${cntF(k)}</span></button>`).join(""))}
+ ${insightHTML(e,r)}
+ ${rvSection(e,idxs,art,[["all","Semua"],["no","Salah"],["ok","Benar / skor 5"],["blank","Kosong"],["flag","Ragu-ragu"],...(M.rows.some(x=>x.t!=null)?[["slow","Menyita waktu"]]:[]),["hard","★ Tersulit"]].concat(secs.map(s=>[s,s])).map(([k,l])=>`<button class="${F===k?"on":""}" data-filter="${k}">${l} <span class="mono">${cntF(k)}</span></button>`).join(""))}
  <div style="display:flex;justify-content:center;margin:30px 0 50px"><button class="btn" data-act="home">Kembali ke beranda</button></div></main>`;
 }
 
 document.addEventListener("click",async ev=>{
   if(rvClick(ev))return;
+  const hl=ev.target.closest&&ev.target.closest("[data-hlp],[data-hlf]"); if(hl&&S.screen==="hard"){ if(hl.dataset.hlf!=null){S.hlF=hl.dataset.hlf; S.hlP=1;} else S.hlP=+hl.dataset.hlp; render(); scrollTo(0,0); return; }
   const t=ev.target.closest("[data-act],[data-opt],[data-go],[data-filter],[data-run],[data-del],[data-arch],[data-hpg],[data-review],[data-hdel],[data-ldel],[data-hard],[data-hrem]"); if(!t)return; const d=t.dataset;
   if(d.arch){
     if(!isArch(d.arch)&&!RM()){
@@ -7852,7 +8072,11 @@ document.addEventListener("click",async ev=>{
   else if(a==="ask")ask();
   else if(a==="hard"){const e=S.exam; if(e.sessionId){ e.hardMark=e.hardMark||Array(e.qs.length).fill(false); e.hardMark[e.cur]=!e.hardMark[e.cur]; saveExamDraft(true); toast(e.hardMark[e.cur]?"Ditandai tersulit (otomatis disimpan setelah ujian selesai).":"Tanda soal tersulit dibatalkan."); if(S.screen==="exam")render(); } else { await toggleHard(e.qs[e.cur],e.title,e.ans[e.cur]); if(S.screen==="exam")render(); } }
   else if(a==="hardlist"){await hydrateHard(); S.screen="hard";render();scrollTo(0,0);}
-  else if(a==="hardrun"){await hydrateHard(); const qs=HARD.map(h=>h.q).filter(Boolean); if(qs.length)prep({name:"Latihan ulang soal tersulit",menit:Math.max(1,Math.round(qs.length*100/110)),qs});}
+  else if(a==="hardrun"){await hydrateHard(); let qs=HARD.map(h=>h.q).filter(Boolean);
+    if(qs.length>30){ let n=qs.length<=50?"all":"50"; const on=ev2=>{ if(ev2.target&&ev2.target.id==="hrN")n=ev2.target.value; }; document.addEventListener("change",on,true);
+      const go=await PKX.modalBox({title:"Latihan ulang soal tersulit",html:`<p style="margin:0 0 10px">Ada <b>${qs.length} soal</b> di daftarmu. Soal diambil acak.</p><label class="field">Jumlah soal<select id="hrN">${[20,50,110].filter(x=>x<qs.length).map(x=>`<option value="${x}" ${x===50?"selected":""}>${x} soal</option>`).join("")}<option value="all" ${qs.length<=50?"selected":""}>Semua (${qs.length} soal)</option></select></label>`,ok:"Siapkan latihan",cancel:"Batal"});
+      document.removeEventListener("change",on,true); if(!go)return; if(n!=="all"&&+n<qs.length)qs=SH(qs).slice(0,+n); const o={TWK:0,TIU:1,TKP:2}; qs=qs.slice().sort((a,b)=>o[a.sec]-o[b.sec]); }
+    if(qs.length)prep({name:"Latihan ulang soal tersulit",menit:Math.max(1,Math.round(qs.length*100/110)),qs});}
   else if(a==="learn")openLearnList();
   else if(a==="backup")backup();
 });
@@ -9264,10 +9488,9 @@ var EV=(()=>{
     return `<div class="pd-q"><div class="pd-qh"><span class="pd-no">${no}.</span>`
       +`<span class="pd-chip">${esc(q.sec)}</span><span class="pd-chip">${esc(q.sub||"")}</span>`
       +(a==null?`<span class="pd-chip">tidak dijawab</span>`:"")+`</div>`
-      +`<div class="pd-tx">${txt(q.q)}</div>`
-      +(q.qh?`<div class="pd-fig">${q.qh}</div>`:"")+(q.tb?tblHTML(q.tb):"")
+      +qBody(q,"pd-tx")
       +`<div class="pd-os">${os}</div>`
-      +(q.ex||q.eh?`<div class="pd-ex"><b>Konsep kunci</b>${escM(String(q.ex||""))}${q.eh||""}</div>`:"")
+      +(hasEx(q)?`<div class="pd-ex"><b>Konsep kunci</b>${exBody(q)}</div>`:"")
       +`</div>`;
   }
   function pdfHTML(){
